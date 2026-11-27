@@ -1,0 +1,49 @@
+{
+  "title": "Minimum Number of K Consecutive Bit Flips",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "You are given a binary array `nums` and an integer `k`.\n\nA `k`-bit flip is choosing a contiguous subarray of length `k` from `nums` and simultaneously changing every `0` in the subarray to `1`, and every `1` to `0`.\n\nReturn the minimum number of `k`-bit flips required so that there is no `0` in the array. If it is impossible, return `-1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= k <= nums.length",
+    "nums[i] is either 0 or 1."
+  ],
+  "hints": [
+    "Greedily flip whenever the current effective bit is 0.",
+    "Use a queue of flip end-indices (or sliding window count) to track how many active flips cover the current position."
+  ],
+  "examples": [
+    {
+      "explanation": "nums = [0,1,0], k = 1 -> flip at 0 and 2 -> 2 flips."
+    },
+    {
+      "explanation": "nums = [1,1,0], k = 2 -> impossible, return -1."
+    },
+    {
+      "explanation": "nums = [0,0,0,1,0,1,1,0], k = 3 -> 3 flips."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minKBitFlips",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

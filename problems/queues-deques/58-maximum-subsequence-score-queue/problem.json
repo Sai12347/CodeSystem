@@ -1,0 +1,53 @@
+{
+  "title": "Maximum Subsequence Score Using Priority Queue",
+  "difficulty": "Medium",
+  "subtopic": "Task Scheduler",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft"
+  ],
+  "description": "You are given two 0-indexed integer arrays `nums1` and `nums2` of equal length `n` and a positive integer `k`.\n\nYou must choose a subsequence of indices from `nums1` of length `k` such that the score defined as:\n`(sum of nums1 elements in subsequence) * (minimum of nums2 elements in subsequence)`\nis maximized.\n\nReturn the maximum possible score.",
+  "constraints": [
+    "n == nums1.length == nums2.length",
+    "1 <= n <= 10^5",
+    "0 <= nums1[i] <= 10^5",
+    "1 <= nums2[i] <= 10^5",
+    "1 <= k <= n"
+  ],
+  "hints": [
+    "Sort pairs (nums2[i], nums1[i]) in descending order of nums2.",
+    "Iterate through the sorted pairs. Each nums2[i] acts as the candidate minimum for the chosen subset.",
+    "Maintain the k largest nums1 elements using a min-heap."
+  ],
+  "examples": [
+    {
+      "explanation": "nums1 = [1,3,3,2], nums2 = [2,1,3,4], k = 3 -> indices 0, 2, 3 have nums1 sum = 1+3+2 = 6, min nums2 = min(2,3,4) = 2, score = 12."
+    },
+    {
+      "explanation": "nums1 = [4,2,3,1,1], nums2 = [7,5,10,9,6], k = 1 -> score 3 * 10 = 30."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxScore",
+    "params": [
+      {
+        "name": "nums1",
+        "type": "int[]"
+      },
+      {
+        "name": "nums2",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

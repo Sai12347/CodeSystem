@@ -1,0 +1,58 @@
+{
+  "title": "Kth Largest Element in a Stream Design",
+  "difficulty": "Easy",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Amazon",
+    "Meta",
+    "Google"
+  ],
+  "description": "Design a class to find the `k`-th largest element in a stream. Note that it is the `k`-th largest element in the sorted order, not the `k`-th distinct element.\n\nImplement `KthLargest` class:\n- `KthLargest(int k, int[] nums)` Initializes the object with the integer `k` and the stream of integers `nums`.\n- `int add(int val)` Appends the integer `val` to the stream and returns the element representing the `k`-th largest element in the stream.",
+  "constraints": [
+    "1 <= k <= 10^4",
+    "0 <= nums.length <= 10^4",
+    "-10^4 <= nums[i] <= 10^4",
+    "-10^4 <= val <= 10^4",
+    "At most 10^4 calls will be made to add."
+  ],
+  "hints": [
+    "Use a min-heap of fixed size k.",
+    "The top of the min-heap always contains the k-th largest element."
+  ],
+  "examples": [
+    {
+      "explanation": "k = 3, nums = [4, 5, 8, 2]. add(3) -> 4, add(5) -> 5, add(10) -> 5, add(9) -> 8, add(4) -> 8."
+    }
+  ],
+  "timeComplexity": "O(log k) per add",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "design",
+    "className": "KthLargest",
+    "constructor": {
+      "params": [
+        {
+          "name": "k",
+          "type": "int"
+        },
+        {
+          "name": "nums",
+          "type": "int[]"
+        }
+      ]
+    },
+    "methods": [
+      {
+        "name": "add",
+        "params": [
+          {
+            "name": "val",
+            "type": "int"
+          }
+        ],
+        "returns": "int"
+      }
+    ]
+  }
+}

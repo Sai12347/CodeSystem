@@ -1,0 +1,49 @@
+{
+  "title": "Defuse the Bomb Circular Sum",
+  "difficulty": "Easy",
+  "subtopic": "Circular Queue",
+  "companies": [
+    "Google",
+    "Amazon"
+  ],
+  "description": "You have a bomb to defuse, and your informer gave you a circular array `code` of length `n` and a key `k`.\n\nTo decrypt the code, you must replace every number according to `k`:\n- If `k > 0`, replace the `i`-th number with the sum of the next `k` numbers.\n- If `k < 0`, replace the `i`-th number with the sum of the previous `|k|` numbers.\n- If `k == 0`, replace the `i`-th number with `0`.\n\nAs `code` is circular, the next element of `code[n-1]` is `code[0]`, and the previous element of `code[0]` is `code[n-1]`.\n\nReturn the decrypted code to defuse the bomb!",
+  "constraints": [
+    "n == code.length",
+    "1 <= n <= 100",
+    "1 <= code[i] <= 100",
+    "-(n - 1) <= k <= n - 1"
+  ],
+  "hints": [
+    "For k == 0, return all zeros.",
+    "Use a sliding window of size |k| on the circular array with modulo arithmetic."
+  ],
+  "examples": [
+    {
+      "explanation": "code = [5,7,1,4], k = 3 -> [12, 10, 16, 13]."
+    },
+    {
+      "explanation": "code = [1,2,3,4], k = 0 -> [0, 0, 0, 0]."
+    },
+    {
+      "explanation": "code = [2,4,9,3], k = -2 -> [12, 5, 6, 13]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "decrypt",
+    "params": [
+      {
+        "name": "code",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

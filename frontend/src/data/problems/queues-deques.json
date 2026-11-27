@@ -2901,5 +2901,1444 @@
   "visibleTestCount": 3,
   "hiddenTestCount": 10,
   "number": 50
+ },
+ {
+  "id": "rearrange-string-k-distance-apart",
+  "order": 51,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Rearrange String K Distance Apart Feasibility",
+  "slug": "rearrange-string-k-distance-apart",
+  "difficulty": "Hard",
+  "subtopic": "Task Scheduler",
+  "companies": [
+   "Google",
+   "Amazon",
+   "Meta"
+  ],
+  "leetcode": null,
+  "description": "Given a string `s` and a non-negative integer `k`, determine if it is possible to rearrange `s` such that the same characters are at least distance `k` from each other.\n\nReturn `true` if such a rearrangement exists, or `false` otherwise.",
+  "constraints": [
+   "1 <= s.length <= 10^5",
+   "s consists of only lowercase English letters.",
+   "0 <= k <= s.length"
+  ],
+  "hints": [
+   "Count frequencies of all characters.",
+   "Use a max heap and a cooldown queue of length k.",
+   "If the max frequency element cannot be placed without violating the distance k constraint, return false."
+  ],
+  "timeComplexity": "O(n log 26) = O(n)",
+  "spaceComplexity": "O(26) = O(1)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "s = \"aabbcc\", k = 3",
+    "output": "false",
+    "explanation": "s = 'aabbcc', k = 3 -> 'abcabc' works -> true."
+   },
+   {
+    "input": "s = \"aaabc\", k = 3",
+    "output": "false",
+    "explanation": "s = 'aaabc', k = 3 -> impossible -> false."
+   },
+   {
+    "input": "s = \"aaadbbcc\", k = 2",
+    "output": "true",
+    "explanation": "s = 'aaadbbcc', k = 2 -> 'abacabcd' works -> true."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public boolean canRearrangeStringKDistance(String s, int k) {\n        // Write your solution here\n        return false;\n    }\n}\n",
+   "python": "class Solution:\n    def canRearrangeStringKDistance(self, s: str, k: int) -> bool:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public boolean canRearrangeStringKDistance(String s, int k) {\n        if (k <= 1) return true;\n        Map<Character, Integer> counts = new HashMap<>();\n        for (char c : s.toCharArray()) counts.put(c, counts.getOrDefault(c, 0) + 1);\n        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> Integer.compare(b[0], a[0]));\n        for (Map.Entry<Character, Integer> e : counts.entrySet()) {\n            pq.offer(new int[]{e.getValue(), e.getKey()});\n        }\n        Queue<int[]> waitQ = new ArrayDeque<>();\n        int placed = 0;\n        int n = s.length();\n        while (!pq.isEmpty() || !waitQ.isEmpty()) {\n            if (!waitQ.isEmpty() && placed - waitQ.peek()[2] >= k) {\n                int[] ready = waitQ.poll();\n                pq.offer(new int[]{ready[0], ready[1]});\n            }\n            if (pq.isEmpty()) return false;\n            int[] cur = pq.poll();\n            placed++;\n            if (cur[0] > 1) {\n                waitQ.offer(new int[]{cur[0] - 1, cur[1], placed});\n            }\n        }\n        return placed == n;\n    }\n}\n",
+   "python": "class Solution:\n    def canRearrangeStringKDistance(self, s: str, k: int) -> bool:\n        if k <= 1:\n            return True\n        from collections import Counter, deque\n        import heapq\n        counts = Counter(s)\n        pq = [(-cnt, ch) for ch, cnt in counts.items()]\n        heapq.heapify(pq)\n        wait_q = deque()\n        placed = 0\n        while pq or wait_q:\n            if wait_q and placed - wait_q[0][2] >= k:\n                cnt, ch, _ = wait_q.popleft()\n                heapq.heappush(pq, (-cnt, ch))\n            if not pq:\n                return False\n            neg_cnt, ch = heapq.heappop(pq)\n            placed += 1\n            if -neg_cnt > 1:\n                wait_q.append((-neg_cnt - 1, ch, placed))\n        return placed == len(s)\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 3,
+  "hiddenTestCount": 10,
+  "number": 51
+ },
+ {
+  "id": "circular-deque-design-dynamic",
+  "order": 52,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Design Circular Buffer Stream with Resizing",
+  "slug": "circular-deque-design-dynamic",
+  "difficulty": "Medium",
+  "subtopic": "Circular Queue",
+  "companies": [
+   "Amazon",
+   "Microsoft",
+   "Apple"
+  ],
+  "leetcode": null,
+  "description": "Design a dynamic circular buffer `DynamicCircularQueue` that can store elements and double its internal capacity whenever full.\n\nImplement the `DynamicCircularQueue` class:\n- `DynamicCircularQueue(int initialCapacity)` Initializes the circular queue with initial capacity.\n- `void push(int val)` Inserts `val` at the rear of the circular queue, doubling capacity if full.\n- `int pop()` Removes and returns the front element, or returns `-1` if empty.\n- `int front()` Returns the front element without removing it, or `-1` if empty.\n- `int size()` Returns the number of elements currently stored.\n- `boolean isEmpty()` Returns `true` if the queue is empty, `false` otherwise.",
+  "constraints": [
+   "1 <= initialCapacity <= 1000",
+   "-10^4 <= val <= 10^4",
+   "At most 1000 calls to push, pop, front, size, and isEmpty."
+  ],
+  "hints": [
+   "Maintain an array, front pointer, and size count.",
+   "When size reaches current capacity, allocate an array of double the size and copy elements in order from front."
+  ],
+  "timeComplexity": "O(1) amortized push, O(1) pop/front/size/isEmpty",
+  "spaceComplexity": "O(capacity)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "[\"DynamicCircularQueue\",\"push\",\"push\",\"push\",\"front\",\"pop\",\"size\"]\n[[2],[1],[2],[3],[],[],[]]",
+    "output": "[null,null,null,null,1,1,2]",
+    "explanation": "initialCapacity = 2. push(1), push(2). Full. push(3) doubles capacity to 4. front() -> 1, pop() -> 1, size() -> 2."
+   },
+   {
+    "input": "[\"DynamicCircularQueue\",\"isEmpty\",\"pop\",\"front\"]\n[[5],[],[],[]]",
+    "output": "[null,true,-1,-1]"
+   }
+  ],
+  "starterCode": {
+   "java": "class DynamicCircularQueue {\n    public DynamicCircularQueue(int initialCapacity) {\n        \n    }\n\n    public void push(int val) {\n        \n    }\n\n    public int pop() {\n        return 0;\n    }\n\n    public int front() {\n        return 0;\n    }\n\n    public int size() {\n        return 0;\n    }\n\n    public boolean isEmpty() {\n        return false;\n    }\n}\n",
+   "python": "class DynamicCircularQueue:\n    def __init__(self, initialCapacity: int):\n        pass\n\n    def push(self, val: int) -> None:\n        pass\n\n    def pop(self) -> int:\n        pass\n\n    def front(self) -> int:\n        pass\n\n    def size(self) -> int:\n        pass\n\n    def isEmpty(self) -> bool:\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class DynamicCircularQueue {\n    private int[] data;\n    private int cap;\n    private int head;\n    private int count;\n\n    public DynamicCircularQueue(int initialCapacity) {\n        this.cap = Math.max(1, initialCapacity);\n        this.data = new int[this.cap];\n        this.head = 0;\n        this.count = 0;\n    }\n\n    public void push(int val) {\n        if (count == cap) {\n            int newCap = cap * 2;\n            int[] newData = new int[newCap];\n            for (int i = 0; i < count; i++) {\n                newData[i] = data[(head + i) % cap];\n            }\n            data = newData;\n            head = 0;\n            cap = newCap;\n        }\n        int idx = (head + count) % cap;\n        data[idx] = val;\n        count++;\n    }\n\n    public int pop() {\n        if (count == 0) return -1;\n        int val = data[head];\n        head = (head + 1) % cap;\n        count--;\n        return val;\n    }\n\n    public int front() {\n        if (count == 0) return -1;\n        return data[head];\n    }\n\n    public int size() {\n        return count;\n    }\n\n    public boolean isEmpty() {\n        return count == 0;\n    }\n}\n",
+   "python": "class DynamicCircularQueue:\n    def __init__(self, initialCapacity: int) -> None:\n        self.cap = max(1, initialCapacity)\n        self.data = [0] * self.cap\n        self.head = 0\n        self.count = 0\n\n    def push(self, val: int) -> None:\n        if self.count == self.cap:\n            new_cap = self.cap * 2\n            new_data = [0] * new_cap\n            for i in range(self.count):\n                new_data[i] = self.data[(self.head + i) % self.cap]\n            self.data = new_data\n            self.head = 0\n            self.cap = new_cap\n        idx = (self.head + self.count) % self.cap\n        self.data[idx] = val\n        self.count += 1\n\n    def pop(self) -> int:\n        if self.count == 0:\n            return -1\n        val = self.data[self.head]\n        self.head = (self.head + 1) % self.cap\n        self.count -= 1\n        return val\n\n    def front(self) -> int:\n        if self.count == 0:\n            return -1\n        return self.data[self.head]\n\n    def size(self) -> int:\n        return self.count\n\n    def isEmpty(self) -> bool:\n        return self.count == 0\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 52
+ },
+ {
+  "id": "maximum-sum-circular-subarray",
+  "order": 53,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Maximum Sum Circular Subarray",
+  "slug": "maximum-sum-circular-subarray",
+  "difficulty": "Medium",
+  "subtopic": "Circular Queue",
+  "companies": [
+   "Amazon",
+   "Microsoft",
+   "Google"
+  ],
+  "leetcode": null,
+  "description": "Given a circular integer array `nums` of length `n`, return the maximum possible sum of a non-empty subarray of `nums`.\n\nA circular array means the end of the array connects to the beginning of the array.",
+  "constraints": [
+   "n == nums.length",
+   "1 <= n <= 3 * 10^4",
+   "-3 * 10^4 <= nums[i] <= 3 * 10^4"
+  ],
+  "hints": [
+   "The maximum circular subarray is either entirely within nums (standard Kadane's algorithm), or it wraps around.",
+   "Wrapping around equals total sum minus the minimum subarray sum, unless all numbers are negative."
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "nums = [1,-2,3,-2]",
+    "output": "3",
+    "explanation": "nums = [1,-2,3,-2] -> subarray [3] has max sum 3."
+   },
+   {
+    "input": "nums = [5,-3,5]",
+    "output": "10",
+    "explanation": "nums = [5,-3,5] -> circular subarray [5, 5] has max sum 10."
+   },
+   {
+    "input": "nums = [-3,-2,-3]",
+    "output": "-2",
+    "explanation": "nums = [-3,-2,-3] -> max sum is -2."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int maxSubarraySumCircular(int[] nums) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def maxSubarraySumCircular(self, nums: List[int]) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int maxSubarraySumCircular(int[] nums) {\n        int total = 0;\n        int maxSum = nums[0], curMax = 0;\n        int minSum = nums[0], curMin = 0;\n        for (int x : nums) {\n            total += x;\n            curMax = Math.max(curMax + x, x);\n            maxSum = Math.max(maxSum, curMax);\n            curMin = Math.min(curMin + x, x);\n            minSum = Math.min(minSum, curMin);\n        }\n        if (maxSum < 0) return maxSum;\n        return Math.max(maxSum, total - minSum);\n    }\n}\n",
+   "python": "class Solution:\n    def maxSubarraySumCircular(self, nums: List[int]) -> int:\n        total = sum(nums)\n        max_sum = nums[0]\n        cur_max = 0\n        min_sum = nums[0]\n        cur_min = 0\n        for x in nums:\n            cur_max = max(cur_max + x, x)\n            max_sum = max(max_sum, cur_max)\n            cur_min = min(cur_min + x, x)\n            min_sum = min(min_sum, cur_min)\n        if max_sum < 0:\n            return max_sum\n        return max(max_sum, total - min_sum)\n"
+  },
+  "sampleArray": [
+   1,
+   -2,
+   3,
+   -2
+  ],
+  "visibleTestCount": 3,
+  "hiddenTestCount": 10,
+  "number": 53
+ },
+ {
+  "id": "defuse-the-bomb-circular",
+  "order": 54,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Defuse the Bomb Circular Sum",
+  "slug": "defuse-the-bomb-circular",
+  "difficulty": "Easy",
+  "subtopic": "Circular Queue",
+  "companies": [
+   "Google",
+   "Amazon"
+  ],
+  "leetcode": null,
+  "description": "You have a bomb to defuse, and your informer gave you a circular array `code` of length `n` and a key `k`.\n\nTo decrypt the code, you must replace every number according to `k`:\n- If `k > 0`, replace the `i`-th number with the sum of the next `k` numbers.\n- If `k < 0`, replace the `i`-th number with the sum of the previous `|k|` numbers.\n- If `k == 0`, replace the `i`-th number with `0`.\n\nAs `code` is circular, the next element of `code[n-1]` is `code[0]`, and the previous element of `code[0]` is `code[n-1]`.\n\nReturn the decrypted code to defuse the bomb!",
+  "constraints": [
+   "n == code.length",
+   "1 <= n <= 100",
+   "1 <= code[i] <= 100",
+   "-(n - 1) <= k <= n - 1"
+  ],
+  "hints": [
+   "For k == 0, return all zeros.",
+   "Use a sliding window of size |k| on the circular array with modulo arithmetic."
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "code = [5,7,1,4], k = 3",
+    "output": "[12,10,16,13]",
+    "explanation": "code = [5,7,1,4], k = 3 -> [12, 10, 16, 13]."
+   },
+   {
+    "input": "code = [1,2,3,4], k = 0",
+    "output": "[0,0,0,0]",
+    "explanation": "code = [1,2,3,4], k = 0 -> [0, 0, 0, 0]."
+   },
+   {
+    "input": "code = [2,4,9,3], k = -2",
+    "output": "[12,5,6,13]",
+    "explanation": "code = [2,4,9,3], k = -2 -> [12, 5, 6, 13]."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int[] decrypt(int[] code, int k) {\n        // Write your solution here\n        return null;\n    }\n}\n",
+   "python": "class Solution:\n    def decrypt(self, code: List[int], k: int) -> List[int]:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int[] decrypt(int[] code, int k) {\n        int n = code.length;\n        int[] res = new int[n];\n        if (k == 0) return res;\n        int start = k > 0 ? 1 : n + k;\n        int end = k > 0 ? k : n - 1;\n        int cur = 0;\n        for (int i = start; i <= end; i++) cur += code[i % n];\n        for (int i = 0; i < n; i++) {\n            res[i] = cur;\n            cur -= code[start % n];\n            start++;\n            end++;\n            cur += code[end % n];\n        }\n        return res;\n    }\n}\n",
+   "python": "class Solution:\n    def decrypt(self, code: List[int], k: int) -> List[int]:\n        n = len(code)\n        res = [0] * n\n        if k == 0:\n            return res\n        start, end = (1, k) if k > 0 else (n + k, n - 1)\n        cur = sum(code[i % n] for i in range(start, end + 1))\n        for i in range(n):\n            res[i] = cur\n            cur -= code[start % n]\n            start += 1\n            end += 1\n            cur += code[end % n]\n        return res\n"
+  },
+  "sampleArray": [
+   5,
+   7,
+   1,
+   4
+  ],
+  "visibleTestCount": 3,
+  "hiddenTestCount": 10,
+  "number": 54
+ },
+ {
+  "id": "sliding-window-maximum-sum-subarray-size-k",
+  "order": 55,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Maximum Sum Subarray of Fixed Size K",
+  "slug": "sliding-window-maximum-sum-subarray-size-k",
+  "difficulty": "Easy",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Google",
+   "Amazon",
+   "Microsoft"
+  ],
+  "leetcode": null,
+  "description": "Given an array of integers `nums` and a positive integer `k`, find the maximum sum of any contiguous subarray of size `k`.",
+  "constraints": [
+   "1 <= nums.length <= 10^5",
+   "-10^4 <= nums[i] <= 10^4",
+   "1 <= k <= nums.length"
+  ],
+  "hints": [
+   "Compute the sum of the first k elements.",
+   "Slide the window by subtracting the leftmost element and adding the new rightmost element."
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "nums = [2,1,5,1,3,2], k = 3",
+    "output": "9",
+    "explanation": "nums = [2, 1, 5, 1, 3, 2], k = 3 -> subarray [5, 1, 3] gives sum 9."
+   },
+   {
+    "input": "nums = [2,3,4,1,5], k = 2",
+    "output": "7",
+    "explanation": "nums = [2, 3, 4, 1, 5], k = 2 -> [3, 4] gives sum 7."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int maxSubarraySum(int[] nums, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def maxSubarraySum(self, nums: List[int], k: int) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int maxSubarraySum(int[] nums, int k) {\n        int cur = 0;\n        for (int i = 0; i < k; i++) cur += nums[i];\n        int maxS = cur;\n        for (int i = k; i < nums.length; i++) {\n            cur += nums[i] - nums[i - k];\n            if (cur > maxS) maxS = cur;\n        }\n        return maxS;\n    }\n}\n",
+   "python": "class Solution:\n    def maxSubarraySum(self, nums: List[int], k: int) -> int:\n        cur = sum(nums[:k])\n        max_s = cur\n        for i in range(k, len(nums)):\n            cur += nums[i] - nums[i - k]\n            if cur > max_s:\n                max_s = cur\n        return max_s\n"
+  },
+  "sampleArray": [
+   2,
+   1,
+   5,
+   1,
+   3,
+   2
+  ],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 55
+ },
+ {
+  "id": "shortest-subarray-with-sum-at-least-k",
+  "order": 56,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Shortest Subarray with Sum at Least K",
+  "slug": "shortest-subarray-with-sum-at-least-k",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Google",
+   "Amazon",
+   "Meta"
+  ],
+  "leetcode": null,
+  "description": "Given an integer array `nums` and an integer `k`, return the length of the shortest non-empty subarray of `nums` with a sum of at least `k`.\n\nIf there is no such subarray, return `-1`.",
+  "constraints": [
+   "1 <= nums.length <= 10^5",
+   "-10^5 <= nums[i] <= 10^5",
+   "1 <= k <= 10^9"
+  ],
+  "hints": [
+   "Maintain prefix sums.",
+   "Use a monotonic deque storing prefix sum indices in increasing order.",
+   "When current prefix sum minus front of deque >= k, record window length and pop front.",
+   "Pop back while prefix sum at back >= current prefix sum to maintain monotonicity."
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "nums = [1], k = 1",
+    "output": "1",
+    "explanation": "nums = [1], k = 1 -> length 1."
+   },
+   {
+    "input": "nums = [1,2], k = 4",
+    "output": "-1",
+    "explanation": "nums = [1, 2], k = 4 -> return -1."
+   },
+   {
+    "input": "nums = [2,-1,2], k = 3",
+    "output": "3",
+    "explanation": "nums = [2, -1, 2], k = 3 -> subarray [2, -1, 2] has length 3."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int shortestSubarray(int[] nums, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def shortestSubarray(self, nums: List[int], k: int) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int shortestSubarray(int[] nums, int k) {\n        int n = nums.length;\n        long[] prefix = new long[n + 1];\n        for (int i = 0; i < n; i++) prefix[i + 1] = prefix[i] + nums[i];\n        ArrayDeque<Integer> q = new ArrayDeque<>();\n        int minLen = n + 1;\n        for (int i = 0; i <= n; i++) {\n            while (!q.isEmpty() && prefix[i] - prefix[q.peekFirst()] >= k) {\n                minLen = Math.min(minLen, i - q.pollFirst());\n            }\n            while (!q.isEmpty() && prefix[i] <= prefix[q.peekLast()]) {\n                q.pollLast();\n            }\n            q.offerLast(i);\n        }\n        return minLen <= n ? minLen : -1;\n    }\n}\n",
+   "python": "class Solution:\n    def shortestSubarray(self, nums: List[int], k: int) -> int:\n        from collections import deque\n        n = len(nums)\n        prefix = [0] * (n + 1)\n        for i in range(n):\n            prefix[i + 1] = prefix[i] + nums[i]\n        q = deque()\n        min_len = n + 1\n        for i in range(n + 1):\n            while q and prefix[i] - prefix[q[0]] >= k:\n                min_len = min(min_len, i - q.popleft())\n            while q and prefix[i] <= prefix[q[-1]]:\n                q.pop()\n            q.append(i)\n        return min_len if min_len <= n else -1\n"
+  },
+  "sampleArray": [
+   1
+  ],
+  "visibleTestCount": 3,
+  "hiddenTestCount": 10,
+  "number": 56
+ },
+ {
+  "id": "constrained-subsequence-sum-deque",
+  "order": 57,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Constrained Subsequence Sum Using Monotonic Deque",
+  "slug": "constrained-subsequence-sum-deque",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Google",
+   "Amazon"
+  ],
+  "leetcode": null,
+  "description": "Given an integer array `nums` and an integer `k`, return the maximum sum of a non-empty subsequence of that array such that for every two consecutive integers in the subsequence, `nums[i]` and `nums[j]`, where `i < j`, the condition `j - i <= k` is satisfied.",
+  "constraints": [
+   "1 <= k <= nums.length <= 10^5",
+   "-10^4 <= nums[i] <= 10^4"
+  ],
+  "hints": [
+   "Let dp[i] be the maximum subsequence sum ending at index i.",
+   "dp[i] = nums[i] + max(0, max(dp[j])) for j in [i - k, i - 1].",
+   "Maintain the sliding window maximum of dp values using a monotonic decreasing deque."
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "nums = [10,2,-10,5,20], k = 2",
+    "output": "37",
+    "explanation": "nums = [10,2,-10,5,20], k = 2 -> subsequence [10, 2, 5, 20] has sum 37."
+   },
+   {
+    "input": "nums = [-1,-2,-3], k = 1",
+    "output": "-1",
+    "explanation": "nums = [-1,-2,-3], k = 1 -> subsequence [-1] has sum -1."
+   },
+   {
+    "input": "nums = [10,-2,-10,-5,20], k = 2",
+    "output": "23",
+    "explanation": "nums = [10,-2,-10,-5,20], k = 2 -> subsequence [10, -2, -5, 20] has sum 23."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int constrainedSubsetSum(int[] nums, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def constrainedSubsetSum(self, nums: List[int], k: int) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int constrainedSubsetSum(int[] nums, int k) {\n        int n = nums.length;\n        int[] dp = new int[n];\n        ArrayDeque<Integer> q = new ArrayDeque<>();\n        int ans = nums[0];\n        for (int i = 0; i < n; i++) {\n            if (!q.isEmpty() && q.peekFirst() < i - k) {\n                q.pollFirst();\n            }\n            int maxPrev = !q.isEmpty() ? dp[q.peekFirst()] : 0;\n            dp[i] = nums[i] + Math.max(0, maxPrev);\n            ans = Math.max(ans, dp[i]);\n            while (!q.isEmpty() && dp[q.peekLast()] <= dp[i]) {\n                q.pollLast();\n            }\n            q.offerLast(i);\n        }\n        return ans;\n    }\n}\n",
+   "python": "class Solution:\n    def constrainedSubsetSum(self, nums: List[int], k: int) -> int:\n        from collections import deque\n        n = len(nums)\n        dp = [0] * n\n        q = deque()\n        ans = nums[0]\n        for i in range(n):\n            if q and q[0] < i - k:\n                q.popleft()\n            max_prev = dp[q[0]] if q else 0\n            dp[i] = nums[i] + max(0, max_prev)\n            ans = max(ans, dp[i])\n            while q and dp[q[-1]] <= dp[i]:\n                q.pop()\n            q.append(i)\n        return ans\n"
+  },
+  "sampleArray": [
+   10,
+   2,
+   -10,
+   5,
+   20
+  ],
+  "visibleTestCount": 3,
+  "hiddenTestCount": 10,
+  "number": 57
+ },
+ {
+  "id": "maximum-subsequence-score-queue",
+  "order": 58,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Maximum Subsequence Score Using Priority Queue",
+  "slug": "maximum-subsequence-score-queue",
+  "difficulty": "Medium",
+  "subtopic": "Task Scheduler",
+  "companies": [
+   "Amazon",
+   "Google",
+   "Microsoft"
+  ],
+  "leetcode": null,
+  "description": "You are given two 0-indexed integer arrays `nums1` and `nums2` of equal length `n` and a positive integer `k`.\n\nYou must choose a subsequence of indices from `nums1` of length `k` such that the score defined as:\n`(sum of nums1 elements in subsequence) * (minimum of nums2 elements in subsequence)`\nis maximized.\n\nReturn the maximum possible score.",
+  "constraints": [
+   "n == nums1.length == nums2.length",
+   "1 <= n <= 10^5",
+   "0 <= nums1[i] <= 10^5",
+   "1 <= nums2[i] <= 10^5",
+   "1 <= k <= n"
+  ],
+  "hints": [
+   "Sort pairs (nums2[i], nums1[i]) in descending order of nums2.",
+   "Iterate through the sorted pairs. Each nums2[i] acts as the candidate minimum for the chosen subset.",
+   "Maintain the k largest nums1 elements using a min-heap."
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "nums1 = [1,3,3,2], nums2 = [2,1,3,4], k = 3",
+    "output": "12",
+    "explanation": "nums1 = [1,3,3,2], nums2 = [2,1,3,4], k = 3 -> indices 0, 2, 3 have nums1 sum = 1+3+2 = 6, min nums2 = min(2,3,4) = 2, score = 12."
+   },
+   {
+    "input": "nums1 = [4,2,3,1,1], nums2 = [7,5,10,9,6], k = 1",
+    "output": "30",
+    "explanation": "nums1 = [4,2,3,1,1], nums2 = [7,5,10,9,6], k = 1 -> score 3 * 10 = 30."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public long maxScore(int[] nums1, int[] nums2, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def maxScore(self, nums1: List[int], nums2: List[int], k: int) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public long maxScore(int[] nums1, int[] nums2, int k) {\n        int n = nums1.length;\n        int[][] pairs = new int[n][2];\n        for (int i = 0; i < n; i++) {\n            pairs[i][0] = nums2[i];\n            pairs[i][1] = nums1[i];\n        }\n        Arrays.sort(pairs, (a, b) -> Integer.compare(b[0], a[0]));\n        PriorityQueue<Integer> pq = new PriorityQueue<>(k);\n        long curSum = 0;\n        long maxScore = 0;\n        for (int[] p : pairs) {\n            pq.offer(p[1]);\n            curSum += p[1];\n            if (pq.size() > k) {\n                curSum -= pq.poll();\n            }\n            if (pq.size() == k) {\n                maxScore = Math.max(maxScore, curSum * (long) p[0]);\n            }\n        }\n        return maxScore;\n    }\n}\n",
+   "python": "class Solution:\n    def maxScore(self, nums1: List[int], nums2: List[int], k: int) -> int:\n        import heapq\n        pairs = sorted(zip(nums2, nums1), reverse=True)\n        pq = []\n        cur_sum = 0\n        max_score = 0\n        for n2, n1 in pairs:\n            heapq.heappush(pq, n1)\n            cur_sum += n1\n            if len(pq) > k:\n                cur_sum -= heapq.heappop(pq)\n            if len(pq) == k:\n                max_score = max(max_score, cur_sum * n2)\n        return max_score\n"
+  },
+  "sampleArray": [
+   1,
+   3,
+   3,
+   2
+  ],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 58
+ },
+ {
+  "id": "kth-largest-element-in-a-stream",
+  "order": 59,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Kth Largest Element in a Stream Design",
+  "slug": "kth-largest-element-in-a-stream",
+  "difficulty": "Easy",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Amazon",
+   "Meta",
+   "Google"
+  ],
+  "leetcode": null,
+  "description": "Design a class to find the `k`-th largest element in a stream. Note that it is the `k`-th largest element in the sorted order, not the `k`-th distinct element.\n\nImplement `KthLargest` class:\n- `KthLargest(int k, int[] nums)` Initializes the object with the integer `k` and the stream of integers `nums`.\n- `int add(int val)` Appends the integer `val` to the stream and returns the element representing the `k`-th largest element in the stream.",
+  "constraints": [
+   "1 <= k <= 10^4",
+   "0 <= nums.length <= 10^4",
+   "-10^4 <= nums[i] <= 10^4",
+   "-10^4 <= val <= 10^4",
+   "At most 10^4 calls will be made to add."
+  ],
+  "hints": [
+   "Use a min-heap of fixed size k.",
+   "The top of the min-heap always contains the k-th largest element."
+  ],
+  "timeComplexity": "O(log k) per add",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "[\"KthLargest\",\"add\",\"add\",\"add\",\"add\",\"add\"]\n[[3,[4,5,8,2]],[3],[5],[10],[9],[4]]",
+    "output": "[null,4,5,5,8,8]",
+    "explanation": "k = 3, nums = [4, 5, 8, 2]. add(3) -> 4, add(5) -> 5, add(10) -> 5, add(9) -> 8, add(4) -> 8."
+   },
+   {
+    "input": "[\"KthLargest\",\"add\",\"add\"]\n[[1,[]],[-3],[-2]]",
+    "output": "[null,-3,-2]"
+   }
+  ],
+  "starterCode": {
+   "java": "class KthLargest {\n    public KthLargest(int k, int[] nums) {\n        \n    }\n\n    public int add(int val) {\n        return 0;\n    }\n}\n",
+   "python": "class KthLargest:\n    def __init__(self, k: int, nums: List[int]):\n        pass\n\n    def add(self, val: int) -> int:\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class KthLargest {\n    private int k;\n    private PriorityQueue<Integer> pq;\n\n    public KthLargest(int k, int[] nums) {\n        this.k = k;\n        this.pq = new PriorityQueue<>(k);\n        for (int x : nums) {\n            add(x);\n        }\n    }\n\n    public int add(int val) {\n        pq.offer(val);\n        if (pq.size() > k) {\n            pq.poll();\n        }\n        return pq.peek();\n    }\n}\n",
+   "python": "import heapq\nclass KthLargest:\n    def __init__(self, k: int, nums: List[int]) -> None:\n        self.k = k\n        self.heap = []\n        for x in nums:\n            self.add(x)\n\n    def add(self, val: int) -> int:\n        heapq.heappush(self.heap, val)\n        if len(self.heap) > self.k:\n            heapq.heappop(self.heap)\n        return self.heap[0]\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 59
+ },
+ {
+  "id": "minimum-number-of-k-consecutive-bit-flips",
+  "order": 60,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Minimum Number of K Consecutive Bit Flips",
+  "slug": "minimum-number-of-k-consecutive-bit-flips",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Google",
+   "Amazon",
+   "Meta"
+  ],
+  "leetcode": null,
+  "description": "You are given a binary array `nums` and an integer `k`.\n\nA `k`-bit flip is choosing a contiguous subarray of length `k` from `nums` and simultaneously changing every `0` in the subarray to `1`, and every `1` to `0`.\n\nReturn the minimum number of `k`-bit flips required so that there is no `0` in the array. If it is impossible, return `-1`.",
+  "constraints": [
+   "1 <= nums.length <= 10^5",
+   "1 <= k <= nums.length",
+   "nums[i] is either 0 or 1."
+  ],
+  "hints": [
+   "Greedily flip whenever the current effective bit is 0.",
+   "Use a queue of flip end-indices (or sliding window count) to track how many active flips cover the current position."
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "nums = [0,1,0], k = 1",
+    "output": "2",
+    "explanation": "nums = [0,1,0], k = 1 -> flip at 0 and 2 -> 2 flips."
+   },
+   {
+    "input": "nums = [1,1,0], k = 2",
+    "output": "-1",
+    "explanation": "nums = [1,1,0], k = 2 -> impossible, return -1."
+   },
+   {
+    "input": "nums = [0,0,0,1,0,1,1,0], k = 3",
+    "output": "3",
+    "explanation": "nums = [0,0,0,1,0,1,1,0], k = 3 -> 3 flips."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int minKBitFlips(int[] nums, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def minKBitFlips(self, nums: List[int], k: int) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int minKBitFlips(int[] nums, int k) {\n        ArrayDeque<Integer> q = new ArrayDeque<>();\n        int flips = 0;\n        int n = nums.length;\n        for (int i = 0; i < n; i++) {\n            while (!q.isEmpty() && q.peekFirst() <= i - k) {\n                q.pollFirst();\n            }\n            if ((nums[i] + q.size()) % 2 == 0) {\n                if (i + k > n) return -1;\n                flips++;\n                q.offerLast(i);\n            }\n        }\n        return flips;\n    }\n}\n",
+   "python": "class Solution:\n    def minKBitFlips(self, nums: List[int], k: int) -> int:\n        from collections import deque\n        q = deque()\n        flips = 0\n        for i, x in enumerate(nums):\n            while q and q[0] <= i - k:\n                q.popleft()\n            if (x + len(q)) % 2 == 0:\n                if i + k > len(nums):\n                    return -1\n                flips += 1\n                q.append(i)\n        return flips\n"
+  },
+  "sampleArray": [
+   0,
+   1,
+   0
+  ],
+  "visibleTestCount": 3,
+  "hiddenTestCount": 10,
+  "number": 60
+ },
+ {
+  "id": "sliding-window-median-odd-even",
+  "order": 61,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Sliding Window Median Computation",
+  "slug": "sliding-window-median-odd-even",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Amazon",
+   "Google",
+   "Meta"
+  ],
+  "leetcode": null,
+  "description": "The median is the middle value in an ordered integer list. If the size of the list is even, there is no middle value and the median is the mean of the two middle values.\n\nGiven an integer array `nums` and an integer `k`, return an array of medians for each sliding window of size `k`.",
+  "constraints": [
+   "1 <= k <= nums.length <= 10^5",
+   "-2^31 <= nums[i] <= 2^31 - 1"
+  ],
+  "hints": [
+   "Use two heaps (or bisect insort on small k) to maintain the balance of elements in each window of size k."
+  ],
+  "timeComplexity": "O(n * k)",
+  "spaceComplexity": "O(k)",
+  "compare": "float",
+  "examples": [
+   {
+    "input": "nums = [1,3,-1,-3,5,3,6,7], k = 3",
+    "output": "[1.0,-1.0,-1.0,3.0,5.0,6.0]",
+    "explanation": "nums = [1,3,-1,-3,5,3,6,7], k = 3 -> [1.0, -1.0, -1.0, 3.0, 5.0, 6.0]."
+   },
+   {
+    "input": "nums = [1,2,3,4,2,3,1,4,2], k = 3",
+    "output": "[2.0,3.0,3.0,3.0,2.0,3.0,2.0]"
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public double[] medianSlidingWindow(int[] nums, int k) {\n        // Write your solution here\n        return null;\n    }\n}\n",
+   "python": "class Solution:\n    def medianSlidingWindow(self, nums: List[int], k: int) -> List[float]:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public double[] medianSlidingWindow(int[] nums, int k) {\n        int n = nums.length;\n        double[] res = new double[n - k + 1];\n        List<Double> win = new ArrayList<>();\n        for (int i = 0; i < k; i++) win.add((double) nums[i]);\n        Collections.sort(win);\n        boolean isOdd = (k % 2 == 1);\n        int mid = k / 2;\n        for (int i = k; i <= n; i++) {\n            if (isOdd) {\n                res[i - k] = win.get(mid);\n            } else {\n                res[i - k] = (win.get(mid - 1) + win.get(mid)) / 2.0;\n            }\n            if (i < n) {\n                double old = (double) nums[i - k];\n                int idx = Collections.binarySearch(win, old);\n                if (idx < 0) idx = -idx - 1;\n                win.remove(idx);\n                double incoming = (double) nums[i];\n                int ins = Collections.binarySearch(win, incoming);\n                if (ins < 0) ins = -ins - 1;\n                win.add(ins, incoming);\n            }\n        }\n        return res;\n    }\n}\n",
+   "python": "class Solution:\n    def medianSlidingWindow(self, nums: List[int], k: int) -> List[float]:\n        import bisect\n        win = sorted(nums[:k])\n        res = []\n        is_odd = (k % 2 == 1)\n        mid = k // 2\n        for i in range(k, len(nums) + 1):\n            if is_odd:\n                res.append(float(win[mid]))\n            else:\n                res.append((win[mid - 1] + win[mid]) / 2.0)\n            if i < len(nums):\n                old = nums[i - k]\n                idx = bisect.bisect_left(win, old)\n                win.pop(idx)\n                bisect.insort(win, nums[i])\n        return res\n"
+  },
+  "sampleArray": [
+   1,
+   3,
+   -1,
+   -3,
+   5,
+   3,
+   6,
+   7
+  ],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 61
+ },
+ {
+  "id": "task-scheduler-minimum-idle-slots",
+  "order": 62,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Task Scheduler Minimum Idle Slots",
+  "slug": "task-scheduler-minimum-idle-slots",
+  "difficulty": "Medium",
+  "subtopic": "Task Scheduler",
+  "companies": [
+   "Meta",
+   "Google",
+   "Microsoft"
+  ],
+  "leetcode": null,
+  "description": "Given a characters array `tasks`, representing CPU tasks (from 'A' to 'Z'), and an integer `n` as cooling interval between identical tasks.\n\nReturn the total number of idle intervals the CPU must spend to complete all tasks.",
+  "constraints": [
+   "1 <= tasks.length <= 10^4",
+   "tasks[i] is uppercase English letter.",
+   "0 <= n <= 100"
+  ],
+  "hints": [
+   "Find the maximum frequency task count.",
+   "Calculate idle slots = max(0, total_intervals - len(tasks))."
+  ],
+  "timeComplexity": "O(tasks.length)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "tasks = [\"A\",\"A\",\"A\",\"B\",\"B\",\"B\"], n = 2",
+    "output": "2",
+    "explanation": "tasks = ['A','A','A','B','B','B'], n = 2: total time 8 (6 tasks + 2 idle) -> 2 idle slots."
+   },
+   {
+    "input": "tasks = [\"A\",\"C\",\"A\",\"B\",\"D\",\"B\"], n = 1",
+    "output": "0",
+    "explanation": "tasks = ['A','C','A','B','D','B'], n = 1: total time 6 (6 tasks + 0 idle) -> 0 idle slots."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int minIdleSlots(char[] tasks, int n) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def minIdleSlots(self, tasks: List[str], n: int) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int minIdleSlots(char[] tasks, int n) {\n        int[] count = new int[26];\n        int maxF = 0;\n        for (char c : tasks) {\n            count[c - 'A']++;\n            maxF = Math.max(maxF, count[c - 'A']);\n        }\n        int maxCount = 0;\n        for (int v : count) {\n            if (v == maxF) maxCount++;\n        }\n        int partCount = maxF - 1;\n        int partLength = n - (maxCount - 1);\n        int emptySlots = partCount * partLength;\n        int availableTasks = tasks.length - maxF * maxCount;\n        int idles = Math.max(0, emptySlots - availableTasks);\n        return idles;\n    }\n}\n",
+   "python": "class Solution:\n    def minIdleSlots(self, tasks: List[str], n: int) -> int:\n        from collections import Counter\n        counts = Counter(tasks)\n        max_f = max(counts.values())\n        max_count = sum(1 for v in counts.values() if v == max_f)\n        part_count = max_f - 1\n        part_length = n - (max_count - 1)\n        empty_slots = part_count * part_length\n        available_tasks = len(tasks) - max_f * max_count\n        idles = max(0, empty_slots - available_tasks)\n        return idles\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 62
+ },
+ {
+  "id": "course-schedule-kahn-bfs",
+  "order": 63,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Course Schedule Feasibility Kahn Queue BFS",
+  "slug": "course-schedule-kahn-bfs",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Amazon",
+   "Google",
+   "Meta"
+  ],
+  "leetcode": null,
+  "description": "There are a total of `numCourses` courses you have to take, labeled from `0` to `numCourses - 1`.\n\nYou are given an array `prerequisites` where `prerequisites[i] = [a_i, b_i]` indicates that you must take course `b_i` first if you want to take course `a_i`.\n\nReturn `true` if you can finish all courses. Otherwise, return `false`.",
+  "constraints": [
+   "1 <= numCourses <= 2000",
+   "0 <= prerequisites.length <= 5000",
+   "prerequisites[i].length == 2",
+   "0 <= a_i, b_i < numCourses",
+   "All prerequisite pairs are unique."
+  ],
+  "hints": [
+   "Build an in-degree array and an adjacency list.",
+   "Use a queue initialized with all courses having in-degree 0.",
+   "Whenever a course is completed, decrement in-degree of its dependent courses; if 0, push to queue."
+  ],
+  "timeComplexity": "O(V + E)",
+  "spaceComplexity": "O(V + E)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "numCourses = 2, prerequisites = [[1,0]]",
+    "output": "true",
+    "explanation": "numCourses = 2, prerequisites = [[1,0]] -> Take 0 then 1 -> true."
+   },
+   {
+    "input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
+    "output": "false",
+    "explanation": "numCourses = 2, prerequisites = [[1,0],[0,1]] -> Cycle exists -> false."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public boolean canFinish(int numCourses, int[][] prerequisites) {\n        // Write your solution here\n        return false;\n    }\n}\n",
+   "python": "class Solution:\n    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public boolean canFinish(int numCourses, int[][] prerequisites) {\n        int[] inDegree = new int[numCourses];\n        List<List<Integer>> graph = new ArrayList<>();\n        for (int i = 0; i < numCourses; i++) graph.add(new ArrayList<>());\n        for (int[] p : prerequisites) {\n            graph.get(p[1]).add(p[0]);\n            inDegree[p[0]]++;\n        }\n        Queue<Integer> q = new ArrayDeque<>();\n        for (int i = 0; i < numCourses; i++) {\n            if (inDegree[i] == 0) q.offer(i);\n        }\n        int count = 0;\n        while (!q.isEmpty()) {\n            int node = q.poll();\n            count++;\n            for (int nxt : graph.get(node)) {\n                if (--inDegree[nxt] == 0) {\n                    q.offer(nxt);\n                }\n            }\n        }\n        return count == numCourses;\n    }\n}\n",
+   "python": "class Solution:\n    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:\n        from collections import deque, defaultdict\n        in_degree = [0] * numCourses\n        graph = defaultdict(list)\n        for dest, src in prerequisites:\n            graph[src].append(dest)\n            in_degree[dest] += 1\n        q = deque([i for i in range(numCourses) if in_degree[i] == 0])\n        count = 0\n        while q:\n            node = q.popleft()\n            count += 1\n            for nxt in graph[node]:\n                in_degree[nxt] -= 1\n                if in_degree[nxt] == 0:\n                    q.append(nxt)\n        return count == numCourses\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 63
+ },
+ {
+  "id": "course-schedule-ii-order",
+  "order": 64,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Course Schedule II Topological Order Kahn BFS",
+  "slug": "course-schedule-ii-order",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Amazon",
+   "Google",
+   "Meta"
+  ],
+  "leetcode": null,
+  "description": "There are a total of `numCourses` courses you have to take, labeled from `0` to `numCourses - 1`.\n\nYou are given an array `prerequisites` where `prerequisites[i] = [a_i, b_i]` indicates that you must take course `b_i` first if you want to take course `a_i`.\n\nReturn the ordering of courses you should take to finish all courses. If there are many valid answers, return the lexicographically smallest ordering (i.e. at any step, choose the available course with smallest index). If it is impossible to finish all courses, return an empty array.",
+  "constraints": [
+   "1 <= numCourses <= 2000",
+   "0 <= prerequisites.length <= numCourses * (numCourses - 1)",
+   "prerequisites[i].length == 2",
+   "0 <= a_i, b_i < numCourses",
+   "a_i != b_i",
+   "All pairs [a_i, b_i] are distinct."
+  ],
+  "hints": [
+   "Use Kahn's algorithm with a min-heap instead of a standard queue to guarantee deterministic lexicographically smallest ordering."
+  ],
+  "timeComplexity": "O(V log V + E)",
+  "spaceComplexity": "O(V + E)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "numCourses = 2, prerequisites = [[1,0]]",
+    "output": "[0,1]",
+    "explanation": "numCourses = 2, prerequisites = [[1,0]] -> [0, 1]."
+   },
+   {
+    "input": "numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]",
+    "output": "[0,1,2,3]",
+    "explanation": "numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]] -> [0, 1, 2, 3]."
+   },
+   {
+    "input": "numCourses = 1, prerequisites = []",
+    "output": "[0]",
+    "explanation": "numCourses = 1, prerequisites = [] -> [0]."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int[] findOrder(int numCourses, int[][] prerequisites) {\n        // Write your solution here\n        return null;\n    }\n}\n",
+   "python": "class Solution:\n    def findOrder(self, numCourses: int, prerequisites: List[List[int]]) -> List[int]:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int[] findOrder(int numCourses, int[][] prerequisites) {\n        int[] inDegree = new int[numCourses];\n        List<List<Integer>> graph = new ArrayList<>();\n        for (int i = 0; i < numCourses; i++) graph.add(new ArrayList<>());\n        for (int[] p : prerequisites) {\n            graph.get(p[1]).add(p[0]);\n            inDegree[p[0]]++;\n        }\n        PriorityQueue<Integer> pq = new PriorityQueue<>();\n        for (int i = 0; i < numCourses; i++) {\n            if (inDegree[i] == 0) pq.offer(i);\n        }\n        int[] order = new int[numCourses];\n        int idx = 0;\n        while (!pq.isEmpty()) {\n            int node = pq.poll();\n            order[idx++] = node;\n            for (int nxt : graph.get(node)) {\n                if (--inDegree[nxt] == 0) {\n                    pq.offer(nxt);\n                }\n            }\n        }\n        return idx == numCourses ? order : new int[0];\n    }\n}\n",
+   "python": "class Solution:\n    def findOrder(self, numCourses: int, prerequisites: List[List[int]]) -> List[int]:\n        import heapq\n        from collections import defaultdict\n        in_degree = [0] * numCourses\n        graph = defaultdict(list)\n        for dest, src in prerequisites:\n            graph[src].append(dest)\n            in_degree[dest] += 1\n        pq = [i for i in range(numCourses) if in_degree[i] == 0]\n        heapq.heapify(pq)\n        order = []\n        while pq:\n            node = heapq.heappop(pq)\n            order.append(node)\n            for nxt in graph[node]:\n                in_degree[nxt] -= 1\n                if in_degree[nxt] == 0:\n                    heapq.heappush(pq, nxt)\n        return order if len(order) == numCourses else []\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 3,
+  "hiddenTestCount": 10,
+  "number": 64
+ },
+ {
+  "id": "all-paths-from-source-to-target-bfs",
+  "order": 65,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "All Paths From Source to Target BFS Queue",
+  "slug": "all-paths-from-source-to-target-bfs",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Google",
+   "Amazon",
+   "Bloomberg"
+  ],
+  "leetcode": null,
+  "description": "Given a directed acyclic graph (DAG) of `n` nodes labeled from `0` to `n - 1`, find all possible paths from node `0` to node `n - 1` and return them in any order.\n\nThe graph is given as follows: `graph[i]` is a list of all nodes you can visit from node `i` (i.e., there is a directed edge from node `i` to node `graph[i][j]`).",
+  "constraints": [
+   "n == graph.length",
+   "2 <= n <= 15",
+   "0 <= graph[i][j] < n",
+   "graph[i][j] != i (no self-loops)",
+   "All elements of graph[i] are unique.",
+   "The input graph is guaranteed to be a DAG."
+  ],
+  "hints": [
+   "Use BFS with a queue of paths.",
+   "Start the queue with [[0]]. Pop a path, explore outgoing edges, and append extended paths."
+  ],
+  "timeComplexity": "O(2^n * n)",
+  "spaceComplexity": "O(2^n * n)",
+  "compare": "sortedDeep",
+  "examples": [
+   {
+    "input": "graph = [[1,2],[3],[3],[]]",
+    "output": "[[0,1,3],[0,2,3]]",
+    "explanation": "graph = [[1,2],[3],[3],[]] -> paths [[0,1,3],[0,2,3]]."
+   },
+   {
+    "input": "graph = [[4,3,1],[3,2,4],[3],[4],[]]",
+    "output": "[[0,4],[0,3,4],[0,1,4],[0,1,3,4],[0,1,2,3,4]]",
+    "explanation": "graph = [[4,3,1],[3,2,4],[3],[4],[]] -> paths [[0,4],[0,3,4],[0,1,3,4],[0,1,2,3,4],[0,1,4]]."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public List<List<Integer>> allPathsSourceTarget(int[][] graph) {\n        // Write your solution here\n        return null;\n    }\n}\n",
+   "python": "class Solution:\n    def allPathsSourceTarget(self, graph: List[List[int]]) -> List[List[int]]:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public List<List<Integer>> allPathsSourceTarget(int[][] graph) {\n        int n = graph.length;\n        List<List<Integer>> res = new ArrayList<>();\n        Queue<List<Integer>> q = new ArrayDeque<>();\n        q.offer(Collections.singletonList(0));\n        while (!q.isEmpty()) {\n            List<Integer> path = q.poll();\n            int node = path.get(path.size() - 1);\n            if (node == n - 1) {\n                res.add(path);\n            } else {\n                for (int nxt : graph[node]) {\n                    List<Integer> nxtPath = new ArrayList<>(path);\n                    nxtPath.add(nxt);\n                    q.offer(nxtPath);\n                }\n            }\n        }\n        return res;\n    }\n}\n",
+   "python": "class Solution:\n    def allPathsSourceTarget(self, graph: List[List[int]]) -> List[List[int]]:\n        from collections import deque\n        n = len(graph)\n        res = []\n        q = deque([[0]])\n        while q:\n            path = q.popleft()\n            node = path[-1]\n            if node == n - 1:\n                res.append(path)\n            else:\n                for nxt in graph[node]:\n                    q.append(path + [nxt])\n        return res\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 65
+ },
+ {
+  "id": "shortest-path-with-alternating-colors",
+  "order": 66,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Shortest Path with Alternating Edge Colors",
+  "slug": "shortest-path-with-alternating-colors",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Google",
+   "Amazon"
+  ],
+  "leetcode": null,
+  "description": "You are given an integer `n`, the number of nodes in a directed graph where the nodes are labeled from `0` to `n - 1`. Each edge is red or blue in this graph, and there could be self-edges and parallel edges.\n\nYou are given two arrays `redEdges` and `blueEdges` where:\n- `redEdges[i] = [a_i, b_i]` indicates a red directed edge from `a_i` to `b_i`.\n- `blueEdges[j] = [u_j, v_j]` indicates a blue directed edge from `u_j` to `v_j`.\n\nReturn an array `answer` of length `n`, where each `answer[x]` is the length of the shortest path from node `0` to node `x` such that the edge colors alternate along the path, or `-1` if no such path exists.",
+  "constraints": [
+   "1 <= n <= 100",
+   "0 <= redEdges.length, blueEdges.length <= 400",
+   "redEdges[i].length == blueEdges[j].length == 2",
+   "0 <= a_i, b_i, u_j, v_j < n"
+  ],
+  "hints": [
+   "Represent state as (node, last_color_used).",
+   "Run BFS starting with both (0, red) and (0, blue) at distance 0.",
+   "From last color red, only explore blue edges, and vice-versa."
+  ],
+  "timeComplexity": "O(V + E)",
+  "spaceComplexity": "O(V + E)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "n = 3, redEdges = [[0,1],[1,2]], blueEdges = []",
+    "output": "[0,1,-1]",
+    "explanation": "n = 3, redEdges = [[0,1],[1,2]], blueEdges = [] -> node 2 cannot be reached alternating -> [0, 1, -1]."
+   },
+   {
+    "input": "n = 3, redEdges = [[0,1]], blueEdges = [[2,1]]",
+    "output": "[0,1,-1]",
+    "explanation": "n = 3, redEdges = [[0,1]], blueEdges = [[2,1]] -> [0, 1, -1]."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int[] shortestAlternatingPaths(int n, int[][] redEdges, int[][] blueEdges) {\n        // Write your solution here\n        return null;\n    }\n}\n",
+   "python": "class Solution:\n    def shortestAlternatingPaths(self, n: int, redEdges: List[List[int]], blueEdges: List[List[int]]) -> List[int]:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int[] shortestAlternatingPaths(int n, int[][] redEdges, int[][] blueEdges) {\n        List<List<Integer>> red = new ArrayList<>();\n        List<List<Integer>> blue = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            red.add(new ArrayList<>());\n            blue.add(new ArrayList<>());\n        }\n        for (int[] e : redEdges) red.get(e[0]).add(e[1]);\n        for (int[] e : blueEdges) blue.get(e[0]).add(e[1]);\n\n        int[] ans = new int[n];\n        Arrays.fill(ans, -1);\n        boolean[][] seen = new boolean[n][2];\n        Queue<int[]> q = new ArrayDeque<>();\n        q.offer(new int[]{0, 0, 0});\n        q.offer(new int[]{0, 1, 0});\n        seen[0][0] = true;\n        seen[0][1] = true;\n\n        while (!q.isEmpty()) {\n            int[] cur = q.poll();\n            int node = cur[0], color = cur[1], d = cur[2];\n            if (ans[node] == -1) ans[node] = d;\n            int nxtColor = 1 - color;\n            List<Integer> nbrs = nxtColor == 1 ? blue.get(node) : red.get(node);\n            for (int nxt : nbrs) {\n                if (!seen[nxt][nxtColor]) {\n                    seen[nxt][nxtColor] = true;\n                    q.offer(new int[]{nxt, nxtColor, d + 1});\n                }\n            }\n        }\n        return ans;\n    }\n}\n",
+   "python": "class Solution:\n    def shortestAlternatingPaths(self, n: int, redEdges: List[List[int]], blueEdges: List[List[int]]) -> List[int]:\n        from collections import deque, defaultdict\n        red = defaultdict(list)\n        blue = defaultdict(list)\n        for u, v in redEdges:\n            red[u].append(v)\n        for u, v in blueEdges:\n            blue[u].append(v)\n\n        ans = [-1] * n\n        # 0: red, 1: blue\n        seen = set([(0, 0), (0, 1)])\n        q = deque([(0, 0, 0), (0, 1, 0)])\n        while q:\n            node, color, d = q.popleft()\n            if ans[node] == -1:\n                ans[node] = d\n            nxt_color = 1 - color\n            nbrs = blue[node] if nxt_color == 1 else red[node]\n            for nxt in nbrs:\n                if (nxt, nxt_color) not in seen:\n                    seen.add((nxt, nxt_color))\n                    q.append((nxt, nxt_color, d + 1))\n        return ans\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 66
+ },
+ {
+  "id": "minimum-cost-to-make-at-least-one-valid-path",
+  "order": 67,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Minimum Cost to Make at Least One Valid Path 0-1 BFS",
+  "slug": "minimum-cost-to-make-at-least-one-valid-path",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Google",
+   "Amazon"
+  ],
+  "leetcode": null,
+  "description": "Given an `m x n` grid. Each cell `(r, c)` has a sign pointing to the next cell:\n- `1` points to the cell to the right `(r, c + 1)`\n- `2` points to the cell to the left `(r, c - 1)`\n- `3` points to the cell below `(r + 1, c)`\n- `4` points to the cell above `(r - 1, c)`\n\nYou start at `(0, 0)` and want to reach `(m - 1, n - 1)`. In each step, you can modify the sign to point to any other valid direction with cost `1`.\n\nReturn the minimum cost to make at least one valid path from `(0, 0)` to `(m - 1, n - 1)`.",
+  "constraints": [
+   "m == grid.length",
+   "n == grid[i].length",
+   "1 <= m, n <= 100",
+   "1 <= grid[i][j] <= 4"
+  ],
+  "hints": [
+   "Use 0-1 BFS with a deque: moving in the existing direction costs 0 (push to front), changing direction costs 1 (push to back)."
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "grid = [[1,1,1,1],[2,2,2,2],[1,1,1,1],[2,2,2,2]]",
+    "output": "3",
+    "explanation": "grid = [[1,1,1,1],[2,2,2,2],[1,1,1,1],[2,2,2,2]] -> min cost is 3."
+   },
+   {
+    "input": "grid = [[1,1,3],[3,2,2],[1,1,4]]",
+    "output": "0",
+    "explanation": "grid = [[1,1,3],[3,2,2],[1,1,4]] -> min cost is 0."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int minCost(int[][] grid) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def minCost(self, grid: List[List[int]]) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int minCost(int[][] grid) {\n        int m = grid.length, n = grid[0].length;\n        int[][] dist = new int[m][n];\n        for (int[] row : dist) Arrays.fill(row, Integer.MAX_VALUE);\n        dist[0][0] = 0;\n        ArrayDeque<int[]> q = new ArrayDeque<>();\n        q.offer(new int[]{0, 0, 0});\n        int[][] dirs = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};\n        while (!q.isEmpty()) {\n            int[] cur = q.pollFirst();\n            int r = cur[0], c = cur[1], d = cur[2];\n            if (r == m - 1 && c == n - 1) return d;\n            if (d > dist[r][c]) continue;\n            int sign = grid[r][c];\n            for (int i = 0; i < 4; i++) {\n                int nr = r + dirs[i][0], nc = c + dirs[i][1];\n                if (nr >= 0 && nr < m && nc >= 0 && nc < n) {\n                    int cost = (sign == i + 1) ? 0 : 1;\n                    if (dist[r][c] + cost < dist[nr][nc]) {\n                        dist[nr][nc] = dist[r][c] + cost;\n                        if (cost == 0) {\n                            q.offerFirst(new int[]{nr, nc, dist[nr][nc]});\n                        } else {\n                            q.offerLast(new int[]{nr, nc, dist[nr][nc]});\n                        }\n                    }\n                }\n            }\n        }\n        return dist[m - 1][n - 1];\n    }\n}\n",
+   "python": "class Solution:\n    def minCost(self, grid: List[List[int]]) -> int:\n        from collections import deque\n        m, n = len(grid), len(grid[0])\n        dist = [[float('inf')] * n for _ in range(m)]\n        dist[0][0] = 0\n        q = deque([(0, 0, 0)])\n        dirs = [(0, 1), (0, -1), (1, 0), (-1, 0)]  # 1: right, 2: left, 3: down, 4: up\n        while q:\n            r, c, d = q.popleft()\n            if r == m - 1 and c == n - 1:\n                return d\n            if d > dist[r][c]:\n                continue\n            sign = grid[r][c]\n            for idx, (dr, dc) in enumerate(dirs, start=1):\n                nr, nc = r + dr, c + dc\n                if 0 <= nr < m and 0 <= nc < n:\n                    cost = 0 if sign == idx else 1\n                    if dist[r][c] + cost < dist[nr][nc]:\n                        dist[nr][nc] = dist[r][c] + cost\n                        if cost == 0:\n                            q.appendleft((nr, nc, dist[nr][nc]))\n                        else:\n                            q.append((nr, nc, dist[nr][nc]))\n        return dist[m - 1][n - 1]\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 67
+ },
+ {
+  "id": "trapping-rain-water-2d",
+  "order": 68,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Trapping Rain Water II Heightmap Volume",
+  "slug": "trapping-rain-water-2d",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Google",
+   "Amazon",
+   "Meta"
+  ],
+  "leetcode": null,
+  "description": "Given an `m x n` integer matrix `heightMap` representing the height of each unit cell in a 2D elevation map, return the volume of water it can trap after raining.",
+  "constraints": [
+   "m == heightMap.length",
+   "n == heightMap[i].length",
+   "1 <= m, n <= 200",
+   "0 <= heightMap[i][j] <= 2 * 10^4"
+  ],
+  "hints": [
+   "Push all boundary cells into a min-priority queue.",
+   "Continually extract the cell with the lowest height, explore its unvisited neighbors, and collect trapped water equal to max(0, boundary_height - neighbor_height)."
+  ],
+  "timeComplexity": "O(m * n log(m * n))",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "heightMap = [[1,4,3,1,3,2],[3,2,1,3,2,4],[2,3,3,2,3,1]]",
+    "output": "4",
+    "explanation": "heightMap = [[1,4,3,1,3,2],[3,2,1,3,2,4],[2,3,3,2,3,1]] -> water trapped is 4."
+   },
+   {
+    "input": "heightMap = [[3,3,3,3,3],[3,2,2,2,3],[3,2,1,2,3],[3,2,2,2,3],[3,3,3,3,3]]",
+    "output": "10",
+    "explanation": "heightMap = [[3,3,3,3,3],[3,2,2,2,3],[3,2,1,2,3],[3,2,2,2,3],[3,3,3,3,3]] -> water trapped is 10."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int trapRainWater(int[][] heightMap) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def trapRainWater(self, heightMap: List[List[int]]) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int trapRainWater(int[][] heightMap) {\n        int m = heightMap.length, n = heightMap[0].length;\n        if (m < 3 || n < 3) return 0;\n        boolean[][] visited = new boolean[m][n];\n        PriorityQueue<int[]> pq = new PriorityQueue<>(Comparator.comparingInt(a -> a[0]));\n        for (int r = 0; r < m; r++) {\n            pq.offer(new int[]{heightMap[r][0], r, 0});\n            pq.offer(new int[]{heightMap[r][n - 1], r, n - 1});\n            visited[r][0] = true;\n            visited[r][n - 1] = true;\n        }\n        for (int c = 1; c < n - 1; c++) {\n            pq.offer(new int[]{heightMap[0][c], 0, c});\n            pq.offer(new int[]{heightMap[m - 1][c], m - 1, c});\n            visited[0][c] = true;\n            visited[m - 1][c] = true;\n        }\n        int water = 0;\n        int[][] dirs = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};\n        while (!pq.isEmpty()) {\n            int[] cur = pq.poll();\n            int h = cur[0], r = cur[1], c = cur[2];\n            for (int[] d : dirs) {\n                int nr = r + d[0], nc = c + d[1];\n                if (nr >= 0 && nr < m && nc >= 0 && nc < n && !visited[nr][nc]) {\n                    visited[nr][nc] = true;\n                    water += Math.max(0, h - heightMap[nr][nc]);\n                    pq.offer(new int[]{Math.max(h, heightMap[nr][nc]), nr, nc});\n                }\n            }\n        }\n        return water;\n    }\n}\n",
+   "python": "class Solution:\n    def trapRainWater(self, heightMap: List[List[int]]) -> int:\n        import heapq\n        m, n = len(heightMap), len(heightMap[0])\n        if m < 3 or n < 3:\n            return 0\n        visited = [[False] * n for _ in range(m)]\n        pq = []\n        for r in range(m):\n            for c in (0, n - 1):\n                heapq.heappush(pq, (heightMap[r][c], r, c))\n                visited[r][c] = True\n        for c in range(1, n - 1):\n            for r in (0, m - 1):\n                heapq.heappush(pq, (heightMap[r][c], r, c))\n                visited[r][c] = True\n        water = 0\n        while pq:\n            h, r, c = heapq.heappop(pq)\n            for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:\n                nr, nc = r + dr, c + dc\n                if 0 <= nr < m and 0 <= nc < n and not visited[nr][nc]:\n                    visited[nr][nc] = True\n                    water += max(0, h - heightMap[nr][nc])\n                    heapq.heappush(pq, (max(h, heightMap[nr][nc]), nr, nc))\n        return water\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 68
+ },
+ {
+  "id": "minimum-jumps-to-reach-home",
+  "order": 69,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Minimum Jumps to Reach Home BFS",
+  "slug": "minimum-jumps-to-reach-home",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Google",
+   "Amazon"
+  ],
+  "leetcode": null,
+  "description": "A certain bug's home is on the x-axis at position `x`. Help them get there from position `0`.\n\nThe bug jumps according to the following rules:\n- It can jump exactly `a` positions forward (to the right).\n- It can jump exactly `b` positions backward (to the left).\n- It cannot jump backward twice in a row.\n- It cannot jump to any `forbidden` positions.\n\nThe bug may jump past its home, but cannot jump to negative positions.\n\nReturn the minimum number of jumps needed for the bug to reach home. If there is no possible sequence of jumps, return `-1`.",
+  "constraints": [
+   "1 <= forbidden.length <= 1000",
+   "1 <= a, b, forbidden[i] <= 2000",
+   "0 <= x <= 2000",
+   "All elements in forbidden are distinct.",
+   "Position x is not forbidden."
+  ],
+  "hints": [
+   "The maximum coordinate the bug needs to visit is bounded by max(forbidden) + a + b + x (around 6000).",
+   "State is (position, can_jump_backward)."
+  ],
+  "timeComplexity": "O(max_limit)",
+  "spaceComplexity": "O(max_limit)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "forbidden = [14,4,18,1,15], a = 3, b = 15, x = 9",
+    "output": "3",
+    "explanation": "forbidden = [14, 4, 18, 1, 15], a = 3, b = 15, x = 9 -> 3 jumps: 0 -> 3 -> 6 -> 9."
+   },
+   {
+    "input": "forbidden = [8,3,16,6,12,20], a = 15, b = 13, x = 11",
+    "output": "-1",
+    "explanation": "forbidden = [8, 3, 16, 6, 12, 20], a = 15, b = 13, x = 11 -> return -1."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int minimumJumps(int[] forbidden, int a, int b, int x) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def minimumJumps(self, forbidden: List[int], a: int, b: int, x: int) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int minimumJumps(int[] forbidden, int a, int b, int x) {\n        Set<Integer> blocked = new HashSet<>();\n        int maxF = 0;\n        for (int v : forbidden) {\n            blocked.add(v);\n            maxF = Math.max(maxF, v);\n        }\n        int limit = Math.max(maxF + a + b, x + b) + 500;\n        Queue<int[]> q = new ArrayDeque<>();\n        boolean[][] seen = new boolean[limit + 1][2];\n        q.offer(new int[]{0, 0, 0});\n        seen[0][0] = true;\n        while (!q.isEmpty()) {\n            int[] cur = q.poll();\n            int pos = cur[0], steps = cur[1], back = cur[2];\n            if (pos == x) return steps;\n            int fwd = pos + a;\n            if (fwd <= limit && !blocked.contains(fwd) && !seen[fwd][0]) {\n                seen[fwd][0] = true;\n                q.offer(new int[]{fwd, steps + 1, 0});\n            }\n            if (back == 0) {\n                int bwd = pos - b;\n                if (bwd >= 0 && !blocked.contains(bwd) && !seen[bwd][1]) {\n                    seen[bwd][1] = true;\n                    q.offer(new int[]{bwd, steps + 1, 1});\n                }\n            }\n        }\n        return -1;\n    }\n}\n",
+   "python": "class Solution:\n    def minimumJumps(self, forbidden: List[int], a: int, b: int, x: int) -> int:\n        from collections import deque\n        blocked = set(forbidden)\n        limit = max(max(forbidden) + a + b, x + b) + 500\n        q = deque([(0, 0, False)])  # pos, steps, jumped_back\n        seen = set([(0, False)])\n        while q:\n            pos, steps, back = q.popleft()\n            if pos == x:\n                return steps\n            # Jump forward\n            fwd = pos + a\n            if fwd <= limit and fwd not in blocked and (fwd, False) not in seen:\n                seen.add((fwd, False))\n                q.append((fwd, steps + 1, False))\n            # Jump backward\n            if not back:\n                bwd = pos - b\n                if bwd >= 0 and bwd not in blocked and (bwd, True) not in seen:\n                    seen.add((bwd, True))\n                    q.append((bwd, steps + 1, True))\n        return -1\n"
+  },
+  "sampleArray": [
+   14,
+   4,
+   18,
+   1,
+   15
+  ],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 69
+ },
+ {
+  "id": "open-lock-with-avoidance",
+  "order": 70,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Three-Wheel Circular Combination Lock",
+  "slug": "open-lock-with-avoidance",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Amazon",
+   "Meta",
+   "Google"
+  ],
+  "leetcode": null,
+  "description": "You have a 3-wheel combination lock where each wheel has digits `0` to `9` arranged circularly.\n\nGiven `start = [d1, d2, d3]` and `target = [t1, t2, t3]`, and a list of `forbidden` combinations, return the minimum number of turns to reach `target` from `start` without ever landing on any forbidden combination.\n\nIf it is impossible, return `-1`.",
+  "constraints": [
+   "start.length == 3",
+   "target.length == 3",
+   "0 <= d_i, t_i <= 9",
+   "0 <= forbidden.length <= 100",
+   "forbidden[i].length == 3"
+  ],
+  "hints": [
+   "Use BFS. Each of the 3 dials can be turned +1 or -1 modulo 10 (6 neighbors per state)."
+  ],
+  "timeComplexity": "O(10^3 * 6) = O(1)",
+  "spaceComplexity": "O(10^3) = O(1)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "start = [0,0,0], target = [0,0,2], forbidden = [[0,0,1]]",
+    "output": "4",
+    "explanation": "start = [0,0,0], target = [0,0,2], forbidden = [[0,0,1]] -> turn other dials or wrap around: [0,0,0] -> [0,0,9] -> [0,0,8] -> ... -> [0,0,2] takes 8 turns."
+   },
+   {
+    "input": "start = [0,0,0], target = [1,1,1], forbidden = []",
+    "output": "3"
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int minMovesToTargetLock(int[] start, int[] target, int[][] forbidden) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def minMovesToTargetLock(self, start: List[int], target: List[int], forbidden: List[List[int]]) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int minMovesToTargetLock(int[] start, int[] target, int[][] forbidden) {\n        int sVal = start[0] * 100 + start[1] * 10 + start[2];\n        int tVal = target[0] * 100 + target[1] * 10 + target[2];\n        boolean[] blocked = new boolean[1000];\n        for (int[] f : forbidden) {\n            blocked[f[0] * 100 + f[1] * 10 + f[2]] = true;\n        }\n        if (blocked[sVal] || blocked[tVal]) return -1;\n        if (sVal == tVal) return 0;\n        Queue<int[]> q = new ArrayDeque<>();\n        boolean[] seen = new boolean[1000];\n        q.offer(new int[]{sVal, 0});\n        seen[sVal] = true;\n        while (!q.isEmpty()) {\n            int[] cur = q.poll();\n            int v = cur[0], d = cur[1];\n            if (v == tVal) return d;\n            int d0 = v / 100, d1 = (v / 10) % 10, d2 = v % 10;\n            int[] digits = {d0, d1, d2};\n            for (int i = 0; i < 3; i++) {\n                int orig = digits[i];\n                for (int delta : new int[]{-1, 1}) {\n                    digits[i] = (orig + delta + 10) % 10;\n                    int nxtVal = digits[0] * 100 + digits[1] * 10 + digits[2];\n                    if (!blocked[nxtVal] && !seen[nxtVal]) {\n                        seen[nxtVal] = true;\n                        q.offer(new int[]{nxtVal, d + 1});\n                    }\n                }\n                digits[i] = orig;\n            }\n        }\n        return -1;\n    }\n}\n",
+   "python": "class Solution:\n    def minMovesToTargetLock(self, start: List[int], target: List[int], forbidden: List[List[int]]) -> int:\n        from collections import deque\n        start_t = tuple(start)\n        target_t = tuple(target)\n        blocked = {tuple(f) for f in forbidden}\n        if start_t in blocked or target_t in blocked:\n            return -1\n        if start_t == target_t:\n            return 0\n        q = deque([(start_t, 0)])\n        seen = {start_t}\n        while q:\n            cur, d = q.popleft()\n            if cur == target_t:\n                return d\n            for i in range(3):\n                digit = cur[i]\n                for delta in (-1, 1):\n                    nxt_digit = (digit + delta) % 10\n                    nxt = list(cur)\n                    nxt[i] = nxt_digit\n                    nxt_t = tuple(nxt)\n                    if nxt_t not in blocked and nxt_t not in seen:\n                        seen.add(nxt_t)\n                        q.append((nxt_t, d + 1))\n        return -1\n"
+  },
+  "sampleArray": [
+   0,
+   0,
+   0
+  ],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 70
+ },
+ {
+  "id": "reorganize-digits-no-adjacent-equal",
+  "order": 71,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Reorganize Digits Without Adjacent Duplicates",
+  "slug": "reorganize-digits-no-adjacent-equal",
+  "difficulty": "Medium",
+  "subtopic": "Task Scheduler",
+  "companies": [
+   "Google",
+   "Amazon",
+   "Microsoft"
+  ],
+  "leetcode": null,
+  "description": "Given an array of single-digit integers `digits`, determine whether it is possible to rearrange the digits such that no two adjacent digits are equal.\n\nReturn `true` if such a rearrangement exists, or `false` otherwise.",
+  "constraints": [
+   "1 <= digits.length <= 10^5",
+   "0 <= digits[i] <= 9"
+  ],
+  "hints": [
+   "A rearrangement is possible if and only if the most frequent digit appears at most (n + 1) // 2 times."
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "digits = [1,1,2]",
+    "output": "true",
+    "explanation": "digits = [1, 1, 2] -> [1, 2, 1] has no adjacent duplicates -> true."
+   },
+   {
+    "input": "digits = [1,1,1]",
+    "output": "false",
+    "explanation": "digits = [1, 1, 1] -> impossible -> false."
+   },
+   {
+    "input": "digits = [1,2,3,4]",
+    "output": "true",
+    "explanation": "digits = [1, 2, 3, 4] -> true."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public boolean canReorganizeDigits(int[] digits) {\n        // Write your solution here\n        return false;\n    }\n}\n",
+   "python": "class Solution:\n    def canReorganizeDigits(self, digits: List[int]) -> bool:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public boolean canReorganizeDigits(int[] digits) {\n        int[] count = new int[10];\n        int maxF = 0;\n        for (int d : digits) {\n            count[d]++;\n            maxF = Math.max(maxF, count[d]);\n        }\n        return maxF <= (digits.length + 1) / 2;\n    }\n}\n",
+   "python": "class Solution:\n    def canReorganizeDigits(self, digits: List[int]) -> bool:\n        from collections import Counter\n        counts = Counter(digits)\n        max_f = max(counts.values())\n        return max_f <= (len(digits) + 1) // 2\n"
+  },
+  "sampleArray": [
+   1,
+   1,
+   2
+  ],
+  "visibleTestCount": 3,
+  "hiddenTestCount": 10,
+  "number": 71
+ },
+ {
+  "id": "sliding-window-product-less-than-k",
+  "order": 72,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Subarray Product Less Than K Sliding Window",
+  "slug": "sliding-window-product-less-than-k",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Amazon",
+   "Google",
+   "Meta"
+  ],
+  "leetcode": null,
+  "description": "Given an array of integers `nums` and an integer `k`, return the number of contiguous subarrays where the product of all the elements in the subarray is strictly less than `k`.",
+  "constraints": [
+   "1 <= nums.length <= 3 * 10^4",
+   "1 <= nums[i] <= 1000",
+   "0 <= k <= 10^6"
+  ],
+  "hints": [
+   "If k <= 1, return 0 because all elements are positive.",
+   "Maintain a sliding window [left, right] whose product is < k.",
+   "Each valid window ending at right adds (right - left + 1) subarrays."
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "nums = [10,5,2,6], k = 100",
+    "output": "8",
+    "explanation": "nums = [10,5,2,6], k = 100 -> 8 subarrays: [10], [5], [2], [6], [10,5], [5,2], [2,6], [5,2,6]."
+   },
+   {
+    "input": "nums = [1,2,3], k = 0",
+    "output": "0",
+    "explanation": "nums = [1,2,3], k = 0 -> 0."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int numSubarrayProductLessThanK(int[] nums, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def numSubarrayProductLessThanK(self, nums: List[int], k: int) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int numSubarrayProductLessThanK(int[] nums, int k) {\n        if (k <= 1) return 0;\n        int prod = 1;\n        int left = 0;\n        int ans = 0;\n        for (int right = 0; right < nums.length; right++) {\n            prod *= nums[right];\n            while (prod >= k && left <= right) {\n                prod /= nums[left++];\n            }\n            ans += right - left + 1;\n        }\n        return ans;\n    }\n}\n",
+   "python": "class Solution:\n    def numSubarrayProductLessThanK(self, nums: List[int], k: int) -> int:\n        if k <= 1:\n            return 0\n        prod = 1\n        left = 0\n        ans = 0\n        for right, val in enumerate(nums):\n            prod *= val\n            while prod >= k and left <= right:\n                prod //= nums[left]\n                left += 1\n            ans += right - left + 1\n        return ans\n"
+  },
+  "sampleArray": [
+   10,
+   5,
+   2,
+   6
+  ],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 72
+ },
+ {
+  "id": "sliding-window-count-subarrays-with-k-distinct",
+  "order": 73,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Subarrays with K Different Integers",
+  "slug": "sliding-window-count-subarrays-with-k-distinct",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Amazon",
+   "Google"
+  ],
+  "leetcode": null,
+  "description": "Given an integer array `nums` and an integer `k`, return the number of good subarrays of `nums`.\n\nA good array is an array where the number of different integers in that array is exactly `k`.",
+  "constraints": [
+   "1 <= nums.length <= 2 * 10^4",
+   "1 <= nums[i], k <= nums.length"
+  ],
+  "hints": [
+   "Exactly k distinct == atMost(k) - atMost(k - 1).",
+   "atMost(k) can be computed using standard sliding window with a frequency map."
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "nums = [1,2,1,2,3], k = 2",
+    "output": "7",
+    "explanation": "nums = [1,2,1,2,3], k = 2 -> 7 subarrays: [1,2], [2,1], [1,2], [2,3], [1,2,1], [2,1,2], [1,2,1,2]."
+   },
+   {
+    "input": "nums = [1,2,1,3,4], k = 3",
+    "output": "3",
+    "explanation": "nums = [1,2,1,3,4], k = 3 -> 3 subarrays: [1,2,1,3], [2,1,3], [1,3,4]."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int subarraysWithKDistinct(int[] nums, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def subarraysWithKDistinct(self, nums: List[int], k: int) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int subarraysWithKDistinct(int[] nums, int k) {\n        return atMost(nums, k) - atMost(nums, k - 1);\n    }\n\n    private int atMost(int[] nums, int m) {\n        if (m <= 0) return 0;\n        Map<Integer, Integer> count = new HashMap<>();\n        int left = 0, ans = 0;\n        for (int right = 0; right < nums.length; right++) {\n            count.put(nums[right], count.getOrDefault(nums[right], 0) + 1);\n            while (count.size() > m) {\n                int c = count.get(nums[left]);\n                if (c == 1) count.remove(nums[left]);\n                else count.put(nums[left], c - 1);\n                left++;\n            }\n            ans += right - left + 1;\n        }\n        return ans;\n    }\n}\n",
+   "python": "class Solution:\n    def subarraysWithKDistinct(self, nums: List[int], k: int) -> int:\n        from collections import defaultdict\n        def at_most(m):\n            if m <= 0:\n                return 0\n            count = defaultdict(int)\n            left = 0\n            ans = 0\n            for right in range(len(nums)):\n                count[nums[right]] += 1\n                while len(count) > m:\n                    count[nums[left]] -= 1\n                    if count[nums[left]] == 0:\n                        del count[nums[left]]\n                    left += 1\n                ans += right - left + 1\n            return ans\n        return at_most(k) - at_most(k - 1)\n"
+  },
+  "sampleArray": [
+   1,
+   2,
+   1,
+   2,
+   3
+  ],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 73
+ },
+ {
+  "id": "design-circular-buffer-stream-reader",
+  "order": 74,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Design Fixed-Size Circular Stream Buffer",
+  "slug": "design-circular-buffer-stream-reader",
+  "difficulty": "Medium",
+  "subtopic": "Circular Queue",
+  "companies": [
+   "Apple",
+   "Google",
+   "Microsoft"
+  ],
+  "leetcode": null,
+  "description": "Design a fixed-size circular stream buffer `CircularStreamReader`.\n\nImplement the `CircularStreamReader` class:\n- `CircularStreamReader(int capacity)` Initializes the circular buffer with fixed size `capacity`.\n- `boolean write(int val)` Writes an integer to the buffer. Returns `true` if successful, or `false` if the buffer is full.\n- `int read()` Reads and consumes the oldest unread integer from the buffer. Returns `-1` if empty.\n- `int size()` Returns the number of unread items currently in the buffer.\n- `boolean isFull()` Returns `true` if full, `false` otherwise.\n- `boolean isEmpty()` Returns `true` if empty, `false` otherwise.",
+  "constraints": [
+   "1 <= capacity <= 1000",
+   "-10^4 <= val <= 10^4",
+   "At most 1000 calls to write, read, size, isFull, and isEmpty."
+  ],
+  "hints": [
+   "Maintain an array of size capacity, a read pointer, a write pointer, and an element count."
+  ],
+  "timeComplexity": "O(1) per operation",
+  "spaceComplexity": "O(capacity)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "[\"CircularStreamReader\",\"write\",\"write\",\"write\",\"read\",\"write\",\"isFull\"]\n[[2],[1],[2],[3],[],[3],[]]",
+    "output": "[null,true,true,false,1,true,true]",
+    "explanation": "capacity = 2: write(1) -> true, write(2) -> true, write(3) -> false (full). read() -> 1, write(3) -> true."
+   },
+   {
+    "input": "[\"CircularStreamReader\",\"read\",\"isEmpty\",\"isFull\"]\n[[3],[],[],[]]",
+    "output": "[null,-1,true,false]"
+   }
+  ],
+  "starterCode": {
+   "java": "class CircularStreamReader {\n    public CircularStreamReader(int capacity) {\n        \n    }\n\n    public boolean write(int val) {\n        return false;\n    }\n\n    public int read() {\n        return 0;\n    }\n\n    public int size() {\n        return 0;\n    }\n\n    public boolean isFull() {\n        return false;\n    }\n\n    public boolean isEmpty() {\n        return false;\n    }\n}\n",
+   "python": "class CircularStreamReader:\n    def __init__(self, capacity: int):\n        pass\n\n    def write(self, val: int) -> bool:\n        pass\n\n    def read(self) -> int:\n        pass\n\n    def size(self) -> int:\n        pass\n\n    def isFull(self) -> bool:\n        pass\n\n    def isEmpty(self) -> bool:\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class CircularStreamReader {\n    private int cap;\n    private int[] buf;\n    private int r;\n    private int w;\n    private int count;\n\n    public CircularStreamReader(int capacity) {\n        this.cap = capacity;\n        this.buf = new int[capacity];\n        this.r = 0;\n        this.w = 0;\n        this.count = 0;\n    }\n\n    public boolean write(int val) {\n        if (count == cap) return false;\n        buf[w] = val;\n        w = (w + 1) % cap;\n        count++;\n        return true;\n    }\n\n    public int read() {\n        if (count == 0) return -1;\n        int val = buf[r];\n        r = (r + 1) % cap;\n        count--;\n        return val;\n    }\n\n    public int size() {\n        return count;\n    }\n\n    public boolean isFull() {\n        return count == cap;\n    }\n\n    public boolean isEmpty() {\n        return count == 0;\n    }\n}\n",
+   "python": "class CircularStreamReader:\n    def __init__(self, capacity: int) -> None:\n        self.cap = capacity\n        self.buf = [0] * capacity\n        self.r = 0\n        self.w = 0\n        self.count = 0\n\n    def write(self, val: int) -> bool:\n        if self.count == self.cap:\n            return False\n        self.buf[self.w] = val\n        self.w = (self.w + 1) % self.cap\n        self.count += 1\n        return True\n\n    def read(self) -> int:\n        if self.count == 0:\n            return -1\n        val = self.buf[self.r]\n        self.r = (self.r + 1) % self.cap\n        self.count -= 1\n        return val\n\n    def size(self) -> int:\n        return self.count\n\n    def isFull(self) -> bool:\n        return self.count == self.cap\n\n    def isEmpty(self) -> bool:\n        return self.count == 0\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 74
+ },
+ {
+  "id": "stack-using-two-queues-pop-costly",
+  "order": 75,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Implement Stack Using Two Queues (Pop-Costly)",
+  "slug": "stack-using-two-queues-pop-costly",
+  "difficulty": "Easy",
+  "subtopic": "Queue via Stacks",
+  "companies": [
+   "Amazon",
+   "Microsoft",
+   "Apple"
+  ],
+  "leetcode": null,
+  "description": "Implement a last-in-first-out (LIFO) stack using two standard queues.\n\nImplement the `StackViaQueues` class:\n- `void push(int x)` Pushes element `x` onto the stack.\n- `int pop()` Removes the element on top of the stack and returns it.\n- `int top()` Get the top element.\n- `boolean empty()` Returns `true` if the stack is empty, `false` otherwise.",
+  "constraints": [
+   "1 <= x <= 1000",
+   "At most 100 calls to push, pop, top, and empty.",
+   "All calls to pop and top are valid."
+  ],
+  "hints": [
+   "On push, simply append to q1.",
+   "On pop/top, transfer n - 1 elements from q1 to q2 to isolate the last element."
+  ],
+  "timeComplexity": "O(1) push, O(n) pop/top",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "[\"StackViaQueues\",\"push\",\"push\",\"top\",\"pop\",\"empty\"]\n[[],[1],[2],[],[],[]]",
+    "output": "[null,null,null,2,2,false]",
+    "explanation": "push(1), push(2), top() -> 2, pop() -> 2, empty() -> false."
+   },
+   {
+    "input": "[\"StackViaQueues\",\"push\",\"pop\",\"empty\"]\n[[],[5],[],[]]",
+    "output": "[null,null,5,true]"
+   }
+  ],
+  "starterCode": {
+   "java": "class StackViaQueues {\n    public StackViaQueues() {\n        \n    }\n\n    public void push(int x) {\n        \n    }\n\n    public int pop() {\n        return 0;\n    }\n\n    public int top() {\n        return 0;\n    }\n\n    public boolean empty() {\n        return false;\n    }\n}\n",
+   "python": "class StackViaQueues:\n    def __init__(self):\n        pass\n\n    def push(self, x: int) -> None:\n        pass\n\n    def pop(self) -> int:\n        pass\n\n    def top(self) -> int:\n        pass\n\n    def empty(self) -> bool:\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class StackViaQueues {\n    private Queue<Integer> q1 = new ArrayDeque<>();\n    private Queue<Integer> q2 = new ArrayDeque<>();\n\n    public StackViaQueues() {}\n\n    public void push(int x) {\n        q1.offer(x);\n    }\n\n    public int pop() {\n        while (q1.size() > 1) {\n            q2.offer(q1.poll());\n        }\n        int res = q1.poll();\n        Queue<Integer> tmp = q1;\n        q1 = q2;\n        q2 = tmp;\n        return res;\n    }\n\n    public int top() {\n        while (q1.size() > 1) {\n            q2.offer(q1.poll());\n        }\n        int res = q1.poll();\n        q2.offer(res);\n        Queue<Integer> tmp = q1;\n        q1 = q2;\n        q2 = tmp;\n        return res;\n    }\n\n    public boolean empty() {\n        return q1.isEmpty();\n    }\n}\n",
+   "python": "from collections import deque\nclass StackViaQueues:\n    def __init__(self) -> None:\n        self.q1 = deque()\n        self.q2 = deque()\n\n    def push(self, x: int) -> None:\n        self.q1.append(x)\n\n    def pop(self) -> int:\n        while len(self.q1) > 1:\n            self.q2.append(self.q1.popleft())\n        res = self.q1.popleft()\n        self.q1, self.q2 = self.q2, self.q1\n        return res\n\n    def top(self) -> int:\n        while len(self.q1) > 1:\n            self.q2.append(self.q1.popleft())\n        res = self.q1.popleft()\n        self.q2.append(res)\n        self.q1, self.q2 = self.q2, self.q1\n        return res\n\n    def empty(self) -> bool:\n        return len(self.q1) == 0\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 75
  }
 ]

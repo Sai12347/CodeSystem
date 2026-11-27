@@ -1,0 +1,71 @@
+{
+  "title": "Design Fixed-Size Circular Stream Buffer",
+  "difficulty": "Medium",
+  "subtopic": "Circular Queue",
+  "companies": [
+    "Apple",
+    "Google",
+    "Microsoft"
+  ],
+  "description": "Design a fixed-size circular stream buffer `CircularStreamReader`.\n\nImplement the `CircularStreamReader` class:\n- `CircularStreamReader(int capacity)` Initializes the circular buffer with fixed size `capacity`.\n- `boolean write(int val)` Writes an integer to the buffer. Returns `true` if successful, or `false` if the buffer is full.\n- `int read()` Reads and consumes the oldest unread integer from the buffer. Returns `-1` if empty.\n- `int size()` Returns the number of unread items currently in the buffer.\n- `boolean isFull()` Returns `true` if full, `false` otherwise.\n- `boolean isEmpty()` Returns `true` if empty, `false` otherwise.",
+  "constraints": [
+    "1 <= capacity <= 1000",
+    "-10^4 <= val <= 10^4",
+    "At most 1000 calls to write, read, size, isFull, and isEmpty."
+  ],
+  "hints": [
+    "Maintain an array of size capacity, a read pointer, a write pointer, and an element count."
+  ],
+  "examples": [
+    {
+      "explanation": "capacity = 2: write(1) -> true, write(2) -> true, write(3) -> false (full). read() -> 1, write(3) -> true."
+    }
+  ],
+  "timeComplexity": "O(1) per operation",
+  "spaceComplexity": "O(capacity)",
+  "compare": "exact",
+  "signature": {
+    "kind": "design",
+    "className": "CircularStreamReader",
+    "constructor": {
+      "params": [
+        {
+          "name": "capacity",
+          "type": "int"
+        }
+      ]
+    },
+    "methods": [
+      {
+        "name": "write",
+        "params": [
+          {
+            "name": "val",
+            "type": "int"
+          }
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "read",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "size",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "isFull",
+        "params": [],
+        "returns": "boolean"
+      },
+      {
+        "name": "isEmpty",
+        "params": [],
+        "returns": "boolean"
+      }
+    ]
+  }
+}

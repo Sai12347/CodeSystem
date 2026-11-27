@@ -1,0 +1,48 @@
+{
+  "title": "Three-Wheel Circular Combination Lock",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Amazon",
+    "Meta",
+    "Google"
+  ],
+  "description": "You have a 3-wheel combination lock where each wheel has digits `0` to `9` arranged circularly.\n\nGiven `start = [d1, d2, d3]` and `target = [t1, t2, t3]`, and a list of `forbidden` combinations, return the minimum number of turns to reach `target` from `start` without ever landing on any forbidden combination.\n\nIf it is impossible, return `-1`.",
+  "constraints": [
+    "start.length == 3",
+    "target.length == 3",
+    "0 <= d_i, t_i <= 9",
+    "0 <= forbidden.length <= 100",
+    "forbidden[i].length == 3"
+  ],
+  "hints": [
+    "Use BFS. Each of the 3 dials can be turned +1 or -1 modulo 10 (6 neighbors per state)."
+  ],
+  "examples": [
+    {
+      "explanation": "start = [0,0,0], target = [0,0,2], forbidden = [[0,0,1]] -> turn other dials or wrap around: [0,0,0] -> [0,0,9] -> [0,0,8] -> ... -> [0,0,2] takes 8 turns."
+    }
+  ],
+  "timeComplexity": "O(10^3 * 6) = O(1)",
+  "spaceComplexity": "O(10^3) = O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minMovesToTargetLock",
+    "params": [
+      {
+        "name": "start",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int[]"
+      },
+      {
+        "name": "forbidden",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

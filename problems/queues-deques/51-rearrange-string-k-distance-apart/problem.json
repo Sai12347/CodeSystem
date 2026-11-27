@@ -1,0 +1,50 @@
+{
+  "title": "Rearrange String K Distance Apart Feasibility",
+  "difficulty": "Hard",
+  "subtopic": "Task Scheduler",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "Given a string `s` and a non-negative integer `k`, determine if it is possible to rearrange `s` such that the same characters are at least distance `k` from each other.\n\nReturn `true` if such a rearrangement exists, or `false` otherwise.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s consists of only lowercase English letters.",
+    "0 <= k <= s.length"
+  ],
+  "hints": [
+    "Count frequencies of all characters.",
+    "Use a max heap and a cooldown queue of length k.",
+    "If the max frequency element cannot be placed without violating the distance k constraint, return false."
+  ],
+  "examples": [
+    {
+      "explanation": "s = 'aabbcc', k = 3 -> 'abcabc' works -> true."
+    },
+    {
+      "explanation": "s = 'aaabc', k = 3 -> impossible -> false."
+    },
+    {
+      "explanation": "s = 'aaadbbcc', k = 2 -> 'abacabcd' works -> true."
+    }
+  ],
+  "timeComplexity": "O(n log 26) = O(n)",
+  "spaceComplexity": "O(26) = O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "canRearrangeStringKDistance",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

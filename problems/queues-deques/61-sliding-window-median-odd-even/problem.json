@@ -1,0 +1,41 @@
+{
+  "title": "Sliding Window Median Computation",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta"
+  ],
+  "description": "The median is the middle value in an ordered integer list. If the size of the list is even, there is no middle value and the median is the mean of the two middle values.\n\nGiven an integer array `nums` and an integer `k`, return an array of medians for each sliding window of size `k`.",
+  "constraints": [
+    "1 <= k <= nums.length <= 10^5",
+    "-2^31 <= nums[i] <= 2^31 - 1"
+  ],
+  "hints": [
+    "Use two heaps (or bisect insort on small k) to maintain the balance of elements in each window of size k."
+  ],
+  "examples": [
+    {
+      "explanation": "nums = [1,3,-1,-3,5,3,6,7], k = 3 -> [1.0, -1.0, -1.0, 3.0, 5.0, 6.0]."
+    }
+  ],
+  "timeComplexity": "O(n * k)",
+  "spaceComplexity": "O(k)",
+  "compare": "float",
+  "signature": {
+    "kind": "function",
+    "method": "medianSlidingWindow",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "double[]"
+  }
+}

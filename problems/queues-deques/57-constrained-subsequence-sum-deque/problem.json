@@ -1,0 +1,48 @@
+{
+  "title": "Constrained Subsequence Sum Using Monotonic Deque",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon"
+  ],
+  "description": "Given an integer array `nums` and an integer `k`, return the maximum sum of a non-empty subsequence of that array such that for every two consecutive integers in the subsequence, `nums[i]` and `nums[j]`, where `i < j`, the condition `j - i <= k` is satisfied.",
+  "constraints": [
+    "1 <= k <= nums.length <= 10^5",
+    "-10^4 <= nums[i] <= 10^4"
+  ],
+  "hints": [
+    "Let dp[i] be the maximum subsequence sum ending at index i.",
+    "dp[i] = nums[i] + max(0, max(dp[j])) for j in [i - k, i - 1].",
+    "Maintain the sliding window maximum of dp values using a monotonic decreasing deque."
+  ],
+  "examples": [
+    {
+      "explanation": "nums = [10,2,-10,5,20], k = 2 -> subsequence [10, 2, 5, 20] has sum 37."
+    },
+    {
+      "explanation": "nums = [-1,-2,-3], k = 1 -> subsequence [-1] has sum -1."
+    },
+    {
+      "explanation": "nums = [10,-2,-10,-5,20], k = 2 -> subsequence [10, -2, -5, 20] has sum 23."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "constrainedSubsetSum",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

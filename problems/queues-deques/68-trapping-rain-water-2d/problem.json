@@ -1,0 +1,43 @@
+{
+  "title": "Trapping Rain Water II Heightmap Volume",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "Given an `m x n` integer matrix `heightMap` representing the height of each unit cell in a 2D elevation map, return the volume of water it can trap after raining.",
+  "constraints": [
+    "m == heightMap.length",
+    "n == heightMap[i].length",
+    "1 <= m, n <= 200",
+    "0 <= heightMap[i][j] <= 2 * 10^4"
+  ],
+  "hints": [
+    "Push all boundary cells into a min-priority queue.",
+    "Continually extract the cell with the lowest height, explore its unvisited neighbors, and collect trapped water equal to max(0, boundary_height - neighbor_height)."
+  ],
+  "examples": [
+    {
+      "explanation": "heightMap = [[1,4,3,1,3,2],[3,2,1,3,2,4],[2,3,3,2,3,1]] -> water trapped is 4."
+    },
+    {
+      "explanation": "heightMap = [[3,3,3,3,3],[3,2,2,2,3],[3,2,1,2,3],[3,2,2,2,3],[3,3,3,3,3]] -> water trapped is 10."
+    }
+  ],
+  "timeComplexity": "O(m * n log(m * n))",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "trapRainWater",
+    "params": [
+      {
+        "name": "heightMap",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

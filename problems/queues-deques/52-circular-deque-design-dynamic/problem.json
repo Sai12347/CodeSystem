@@ -1,0 +1,72 @@
+{
+  "title": "Design Circular Buffer Stream with Resizing",
+  "difficulty": "Medium",
+  "subtopic": "Circular Queue",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "Design a dynamic circular buffer `DynamicCircularQueue` that can store elements and double its internal capacity whenever full.\n\nImplement the `DynamicCircularQueue` class:\n- `DynamicCircularQueue(int initialCapacity)` Initializes the circular queue with initial capacity.\n- `void push(int val)` Inserts `val` at the rear of the circular queue, doubling capacity if full.\n- `int pop()` Removes and returns the front element, or returns `-1` if empty.\n- `int front()` Returns the front element without removing it, or `-1` if empty.\n- `int size()` Returns the number of elements currently stored.\n- `boolean isEmpty()` Returns `true` if the queue is empty, `false` otherwise.",
+  "constraints": [
+    "1 <= initialCapacity <= 1000",
+    "-10^4 <= val <= 10^4",
+    "At most 1000 calls to push, pop, front, size, and isEmpty."
+  ],
+  "hints": [
+    "Maintain an array, front pointer, and size count.",
+    "When size reaches current capacity, allocate an array of double the size and copy elements in order from front."
+  ],
+  "examples": [
+    {
+      "explanation": "initialCapacity = 2. push(1), push(2). Full. push(3) doubles capacity to 4. front() -> 1, pop() -> 1, size() -> 2."
+    }
+  ],
+  "timeComplexity": "O(1) amortized push, O(1) pop/front/size/isEmpty",
+  "spaceComplexity": "O(capacity)",
+  "compare": "exact",
+  "signature": {
+    "kind": "design",
+    "className": "DynamicCircularQueue",
+    "constructor": {
+      "params": [
+        {
+          "name": "initialCapacity",
+          "type": "int"
+        }
+      ]
+    },
+    "methods": [
+      {
+        "name": "push",
+        "params": [
+          {
+            "name": "val",
+            "type": "int"
+          }
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "pop",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "front",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "size",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "isEmpty",
+        "params": [],
+        "returns": "boolean"
+      }
+    ]
+  }
+}

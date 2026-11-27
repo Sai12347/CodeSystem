@@ -1,0 +1,51 @@
+{
+  "title": "Shortest Subarray with Sum at Least K",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "Given an integer array `nums` and an integer `k`, return the length of the shortest non-empty subarray of `nums` with a sum of at least `k`.\n\nIf there is no such subarray, return `-1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^5 <= nums[i] <= 10^5",
+    "1 <= k <= 10^9"
+  ],
+  "hints": [
+    "Maintain prefix sums.",
+    "Use a monotonic deque storing prefix sum indices in increasing order.",
+    "When current prefix sum minus front of deque >= k, record window length and pop front.",
+    "Pop back while prefix sum at back >= current prefix sum to maintain monotonicity."
+  ],
+  "examples": [
+    {
+      "explanation": "nums = [1], k = 1 -> length 1."
+    },
+    {
+      "explanation": "nums = [1, 2], k = 4 -> return -1."
+    },
+    {
+      "explanation": "nums = [2, -1, 2], k = 3 -> subarray [2, -1, 2] has length 3."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "shortestSubarray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

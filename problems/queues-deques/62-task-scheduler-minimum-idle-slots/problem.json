@@ -1,0 +1,46 @@
+{
+  "title": "Task Scheduler Minimum Idle Slots",
+  "difficulty": "Medium",
+  "subtopic": "Task Scheduler",
+  "companies": [
+    "Meta",
+    "Google",
+    "Microsoft"
+  ],
+  "description": "Given a characters array `tasks`, representing CPU tasks (from 'A' to 'Z'), and an integer `n` as cooling interval between identical tasks.\n\nReturn the total number of idle intervals the CPU must spend to complete all tasks.",
+  "constraints": [
+    "1 <= tasks.length <= 10^4",
+    "tasks[i] is uppercase English letter.",
+    "0 <= n <= 100"
+  ],
+  "hints": [
+    "Find the maximum frequency task count.",
+    "Calculate idle slots = max(0, total_intervals - len(tasks))."
+  ],
+  "examples": [
+    {
+      "explanation": "tasks = ['A','A','A','B','B','B'], n = 2: total time 8 (6 tasks + 2 idle) -> 2 idle slots."
+    },
+    {
+      "explanation": "tasks = ['A','C','A','B','D','B'], n = 1: total time 6 (6 tasks + 0 idle) -> 0 idle slots."
+    }
+  ],
+  "timeComplexity": "O(tasks.length)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minIdleSlots",
+    "params": [
+      {
+        "name": "tasks",
+        "type": "char[]"
+      },
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

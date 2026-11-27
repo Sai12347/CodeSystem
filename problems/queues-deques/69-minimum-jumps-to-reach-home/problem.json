@@ -1,0 +1,55 @@
+{
+  "title": "Minimum Jumps to Reach Home BFS",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon"
+  ],
+  "description": "A certain bug's home is on the x-axis at position `x`. Help them get there from position `0`.\n\nThe bug jumps according to the following rules:\n- It can jump exactly `a` positions forward (to the right).\n- It can jump exactly `b` positions backward (to the left).\n- It cannot jump backward twice in a row.\n- It cannot jump to any `forbidden` positions.\n\nThe bug may jump past its home, but cannot jump to negative positions.\n\nReturn the minimum number of jumps needed for the bug to reach home. If there is no possible sequence of jumps, return `-1`.",
+  "constraints": [
+    "1 <= forbidden.length <= 1000",
+    "1 <= a, b, forbidden[i] <= 2000",
+    "0 <= x <= 2000",
+    "All elements in forbidden are distinct.",
+    "Position x is not forbidden."
+  ],
+  "hints": [
+    "The maximum coordinate the bug needs to visit is bounded by max(forbidden) + a + b + x (around 6000).",
+    "State is (position, can_jump_backward)."
+  ],
+  "examples": [
+    {
+      "explanation": "forbidden = [14, 4, 18, 1, 15], a = 3, b = 15, x = 9 -> 3 jumps: 0 -> 3 -> 6 -> 9."
+    },
+    {
+      "explanation": "forbidden = [8, 3, 16, 6, 12, 20], a = 15, b = 13, x = 11 -> return -1."
+    }
+  ],
+  "timeComplexity": "O(max_limit)",
+  "spaceComplexity": "O(max_limit)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimumJumps",
+    "params": [
+      {
+        "name": "forbidden",
+        "type": "int[]"
+      },
+      {
+        "name": "a",
+        "type": "int"
+      },
+      {
+        "name": "b",
+        "type": "int"
+      },
+      {
+        "name": "x",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "title": "Shortest Path with Alternating Edge Colors",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon"
+  ],
+  "description": "You are given an integer `n`, the number of nodes in a directed graph where the nodes are labeled from `0` to `n - 1`. Each edge is red or blue in this graph, and there could be self-edges and parallel edges.\n\nYou are given two arrays `redEdges` and `blueEdges` where:\n- `redEdges[i] = [a_i, b_i]` indicates a red directed edge from `a_i` to `b_i`.\n- `blueEdges[j] = [u_j, v_j]` indicates a blue directed edge from `u_j` to `v_j`.\n\nReturn an array `answer` of length `n`, where each `answer[x]` is the length of the shortest path from node `0` to node `x` such that the edge colors alternate along the path, or `-1` if no such path exists.",
+  "constraints": [
+    "1 <= n <= 100",
+    "0 <= redEdges.length, blueEdges.length <= 400",
+    "redEdges[i].length == blueEdges[j].length == 2",
+    "0 <= a_i, b_i, u_j, v_j < n"
+  ],
+  "hints": [
+    "Represent state as (node, last_color_used).",
+    "Run BFS starting with both (0, red) and (0, blue) at distance 0.",
+    "From last color red, only explore blue edges, and vice-versa."
+  ],
+  "examples": [
+    {
+      "explanation": "n = 3, redEdges = [[0,1],[1,2]], blueEdges = [] -> node 2 cannot be reached alternating -> [0, 1, -1]."
+    },
+    {
+      "explanation": "n = 3, redEdges = [[0,1]], blueEdges = [[2,1]] -> [0, 1, -1]."
+    }
+  ],
+  "timeComplexity": "O(V + E)",
+  "spaceComplexity": "O(V + E)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "shortestAlternatingPaths",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "redEdges",
+        "type": "int[][]"
+      },
+      {
+        "name": "blueEdges",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Minimum Cost to Make at Least One Valid Path 0-1 BFS",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon"
+  ],
+  "description": "Given an `m x n` grid. Each cell `(r, c)` has a sign pointing to the next cell:\n- `1` points to the cell to the right `(r, c + 1)`\n- `2` points to the cell to the left `(r, c - 1)`\n- `3` points to the cell below `(r + 1, c)`\n- `4` points to the cell above `(r - 1, c)`\n\nYou start at `(0, 0)` and want to reach `(m - 1, n - 1)`. In each step, you can modify the sign to point to any other valid direction with cost `1`.\n\nReturn the minimum cost to make at least one valid path from `(0, 0)` to `(m - 1, n - 1)`.",
+  "constraints": [
+    "m == grid.length",
+    "n == grid[i].length",
+    "1 <= m, n <= 100",
+    "1 <= grid[i][j] <= 4"
+  ],
+  "hints": [
+    "Use 0-1 BFS with a deque: moving in the existing direction costs 0 (push to front), changing direction costs 1 (push to back)."
+  ],
+  "examples": [
+    {
+      "explanation": "grid = [[1,1,1,1],[2,2,2,2],[1,1,1,1],[2,2,2,2]] -> min cost is 3."
+    },
+    {
+      "explanation": "grid = [[1,1,3],[3,2,2],[1,1,4]] -> min cost is 0."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minCost",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

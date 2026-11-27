@@ -1,0 +1,47 @@
+{
+  "title": "Subarray Product Less Than K Sliding Window",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta"
+  ],
+  "description": "Given an array of integers `nums` and an integer `k`, return the number of contiguous subarrays where the product of all the elements in the subarray is strictly less than `k`.",
+  "constraints": [
+    "1 <= nums.length <= 3 * 10^4",
+    "1 <= nums[i] <= 1000",
+    "0 <= k <= 10^6"
+  ],
+  "hints": [
+    "If k <= 1, return 0 because all elements are positive.",
+    "Maintain a sliding window [left, right] whose product is < k.",
+    "Each valid window ending at right adds (right - left + 1) subarrays."
+  ],
+  "examples": [
+    {
+      "explanation": "nums = [10,5,2,6], k = 100 -> 8 subarrays: [10], [5], [2], [6], [10,5], [5,2], [2,6], [5,2,6]."
+    },
+    {
+      "explanation": "nums = [1,2,3], k = 0 -> 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "numSubarrayProductLessThanK",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

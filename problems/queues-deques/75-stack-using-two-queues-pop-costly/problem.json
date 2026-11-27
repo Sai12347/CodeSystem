@@ -1,0 +1,62 @@
+{
+  "title": "Implement Stack Using Two Queues (Pop-Costly)",
+  "difficulty": "Easy",
+  "subtopic": "Queue via Stacks",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "Implement a last-in-first-out (LIFO) stack using two standard queues.\n\nImplement the `StackViaQueues` class:\n- `void push(int x)` Pushes element `x` onto the stack.\n- `int pop()` Removes the element on top of the stack and returns it.\n- `int top()` Get the top element.\n- `boolean empty()` Returns `true` if the stack is empty, `false` otherwise.",
+  "constraints": [
+    "1 <= x <= 1000",
+    "At most 100 calls to push, pop, top, and empty.",
+    "All calls to pop and top are valid."
+  ],
+  "hints": [
+    "On push, simply append to q1.",
+    "On pop/top, transfer n - 1 elements from q1 to q2 to isolate the last element."
+  ],
+  "examples": [
+    {
+      "explanation": "push(1), push(2), top() -> 2, pop() -> 2, empty() -> false."
+    }
+  ],
+  "timeComplexity": "O(1) push, O(n) pop/top",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "design",
+    "className": "StackViaQueues",
+    "constructor": {
+      "params": []
+    },
+    "methods": [
+      {
+        "name": "push",
+        "params": [
+          {
+            "name": "x",
+            "type": "int"
+          }
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "pop",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "top",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "empty",
+        "params": [],
+        "returns": "boolean"
+      }
+    ]
+  }
+}

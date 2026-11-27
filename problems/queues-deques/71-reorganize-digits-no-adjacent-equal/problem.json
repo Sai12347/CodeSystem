@@ -1,0 +1,43 @@
+{
+  "title": "Reorganize Digits Without Adjacent Duplicates",
+  "difficulty": "Medium",
+  "subtopic": "Task Scheduler",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft"
+  ],
+  "description": "Given an array of single-digit integers `digits`, determine whether it is possible to rearrange the digits such that no two adjacent digits are equal.\n\nReturn `true` if such a rearrangement exists, or `false` otherwise.",
+  "constraints": [
+    "1 <= digits.length <= 10^5",
+    "0 <= digits[i] <= 9"
+  ],
+  "hints": [
+    "A rearrangement is possible if and only if the most frequent digit appears at most (n + 1) // 2 times."
+  ],
+  "examples": [
+    {
+      "explanation": "digits = [1, 1, 2] -> [1, 2, 1] has no adjacent duplicates -> true."
+    },
+    {
+      "explanation": "digits = [1, 1, 1] -> impossible -> false."
+    },
+    {
+      "explanation": "digits = [1, 2, 3, 4] -> true."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "canReorganizeDigits",
+    "params": [
+      {
+        "name": "digits",
+        "type": "int[]"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

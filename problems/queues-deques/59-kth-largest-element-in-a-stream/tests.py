@@ -1,0 +1,5 @@
+def visible():
+    return [{'in': {'ops': ['KthLargest', 'add', 'add', 'add', 'add', 'add'], 'args': [[3, [4, 5, 8, 2]], [3], [5], [10], [9], [4]]}}, {'in': {'ops': ['KthLargest', 'add', 'add'], 'args': [[1, []], [-3], [-2]]}}]
+
+def hidden():
+    return [{'in': {'ops': ['KthLargest', 'add', 'add', 'add'], 'args': [[1, [10]], [5], [15], [20]]}}, {'in': {'ops': ['KthLargest', 'add', 'add'], 'args': [[2, [0]], [-1], [1]]}}, {'in': {'ops': ['KthLargest', 'add', 'add', 'add', 'add'], 'args': [[2, [3, 2, 1]], [4], [5], [6], [7]]}}, {'in': {'ops': ['KthLargest', 'add', 'add'], 'args': [[3, [1, 2, 3, 4, 5]], [6], [7]]}}, {'in': {'ops': ['KthLargest', 'add', 'add', 'add'], 'args': [[4, [7, 7, 7, 7]], [7], [7], [7]]}}, {'in': {'ops': ['KthLargest', 'add', 'add'], 'args': [[1, [100]], [50], [150]]}}, {'in': {'ops': ['KthLargest', 'add', 'add', 'add'], 'args': [[3, [5, -1]], [2], [1], [0]]}}, {'in': {'ops': ['KthLargest', 'add'], 'args': [[1, [2]], [1]]}}, {'in': {'ops': ['KthLargest', 'add', 'add', 'add'], 'args': [[2, [-10, -20, -30]], [-5], [-2], [-1]]}}, {'in': {'ops': ['KthLargest', 'add', 'add'], 'args': [[5, [1, 2, 3, 4]], [5], [6]]}}]

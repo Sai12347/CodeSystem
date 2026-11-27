@@ -8773,6 +8773,181 @@
       "Medium",
       "Circular Queue",
       null
+    ],
+    [
+      "51-rearrange-string-k-distance-apart",
+      "Rearrange String K Distance Apart Feasibility",
+      "Hard",
+      "Task Scheduler",
+      null
+    ],
+    [
+      "52-circular-deque-design-dynamic",
+      "Design Circular Buffer Stream with Resizing",
+      "Medium",
+      "Circular Queue",
+      null
+    ],
+    [
+      "53-maximum-sum-circular-subarray",
+      "Maximum Sum Circular Subarray",
+      "Medium",
+      "Circular Queue",
+      null
+    ],
+    [
+      "54-defuse-the-bomb-circular",
+      "Defuse the Bomb Circular Sum",
+      "Easy",
+      "Circular Queue",
+      null
+    ],
+    [
+      "55-sliding-window-maximum-sum-subarray-size-k",
+      "Maximum Sum Subarray of Fixed Size K",
+      "Easy",
+      "Deque Operations",
+      null
+    ],
+    [
+      "56-shortest-subarray-with-sum-at-least-k",
+      "Shortest Subarray with Sum at Least K",
+      "Hard",
+      "Deque Operations",
+      null
+    ],
+    [
+      "57-constrained-subsequence-sum-deque",
+      "Constrained Subsequence Sum Using Monotonic Deque",
+      "Hard",
+      "Deque Operations",
+      null
+    ],
+    [
+      "58-maximum-subsequence-score-queue",
+      "Maximum Subsequence Score Using Priority Queue",
+      "Medium",
+      "Task Scheduler",
+      null
+    ],
+    [
+      "59-kth-largest-element-in-a-stream",
+      "Kth Largest Element in a Stream Design",
+      "Easy",
+      "Deque Operations",
+      null
+    ],
+    [
+      "60-minimum-number-of-k-consecutive-bit-flips",
+      "Minimum Number of K Consecutive Bit Flips",
+      "Hard",
+      "Deque Operations",
+      null
+    ],
+    [
+      "61-sliding-window-median-odd-even",
+      "Sliding Window Median Computation",
+      "Hard",
+      "Deque Operations",
+      null
+    ],
+    [
+      "62-task-scheduler-minimum-idle-slots",
+      "Task Scheduler Minimum Idle Slots",
+      "Medium",
+      "Task Scheduler",
+      null
+    ],
+    [
+      "63-course-schedule-kahn-bfs",
+      "Course Schedule Feasibility Kahn Queue BFS",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "64-course-schedule-ii-order",
+      "Course Schedule II Topological Order Kahn BFS",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "65-all-paths-from-source-to-target-bfs",
+      "All Paths From Source to Target BFS Queue",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "66-shortest-path-with-alternating-colors",
+      "Shortest Path with Alternating Edge Colors",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "67-minimum-cost-to-make-at-least-one-valid-path",
+      "Minimum Cost to Make at Least One Valid Path 0-1 BFS",
+      "Hard",
+      "Deque Operations",
+      null
+    ],
+    [
+      "68-trapping-rain-water-2d",
+      "Trapping Rain Water II Heightmap Volume",
+      "Hard",
+      "Deque Operations",
+      null
+    ],
+    [
+      "69-minimum-jumps-to-reach-home",
+      "Minimum Jumps to Reach Home BFS",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "70-open-lock-with-avoidance",
+      "Three-Wheel Circular Combination Lock",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "71-reorganize-digits-no-adjacent-equal",
+      "Reorganize Digits Without Adjacent Duplicates",
+      "Medium",
+      "Task Scheduler",
+      null
+    ],
+    [
+      "72-sliding-window-product-less-than-k",
+      "Subarray Product Less Than K Sliding Window",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "73-sliding-window-count-subarrays-with-k-distinct",
+      "Subarrays with K Different Integers",
+      "Hard",
+      "Deque Operations",
+      null
+    ],
+    [
+      "74-design-circular-buffer-stream-reader",
+      "Design Fixed-Size Circular Stream Buffer",
+      "Medium",
+      "Circular Queue",
+      null
+    ],
+    [
+      "75-stack-using-two-queues-pop-costly",
+      "Implement Stack Using Two Queues (Pop-Costly)",
+      "Easy",
+      "Queue via Stacks",
+      null
     ]
   ],
   "hash-tables": [

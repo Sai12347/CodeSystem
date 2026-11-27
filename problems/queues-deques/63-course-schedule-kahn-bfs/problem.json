@@ -1,0 +1,49 @@
+{
+  "title": "Course Schedule Feasibility Kahn Queue BFS",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta"
+  ],
+  "description": "There are a total of `numCourses` courses you have to take, labeled from `0` to `numCourses - 1`.\n\nYou are given an array `prerequisites` where `prerequisites[i] = [a_i, b_i]` indicates that you must take course `b_i` first if you want to take course `a_i`.\n\nReturn `true` if you can finish all courses. Otherwise, return `false`.",
+  "constraints": [
+    "1 <= numCourses <= 2000",
+    "0 <= prerequisites.length <= 5000",
+    "prerequisites[i].length == 2",
+    "0 <= a_i, b_i < numCourses",
+    "All prerequisite pairs are unique."
+  ],
+  "hints": [
+    "Build an in-degree array and an adjacency list.",
+    "Use a queue initialized with all courses having in-degree 0.",
+    "Whenever a course is completed, decrement in-degree of its dependent courses; if 0, push to queue."
+  ],
+  "examples": [
+    {
+      "explanation": "numCourses = 2, prerequisites = [[1,0]] -> Take 0 then 1 -> true."
+    },
+    {
+      "explanation": "numCourses = 2, prerequisites = [[1,0],[0,1]] -> Cycle exists -> false."
+    }
+  ],
+  "timeComplexity": "O(V + E)",
+  "spaceComplexity": "O(V + E)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "canFinish",
+    "params": [
+      {
+        "name": "numCourses",
+        "type": "int"
+      },
+      {
+        "name": "prerequisites",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

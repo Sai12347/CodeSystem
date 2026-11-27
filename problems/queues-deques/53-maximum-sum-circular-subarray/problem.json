@@ -1,0 +1,45 @@
+{
+  "title": "Maximum Sum Circular Subarray",
+  "difficulty": "Medium",
+  "subtopic": "Circular Queue",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Google"
+  ],
+  "description": "Given a circular integer array `nums` of length `n`, return the maximum possible sum of a non-empty subarray of `nums`.\n\nA circular array means the end of the array connects to the beginning of the array.",
+  "constraints": [
+    "n == nums.length",
+    "1 <= n <= 3 * 10^4",
+    "-3 * 10^4 <= nums[i] <= 3 * 10^4"
+  ],
+  "hints": [
+    "The maximum circular subarray is either entirely within nums (standard Kadane's algorithm), or it wraps around.",
+    "Wrapping around equals total sum minus the minimum subarray sum, unless all numbers are negative."
+  ],
+  "examples": [
+    {
+      "explanation": "nums = [1,-2,3,-2] -> subarray [3] has max sum 3."
+    },
+    {
+      "explanation": "nums = [5,-3,5] -> circular subarray [5, 5] has max sum 10."
+    },
+    {
+      "explanation": "nums = [-3,-2,-3] -> max sum is -2."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxSubarraySumCircular",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}
