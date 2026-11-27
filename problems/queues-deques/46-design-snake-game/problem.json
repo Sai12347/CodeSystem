@@ -1,0 +1,60 @@
+{
+  "title": "Design Snake Game Simulation",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "Design a Snake game that is played on a device with screen size `height x width`.\n\nThe snake is initially located at the top-left corner `(0, 0)` with length `1` unit.\n\nYou are given an array of food items `food` where `food[i] = [r_i, c_i]` is the row and column of the `i`-th piece of food. When a snake eats the food, its length and your score increase by 1. The next food item immediately appears at `food[i + 1]`.\n\nIn each step, the snake moves in one of four directions: `'U'` (up), `'D'` (down), `'L'` (left), or `'R'` (right).\n\nThe game is over if the snake moves out of bounds or bites its own body. If the game is over, return `-1`. Otherwise, return the current score.",
+  "constraints": [
+    "1 <= width, height <= 10^4",
+    "1 <= food.length <= 50",
+    "direction is 'U', 'D', 'L', or 'R'."
+  ],
+  "hints": [
+    "Use a deque to store the body coordinates of the snake from head to tail.",
+    "When moving, if the new head does not eat food, pop the tail before checking whether the new head collides with the body."
+  ],
+  "examples": [
+    {
+      "explanation": "width = 3, height = 2, food = [[1,2],[0,1]]: moves 'R' -> 0, 'D' -> 0, 'R' -> 1 (eats food), 'U' -> 1, 'L' -> 2 (eats food), 'U' -> -1 (hits wall)."
+    }
+  ],
+  "timeComplexity": "O(1) per move",
+  "spaceComplexity": "O(width * height + len(food))",
+  "compare": "exact",
+  "signature": {
+    "kind": "design",
+    "className": "SnakeGame",
+    "constructor": {
+      "params": [
+        {
+          "name": "width",
+          "type": "int"
+        },
+        {
+          "name": "height",
+          "type": "int"
+        },
+        {
+          "name": "food",
+          "type": "int[][]"
+        }
+      ]
+    },
+    "methods": [
+      {
+        "name": "move",
+        "params": [
+          {
+            "name": "direction",
+            "type": "String"
+          }
+        ],
+        "returns": "int"
+      }
+    ]
+  }
+}

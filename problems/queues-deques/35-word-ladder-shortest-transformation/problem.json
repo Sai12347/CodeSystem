@@ -1,0 +1,55 @@
+{
+  "title": "Word Ladder Shortest Transformation Sequence Length",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Amazon",
+    "Meta",
+    "LinkedIn",
+    "Google"
+  ],
+  "description": "A transformation sequence from word `beginWord` to word `endWord` using a dictionary `wordList` is a sequence of words `beginWord -> s1 -> s2 -> ... -> sk` such that:\n\n- Every adjacent pair of words differs by exactly one letter.\n- Every `si` for `1 <= i <= k` is in `wordList`. Note that `beginWord` does not need to be in `wordList`.\n- `sk == endWord`.\n\nGiven two words, `beginWord` and `endWord`, and a dictionary `wordList`, return the number of words in the shortest transformation sequence from `beginWord` to `endWord`, or `0` if no such sequence exists.",
+  "constraints": [
+    "1 <= beginWord.length <= 10",
+    "endWord.length == beginWord.length",
+    "1 <= wordList.length <= 500",
+    "wordList[i].length == beginWord.length",
+    "beginWord, endWord, and wordList[i] consist of lowercase English letters.",
+    "beginWord != endWord",
+    "All strings in wordList are unique."
+  ],
+  "hints": [
+    "Treat each word as a node in an undirected graph, with edges between words differing by 1 character.",
+    "Use BFS starting from beginWord. The first time endWord is popped gives the shortest path."
+  ],
+  "examples": [
+    {
+      "explanation": "beginWord = 'hit', endWord = 'cog', wordList = ['hot','dot','dog','lot','log','cog'] -> 'hit' -> 'hot' -> 'dot' -> 'dog' -> 'cog' (5 words)."
+    },
+    {
+      "explanation": "endWord 'cog' is not in wordList -> 0."
+    }
+  ],
+  "timeComplexity": "O(N * M * 26) where N is len(wordList) and M is len(word)",
+  "spaceComplexity": "O(N * M)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "ladderLength",
+    "params": [
+      {
+        "name": "beginWord",
+        "type": "String"
+      },
+      {
+        "name": "endWord",
+        "type": "String"
+      },
+      {
+        "name": "wordList",
+        "type": "List<String>"
+      }
+    ],
+    "returns": "int"
+  }
+}

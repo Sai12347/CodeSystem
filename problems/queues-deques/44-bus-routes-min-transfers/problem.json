@@ -1,0 +1,53 @@
+{
+  "title": "Bus Routes Minimum Buses Taken",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Uber",
+    "Google",
+    "Amazon"
+  ],
+  "description": "You are given an array `routes` representing bus routes where `routes[i]` is a bus route that the `i`-th bus repeats forever.\n\nFor example, if `routes[0] = [1, 5, 7]`, this means that the 0th bus travels in the sequence `1 -> 5 -> 7 -> 1 -> 5 -> 7 -> ...` forever.\n\nYou will start at the bus stop `source` (You are not on any bus initially), and you want to go to the bus stop `target`. You can travel between bus stops only by buses.\n\nReturn the least number of buses you must take to travel from `source` to `target`. Return `-1` if it is impossible.",
+  "constraints": [
+    "1 <= routes.length <= 500",
+    "1 <= routes[i].length <= 10^4",
+    "All values of routes[i] are unique.",
+    "sum(routes[i].length) <= 10^5",
+    "0 <= routes[i][j] < 10^6",
+    "0 <= source, target < 10^6"
+  ],
+  "hints": [
+    "Build an inverted index mapping each stop to the buses that visit that stop.",
+    "Run BFS over bus routes or stops. Mark buses as visited so no route is traversed more than once."
+  ],
+  "examples": [
+    {
+      "explanation": "routes = [[1,2,7],[3,6,7]], source = 1, target = 6: Take bus 0 to stop 7, then bus 1 to stop 6. Total: 2 buses."
+    },
+    {
+      "explanation": "routes = [[7,12],[4,5,15],[6],[15,19],[9,12,13]], source = 15, target = 12: Take bus 1, transfer to bus 3, transfer to bus 4. Minimum: -1 if impossible."
+    }
+  ],
+  "timeComplexity": "O(sum(routes[i].length))",
+  "spaceComplexity": "O(sum(routes[i].length))",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "numBusesToDestination",
+    "params": [
+      {
+        "name": "routes",
+        "type": "int[][]"
+      },
+      {
+        "name": "source",
+        "type": "int"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

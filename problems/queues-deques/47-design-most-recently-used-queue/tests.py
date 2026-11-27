@@ -1,0 +1,5 @@
+def visible():
+    return [{'in': {'ops': ['MRUQueue', 'fetch', 'fetch', 'fetch', 'fetch'], 'args': [[8], [3], [5], [2], [8]]}}, {'in': {'ops': ['MRUQueue', 'fetch', 'fetch'], 'args': [[3], [1], [1]]}}]
+
+def hidden():
+    return [{'in': {'ops': ['MRUQueue', 'fetch'], 'args': [[1], [1]]}}, {'in': {'ops': ['MRUQueue', 'fetch', 'fetch', 'fetch'], 'args': [[4], [4], [4], [4]]}}, {'in': {'ops': ['MRUQueue', 'fetch', 'fetch', 'fetch'], 'args': [[5], [1], [2], [3]]}}, {'in': {'ops': ['MRUQueue', 'fetch', 'fetch', 'fetch', 'fetch'], 'args': [[6], [2], [2], [2], [2]]}}, {'in': {'ops': ['MRUQueue', 'fetch', 'fetch'], 'args': [[10], [5], [5]]}}, {'in': {'ops': ['MRUQueue', 'fetch', 'fetch', 'fetch', 'fetch', 'fetch'], 'args': [[15], [1], [15], [7], [3], [10]]}}, {'in': {'ops': ['MRUQueue', 'fetch', 'fetch', 'fetch'], 'args': [[20], [20], [1], [10]]}}, {'in': {'ops': ['MRUQueue', 'fetch', 'fetch', 'fetch', 'fetch'], 'args': [[50], [25], [1], [49], [25]]}}, {'in': {'ops': ['MRUQueue', 'fetch', 'fetch'], 'args': [[100], [100], [1]]}}, {'in': {'ops': ['MRUQueue', 'fetch', 'fetch', 'fetch'], 'args': [[2], [1], [2], [1]]}}]

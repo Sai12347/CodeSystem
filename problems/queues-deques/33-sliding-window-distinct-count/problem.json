@@ -1,0 +1,45 @@
+{
+  "title": "Count Distinct Elements in Every Window of Size K",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft"
+  ],
+  "description": "Given an integer array `nums` and an integer `k`, return an array containing the count of distinct elements in every sliding window of size `k` moving from left to right.",
+  "constraints": [
+    "1 <= k <= nums.length <= 10^5",
+    "-10^4 <= nums[i] <= 10^4"
+  ],
+  "hints": [
+    "Use a hash map to keep track of frequency of elements in the current window of size k.",
+    "When sliding the window, remove the element that slides out (decrement frequency and delete if 0) and add the incoming element."
+  ],
+  "examples": [
+    {
+      "explanation": "For nums = [1, 2, 1, 3, 4, 2, 3] and k = 4, windows are [1,2,1,3] (3 distinct), [2,1,3,4] (4 distinct), [1,3,4,2] (4 distinct), [3,4,2,3] (3 distinct). Result is [3, 4, 4, 3]."
+    },
+    {
+      "explanation": "For nums = [1, 2, 3, 4] and k = 3, windows give [3, 3]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countDistinctInWindows",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

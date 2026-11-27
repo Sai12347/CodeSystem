@@ -1,0 +1,45 @@
+{
+  "title": "Circular Array Loop Detection",
+  "difficulty": "Medium",
+  "subtopic": "Circular Queue",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "An array of non-zero integers `nums` represents a circular array.\n\nEach `nums[i]` denotes the number of indices forward/backward you must jump from index `i`:\n- If `nums[i] > 0`, jump `nums[i]` steps forward.\n- If `nums[i] < 0`, jump `|nums[i]|` steps backward.\n\nBecause the array is circular, jumping past the last element wraps around to the beginning, and jumping before the first element wraps to the end.\n\nA cycle in `nums` is a sequence of indices where:\n- The sequence starts and ends at the same index.\n- The sequence length is `k > 1`.\n- Every jump in the sequence is in the same direction (either all positive or all negative).\n\nReturn `true` if there is a cycle in `nums`, or `false` otherwise.",
+  "constraints": [
+    "1 <= nums.length <= 5000",
+    "-1000 <= nums[i] <= 1000",
+    "nums[i] != 0"
+  ],
+  "hints": [
+    "Use Floyd's Cycle-Finding Algorithm (slow and fast pointers) on the circular array.",
+    "Ensure that every step in the cycle moves in the same direction and the cycle length is strictly greater than 1 (no self-loops where next_pos(i) == i)."
+  ],
+  "examples": [
+    {
+      "explanation": "nums = [2, -1, 1, 2, 2]: cycle 0 -> 2 -> 3 -> 0 (all positive jumps, length 3) -> return true."
+    },
+    {
+      "explanation": "nums = [-1, 2]: jumping -1 wraps to self, jumping 2 wraps to self, no cycle of length > 1 -> return false."
+    },
+    {
+      "explanation": "nums = [-2, 1, -1, -2, -2]: cycle directions mixed -> return false."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "circularArrayLoop",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

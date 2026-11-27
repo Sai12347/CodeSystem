@@ -1,0 +1,51 @@
+{
+  "title": "Design Most Recently Used Queue",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Microsoft"
+  ],
+  "description": "Design a queue-like data structure that moves targeted elements to the back of the queue.\n\nImplement the `MRUQueue` class:\n- `MRUQueue(int n)` constructs the queue with `n` elements initialized to values `1, 2, ..., n` (1-indexed).\n- `int fetch(int k)` moves the `k`-th element (1-indexed) to the end of the queue and returns it.",
+  "constraints": [
+    "1 <= n <= 2000",
+    "1 <= k <= n",
+    "At most 2000 calls will be made to fetch."
+  ],
+  "hints": [
+    "A standard array or list with pop(k-1) and append(val) runs in O(N) per operation.",
+    "Can be optimized with B-Tree or square root decomposition, but for n <= 2000 dynamic list is fast and clean."
+  ],
+  "examples": [
+    {
+      "explanation": "n = 8: [1,2,3,4,5,6,7,8]. fetch(3) removes 3, adds to end: returns 3, queue is [1,2,4,5,6,7,8,3]. fetch(5) removes 6: returns 6."
+    }
+  ],
+  "timeComplexity": "O(n) per fetch",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "design",
+    "className": "MRUQueue",
+    "constructor": {
+      "params": [
+        {
+          "name": "n",
+          "type": "int"
+        }
+      ]
+    },
+    "methods": [
+      {
+        "name": "fetch",
+        "params": [
+          {
+            "name": "k",
+            "type": "int"
+          }
+        ],
+        "returns": "int"
+      }
+    ]
+  }
+}

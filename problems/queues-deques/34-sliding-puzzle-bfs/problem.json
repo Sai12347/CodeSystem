@@ -1,0 +1,46 @@
+{
+  "title": "Sliding Puzzle Minimum Moves",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Uber"
+  ],
+  "description": "On a `2 x 3` board, there are five tiles represented by the integers `1` through `5`, and an empty square represented by `0`.\n\nA move consists of choosing `0` and an adjacent number horizontally or vertically and swapping their positions.\n\nThe state of the board is solved if and only if the board is `[[1,2,3],[4,5,0]]`.\n\nGiven the initial board `board`, return the least number of moves required so that the state of the board is solved. If it is impossible for the state of the board to be solved, return `-1`.",
+  "constraints": [
+    "board.length == 2",
+    "board[0].length == 3",
+    "0 <= board[i][j] <= 5",
+    "Each value from 0 to 5 occurs exactly once in board."
+  ],
+  "hints": [
+    "Represent each 2x3 board as a 6-character string like '123450'.",
+    "Use Breadth-First Search (BFS) with a queue to find the shortest path from the starting state to '123450'."
+  ],
+  "examples": [
+    {
+      "explanation": "For [[1,2,3],[4,0,5]], swap 0 and 5: 1 move."
+    },
+    {
+      "explanation": "For [[1,2,3],[5,4,0]], no sequence of moves can lead to the solved state, return -1."
+    },
+    {
+      "explanation": "For [[4,1,2],[5,0,3]], minimum moves is 5."
+    }
+  ],
+  "timeComplexity": "O(V + E) where V <= 6! = 720",
+  "spaceComplexity": "O(V)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "slidingPuzzle",
+    "params": [
+      {
+        "name": "board",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

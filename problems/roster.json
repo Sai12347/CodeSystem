@@ -8633,6 +8633,146 @@
       "Medium",
       "Queue via Stacks",
       null
+    ],
+    [
+      "31-first-negative-in-every-window",
+      "First Negative Integer in Every Window of Size K",
+      "Easy",
+      "Deque Operations",
+      null
+    ],
+    [
+      "32-gas-station-circular-tour",
+      "Gas Station Circular Tour",
+      "Medium",
+      "Circular Queue",
+      null
+    ],
+    [
+      "33-sliding-window-distinct-count",
+      "Count Distinct Elements in Every Window of Size K",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "34-sliding-puzzle-bfs",
+      "Sliding Puzzle Minimum Moves",
+      "Hard",
+      "Deque Operations",
+      null
+    ],
+    [
+      "35-word-ladder-shortest-transformation",
+      "Word Ladder Shortest Transformation Sequence Length",
+      "Hard",
+      "Deque Operations",
+      null
+    ],
+    [
+      "36-open-the-lock-turns",
+      "Open the Lock Minimum Turns",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "37-jump-game-iv",
+      "Jump Game IV Minimum Steps to Last Index",
+      "Hard",
+      "Deque Operations",
+      null
+    ],
+    [
+      "38-minimum-operations-to-reach-target",
+      "Minimum Operations to Reach Target Integer",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "39-snakes-and-ladders-bfs",
+      "Snakes and Ladders Minimum Dice Rolls",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "40-shortest-path-to-get-food",
+      "Shortest Path to Get Food",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "41-nearest-exit-from-entrance-in-maze",
+      "Nearest Exit from Entrance in Maze",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "42-minimum-knight-moves-bounded",
+      "Minimum Knight Moves on Infinite Board",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "43-single-threaded-cpu-scheduler",
+      "Single-Threaded CPU Task Scheduling Order",
+      "Medium",
+      "Task Scheduler",
+      null
+    ],
+    [
+      "44-bus-routes-min-transfers",
+      "Bus Routes Minimum Buses Taken",
+      "Hard",
+      "Deque Operations",
+      null
+    ],
+    [
+      "45-cut-off-trees-for-golf-event-bfs",
+      "Cut Off Trees for Golf Event Minimum Steps",
+      "Hard",
+      "Deque Operations",
+      null
+    ],
+    [
+      "46-design-snake-game",
+      "Design Snake Game Simulation",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "47-design-most-recently-used-queue",
+      "Design Most Recently Used Queue",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "48-implement-queue-using-single-stack",
+      "Implement Queue using Single Stack via Recursion",
+      "Medium",
+      "Queue via Stacks",
+      null
+    ],
+    [
+      "49-sliding-window-minimum-k",
+      "Sliding Window Minimum of Size K",
+      "Hard",
+      "Deque Operations",
+      null
+    ],
+    [
+      "50-circular-array-loop-detection",
+      "Circular Array Loop Detection",
+      "Medium",
+      "Circular Queue",
+      null
     ]
   ],
   "hash-tables": [

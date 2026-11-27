@@ -1,0 +1,48 @@
+{
+  "title": "Open the Lock Minimum Turns",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon"
+  ],
+  "description": "You have a lock in front of you with 4 circular wheels. Each wheel has 10 slots: `'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'`.\n\nThe wheels can rotate freely and wrap around: for example we can turn `'9'` to be `'0'`, or `'0'` to be `'9'`. Each move consists of turning one wheel one slot.\n\nThe lock initially starts at `'0000'`, a string representing the state of the 4 wheels.\n\nYou are given a list of `deadends` dead ends, meaning if the lock displays any of these codes, the wheels of the lock will stop turning and you cannot unlock it.\n\nGiven a `target` representing the code that will unlock the lock, return the minimum total number of turns required to open the lock, or `-1` if it is impossible.",
+  "constraints": [
+    "1 <= deadends.length <= 500",
+    "deadends[i].length == 4",
+    "target.length == 4",
+    "target will not be in the list deadends.",
+    "target and deadends[i] consist only of digits."
+  ],
+  "hints": [
+    "Use BFS starting from '0000'. In each turn, each of the 4 wheels can be rotated +1 or -1 (8 possible next states).",
+    "If '0000' is a deadend, return -1 immediately."
+  ],
+  "examples": [
+    {
+      "explanation": "Starting at '0000', with deadends = ['0201','0101','0102','1212','2002'] and target = '0202', a sequence of valid moves takes 6 turns."
+    },
+    {
+      "explanation": "If target = '8888' and deadends = ['8887','8889','8878','8898','8788','8988','7888','9888'], target is blocked, return -1."
+    }
+  ],
+  "timeComplexity": "O(10^4 * 8) = O(1)",
+  "spaceComplexity": "O(10^4)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "openLock",
+    "params": [
+      {
+        "name": "deadends",
+        "type": "String[]"
+      },
+      {
+        "name": "target",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

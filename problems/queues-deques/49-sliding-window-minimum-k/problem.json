@@ -1,0 +1,47 @@
+{
+  "title": "Sliding Window Minimum of Size K",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft"
+  ],
+  "description": "You are given an array of integers `nums`, there is a sliding window of size `k` which is moving from the very left of the array to the very right. You can only see the `k` numbers in the window. Each time the sliding window moves right by one position.\n\nReturn the min sliding window, containing the minimum element in each sliding window.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^4 <= nums[i] <= 10^4",
+    "1 <= k <= nums.length"
+  ],
+  "hints": [
+    "Use a monotonic deque storing indices of elements in increasing order of their values.",
+    "Before inserting an element, pop indices from the back whose values are >= current value.",
+    "The front of the deque always holds the index of the minimum element in the current window."
+  ],
+  "examples": [
+    {
+      "explanation": "For nums = [1,3,-1,-3,5,3,6,7] and k = 3, windows give [-1, -3, -3, -3, 3, 3]."
+    },
+    {
+      "explanation": "For nums = [1] and k = 1, return [1]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minSlidingWindow",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

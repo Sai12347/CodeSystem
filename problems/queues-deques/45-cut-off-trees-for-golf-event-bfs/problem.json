@@ -1,0 +1,45 @@
+{
+  "title": "Cut Off Trees for Golf Event Minimum Steps",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft"
+  ],
+  "description": "You are asked to cut off all the trees in a forest for a golf event. The forest is represented as an `m x n` grid. In this grid:\n\n- `0` means the cell cannot be walked through (an obstacle).\n- `1` means the cell is an empty flat ground and can be walked through.\n- An integer greater than `1` represents a tree with that height, and can be walked through.\n\nYou must cut off all trees in order from the shortest tree to the tallest tree. You start at point `(0, 0)`.\n\nReturn the minimum steps you need to walk to cut off all trees. If you cannot cut off all trees, return `-1`.",
+  "constraints": [
+    "m == forest.length",
+    "n == forest[i].length",
+    "1 <= m, n <= 10",
+    "0 <= forest[i][j] <= 1000",
+    "All trees have unique heights greater than 1."
+  ],
+  "hints": [
+    "Collect all tree coordinates and sort them by height.",
+    "Use BFS between consecutive tree locations in the sorted order.",
+    "If any BFS fails to reach the next tree, return -1."
+  ],
+  "examples": [
+    {
+      "explanation": "For [[1,2,3],[0,0,4],[7,6,5]], starting at (0,0), cut 2, 3, 4, 5, 6, 7 takes 6 steps."
+    },
+    {
+      "explanation": "For [[1,2,3],[0,0,0],[7,6,5]], bottom row unreachable, return -1."
+    }
+  ],
+  "timeComplexity": "O(T * m * n) where T is number of trees",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "cutOffTree",
+    "params": [
+      {
+        "name": "forest",
+        "type": "List<List<Integer>>"
+      }
+    ],
+    "returns": "int"
+  }
+}

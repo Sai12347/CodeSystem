@@ -1,0 +1,61 @@
+{
+  "title": "Implement Queue using Single Stack via Recursion",
+  "difficulty": "Medium",
+  "subtopic": "Queue via Stacks",
+  "companies": [
+    "Microsoft",
+    "Amazon",
+    "Google"
+  ],
+  "description": "Implement a first-in-first-out (FIFO) queue using only a single internal stack by leveraging the recursive call stack.\n\nImplement the `QueueViaStack` class:\n- `void push(int x)` Pushes element `x` to the back of the queue.\n- `int pop()` Removes the element from the front of the queue and returns it.\n- `int peek()` Returns the element at the front of the queue.\n- `boolean empty()` Returns `true` if the queue is empty, `false` otherwise.",
+  "constraints": [
+    "1 <= x <= 1000",
+    "At most 100 calls will be made to push, pop, peek, and empty.",
+    "All calls to pop and peek are valid."
+  ],
+  "hints": [
+    "When popping or peeking, pop the top element, recursively call pop/peek until reaching the bottom of the stack, and push back elements as recursion unwinds."
+  ],
+  "examples": [
+    {
+      "explanation": "push(1), push(2), peek() -> 1, pop() -> 1, empty() -> false."
+    }
+  ],
+  "timeComplexity": "O(n) per pop/peek, O(1) push",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "design",
+    "className": "QueueViaStack",
+    "constructor": {
+      "params": []
+    },
+    "methods": [
+      {
+        "name": "push",
+        "params": [
+          {
+            "name": "x",
+            "type": "int"
+          }
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "pop",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "peek",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "empty",
+        "params": [],
+        "returns": "boolean"
+      }
+    ]
+  }
+}

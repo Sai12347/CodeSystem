@@ -1,0 +1,5 @@
+def visible():
+    return [{'in': {'beginWord': 'hit', 'endWord': 'cog', 'wordList': ['hot', 'dot', 'dog', 'lot', 'log', 'cog']}}, {'in': {'beginWord': 'hit', 'endWord': 'cog', 'wordList': ['hot', 'dot', 'dog', 'lot', 'log']}}]
+
+def hidden():
+    return [{'in': {'beginWord': 'a', 'endWord': 'c', 'wordList': ['a', 'b', 'c']}}, {'in': {'beginWord': 'hot', 'endWord': 'dog', 'wordList': ['hot', 'dog']}}, {'in': {'beginWord': 'hot', 'endWord': 'dog', 'wordList': ['hot', 'cog', 'dog', 'tot', 'hog', 'hop', 'pot']}}, {'in': {'beginWord': 'lead', 'endWord': 'gold', 'wordList': ['load', 'goad', 'gold', 'lead']}}, {'in': {'beginWord': 'cat', 'endWord': 'sag', 'wordList': ['bat', 'bag', 'sag', 'dag', 'dot']}}, {'in': {'beginWord': 'game', 'endWord': 'thee', 'wordList': ['fame', 'fate', 'hate', 'have', 'shve', 'thee']}}, {'in': {'beginWord': 'ab', 'endWord': 'cd', 'wordList': ['cb', 'cd']}}, {'in': {'beginWord': 'red', 'endWord': 'tax', 'wordList': ['ted', 'tex', 'red', 'tax', 'tad', 'den', 'rex', 'pee']}}, {'in': {'beginWord': 'lost', 'endWord': 'cost', 'wordList': ['most', 'cost']}}, {'in': {'beginWord': 'talk', 'endWord': 'tail', 'wordList': ['tall', 'tail']}}]

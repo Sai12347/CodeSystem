@@ -1,0 +1,43 @@
+{
+  "title": "Single-Threaded CPU Task Scheduling Order",
+  "difficulty": "Medium",
+  "subtopic": "Task Scheduler",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft"
+  ],
+  "description": "You are given `n` tasks labeled from `0` to `n - 1` represented by a 2D integer array `tasks`, where `tasks[i] = [enqueueTime_i, processingTime_i]` means that the `i`-th task will be available to process at `enqueueTime_i` and will take `processingTime_i` to finish.\n\nYou have a single-threaded CPU that can process at most one task at a time and will act in the following way:\n- If the CPU is idle and there are no available tasks, it remains idle until a task arrives.\n- If the CPU is idle and there are available tasks, it chooses the task with the shortest processing time. If there is a tie, it chooses the task with the smallest index.\n- Once a task has started, the CPU processes the entire task without stopping.\n- After finishing a task, the CPU immediately checks for new tasks.\n\nReturn the order in which the CPU will process the tasks.",
+  "constraints": [
+    "tasks.length == n",
+    "1 <= n <= 10^5",
+    "1 <= enqueueTime_i, processingTime_i <= 10^9"
+  ],
+  "hints": [
+    "Sort tasks by arrival time.",
+    "Use a min-priority queue ordered by processing time, then original index.",
+    "Advance current time either to the next task's arrival time (if queue is empty) or by the duration of the processed task."
+  ],
+  "examples": [
+    {
+      "explanation": "tasks = [[1,2],[2,4],[3,2],[4,1]] -> order is [0, 2, 3, 1]."
+    },
+    {
+      "explanation": "tasks = [[7,10],[7,12],[7,5],[7,4],[7,2]] -> all arrive at 7, sorted by processing time: [4, 3, 2, 0, 1]."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "getOrder",
+    "params": [
+      {
+        "name": "tasks",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

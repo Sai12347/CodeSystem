@@ -1,0 +1,46 @@
+{
+  "title": "First Negative Integer in Every Window of Size K",
+  "difficulty": "Easy",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Google"
+  ],
+  "description": "Given an array of integers `nums` and a positive integer `k`, find the first negative integer in every window (contiguous subarray) of size `k`.\n\nIf a window does not contain any negative integer, then the result for that window is `0`.\n\nReturn an array of integers containing the answer for each window from left to right.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^5 <= nums[i] <= 10^5",
+    "1 <= k <= nums.length"
+  ],
+  "hints": [
+    "Maintain a queue of indices of negative numbers currently inside the window.",
+    "As the window slides, remove indices that fall outside the window and check the front of the queue."
+  ],
+  "examples": [
+    {
+      "explanation": "For nums = [-8, 2, 3, -6, 10] and k = 2, windows of size 2 give [-8, 0, -6, -6]."
+    },
+    {
+      "explanation": "For nums = [12, -1, -7, 8, -15, 30, 16, 28] and k = 3, windows give [-1, -1, -7, -15, -15, 0]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "firstNegativeInWindow",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

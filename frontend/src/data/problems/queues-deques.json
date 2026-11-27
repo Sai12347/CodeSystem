@@ -1757,5 +1757,1149 @@
   "visibleTestCount": 3,
   "hiddenTestCount": 10,
   "number": 30
+ },
+ {
+  "id": "first-negative-in-every-window",
+  "order": 31,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "First Negative Integer in Every Window of Size K",
+  "slug": "first-negative-in-every-window",
+  "difficulty": "Easy",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Amazon",
+   "Microsoft",
+   "Google"
+  ],
+  "leetcode": null,
+  "description": "Given an array of integers `nums` and a positive integer `k`, find the first negative integer in every window (contiguous subarray) of size `k`.\n\nIf a window does not contain any negative integer, then the result for that window is `0`.\n\nReturn an array of integers containing the answer for each window from left to right.",
+  "constraints": [
+   "1 <= nums.length <= 10^5",
+   "-10^5 <= nums[i] <= 10^5",
+   "1 <= k <= nums.length"
+  ],
+  "hints": [
+   "Maintain a queue of indices of negative numbers currently inside the window.",
+   "As the window slides, remove indices that fall outside the window and check the front of the queue."
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "nums = [-8,2,3,-6,10], k = 2",
+    "output": "[-8,0,-6,-6]",
+    "explanation": "For nums = [-8, 2, 3, -6, 10] and k = 2, windows of size 2 give [-8, 0, -6, -6]."
+   },
+   {
+    "input": "nums = [12,-1,-7,8,-15,30,16,28], k = 3",
+    "output": "[-1,-1,-7,-15,-15,0]",
+    "explanation": "For nums = [12, -1, -7, 8, -15, 30, 16, 28] and k = 3, windows give [-1, -1, -7, -15, -15, 0]."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int[] firstNegativeInWindow(int[] nums, int k) {\n        // Write your solution here\n        return null;\n    }\n}\n",
+   "python": "class Solution:\n    def firstNegativeInWindow(self, nums: List[int], k: int) -> List[int]:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int[] firstNegativeInWindow(int[] nums, int k) {\n        ArrayDeque<Integer> q = new ArrayDeque<>();\n        int n = nums.length;\n        int[] res = new int[n - k + 1];\n        for (int i = 0; i < n; i++) {\n            if (nums[i] < 0) q.offer(i);\n            if (i >= k - 1) {\n                while (!q.isEmpty() && q.peek() <= i - k) q.poll();\n                res[i - k + 1] = q.isEmpty() ? 0 : nums[q.peek()];\n            }\n        }\n        return res;\n    }\n}\n",
+   "python": "class Solution:\n    def firstNegativeInWindow(self, nums: List[int], k: int) -> List[int]:\n        from collections import deque\n        q = deque()\n        res = []\n        for i, x in enumerate(nums):\n            if x < 0:\n                q.append(i)\n            if i >= k - 1:\n                while q and q[0] <= i - k:\n                    q.popleft()\n                res.append(nums[q[0]] if q else 0)\n        return res\n"
+  },
+  "sampleArray": [
+   -8,
+   2,
+   3,
+   -6,
+   10
+  ],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 31
+ },
+ {
+  "id": "gas-station-circular-tour",
+  "order": 32,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Gas Station Circular Tour",
+  "slug": "gas-station-circular-tour",
+  "difficulty": "Medium",
+  "subtopic": "Circular Queue",
+  "companies": [
+   "Google",
+   "Amazon",
+   "Meta",
+   "Bloomberg"
+  ],
+  "leetcode": null,
+  "description": "There are `n` gas stations along a circular route, where the amount of gas at the `i`-th station is `gas[i]`.\n\nYou have a car with an unlimited gas tank and it costs `cost[i]` of gas to travel from the `i`-th station to its next `(i + 1)`-th station. You begin the journey with an empty tank at one of the gas stations.\n\nGiven two integer arrays `gas` and `cost`, return the starting gas station's index if you can travel around the circuit once in the clockwise direction, otherwise return `-1`. If there exists a solution, it is guaranteed to be unique.",
+  "constraints": [
+   "n == gas.length == cost.length",
+   "1 <= n <= 10^5",
+   "0 <= gas[i], cost[i] <= 10^4"
+  ],
+  "hints": [
+   "If the total amount of gas is less than the total cost, completing the circuit is impossible.",
+   "If starting from station A you cannot reach station B, then no station between A and B can reach B either."
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "gas = [1,2,3,4,5], cost = [3,4,5,1,2]",
+    "output": "3",
+    "explanation": "For gas = [1,2,3,4,5] and cost = [3,4,5,1,2], starting at station 3 allows you to return to station 3 with 3 units of gas left."
+   },
+   {
+    "input": "gas = [2,3,4], cost = [3,4,3]",
+    "output": "-1",
+    "explanation": "For gas = [2,3,4] and cost = [3,4,3], total gas is 9 and total cost is 10, so return -1."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int canCompleteCircuit(int[] gas, int[] cost) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def canCompleteCircuit(self, gas: List[int], cost: List[int]) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int canCompleteCircuit(int[] gas, int[] cost) {\n        int totalGas = 0, totalCost = 0;\n        for (int i = 0; i < gas.length; i++) {\n            totalGas += gas[i];\n            totalCost += cost[i];\n        }\n        if (totalGas < totalCost) return -1;\n        int cur = 0, start = 0;\n        for (int i = 0; i < gas.length; i++) {\n            cur += gas[i] - cost[i];\n            if (cur < 0) {\n                cur = 0;\n                start = i + 1;\n            }\n        }\n        return start;\n    }\n}\n",
+   "python": "class Solution:\n    def canCompleteCircuit(self, gas: List[int], cost: List[int]) -> int:\n        if sum(gas) < sum(cost):\n            return -1\n        total = 0\n        start = 0\n        for i in range(len(gas)):\n            total += gas[i] - cost[i]\n            if total < 0:\n                total = 0\n                start = i + 1\n        return start\n"
+  },
+  "sampleArray": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 32
+ },
+ {
+  "id": "sliding-window-distinct-count",
+  "order": 33,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Count Distinct Elements in Every Window of Size K",
+  "slug": "sliding-window-distinct-count",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Google",
+   "Amazon",
+   "Microsoft"
+  ],
+  "leetcode": null,
+  "description": "Given an integer array `nums` and an integer `k`, return an array containing the count of distinct elements in every sliding window of size `k` moving from left to right.",
+  "constraints": [
+   "1 <= k <= nums.length <= 10^5",
+   "-10^4 <= nums[i] <= 10^4"
+  ],
+  "hints": [
+   "Use a hash map to keep track of frequency of elements in the current window of size k.",
+   "When sliding the window, remove the element that slides out (decrement frequency and delete if 0) and add the incoming element."
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "nums = [1,2,1,3,4,2,3], k = 4",
+    "output": "[3,4,4,3]",
+    "explanation": "For nums = [1, 2, 1, 3, 4, 2, 3] and k = 4, windows are [1,2,1,3] (3 distinct), [2,1,3,4] (4 distinct), [1,3,4,2] (4 distinct), [3,4,2,3] (3 distinct). Result is [3, 4, 4, 3]."
+   },
+   {
+    "input": "nums = [1,2,3,4], k = 3",
+    "output": "[3,3]",
+    "explanation": "For nums = [1, 2, 3, 4] and k = 3, windows give [3, 3]."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int[] countDistinctInWindows(int[] nums, int k) {\n        // Write your solution here\n        return null;\n    }\n}\n",
+   "python": "class Solution:\n    def countDistinctInWindows(self, nums: List[int], k: int) -> List[int]:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int[] countDistinctInWindows(int[] nums, int k) {\n        Map<Integer, Integer> map = new HashMap<>();\n        int n = nums.length;\n        int[] res = new int[n - k + 1];\n        for (int i = 0; i < n; i++) {\n            map.put(nums[i], map.getOrDefault(nums[i], 0) + 1);\n            if (i >= k) {\n                int old = nums[i - k];\n                int c = map.get(old);\n                if (c == 1) map.remove(old);\n                else map.put(old, c - 1);\n            }\n            if (i >= k - 1) {\n                res[i - k + 1] = map.size();\n            }\n        }\n        return res;\n    }\n}\n",
+   "python": "class Solution:\n    def countDistinctInWindows(self, nums: List[int], k: int) -> List[int]:\n        from collections import defaultdict\n        counts = defaultdict(int)\n        res = []\n        for i in range(len(nums)):\n            counts[nums[i]] += 1\n            if i >= k:\n                old = nums[i - k]\n                counts[old] -= 1\n                if counts[old] == 0:\n                    del counts[old]\n            if i >= k - 1:\n                res.append(len(counts))\n        return res\n"
+  },
+  "sampleArray": [
+   1,
+   2,
+   1,
+   3,
+   4,
+   2,
+   3
+  ],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 33
+ },
+ {
+  "id": "sliding-puzzle-bfs",
+  "order": 34,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Sliding Puzzle Minimum Moves",
+  "slug": "sliding-puzzle-bfs",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Google",
+   "Amazon",
+   "Uber"
+  ],
+  "leetcode": null,
+  "description": "On a `2 x 3` board, there are five tiles represented by the integers `1` through `5`, and an empty square represented by `0`.\n\nA move consists of choosing `0` and an adjacent number horizontally or vertically and swapping their positions.\n\nThe state of the board is solved if and only if the board is `[[1,2,3],[4,5,0]]`.\n\nGiven the initial board `board`, return the least number of moves required so that the state of the board is solved. If it is impossible for the state of the board to be solved, return `-1`.",
+  "constraints": [
+   "board.length == 2",
+   "board[0].length == 3",
+   "0 <= board[i][j] <= 5",
+   "Each value from 0 to 5 occurs exactly once in board."
+  ],
+  "hints": [
+   "Represent each 2x3 board as a 6-character string like '123450'.",
+   "Use Breadth-First Search (BFS) with a queue to find the shortest path from the starting state to '123450'."
+  ],
+  "timeComplexity": "O(V + E) where V <= 6! = 720",
+  "spaceComplexity": "O(V)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "board = [[1,2,3],[4,0,5]]",
+    "output": "1",
+    "explanation": "For [[1,2,3],[4,0,5]], swap 0 and 5: 1 move."
+   },
+   {
+    "input": "board = [[1,2,3],[5,4,0]]",
+    "output": "-1",
+    "explanation": "For [[1,2,3],[5,4,0]], no sequence of moves can lead to the solved state, return -1."
+   },
+   {
+    "input": "board = [[4,1,2],[5,0,3]]",
+    "output": "5",
+    "explanation": "For [[4,1,2],[5,0,3]], minimum moves is 5."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int slidingPuzzle(int[][] board) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def slidingPuzzle(self, board: List[List[int]]) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int slidingPuzzle(int[][] board) {\n        String target = \"123450\";\n        StringBuilder sb = new StringBuilder();\n        for (int[] row : board) {\n            for (int v : row) sb.append(v);\n        }\n        String start = sb.toString();\n        if (start.equals(target)) return 0;\n        int[][] neighbors = {\n            {1, 3}, {0, 2, 4}, {1, 5},\n            {0, 4}, {1, 3, 5}, {2, 4}\n        };\n        Queue<String> q = new ArrayDeque<>();\n        Set<String> seen = new HashSet<>();\n        q.offer(start);\n        seen.add(start);\n        int steps = 0;\n        while (!q.isEmpty()) {\n            int sz = q.size();\n            for (int i = 0; i < sz; i++) {\n                String cur = q.poll();\n                if (cur.equals(target)) return steps;\n                int zeroIdx = cur.indexOf('0');\n                for (int nxtIdx : neighbors[zeroIdx]) {\n                    char[] arr = cur.toCharArray();\n                    char tmp = arr[zeroIdx];\n                    arr[zeroIdx] = arr[nxtIdx];\n                    arr[nxtIdx] = tmp;\n                    String nxt = new String(arr);\n                    if (seen.add(nxt)) {\n                        q.offer(nxt);\n                    }\n                }\n            }\n            steps++;\n        }\n        return -1;\n    }\n}\n",
+   "python": "class Solution:\n    def slidingPuzzle(self, board: List[List[int]]) -> int:\n        from collections import deque\n        target = \"123450\"\n        start = \"\".join(str(board[r][c]) for r in range(2) for c in range(3))\n        if start == target:\n            return 0\n        neighbors = {\n            0: (1, 3), 1: (0, 2, 4), 2: (1, 5),\n            3: (0, 4), 4: (1, 3, 5), 5: (2, 4)\n        }\n        q = deque([(start, start.index('0'), 0)])\n        seen = {start}\n        while q:\n            state, zero_idx, steps = q.popleft()\n            if state == target:\n                return steps\n            s_list = list(state)\n            for next_idx in neighbors[zero_idx]:\n                s_list[zero_idx], s_list[next_idx] = s_list[next_idx], s_list[zero_idx]\n                nxt = \"\".join(s_list)\n                if nxt not in seen:\n                    seen.add(nxt)\n                    q.append((nxt, next_idx, steps + 1))\n                s_list[zero_idx], s_list[next_idx] = s_list[next_idx], s_list[zero_idx]\n        return -1\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 3,
+  "hiddenTestCount": 10,
+  "number": 34
+ },
+ {
+  "id": "word-ladder-shortest-transformation",
+  "order": 35,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Word Ladder Shortest Transformation Sequence Length",
+  "slug": "word-ladder-shortest-transformation",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Amazon",
+   "Meta",
+   "LinkedIn",
+   "Google"
+  ],
+  "leetcode": null,
+  "description": "A transformation sequence from word `beginWord` to word `endWord` using a dictionary `wordList` is a sequence of words `beginWord -> s1 -> s2 -> ... -> sk` such that:\n\n- Every adjacent pair of words differs by exactly one letter.\n- Every `si` for `1 <= i <= k` is in `wordList`. Note that `beginWord` does not need to be in `wordList`.\n- `sk == endWord`.\n\nGiven two words, `beginWord` and `endWord`, and a dictionary `wordList`, return the number of words in the shortest transformation sequence from `beginWord` to `endWord`, or `0` if no such sequence exists.",
+  "constraints": [
+   "1 <= beginWord.length <= 10",
+   "endWord.length == beginWord.length",
+   "1 <= wordList.length <= 500",
+   "wordList[i].length == beginWord.length",
+   "beginWord, endWord, and wordList[i] consist of lowercase English letters.",
+   "beginWord != endWord",
+   "All strings in wordList are unique."
+  ],
+  "hints": [
+   "Treat each word as a node in an undirected graph, with edges between words differing by 1 character.",
+   "Use BFS starting from beginWord. The first time endWord is popped gives the shortest path."
+  ],
+  "timeComplexity": "O(N * M * 26) where N is len(wordList) and M is len(word)",
+  "spaceComplexity": "O(N * M)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\",\"cog\"]",
+    "output": "5",
+    "explanation": "beginWord = 'hit', endWord = 'cog', wordList = ['hot','dot','dog','lot','log','cog'] -> 'hit' -> 'hot' -> 'dot' -> 'dog' -> 'cog' (5 words)."
+   },
+   {
+    "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\",\"dot\",\"dog\",\"lot\",\"log\"]",
+    "output": "0",
+    "explanation": "endWord 'cog' is not in wordList -> 0."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int ladderLength(String beginWord, String endWord, List<String> wordList) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def ladderLength(self, beginWord: str, endWord: str, wordList: List[str]) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int ladderLength(String beginWord, String endWord, List<String> wordList) {\n        Set<String> words = new HashSet<>(wordList);\n        if (!words.contains(endWord)) return 0;\n        Queue<String> q = new ArrayDeque<>();\n        q.offer(beginWord);\n        Set<String> seen = new HashSet<>();\n        seen.add(beginWord);\n        int len = 1;\n        while (!q.isEmpty()) {\n            int sz = q.size();\n            for (int k = 0; k < sz; k++) {\n                String cur = q.poll();\n                if (cur.equals(endWord)) return len;\n                char[] arr = cur.toCharArray();\n                for (int i = 0; i < arr.length; i++) {\n                    char orig = arr[i];\n                    for (char c = 'a'; c <= 'z'; c++) {\n                        if (c == orig) continue;\n                        arr[i] = c;\n                        String nxt = new String(arr);\n                        if (words.contains(nxt) && seen.add(nxt)) {\n                            q.offer(nxt);\n                        }\n                    }\n                    arr[i] = orig;\n                }\n            }\n            len++;\n        }\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def ladderLength(self, beginWord: str, endWord: str, wordList: List[str]) -> int:\n        from collections import deque\n        words = set(wordList)\n        if endWord not in words:\n            return 0\n        q = deque([(beginWord, 1)])\n        seen = {beginWord}\n        while q:\n            word, length = q.popleft()\n            if word == endWord:\n                return length\n            for i in range(len(word)):\n                for c in \"abcdefghijklmnopqrstuvwxyz\":\n                    if c != word[i]:\n                        nxt = word[:i] + c + word[i+1:]\n                        if nxt in words and nxt not in seen:\n                            seen.add(nxt)\n                            q.append((nxt, length + 1))\n        return 0\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 35
+ },
+ {
+  "id": "open-the-lock-turns",
+  "order": 36,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Open the Lock Minimum Turns",
+  "slug": "open-the-lock-turns",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Google",
+   "Meta",
+   "Amazon"
+  ],
+  "leetcode": null,
+  "description": "You have a lock in front of you with 4 circular wheels. Each wheel has 10 slots: `'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'`.\n\nThe wheels can rotate freely and wrap around: for example we can turn `'9'` to be `'0'`, or `'0'` to be `'9'`. Each move consists of turning one wheel one slot.\n\nThe lock initially starts at `'0000'`, a string representing the state of the 4 wheels.\n\nYou are given a list of `deadends` dead ends, meaning if the lock displays any of these codes, the wheels of the lock will stop turning and you cannot unlock it.\n\nGiven a `target` representing the code that will unlock the lock, return the minimum total number of turns required to open the lock, or `-1` if it is impossible.",
+  "constraints": [
+   "1 <= deadends.length <= 500",
+   "deadends[i].length == 4",
+   "target.length == 4",
+   "target will not be in the list deadends.",
+   "target and deadends[i] consist only of digits."
+  ],
+  "hints": [
+   "Use BFS starting from '0000'. In each turn, each of the 4 wheels can be rotated +1 or -1 (8 possible next states).",
+   "If '0000' is a deadend, return -1 immediately."
+  ],
+  "timeComplexity": "O(10^4 * 8) = O(1)",
+  "spaceComplexity": "O(10^4)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "deadends = [\"0201\",\"0101\",\"0102\",\"1212\",\"2002\"], target = \"0202\"",
+    "output": "6",
+    "explanation": "Starting at '0000', with deadends = ['0201','0101','0102','1212','2002'] and target = '0202', a sequence of valid moves takes 6 turns."
+   },
+   {
+    "input": "deadends = [\"8888\"], target = \"0009\"",
+    "output": "1",
+    "explanation": "If target = '8888' and deadends = ['8887','8889','8878','8898','8788','8988','7888','9888'], target is blocked, return -1."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int openLock(String[] deadends, String target) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def openLock(self, deadends: List[str], target: str) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int openLock(String[] deadends, String target) {\n        Set<String> dead = new HashSet<>(Arrays.asList(deadends));\n        if (dead.contains(\"0000\")) return -1;\n        if (\"0000\".equals(target)) return 0;\n        Queue<String> q = new ArrayDeque<>();\n        Set<String> seen = new HashSet<>();\n        q.offer(\"0000\");\n        seen.add(\"0000\");\n        int turns = 0;\n        while (!q.isEmpty()) {\n            int sz = q.size();\n            for (int k = 0; k < sz; k++) {\n                String cur = q.poll();\n                if (cur.equals(target)) return turns;\n                for (int i = 0; i < 4; i++) {\n                    char c = cur.charAt(i);\n                    char up = (c == '9') ? '0' : (char)(c + 1);\n                    char down = (c == '0') ? '9' : (char)(c - 1);\n                    String s1 = cur.substring(0, i) + up + cur.substring(i + 1);\n                    String s2 = cur.substring(0, i) + down + cur.substring(i + 1);\n                    if (!dead.contains(s1) && seen.add(s1)) q.offer(s1);\n                    if (!dead.contains(s2) && seen.add(s2)) q.offer(s2);\n                }\n            }\n            turns++;\n        }\n        return -1;\n    }\n}\n",
+   "python": "class Solution:\n    def openLock(self, deadends: List[str], target: str) -> int:\n        from collections import deque\n        dead = set(deadends)\n        if \"0000\" in dead:\n            return -1\n        if target == \"0000\":\n            return 0\n        q = deque([(\"0000\", 0)])\n        seen = {\"0000\"}\n        while q:\n            s, d = q.popleft()\n            if s == target:\n                return d\n            for i in range(4):\n                digit = int(s[i])\n                for delta in (-1, 1):\n                    nxt_d = (digit + delta) % 10\n                    nxt_s = s[:i] + str(nxt_d) + s[i+1:]\n                    if nxt_s not in dead and nxt_s not in seen:\n                        seen.add(nxt_s)\n                        q.append((nxt_s, d + 1))\n        return -1\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 36
+ },
+ {
+  "id": "jump-game-iv",
+  "order": 37,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Jump Game IV Minimum Steps to Last Index",
+  "slug": "jump-game-iv",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Google",
+   "Amazon",
+   "Bloomberg"
+  ],
+  "leetcode": null,
+  "description": "Given an array of integers `arr`, you are initially positioned at the first index of the array.\n\nIn one step you can jump from index `i` to index:\n- `i + 1` where `i + 1 < arr.length`.\n- `i - 1` where `i - 1 >= 0`.\n- `j` where `arr[i] == arr[j]` and `i != j`.\n\nReturn the minimum number of steps to reach the last index of the array.",
+  "constraints": [
+   "1 <= arr.length <= 5 * 10^4",
+   "-10^8 <= arr[i] <= 10^8"
+  ],
+  "hints": [
+   "Group indices with identical values together in a hash map.",
+   "Use BFS. After exploring all identical value indices from a given value, clear that group in the map to prevent revisiting and ensure O(N) time."
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "arr = [100,-23,-23,404,100,23,23,23,3,404]",
+    "output": "3",
+    "explanation": "For arr = [100,-23,-23,404,100,23,23,23,3,404], jump 0 -> 4 -> 3 -> 9: 3 jumps."
+   },
+   {
+    "input": "arr = [7]",
+    "output": "0",
+    "explanation": "For arr = [7], already at the last index, return 0."
+   },
+   {
+    "input": "arr = [7,6,9,6,9,6,9,7]",
+    "output": "1",
+    "explanation": "For arr = [7,6,9,6,9,6,9,7], jump 0 -> 7: 1 jump."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int minJumps(int[] arr) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def minJumps(self, arr: List[int]) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int minJumps(int[] arr) {\n        int n = arr.length;\n        if (n <= 1) return 0;\n        Map<Integer, List<Integer>> graph = new HashMap<>();\n        for (int i = 0; i < n; i++) {\n            graph.computeIfAbsent(arr[i], k -> new ArrayList<>()).add(i);\n        }\n        Queue<Integer> q = new ArrayDeque<>();\n        boolean[] seen = new boolean[n];\n        q.offer(0);\n        seen[0] = true;\n        int steps = 0;\n        while (!q.isEmpty()) {\n            int sz = q.size();\n            for (int k = 0; k < sz; k++) {\n                int idx = q.poll();\n                if (idx == n - 1) return steps;\n                List<Integer> same = graph.get(arr[idx]);\n                if (same != null) {\n                    for (int nxt : same) {\n                        if (!seen[nxt]) {\n                            seen[nxt] = true;\n                            q.offer(nxt);\n                        }\n                    }\n                    same.clear();\n                }\n                if (idx - 1 >= 0 && !seen[idx - 1]) {\n                    seen[idx - 1] = true;\n                    q.offer(idx - 1);\n                }\n                if (idx + 1 < n && !seen[idx + 1]) {\n                    seen[idx + 1] = true;\n                    q.offer(idx + 1);\n                }\n            }\n            steps++;\n        }\n        return -1;\n    }\n}\n",
+   "python": "class Solution:\n    def minJumps(self, arr: List[int]) -> int:\n        from collections import deque, defaultdict\n        n = len(arr)\n        if n <= 1:\n            return 0\n        graph = defaultdict(list)\n        for i, v in enumerate(arr):\n            graph[v].append(i)\n        q = deque([(0, 0)])\n        seen = {0}\n        while q:\n            idx, steps = q.popleft()\n            if idx == n - 1:\n                return steps\n            v = arr[idx]\n            for nxt in graph[v]:\n                if nxt not in seen:\n                    seen.add(nxt)\n                    q.append((nxt, steps + 1))\n            graph[v].clear()\n            for nxt in (idx - 1, idx + 1):\n                if 0 <= nxt < n and nxt not in seen:\n                    seen.add(nxt)\n                    q.append((nxt, steps + 1))\n        return -1\n"
+  },
+  "sampleArray": [
+   100,
+   -23,
+   -23,
+   404,
+   100,
+   23,
+   23,
+   23,
+   3,
+   404
+  ],
+  "visibleTestCount": 3,
+  "hiddenTestCount": 10,
+  "number": 37
+ },
+ {
+  "id": "minimum-operations-to-reach-target",
+  "order": 38,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Minimum Operations to Reach Target Integer",
+  "slug": "minimum-operations-to-reach-target",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Google",
+   "Microsoft",
+   "Adobe"
+  ],
+  "leetcode": null,
+  "description": "Given two positive integers `start` and `target`, find the minimum number of operations needed to transform `start` into `target`.\n\nIn each operation, you can either:\n- Multiply the current number by `2` (`x * 2`), or\n- Subtract `1` from the current number (`x - 1`).\n\nReturn the minimum number of operations required.",
+  "constraints": [
+   "1 <= start, target <= 10^9"
+  ],
+  "hints": [
+   "Work backwards from target to start: dividing by 2 or adding 1.",
+   "If target is even and greater than start, target //= 2 is optimal. If target is odd, target += 1."
+  ],
+  "timeComplexity": "O(log(target))",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "start = 2, target = 3",
+    "output": "2",
+    "explanation": "For start = 2, target = 3: 2 * 2 = 4, then 4 - 1 = 3 (2 ops)."
+   },
+   {
+    "input": "start = 5, target = 8",
+    "output": "2",
+    "explanation": "For start = 5, target = 8: 5 - 1 = 4, then 4 * 2 = 8 (2 ops)."
+   },
+   {
+    "input": "start = 3, target = 10",
+    "output": "3",
+    "explanation": "For start = 3, target = 10: 3 * 2 = 6, 6 - 1 = 5, 5 * 2 = 10 (3 ops)."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int minOperations(int start, int target) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def minOperations(self, start: int, target: int) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int minOperations(int start, int target) {\n        int ops = 0;\n        while (target > start) {\n            if (target % 2 == 1) {\n                target++;\n            } else {\n                target /= 2;\n            }\n            ops++;\n        }\n        return ops + (start - target);\n    }\n}\n",
+   "python": "class Solution:\n    def minOperations(self, start: int, target: int) -> int:\n        ops = 0\n        while target > start:\n            if target % 2 == 1:\n                target += 1\n            else:\n                target //= 2\n            ops += 1\n        return ops + (start - target)\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 3,
+  "hiddenTestCount": 10,
+  "number": 38
+ },
+ {
+  "id": "snakes-and-ladders-bfs",
+  "order": 39,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Snakes and Ladders Minimum Dice Rolls",
+  "slug": "snakes-and-ladders-bfs",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Amazon",
+   "Google",
+   "Uber"
+  ],
+  "leetcode": null,
+  "description": "You are given an `n x n` integer matrix `board` where the cells are labeled from `1` to `n^2` in a Boustrophedon style starting from the bottom-left of the board (i.e. `board[n - 1][0]`) and alternating direction each row.\n\nYou start on square `1`. In each turn, from square `curr`, you choose a destination square `next` with a die roll of `1` to `6`: `curr + 1 <= next <= min(curr + 6, n^2)`.\n\nIf `next` has a snake or ladder (i.e. `board[r][c] != -1`), you MUST move to the destination indicated by `board[r][c]`. You take at most one snake or ladder move per turn.\n\nReturn the least number of dice rolls required to reach square `n^2`, or `-1` if it is impossible.",
+  "constraints": [
+   "n == board.length == board[i].length",
+   "2 <= n <= 20",
+   "board[i][j] is either -1 or in the range [1, n^2].",
+   "The squares labeled 1 and n^2 do not have snakes or ladders."
+  ],
+  "hints": [
+   "Convert 1D square numbers to 2D matrix coordinates (row and col) correctly honoring the alternating zigzag pattern.",
+   "Use standard BFS. Keep a visited array of size n^2 + 1 to prevent visiting the same square twice."
+  ],
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(n^2)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "board = [[-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1],[-1,35,-1,-1,13,-1],[-1,-1,-1,-1,-1,-1],[-1,15,-1,-1,-1,-1]]",
+    "output": "4",
+    "explanation": "Standard 6x6 board where BFS finds 4 moves to reach 36."
+   },
+   {
+    "input": "board = [[-1,-1],[-1,3]]",
+    "output": "1",
+    "explanation": "For [[-1,-1],[-1,3]], reach square 4 in 1 roll (from 1 roll 2 lands on 3 which has ladder to 4 wait square 3 is ladder to 3? Or roll 1 lands on 2, etc.)."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int snakesAndLadders(int[][] board) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def snakesAndLadders(self, board: List[List[int]]) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int snakesAndLadders(int[][] board) {\n        int n = board.length;\n        int target = n * n;\n        boolean[] seen = new boolean[target + 1];\n        Queue<int[]> q = new ArrayDeque<>();\n        q.offer(new int[]{1, 0});\n        seen[1] = true;\n        while (!q.isEmpty()) {\n            int[] cur = q.poll();\n            int s = cur[0], moves = cur[1];\n            if (s == target) return moves;\n            for (int roll = 1; roll <= 6 && s + roll <= target; roll++) {\n                int nxt = s + roll;\n                int r = (nxt - 1) / n;\n                int c = (nxt - 1) % n;\n                if (r % 2 == 1) c = n - 1 - c;\n                int row = n - 1 - r;\n                int dest = board[row][c] != -1 ? board[row][c] : nxt;\n                if (!seen[dest]) {\n                    seen[dest] = true;\n                    q.offer(new int[]{dest, moves + 1});\n                }\n            }\n        }\n        return -1;\n    }\n}\n",
+   "python": "class Solution:\n    def snakesAndLadders(self, board: List[List[int]]) -> int:\n        from collections import deque\n        n = len(board)\n        def get_rc(square):\n            r = (square - 1) // n\n            c = (square - 1) % n\n            if r % 2 == 1:\n                c = n - 1 - c\n            return n - 1 - r, c\n\n        q = deque([(1, 0)])\n        seen = {1}\n        while q:\n            curr, moves = q.popleft()\n            if curr == n * n:\n                return moves\n            for roll in range(1, 7):\n                nxt = curr + roll\n                if nxt > n * n:\n                    break\n                r, c = get_rc(nxt)\n                dest = board[r][c] if board[r][c] != -1 else nxt\n                if dest not in seen:\n                    seen.add(dest)\n                    q.append((dest, moves + 1))\n        return -1\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 39
+ },
+ {
+  "id": "shortest-path-to-get-food",
+  "order": 40,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Shortest Path to Get Food",
+  "slug": "shortest-path-to-get-food",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Amazon",
+   "Google",
+   "Meta"
+  ],
+  "leetcode": null,
+  "description": "You are starving and want to eat food as quickly as possible. You want to find the shortest path to any food cell in a grid.\n\nYou are given an `m x n` character matrix, `grid`, of four different types of cells:\n- `'*'` is your location. There is exactly one `'*'` cell.\n- `'#'` is a food cell. There may be multiple food cells.\n- `'O'` is free space, and you can travel through these cells.\n- `'X'` is an obstacle, and you cannot travel through these cells.\n\nYou can travel to an adjacent cell (north, east, south, or west) of an empty cell or food cell. Return the length of the shortest path for you to reach any food cell. If there is no path for you to reach food, return `-1`.",
+  "constraints": [
+   "m == grid.length",
+   "n == grid[0].length",
+   "1 <= m, n <= 200",
+   "grid[row][col] is '*', 'X', 'O', or '#'.",
+   "The grid contains exactly one '*'."
+  ],
+  "hints": [
+   "Start a multi-directional BFS from the unique '*' cell.",
+   "The first '#' reached during BFS gives the shortest path."
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "grid = [[\"X\",\"X\",\"X\",\"X\",\"X\",\"X\"],[\"X\",\"*\",\"O\",\"O\",\"O\",\"X\"],[\"X\",\"O\",\"O\",\"#\",\"O\",\"X\"],[\"X\",\"X\",\"X\",\"X\",\"X\",\"X\"]]",
+    "output": "3",
+    "explanation": "For grid with '*' at (0,1) and '#' at (1,3), 3 steps minimum."
+   },
+   {
+    "input": "grid = [[\"X\",\"X\",\"X\",\"X\",\"X\"],[\"X\",\"*\",\"X\",\"O\",\"X\"],[\"X\",\"O\",\"X\",\"#\",\"X\"],[\"X\",\"X\",\"X\",\"X\",\"X\"]]",
+    "output": "-1",
+    "explanation": "If all '#' are surrounded by 'X', return -1."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int getFood(char[][] grid) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def getFood(self, grid: List[List[str]]) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int getFood(char[][] grid) {\n        int m = grid.length, n = grid[0].length;\n        Queue<int[]> q = new ArrayDeque<>();\n        boolean[][] seen = new boolean[m][n];\n        for (int r = 0; r < m; r++) {\n            for (int c = 0; c < n; c++) {\n                if (grid[r][c] == '*') {\n                    q.offer(new int[]{r, c, 0});\n                    seen[r][c] = true;\n                    break;\n                }\n            }\n            if (!q.isEmpty()) break;\n        }\n        int[][] dirs = {{-1,0},{1,0},{0,-1},{0,1}};\n        while (!q.isEmpty()) {\n            int[] cur = q.poll();\n            int r = cur[0], c = cur[1], d = cur[2];\n            if (grid[r][c] == '#') return d;\n            for (int[] dir : dirs) {\n                int nr = r + dir[0], nc = c + dir[1];\n                if (nr >= 0 && nr < m && nc >= 0 && nc < n && !seen[nr][nc] && grid[nr][nc] != 'X') {\n                    seen[nr][nc] = true;\n                    q.offer(new int[]{nr, nc, d + 1});\n                }\n            }\n        }\n        return -1;\n    }\n}\n",
+   "python": "class Solution:\n    def getFood(self, grid: List[List[str]]) -> int:\n        from collections import deque\n        m, n = len(grid), len(grid[0])\n        q = deque()\n        seen = set()\n        for r in range(m):\n            for c in range(n):\n                if grid[r][c] == '*':\n                    q.append((r, c, 0))\n                    seen.add((r, c))\n                    break\n            if q:\n                break\n        while q:\n            r, c, d = q.popleft()\n            if grid[r][c] == '#':\n                return d\n            for dr, dc in [(-1,0),(1,0),(0,-1),(0,1)]:\n                nr, nc = r + dr, c + dc\n                if 0 <= nr < m and 0 <= nc < n and (nr, nc) not in seen and grid[nr][nc] != 'X':\n                    seen.add((nr, nc))\n                    q.append((nr, nc, d + 1))\n        return -1\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 40
+ },
+ {
+  "id": "nearest-exit-from-entrance-in-maze",
+  "order": 41,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Nearest Exit from Entrance in Maze",
+  "slug": "nearest-exit-from-entrance-in-maze",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Meta",
+   "Amazon",
+   "Google"
+  ],
+  "leetcode": null,
+  "description": "You are given an `m x n` matrix `maze` (0-indexed) with empty cells (represented as `'.'`) and walls (represented as `'+'`). You are also given the `entrance` of the maze, where `entrance = [entrance_row, entrance_col]` denotes the row and column of the cell you are initially standing at.\n\nIn one step, you can move one cell up, down, left, or right. You cannot step into a cell with a wall, and you cannot step outside the maze. Your goal is to find the nearest exit from the entrance.\n\nAn exit is defined as an empty cell that is at the border of the maze. The entrance does not count as an exit.\n\nReturn the number of steps in the shortest path from the entrance to the nearest exit, or `-1` if no such path exists.",
+  "constraints": [
+   "m == maze.length",
+   "n == maze[i].length",
+   "1 <= m, n <= 100",
+   "maze[i][j] is either '.' or '+'.",
+   "entrance.length == 2",
+   "0 <= entrance_row < m",
+   "0 <= entrance_col < n",
+   "entrance will always be an empty cell."
+  ],
+  "hints": [
+   "Use BFS starting from the entrance coordinate.",
+   "An exit is any '.' on row 0, row m-1, col 0, or col n-1 that is not the entrance itself."
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "maze = [[\"+\",\"+\",\".\",\"+\"],[\".\",\".\",\".\",\"+\"],[\"+\",\"+\",\"+\",\".\"]], entrance = [1,2]",
+    "output": "1",
+    "explanation": "Entrance at [1,2]. Nearest exit is at [0,2] with 1 step."
+   },
+   {
+    "input": "maze = [[\"+\",\"+\",\"+\"],[\".\",\".\",\".\"],[\"+\",\"+\",\"+\"]], entrance = [1,0]",
+    "output": "2",
+    "explanation": "Entrance at [0,0] with no other reachable border empty cell returns -1."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int nearestExit(char[][] maze, int[] entrance) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def nearestExit(self, maze: List[List[str]], entrance: List[int]) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int nearestExit(char[][] maze, int[] entrance) {\n        int m = maze.length, n = maze[0].length;\n        int er = entrance[0], ec = entrance[1];\n        Queue<int[]> q = new ArrayDeque<>();\n        boolean[][] seen = new boolean[m][n];\n        q.offer(new int[]{er, ec, 0});\n        seen[er][ec] = true;\n        int[][] dirs = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};\n        while (!q.isEmpty()) {\n            int[] cur = q.poll();\n            int r = cur[0], c = cur[1], d = cur[2];\n            if ((r == 0 || r == m - 1 || c == 0 || c == n - 1) && (r != er || c != ec)) {\n                return d;\n            }\n            for (int[] dir : dirs) {\n                int nr = r + dir[0], nc = c + dir[1];\n                if (nr >= 0 && nr < m && nc >= 0 && nc < n && maze[nr][nc] == '.' && !seen[nr][nc]) {\n                    seen[nr][nc] = true;\n                    q.offer(new int[]{nr, nc, d + 1});\n                }\n            }\n        }\n        return -1;\n    }\n}\n",
+   "python": "class Solution:\n    def nearestExit(self, maze: List[List[str]], entrance: List[int]) -> int:\n        from collections import deque\n        m, n = len(maze), len(maze[0])\n        er, ec = entrance[0], entrance[1]\n        q = deque([(er, ec, 0)])\n        seen = {(er, ec)}\n        while q:\n            r, c, d = q.popleft()\n            if (r == 0 or r == m - 1 or c == 0 or c == n - 1) and (r != er or c != ec):\n                return d\n            for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:\n                nr, nc = r + dr, c + dc\n                if 0 <= nr < m and 0 <= nc < n and maze[nr][nc] == '.' and (nr, nc) not in seen:\n                    seen.add((nr, nc))\n                    q.append((nr, nc, d + 1))\n        return -1\n"
+  },
+  "sampleArray": [
+   1,
+   2
+  ],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 41
+ },
+ {
+  "id": "minimum-knight-moves-bounded",
+  "order": 42,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Minimum Knight Moves on Infinite Board",
+  "slug": "minimum-knight-moves-bounded",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Meta",
+   "Google",
+   "Amazon"
+  ],
+  "leetcode": null,
+  "description": "In an infinite chess board, you have a knight at square `[0, 0]`.\n\nA knight has 8 possible moves it can make, as standard in chess. Each move is two squares in a cardinal direction, then one square in an orthogonal direction.\n\nReturn the minimum number of steps needed to move the knight to the square `[x, y]`. It is guaranteed the answer will exist.",
+  "constraints": [
+   "-300 <= x, y <= 300",
+   "0 <= |x| + |y| <= 300"
+  ],
+  "hints": [
+   "Due to 4-way symmetry, minKnightMoves(x, y) == minKnightMoves(|x|, |y|).",
+   "Use BFS restricted to positive coordinates with a small boundary margin around 0."
+  ],
+  "timeComplexity": "O(|x| * |y|)",
+  "spaceComplexity": "O(|x| * |y|)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "x = 2, y = 1",
+    "output": "1",
+    "explanation": "For [2, 1], [0,0] -> [2,1] takes 1 move."
+   },
+   {
+    "input": "x = 5, y = 5",
+    "output": "4",
+    "explanation": "For [5, 5], [0,0] -> [2,1] -> [4,2] -> [3,4] -> [5,5] takes 4 moves."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int minKnightMoves(int x, int y) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def minKnightMoves(self, x: int, y: int) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int minKnightMoves(int x, int y) {\n        x = Math.abs(x);\n        y = Math.abs(y);\n        Queue<int[]> q = new ArrayDeque<>();\n        Set<Long> seen = new HashSet<>();\n        q.offer(new int[]{0, 0, 0});\n        seen.add(0L);\n        int[][] dirs = {{1,2},{2,1},{2,-1},{1,-2},{-1,-2},{-2,-1},{-2,1},{-1,2}};\n        while (!q.isEmpty()) {\n            int[] cur = q.poll();\n            int cx = cur[0], cy = cur[1], d = cur[2];\n            if (cx == x && cy == y) return d;\n            for (int[] dir : dirs) {\n                int nx = cx + dir[0], ny = cy + dir[1];\n                if (nx >= -2 && ny >= -2 && nx <= x + 4 && ny <= y + 4) {\n                    long key = (((long)(nx + 500)) << 32) | ((long)(ny + 500) & 0xFFFFFFFFL);\n                    if (seen.add(key)) {\n                        q.offer(new int[]{nx, ny, d + 1});\n                    }\n                }\n            }\n        }\n        return -1;\n    }\n}\n",
+   "python": "class Solution:\n    def minKnightMoves(self, x: int, y: int) -> int:\n        from collections import deque\n        x, y = abs(x), abs(y)\n        q = deque([(0, 0, 0)])\n        seen = {(0, 0)}\n        while q:\n            cx, cy, d = q.popleft()\n            if cx == x and cy == y:\n                return d\n            for dx, dy in [(1,2),(2,1),(2,-1),(1,-2),(-1,-2),(-2,-1),(-2,1),(-1,2)]:\n                nx, ny = cx + dx, cy + dy\n                if nx >= -2 and ny >= -2 and nx <= x + 4 and ny <= y + 4:\n                    if (nx, ny) not in seen:\n                        seen.add((nx, ny))\n                        q.append((nx, ny, d + 1))\n        return -1\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 42
+ },
+ {
+  "id": "single-threaded-cpu-scheduler",
+  "order": 43,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Single-Threaded CPU Task Scheduling Order",
+  "slug": "single-threaded-cpu-scheduler",
+  "difficulty": "Medium",
+  "subtopic": "Task Scheduler",
+  "companies": [
+   "Google",
+   "Amazon",
+   "Microsoft"
+  ],
+  "leetcode": null,
+  "description": "You are given `n` tasks labeled from `0` to `n - 1` represented by a 2D integer array `tasks`, where `tasks[i] = [enqueueTime_i, processingTime_i]` means that the `i`-th task will be available to process at `enqueueTime_i` and will take `processingTime_i` to finish.\n\nYou have a single-threaded CPU that can process at most one task at a time and will act in the following way:\n- If the CPU is idle and there are no available tasks, it remains idle until a task arrives.\n- If the CPU is idle and there are available tasks, it chooses the task with the shortest processing time. If there is a tie, it chooses the task with the smallest index.\n- Once a task has started, the CPU processes the entire task without stopping.\n- After finishing a task, the CPU immediately checks for new tasks.\n\nReturn the order in which the CPU will process the tasks.",
+  "constraints": [
+   "tasks.length == n",
+   "1 <= n <= 10^5",
+   "1 <= enqueueTime_i, processingTime_i <= 10^9"
+  ],
+  "hints": [
+   "Sort tasks by arrival time.",
+   "Use a min-priority queue ordered by processing time, then original index.",
+   "Advance current time either to the next task's arrival time (if queue is empty) or by the duration of the processed task."
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "tasks = [[1,2],[2,4],[3,2],[4,1]]",
+    "output": "[0,2,3,1]",
+    "explanation": "tasks = [[1,2],[2,4],[3,2],[4,1]] -> order is [0, 2, 3, 1]."
+   },
+   {
+    "input": "tasks = [[7,10],[7,12],[7,5],[7,4],[7,2]]",
+    "output": "[4,3,2,0,1]",
+    "explanation": "tasks = [[7,10],[7,12],[7,5],[7,4],[7,2]] -> all arrive at 7, sorted by processing time: [4, 3, 2, 0, 1]."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int[] getOrder(int[][] tasks) {\n        // Write your solution here\n        return null;\n    }\n}\n",
+   "python": "class Solution:\n    def getOrder(self, tasks: List[List[int]]) -> List[int]:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int[] getOrder(int[][] tasks) {\n        int n = tasks.length;\n        int[][] indexed = new int[n][3];\n        for (int i = 0; i < n; i++) {\n            indexed[i][0] = tasks[i][0];\n            indexed[i][1] = tasks[i][1];\n            indexed[i][2] = i;\n        }\n        Arrays.sort(indexed, (a, b) -> Integer.compare(a[0], b[0]));\n        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> {\n            if (a[0] != b[0]) return Integer.compare(a[0], b[0]);\n            return Integer.compare(a[1], b[1]);\n        });\n        int[] res = new int[n];\n        int resIdx = 0, i = 0;\n        long curTime = 0;\n        while (resIdx < n) {\n            if (pq.isEmpty() && curTime < indexed[i][0]) {\n                curTime = indexed[i][0];\n            }\n            while (i < n && indexed[i][0] <= curTime) {\n                pq.offer(new int[]{indexed[i][1], indexed[i][2]});\n                i++;\n            }\n            int[] task = pq.poll();\n            curTime += task[0];\n            res[resIdx++] = task[1];\n        }\n        return res;\n    }\n}\n",
+   "python": "class Solution:\n    def getOrder(self, tasks: List[List[int]]) -> List[int]:\n        import heapq\n        n = len(tasks)\n        events = sorted([(tasks[i][0], tasks[i][1], i) for i in range(n)])\n        pq = []\n        res = []\n        i = 0\n        curr_time = 0\n        while len(res) < n:\n            if not pq and curr_time < events[i][0]:\n                curr_time = events[i][0]\n            while i < n and events[i][0] <= curr_time:\n                heapq.heappush(pq, (events[i][1], events[i][2]))\n                i += 1\n            duration, idx = heapq.heappop(pq)\n            curr_time += duration\n            res.append(idx)\n        return res\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 43
+ },
+ {
+  "id": "bus-routes-min-transfers",
+  "order": 44,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Bus Routes Minimum Buses Taken",
+  "slug": "bus-routes-min-transfers",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Uber",
+   "Google",
+   "Amazon"
+  ],
+  "leetcode": null,
+  "description": "You are given an array `routes` representing bus routes where `routes[i]` is a bus route that the `i`-th bus repeats forever.\n\nFor example, if `routes[0] = [1, 5, 7]`, this means that the 0th bus travels in the sequence `1 -> 5 -> 7 -> 1 -> 5 -> 7 -> ...` forever.\n\nYou will start at the bus stop `source` (You are not on any bus initially), and you want to go to the bus stop `target`. You can travel between bus stops only by buses.\n\nReturn the least number of buses you must take to travel from `source` to `target`. Return `-1` if it is impossible.",
+  "constraints": [
+   "1 <= routes.length <= 500",
+   "1 <= routes[i].length <= 10^4",
+   "All values of routes[i] are unique.",
+   "sum(routes[i].length) <= 10^5",
+   "0 <= routes[i][j] < 10^6",
+   "0 <= source, target < 10^6"
+  ],
+  "hints": [
+   "Build an inverted index mapping each stop to the buses that visit that stop.",
+   "Run BFS over bus routes or stops. Mark buses as visited so no route is traversed more than once."
+  ],
+  "timeComplexity": "O(sum(routes[i].length))",
+  "spaceComplexity": "O(sum(routes[i].length))",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "routes = [[1,2,7],[3,6,7]], source = 1, target = 6",
+    "output": "2",
+    "explanation": "routes = [[1,2,7],[3,6,7]], source = 1, target = 6: Take bus 0 to stop 7, then bus 1 to stop 6. Total: 2 buses."
+   },
+   {
+    "input": "routes = [[7,12],[4,5,15],[6],[15,19],[9,12,13]], source = 15, target = 12",
+    "output": "-1",
+    "explanation": "routes = [[7,12],[4,5,15],[6],[15,19],[9,12,13]], source = 15, target = 12: Take bus 1, transfer to bus 3, transfer to bus 4. Minimum: -1 if impossible."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int numBusesToDestination(int[][] routes, int source, int target) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def numBusesToDestination(self, routes: List[List[int]], source: int, target: int) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int numBusesToDestination(int[][] routes, int source, int target) {\n        if (source == target) return 0;\n        Map<Integer, List<Integer>> stopToBuses = new HashMap<>();\n        for (int b = 0; b < routes.length; b++) {\n            for (int stop : routes[b]) {\n                stopToBuses.computeIfAbsent(stop, k -> new ArrayList<>()).add(b);\n            }\n        }\n        if (!stopToBuses.containsKey(source) || !stopToBuses.containsKey(target)) return -1;\n        Queue<int[]> q = new ArrayDeque<>();\n        Set<Integer> seenStops = new HashSet<>();\n        boolean[] seenBuses = new boolean[routes.length];\n        q.offer(new int[]{source, 0});\n        seenStops.add(source);\n        while (!q.isEmpty()) {\n            int[] cur = q.poll();\n            int stop = cur[0], count = cur[1];\n            if (stop == target) return count;\n            for (int b : stopToBuses.getOrDefault(stop, Collections.emptyList())) {\n                if (!seenBuses[b]) {\n                    seenBuses[b] = true;\n                    for (int nxt : routes[b]) {\n                        if (seenStops.add(nxt)) {\n                            q.offer(new int[]{nxt, count + 1});\n                        }\n                    }\n                }\n            }\n        }\n        return -1;\n    }\n}\n",
+   "python": "class Solution:\n    def numBusesToDestination(self, routes: List[List[int]], source: int, target: int) -> int:\n        from collections import deque, defaultdict\n        if source == target:\n            return 0\n        stop_to_buses = defaultdict(list)\n        for b, route in enumerate(routes):\n            for stop in route:\n                stop_to_buses[stop].append(b)\n        if source not in stop_to_buses or target not in stop_to_buses:\n            return -1\n        q = deque([(source, 0)])\n        seen_stops = {source}\n        seen_buses = set()\n        while q:\n            stop, buses_taken = q.popleft()\n            if stop == target:\n                return buses_taken\n            for b in stop_to_buses[stop]:\n                if b not in seen_buses:\n                    seen_buses.add(b)\n                    for nxt_stop in routes[b]:\n                        if nxt_stop not in seen_stops:\n                            seen_stops.add(nxt_stop)\n                            q.append((nxt_stop, buses_taken + 1))\n        return -1\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 44
+ },
+ {
+  "id": "cut-off-trees-for-golf-event-bfs",
+  "order": 45,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Cut Off Trees for Golf Event Minimum Steps",
+  "slug": "cut-off-trees-for-golf-event-bfs",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Amazon",
+   "Google",
+   "Microsoft"
+  ],
+  "leetcode": null,
+  "description": "You are asked to cut off all the trees in a forest for a golf event. The forest is represented as an `m x n` grid. In this grid:\n\n- `0` means the cell cannot be walked through (an obstacle).\n- `1` means the cell is an empty flat ground and can be walked through.\n- An integer greater than `1` represents a tree with that height, and can be walked through.\n\nYou must cut off all trees in order from the shortest tree to the tallest tree. You start at point `(0, 0)`.\n\nReturn the minimum steps you need to walk to cut off all trees. If you cannot cut off all trees, return `-1`.",
+  "constraints": [
+   "m == forest.length",
+   "n == forest[i].length",
+   "1 <= m, n <= 10",
+   "0 <= forest[i][j] <= 1000",
+   "All trees have unique heights greater than 1."
+  ],
+  "hints": [
+   "Collect all tree coordinates and sort them by height.",
+   "Use BFS between consecutive tree locations in the sorted order.",
+   "If any BFS fails to reach the next tree, return -1."
+  ],
+  "timeComplexity": "O(T * m * n) where T is number of trees",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "forest = [[1,2,3],[0,0,4],[7,6,5]]",
+    "output": "6",
+    "explanation": "For [[1,2,3],[0,0,4],[7,6,5]], starting at (0,0), cut 2, 3, 4, 5, 6, 7 takes 6 steps."
+   },
+   {
+    "input": "forest = [[1,2,3],[0,0,0],[7,6,5]]",
+    "output": "-1",
+    "explanation": "For [[1,2,3],[0,0,0],[7,6,5]], bottom row unreachable, return -1."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int cutOffTree(List<List<Integer>> forest) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+   "python": "class Solution:\n    def cutOffTree(self, forest: List[List[int]]) -> int:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int cutOffTree(List<List<Integer>> forest) {\n        int m = forest.size(), n = forest.get(0).size();\n        List<int[]> trees = new ArrayList<>();\n        for (int r = 0; r < m; r++) {\n            for (int c = 0; c < n; c++) {\n                int h = forest.get(r).get(c);\n                if (h > 1) trees.add(new int[]{h, r, c});\n            }\n        }\n        trees.sort(Comparator.comparingInt(a -> a[0]));\n        int total = 0, cr = 0, cc = 0;\n        int[][] dirs = {{-1,0},{1,0},{0,-1},{0,1}};\n        for (int[] t : trees) {\n            int tr = t[1], tc = t[2];\n            int steps = -1;\n            if (cr == tr && cc == tc) {\n                steps = 0;\n            } else {\n                Queue<int[]> q = new ArrayDeque<>();\n                boolean[][] seen = new boolean[m][n];\n                q.offer(new int[]{cr, cc, 0});\n                seen[cr][cc] = true;\n                while (!q.isEmpty()) {\n                    int[] cur = q.poll();\n                    int r = cur[0], c = cur[1], d = cur[2];\n                    if (r == tr && c == tc) {\n                        steps = d;\n                        break;\n                    }\n                    for (int[] dir : dirs) {\n                        int nr = r + dir[0], nc = c + dir[1];\n                        if (nr >= 0 && nr < m && nc >= 0 && nc < n && !seen[nr][nc] && forest.get(nr).get(nc) != 0) {\n                            seen[nr][nc] = true;\n                            q.offer(new int[]{nr, nc, d + 1});\n                        }\n                    }\n                }\n            }\n            if (steps == -1) return -1;\n            total += steps;\n            cr = tr;\n            cc = tc;\n        }\n        return total;\n    }\n}\n",
+   "python": "class Solution:\n    def cutOffTree(self, forest: List[List[int]]) -> int:\n        from collections import deque\n        m, n = len(forest), len(forest[0])\n        trees = []\n        for r in range(m):\n            for c in range(n):\n                if forest[r][c] > 1:\n                    trees.append((forest[r][c], r, c))\n        trees.sort()\n\n        def bfs(sr, sc, tr, tc):\n            if sr == tr and sc == tc:\n                return 0\n            q = deque([(sr, sc, 0)])\n            seen = {(sr, sc)}\n            while q:\n                r, c, d = q.popleft()\n                if r == tr and c == tc:\n                    return d\n                for dr, dc in [(-1,0),(1,0),(0,-1),(0,1)]:\n                    nr, nc = r + dr, c + dc\n                    if 0 <= nr < m and 0 <= nc < n and (nr, nc) not in seen and forest[nr][nc] != 0:\n                        seen.add((nr, nc))\n                        q.append((nr, nc, d + 1))\n            return -1\n\n        total_steps = 0\n        cr, cc = 0, 0\n        for _, tr, tc in trees:\n            steps = bfs(cr, cc, tr, tc)\n            if steps == -1:\n                return -1\n            total_steps += steps\n            cr, cc = tr, tc\n        return total_steps\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 45
+ },
+ {
+  "id": "design-snake-game",
+  "order": 46,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Design Snake Game Simulation",
+  "slug": "design-snake-game",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Google",
+   "Amazon",
+   "Meta"
+  ],
+  "leetcode": null,
+  "description": "Design a Snake game that is played on a device with screen size `height x width`.\n\nThe snake is initially located at the top-left corner `(0, 0)` with length `1` unit.\n\nYou are given an array of food items `food` where `food[i] = [r_i, c_i]` is the row and column of the `i`-th piece of food. When a snake eats the food, its length and your score increase by 1. The next food item immediately appears at `food[i + 1]`.\n\nIn each step, the snake moves in one of four directions: `'U'` (up), `'D'` (down), `'L'` (left), or `'R'` (right).\n\nThe game is over if the snake moves out of bounds or bites its own body. If the game is over, return `-1`. Otherwise, return the current score.",
+  "constraints": [
+   "1 <= width, height <= 10^4",
+   "1 <= food.length <= 50",
+   "direction is 'U', 'D', 'L', or 'R'."
+  ],
+  "hints": [
+   "Use a deque to store the body coordinates of the snake from head to tail.",
+   "When moving, if the new head does not eat food, pop the tail before checking whether the new head collides with the body."
+  ],
+  "timeComplexity": "O(1) per move",
+  "spaceComplexity": "O(width * height + len(food))",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "[\"SnakeGame\",\"move\",\"move\",\"move\",\"move\",\"move\",\"move\"]\n[[3,2,[[1,2],[0,1]]],[\"R\"],[\"D\"],[\"R\"],[\"U\"],[\"L\"],[\"U\"]]",
+    "output": "[null,0,0,1,1,2,-1]",
+    "explanation": "width = 3, height = 2, food = [[1,2],[0,1]]: moves 'R' -> 0, 'D' -> 0, 'R' -> 1 (eats food), 'U' -> 1, 'L' -> 2 (eats food), 'U' -> -1 (hits wall)."
+   },
+   {
+    "input": "[\"SnakeGame\",\"move\",\"move\"]\n[[2,2,[[0,1]]],[\"R\"],[\"D\"]]",
+    "output": "[null,1,1]"
+   }
+  ],
+  "starterCode": {
+   "java": "class SnakeGame {\n    public SnakeGame(int width, int height, int[][] food) {\n        \n    }\n\n    public int move(String direction) {\n        return 0;\n    }\n}\n",
+   "python": "class SnakeGame:\n    def __init__(self, width: int, height: int, food: List[List[int]]):\n        pass\n\n    def move(self, direction: str) -> int:\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class SnakeGame {\n    private int w, h, score, foodIdx;\n    private int[][] food;\n    private ArrayDeque<Integer> body;\n    private Set<Integer> bodySet;\n\n    public SnakeGame(int width, int height, int[][] food) {\n        this.w = width;\n        this.h = height;\n        this.food = food;\n        this.foodIdx = 0;\n        this.score = 0;\n        this.body = new ArrayDeque<>();\n        this.bodySet = new HashSet<>();\n        body.offerFirst(0);\n        bodySet.add(0);\n    }\n\n    public int move(String direction) {\n        int head = body.peekFirst();\n        int r = head / w, c = head % w;\n        if (\"U\".equals(direction)) r--;\n        else if (\"D\".equals(direction)) r++;\n        else if (\"L\".equals(direction)) c--;\n        else if (\"R\".equals(direction)) c++;\n        if (r < 0 || r >= h || c < 0 || c >= w) return -1;\n        if (foodIdx < food.length && food[foodIdx][0] == r && food[foodIdx][1] == c) {\n            foodIdx++;\n            score++;\n        } else {\n            int tail = body.pollLast();\n            bodySet.remove(tail);\n        }\n        int newHead = r * w + c;\n        if (bodySet.contains(newHead)) return -1;\n        body.offerFirst(newHead);\n        bodySet.add(newHead);\n        return score;\n    }\n}\n",
+   "python": "from collections import deque\nclass SnakeGame:\n    def __init__(self, width: int, height: int, food: List[List[int]]) -> None:\n        self.w = width\n        self.h = height\n        self.food = food\n        self.food_idx = 0\n        self.body = deque([(0, 0)])\n        self.body_set = {(0, 0)}\n        self.score = 0\n\n    def move(self, direction: str) -> int:\n        head_r, head_c = self.body[0]\n        if direction == \"U\":\n            head_r -= 1\n        elif direction == \"D\":\n            head_r += 1\n        elif direction == \"L\":\n            head_c -= 1\n        elif direction == \"R\":\n            head_c += 1\n        if head_r < 0 or head_r >= self.h or head_c < 0 or head_c >= self.w:\n            return -1\n        if self.food_idx < len(self.food) and self.food[self.food_idx][0] == head_r and self.food[self.food_idx][1] == head_c:\n            self.food_idx += 1\n            self.score += 1\n        else:\n            tail = self.body.pop()\n            self.body_set.remove(tail)\n        if (head_r, head_c) in self.body_set:\n            return -1\n        self.body.appendleft((head_r, head_c))\n        self.body_set.add((head_r, head_c))\n        return self.score\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 46
+ },
+ {
+  "id": "design-most-recently-used-queue",
+  "order": 47,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Design Most Recently Used Queue",
+  "slug": "design-most-recently-used-queue",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Google",
+   "Microsoft"
+  ],
+  "leetcode": null,
+  "description": "Design a queue-like data structure that moves targeted elements to the back of the queue.\n\nImplement the `MRUQueue` class:\n- `MRUQueue(int n)` constructs the queue with `n` elements initialized to values `1, 2, ..., n` (1-indexed).\n- `int fetch(int k)` moves the `k`-th element (1-indexed) to the end of the queue and returns it.",
+  "constraints": [
+   "1 <= n <= 2000",
+   "1 <= k <= n",
+   "At most 2000 calls will be made to fetch."
+  ],
+  "hints": [
+   "A standard array or list with pop(k-1) and append(val) runs in O(N) per operation.",
+   "Can be optimized with B-Tree or square root decomposition, but for n <= 2000 dynamic list is fast and clean."
+  ],
+  "timeComplexity": "O(n) per fetch",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "[\"MRUQueue\",\"fetch\",\"fetch\",\"fetch\",\"fetch\"]\n[[8],[3],[5],[2],[8]]",
+    "output": "[null,3,6,2,2]",
+    "explanation": "n = 8: [1,2,3,4,5,6,7,8]. fetch(3) removes 3, adds to end: returns 3, queue is [1,2,4,5,6,7,8,3]. fetch(5) removes 6: returns 6."
+   },
+   {
+    "input": "[\"MRUQueue\",\"fetch\",\"fetch\"]\n[[3],[1],[1]]",
+    "output": "[null,1,2]"
+   }
+  ],
+  "starterCode": {
+   "java": "class MRUQueue {\n    public MRUQueue(int n) {\n        \n    }\n\n    public int fetch(int k) {\n        return 0;\n    }\n}\n",
+   "python": "class MRUQueue:\n    def __init__(self, n: int):\n        pass\n\n    def fetch(self, k: int) -> int:\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class MRUQueue {\n    private List<Integer> list;\n\n    public MRUQueue(int n) {\n        list = new ArrayList<>(n);\n        for (int i = 1; i <= n; i++) list.add(i);\n    }\n\n    public int fetch(int k) {\n        int val = list.remove(k - 1);\n        list.add(val);\n        return val;\n    }\n}\n",
+   "python": "class MRUQueue:\n    def __init__(self, n: int) -> None:\n        self.queue = list(range(1, n + 1))\n\n    def fetch(self, k: int) -> int:\n        val = self.queue.pop(k - 1)\n        self.queue.append(val)\n        return val\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 47
+ },
+ {
+  "id": "implement-queue-using-single-stack",
+  "order": 48,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Implement Queue using Single Stack via Recursion",
+  "slug": "implement-queue-using-single-stack",
+  "difficulty": "Medium",
+  "subtopic": "Queue via Stacks",
+  "companies": [
+   "Microsoft",
+   "Amazon",
+   "Google"
+  ],
+  "leetcode": null,
+  "description": "Implement a first-in-first-out (FIFO) queue using only a single internal stack by leveraging the recursive call stack.\n\nImplement the `QueueViaStack` class:\n- `void push(int x)` Pushes element `x` to the back of the queue.\n- `int pop()` Removes the element from the front of the queue and returns it.\n- `int peek()` Returns the element at the front of the queue.\n- `boolean empty()` Returns `true` if the queue is empty, `false` otherwise.",
+  "constraints": [
+   "1 <= x <= 1000",
+   "At most 100 calls will be made to push, pop, peek, and empty.",
+   "All calls to pop and peek are valid."
+  ],
+  "hints": [
+   "When popping or peeking, pop the top element, recursively call pop/peek until reaching the bottom of the stack, and push back elements as recursion unwinds."
+  ],
+  "timeComplexity": "O(n) per pop/peek, O(1) push",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "[\"QueueViaStack\",\"push\",\"push\",\"peek\",\"pop\",\"empty\"]\n[[],[1],[2],[],[],[]]",
+    "output": "[null,null,null,1,1,false]",
+    "explanation": "push(1), push(2), peek() -> 1, pop() -> 1, empty() -> false."
+   },
+   {
+    "input": "[\"QueueViaStack\",\"push\",\"pop\",\"empty\"]\n[[],[5],[],[]]",
+    "output": "[null,null,5,true]"
+   }
+  ],
+  "starterCode": {
+   "java": "class QueueViaStack {\n    public QueueViaStack() {\n        \n    }\n\n    public void push(int x) {\n        \n    }\n\n    public int pop() {\n        return 0;\n    }\n\n    public int peek() {\n        return 0;\n    }\n\n    public boolean empty() {\n        return false;\n    }\n}\n",
+   "python": "class QueueViaStack:\n    def __init__(self):\n        pass\n\n    def push(self, x: int) -> None:\n        pass\n\n    def pop(self) -> int:\n        pass\n\n    def peek(self) -> int:\n        pass\n\n    def empty(self) -> bool:\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class QueueViaStack {\n    private ArrayDeque<Integer> stack = new ArrayDeque<>();\n\n    public QueueViaStack() {}\n\n    public void push(int x) {\n        stack.push(x);\n    }\n\n    public int pop() {\n        int top = stack.pop();\n        if (stack.isEmpty()) {\n            return top;\n        }\n        int res = pop();\n        stack.push(top);\n        return res;\n    }\n\n    public int peek() {\n        int top = stack.pop();\n        if (stack.isEmpty()) {\n            stack.push(top);\n            return top;\n        }\n        int res = peek();\n        stack.push(top);\n        return res;\n    }\n\n    public boolean empty() {\n        return stack.isEmpty();\n    }\n}\n",
+   "python": "class QueueViaStack:\n    def __init__(self) -> None:\n        self.stack = []\n\n    def push(self, x: int) -> None:\n        self.stack.append(x)\n\n    def pop(self) -> int:\n        top = self.stack.pop()\n        if not self.stack:\n            return top\n        res = self.pop()\n        self.stack.append(top)\n        return res\n\n    def peek(self) -> int:\n        top = self.stack.pop()\n        if not self.stack:\n            self.stack.append(top)\n            return top\n        res = self.peek()\n        self.stack.append(top)\n        return res\n\n    def empty(self) -> bool:\n        return len(self.stack) == 0\n"
+  },
+  "sampleArray": [],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 48
+ },
+ {
+  "id": "sliding-window-minimum-k",
+  "order": 49,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Sliding Window Minimum of Size K",
+  "slug": "sliding-window-minimum-k",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+   "Google",
+   "Amazon",
+   "Microsoft"
+  ],
+  "leetcode": null,
+  "description": "You are given an array of integers `nums`, there is a sliding window of size `k` which is moving from the very left of the array to the very right. You can only see the `k` numbers in the window. Each time the sliding window moves right by one position.\n\nReturn the min sliding window, containing the minimum element in each sliding window.",
+  "constraints": [
+   "1 <= nums.length <= 10^5",
+   "-10^4 <= nums[i] <= 10^4",
+   "1 <= k <= nums.length"
+  ],
+  "hints": [
+   "Use a monotonic deque storing indices of elements in increasing order of their values.",
+   "Before inserting an element, pop indices from the back whose values are >= current value.",
+   "The front of the deque always holds the index of the minimum element in the current window."
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "nums = [1,3,-1,-3,5,3,6,7], k = 3",
+    "output": "[-1,-3,-3,-3,3,3]",
+    "explanation": "For nums = [1,3,-1,-3,5,3,6,7] and k = 3, windows give [-1, -3, -3, -3, 3, 3]."
+   },
+   {
+    "input": "nums = [1], k = 1",
+    "output": "[1]",
+    "explanation": "For nums = [1] and k = 1, return [1]."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public int[] minSlidingWindow(int[] nums, int k) {\n        // Write your solution here\n        return null;\n    }\n}\n",
+   "python": "class Solution:\n    def minSlidingWindow(self, nums: List[int], k: int) -> List[int]:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public int[] minSlidingWindow(int[] nums, int k) {\n        ArrayDeque<Integer> q = new ArrayDeque<>();\n        int n = nums.length;\n        int[] res = new int[n - k + 1];\n        for (int i = 0; i < n; i++) {\n            while (!q.isEmpty() && nums[q.peekLast()] >= nums[i]) {\n                q.pollLast();\n            }\n            q.offerLast(i);\n            if (q.peekFirst() <= i - k) {\n                q.pollFirst();\n            }\n            if (i >= k - 1) {\n                res[i - k + 1] = nums[q.peekFirst()];\n            }\n        }\n        return res;\n    }\n}\n",
+   "python": "class Solution:\n    def minSlidingWindow(self, nums: List[int], k: int) -> List[int]:\n        from collections import deque\n        q = deque()\n        res = []\n        for i, x in enumerate(nums):\n            while q and nums[q[-1]] >= x:\n                q.pop()\n            q.append(i)\n            if q[0] <= i - k:\n                q.popleft()\n            if i >= k - 1:\n                res.append(nums[q[0]])\n        return res\n"
+  },
+  "sampleArray": [
+   1,
+   3,
+   -1,
+   -3,
+   5,
+   3,
+   6,
+   7
+  ],
+  "visibleTestCount": 2,
+  "hiddenTestCount": 10,
+  "number": 49
+ },
+ {
+  "id": "circular-array-loop-detection",
+  "order": 50,
+  "topicId": "queues-deques",
+  "topic": "Queues & Deques",
+  "title": "Circular Array Loop Detection",
+  "slug": "circular-array-loop-detection",
+  "difficulty": "Medium",
+  "subtopic": "Circular Queue",
+  "companies": [
+   "Google",
+   "Amazon",
+   "Meta"
+  ],
+  "leetcode": null,
+  "description": "An array of non-zero integers `nums` represents a circular array.\n\nEach `nums[i]` denotes the number of indices forward/backward you must jump from index `i`:\n- If `nums[i] > 0`, jump `nums[i]` steps forward.\n- If `nums[i] < 0`, jump `|nums[i]|` steps backward.\n\nBecause the array is circular, jumping past the last element wraps around to the beginning, and jumping before the first element wraps to the end.\n\nA cycle in `nums` is a sequence of indices where:\n- The sequence starts and ends at the same index.\n- The sequence length is `k > 1`.\n- Every jump in the sequence is in the same direction (either all positive or all negative).\n\nReturn `true` if there is a cycle in `nums`, or `false` otherwise.",
+  "constraints": [
+   "1 <= nums.length <= 5000",
+   "-1000 <= nums[i] <= 1000",
+   "nums[i] != 0"
+  ],
+  "hints": [
+   "Use Floyd's Cycle-Finding Algorithm (slow and fast pointers) on the circular array.",
+   "Ensure that every step in the cycle moves in the same direction and the cycle length is strictly greater than 1 (no self-loops where next_pos(i) == i)."
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "examples": [
+   {
+    "input": "nums = [2,-1,1,2,2]",
+    "output": "true",
+    "explanation": "nums = [2, -1, 1, 2, 2]: cycle 0 -> 2 -> 3 -> 0 (all positive jumps, length 3) -> return true."
+   },
+   {
+    "input": "nums = [-1,2]",
+    "output": "false",
+    "explanation": "nums = [-1, 2]: jumping -1 wraps to self, jumping 2 wraps to self, no cycle of length > 1 -> return false."
+   },
+   {
+    "input": "nums = [-2,1,-1,-2,-2]",
+    "output": "false",
+    "explanation": "nums = [-2, 1, -1, -2, -2]: cycle directions mixed -> return false."
+   }
+  ],
+  "starterCode": {
+   "java": "class Solution {\n    public boolean circularArrayLoop(int[] nums) {\n        // Write your solution here\n        return false;\n    }\n}\n",
+   "python": "class Solution:\n    def circularArrayLoop(self, nums: List[int]) -> bool:\n        # Write your solution here\n        pass\n"
+  },
+  "solutionCode": {
+   "java": "class Solution {\n    public boolean circularArrayLoop(int[] nums) {\n        int n = nums.length;\n        for (int i = 0; i < n; i++) {\n            if (nums[i] == 0) continue;\n            int slow = i;\n            int fast = ((i + nums[i]) % n + n) % n;\n            while (nums[fast] * nums[i] > 0 && nums[((fast + nums[fast]) % n + n) % n] * nums[i] > 0) {\n                if (slow == fast) {\n                    if (slow == ((slow + nums[slow]) % n + n) % n) break;\n                    return true;\n                }\n                slow = ((slow + nums[slow]) % n + n) % n;\n                fast = ((fast + nums[fast]) % n + n) % n;\n                fast = ((fast + nums[fast]) % n + n) % n;\n            }\n            int curr = i;\n            int val = nums[i];\n            while (nums[curr] * val > 0) {\n                int nxt = ((curr + nums[curr]) % n + n) % n;\n                nums[curr] = 0;\n                curr = nxt;\n            }\n        }\n        return false;\n    }\n}\n",
+   "python": "class Solution:\n    def circularArrayLoop(self, nums: List[int]) -> bool:\n        n = len(nums)\n        def next_pos(i):\n            return (i + nums[i]) % n\n\n        for i in range(n):\n            if nums[i] == 0:\n                continue\n            slow = i\n            fast = next_pos(i)\n            while nums[fast] * nums[i] > 0 and nums[next_pos(fast)] * nums[i] > 0:\n                if slow == fast:\n                    if slow == next_pos(slow):\n                        break\n                    return True\n                slow = next_pos(slow)\n                fast = next_pos(next_pos(fast))\n            curr = i\n            val = nums[i]\n            while nums[curr] * val > 0:\n                nxt = next_pos(curr)\n                nums[curr] = 0\n                curr = nxt\n        return False\n"
+  },
+  "sampleArray": [
+   2,
+   -1,
+   1,
+   2,
+   2
+  ],
+  "visibleTestCount": 3,
+  "hiddenTestCount": 10,
+  "number": 50
  }
 ]

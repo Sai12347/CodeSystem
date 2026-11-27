@@ -1,0 +1,47 @@
+{
+  "title": "Gas Station Circular Tour",
+  "difficulty": "Medium",
+  "subtopic": "Circular Queue",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "There are `n` gas stations along a circular route, where the amount of gas at the `i`-th station is `gas[i]`.\n\nYou have a car with an unlimited gas tank and it costs `cost[i]` of gas to travel from the `i`-th station to its next `(i + 1)`-th station. You begin the journey with an empty tank at one of the gas stations.\n\nGiven two integer arrays `gas` and `cost`, return the starting gas station's index if you can travel around the circuit once in the clockwise direction, otherwise return `-1`. If there exists a solution, it is guaranteed to be unique.",
+  "constraints": [
+    "n == gas.length == cost.length",
+    "1 <= n <= 10^5",
+    "0 <= gas[i], cost[i] <= 10^4"
+  ],
+  "hints": [
+    "If the total amount of gas is less than the total cost, completing the circuit is impossible.",
+    "If starting from station A you cannot reach station B, then no station between A and B can reach B either."
+  ],
+  "examples": [
+    {
+      "explanation": "For gas = [1,2,3,4,5] and cost = [3,4,5,1,2], starting at station 3 allows you to return to station 3 with 3 units of gas left."
+    },
+    {
+      "explanation": "For gas = [2,3,4] and cost = [3,4,3], total gas is 9 and total cost is 10, so return -1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "canCompleteCircuit",
+    "params": [
+      {
+        "name": "gas",
+        "type": "int[]"
+      },
+      {
+        "name": "cost",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

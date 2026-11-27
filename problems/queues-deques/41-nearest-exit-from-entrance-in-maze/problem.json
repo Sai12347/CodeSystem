@@ -1,0 +1,51 @@
+{
+  "title": "Nearest Exit from Entrance in Maze",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Meta",
+    "Amazon",
+    "Google"
+  ],
+  "description": "You are given an `m x n` matrix `maze` (0-indexed) with empty cells (represented as `'.'`) and walls (represented as `'+'`). You are also given the `entrance` of the maze, where `entrance = [entrance_row, entrance_col]` denotes the row and column of the cell you are initially standing at.\n\nIn one step, you can move one cell up, down, left, or right. You cannot step into a cell with a wall, and you cannot step outside the maze. Your goal is to find the nearest exit from the entrance.\n\nAn exit is defined as an empty cell that is at the border of the maze. The entrance does not count as an exit.\n\nReturn the number of steps in the shortest path from the entrance to the nearest exit, or `-1` if no such path exists.",
+  "constraints": [
+    "m == maze.length",
+    "n == maze[i].length",
+    "1 <= m, n <= 100",
+    "maze[i][j] is either '.' or '+'.",
+    "entrance.length == 2",
+    "0 <= entrance_row < m",
+    "0 <= entrance_col < n",
+    "entrance will always be an empty cell."
+  ],
+  "hints": [
+    "Use BFS starting from the entrance coordinate.",
+    "An exit is any '.' on row 0, row m-1, col 0, or col n-1 that is not the entrance itself."
+  ],
+  "examples": [
+    {
+      "explanation": "Entrance at [1,2]. Nearest exit is at [0,2] with 1 step."
+    },
+    {
+      "explanation": "Entrance at [0,0] with no other reachable border empty cell returns -1."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "nearestExit",
+    "params": [
+      {
+        "name": "maze",
+        "type": "char[][]"
+      },
+      {
+        "name": "entrance",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

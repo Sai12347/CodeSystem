@@ -1,0 +1,43 @@
+{
+  "title": "Snakes and Ladders Minimum Dice Rolls",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Uber"
+  ],
+  "description": "You are given an `n x n` integer matrix `board` where the cells are labeled from `1` to `n^2` in a Boustrophedon style starting from the bottom-left of the board (i.e. `board[n - 1][0]`) and alternating direction each row.\n\nYou start on square `1`. In each turn, from square `curr`, you choose a destination square `next` with a die roll of `1` to `6`: `curr + 1 <= next <= min(curr + 6, n^2)`.\n\nIf `next` has a snake or ladder (i.e. `board[r][c] != -1`), you MUST move to the destination indicated by `board[r][c]`. You take at most one snake or ladder move per turn.\n\nReturn the least number of dice rolls required to reach square `n^2`, or `-1` if it is impossible.",
+  "constraints": [
+    "n == board.length == board[i].length",
+    "2 <= n <= 20",
+    "board[i][j] is either -1 or in the range [1, n^2].",
+    "The squares labeled 1 and n^2 do not have snakes or ladders."
+  ],
+  "hints": [
+    "Convert 1D square numbers to 2D matrix coordinates (row and col) correctly honoring the alternating zigzag pattern.",
+    "Use standard BFS. Keep a visited array of size n^2 + 1 to prevent visiting the same square twice."
+  ],
+  "examples": [
+    {
+      "explanation": "Standard 6x6 board where BFS finds 4 moves to reach 36."
+    },
+    {
+      "explanation": "For [[-1,-1],[-1,3]], reach square 4 in 1 roll (from 1 roll 2 lands on 3 which has ladder to 4 wait square 3 is ladder to 3? Or roll 1 lands on 2, etc.)."
+    }
+  ],
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(n^2)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "snakesAndLadders",
+    "params": [
+      {
+        "name": "board",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

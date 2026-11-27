@@ -1,0 +1,44 @@
+{
+  "title": "Jump Game IV Minimum Steps to Last Index",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Bloomberg"
+  ],
+  "description": "Given an array of integers `arr`, you are initially positioned at the first index of the array.\n\nIn one step you can jump from index `i` to index:\n- `i + 1` where `i + 1 < arr.length`.\n- `i - 1` where `i - 1 >= 0`.\n- `j` where `arr[i] == arr[j]` and `i != j`.\n\nReturn the minimum number of steps to reach the last index of the array.",
+  "constraints": [
+    "1 <= arr.length <= 5 * 10^4",
+    "-10^8 <= arr[i] <= 10^8"
+  ],
+  "hints": [
+    "Group indices with identical values together in a hash map.",
+    "Use BFS. After exploring all identical value indices from a given value, clear that group in the map to prevent revisiting and ensure O(N) time."
+  ],
+  "examples": [
+    {
+      "explanation": "For arr = [100,-23,-23,404,100,23,23,23,3,404], jump 0 -> 4 -> 3 -> 9: 3 jumps."
+    },
+    {
+      "explanation": "For arr = [7], already at the last index, return 0."
+    },
+    {
+      "explanation": "For arr = [7,6,9,6,9,6,9,7], jump 0 -> 7: 1 jump."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minJumps",
+    "params": [
+      {
+        "name": "arr",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Minimum Knight Moves on Infinite Board",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon"
+  ],
+  "description": "In an infinite chess board, you have a knight at square `[0, 0]`.\n\nA knight has 8 possible moves it can make, as standard in chess. Each move is two squares in a cardinal direction, then one square in an orthogonal direction.\n\nReturn the minimum number of steps needed to move the knight to the square `[x, y]`. It is guaranteed the answer will exist.",
+  "constraints": [
+    "-300 <= x, y <= 300",
+    "0 <= |x| + |y| <= 300"
+  ],
+  "hints": [
+    "Due to 4-way symmetry, minKnightMoves(x, y) == minKnightMoves(|x|, |y|).",
+    "Use BFS restricted to positive coordinates with a small boundary margin around 0."
+  ],
+  "examples": [
+    {
+      "explanation": "For [2, 1], [0,0] -> [2,1] takes 1 move."
+    },
+    {
+      "explanation": "For [5, 5], [0,0] -> [2,1] -> [4,2] -> [3,4] -> [5,5] takes 4 moves."
+    }
+  ],
+  "timeComplexity": "O(|x| * |y|)",
+  "spaceComplexity": "O(|x| * |y|)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minKnightMoves",
+    "params": [
+      {
+        "name": "x",
+        "type": "int"
+      },
+      {
+        "name": "y",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

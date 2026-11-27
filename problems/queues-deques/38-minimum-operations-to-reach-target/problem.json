@@ -1,0 +1,47 @@
+{
+  "title": "Minimum Operations to Reach Target Integer",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Microsoft",
+    "Adobe"
+  ],
+  "description": "Given two positive integers `start` and `target`, find the minimum number of operations needed to transform `start` into `target`.\n\nIn each operation, you can either:\n- Multiply the current number by `2` (`x * 2`), or\n- Subtract `1` from the current number (`x - 1`).\n\nReturn the minimum number of operations required.",
+  "constraints": [
+    "1 <= start, target <= 10^9"
+  ],
+  "hints": [
+    "Work backwards from target to start: dividing by 2 or adding 1.",
+    "If target is even and greater than start, target //= 2 is optimal. If target is odd, target += 1."
+  ],
+  "examples": [
+    {
+      "explanation": "For start = 2, target = 3: 2 * 2 = 4, then 4 - 1 = 3 (2 ops)."
+    },
+    {
+      "explanation": "For start = 5, target = 8: 5 - 1 = 4, then 4 * 2 = 8 (2 ops)."
+    },
+    {
+      "explanation": "For start = 3, target = 10: 3 * 2 = 6, 6 - 1 = 5, 5 * 2 = 10 (3 ops)."
+    }
+  ],
+  "timeComplexity": "O(log(target))",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minOperations",
+    "params": [
+      {
+        "name": "start",
+        "type": "int"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}
