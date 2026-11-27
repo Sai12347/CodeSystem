@@ -1,0 +1,45 @@
+{
+  "title": "Sliding Window Distinct Colors Count",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "Given an array of integers `colors` where each `colors[i]` denotes the color of the `i`-th item in a row, and an integer `k`, return an array where each entry is the count of distinct colors in each sliding window of size `k`.",
+  "constraints": [
+    "1 <= k <= colors.length <= 10^5",
+    "1 <= colors[i] <= 10^5"
+  ],
+  "hints": [
+    "Maintain a frequency map of colors in the current window of size k.",
+    "When sliding by 1, decrement frequency of outgoing color (remove if 0) and increment frequency of incoming color."
+  ],
+  "examples": [
+    {
+      "explanation": "colors = [1, 2, 1, 3, 4], k = 3 -> [2, 3, 3]."
+    },
+    {
+      "explanation": "colors = [1, 1, 1], k = 2 -> [1, 1]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "distinctColorsInWindows",
+    "params": [
+      {
+        "name": "colors",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

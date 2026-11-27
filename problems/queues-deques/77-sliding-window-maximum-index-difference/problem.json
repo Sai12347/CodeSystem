@@ -1,0 +1,44 @@
+{
+  "title": "Sliding Window Max to Min Index Distance",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Amazon",
+    "Google"
+  ],
+  "description": "Given an integer array `nums` and a window size `k`, for each sliding window of size `k`, find the index of the maximum element and the index of the minimum element, and return `max_idx - min_idx`.\n\nIf there are multiple occurrences of the maximum or minimum element, choose the first occurrence inside that window.",
+  "constraints": [
+    "1 <= k <= nums.length <= 10^5",
+    "-10^4 <= nums[i] <= 10^4"
+  ],
+  "hints": [
+    "Maintain two monotonic deques storing indices of elements inside the current window of size k.",
+    "Record `max_q[0] - min_q[0]` for each complete window."
+  ],
+  "examples": [
+    {
+      "explanation": "nums = [1, 3, 2], k = 3 -> max is 3 at idx 1, min is 1 at idx 0 -> 1 - 0 = 1."
+    },
+    {
+      "explanation": "nums = [5, 1, 3], k = 2 -> window [5,1]: 0 - 1 = -1; window [1,3]: 2 - 1 = 1 -> [-1, 1]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxIndexDiffInWindow",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

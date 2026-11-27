@@ -1,0 +1,44 @@
+{
+  "title": "Find Eventual Safe States Reversed Kahn BFS",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Amazon",
+    "Google"
+  ],
+  "description": "A directed graph of `n` nodes with labels `0` to `n - 1` is given, where each `graph[i]` is a list of nodes `j` with a directed edge from `i` to `j`.\n\nA node is a terminal node if there are no outgoing edges. A node is eventually safe if every possible path starting from that node leads to a terminal node (or another safe node).\n\nReturn an array containing all the safe nodes of the graph, sorted in ascending order.",
+  "constraints": [
+    "n == graph.length",
+    "1 <= n <= 10^4",
+    "0 <= graph[i].length <= n",
+    "0 <= graph[i][j] <= n - 1",
+    "graph[i] is sorted in a strictly increasing order."
+  ],
+  "hints": [
+    "Reverse all directed edges in the graph.",
+    "Initial terminal nodes have in-degree 0 in the reversed graph.",
+    "Use Kahn's algorithm on the reversed graph to identify all safe nodes."
+  ],
+  "examples": [
+    {
+      "explanation": "graph = [[1,2],[2,3],[5],[0],[5],[],[]] -> terminal nodes are 5, 6; safe nodes are [2, 4, 5, 6]."
+    },
+    {
+      "explanation": "graph = [[1,2,3,4],[1,2],[3,4],[0,4],[]] -> safe node is [4]."
+    }
+  ],
+  "timeComplexity": "O(V + E)",
+  "spaceComplexity": "O(V + E)",
+  "compare": "sorted",
+  "signature": {
+    "kind": "function",
+    "method": "eventualSafeNodes",
+    "params": [
+      {
+        "name": "graph",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "List<Integer>"
+  }
+}

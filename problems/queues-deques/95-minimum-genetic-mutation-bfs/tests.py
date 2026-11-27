@@ -1,0 +1,5 @@
+def visible():
+    return [{'in': {'startGene': 'AACCGGTT', 'endGene': 'AACCGGTA', 'bank': ['AACCGGTA']}}, {'in': {'startGene': 'AACCGGTT', 'endGene': 'AAACGGTA', 'bank': ['AACCGGTA', 'AACCGCTA', 'AAACGGTA']}}]
+
+def hidden():
+    return [{'in': {'startGene': 'AAAAACCC', 'endGene': 'AACCCCCC', 'bank': ['AAAACCCC', 'AAACCCCC', 'AACCCCCC']}}, {'in': {'startGene': 'AACCGGTT', 'endGene': 'AACCGGTA', 'bank': []}}, {'in': {'startGene': 'AACCGGTT', 'endGene': 'AACCGGTT', 'bank': []}}, {'in': {'startGene': 'AAAAAAAA', 'endGene': 'CCCCCCCC', 'bank': ['CAAAAAAA', 'CCAAAAAA']}}, {'in': {'startGene': 'AACCGGTT', 'endGene': 'TTCCGGAA', 'bank': ['AACCGGTA', 'AACCGCTA', 'AAACGGTA']}}, {'in': {'startGene': 'TTTTTTTT', 'endGene': 'TTTTTTTA', 'bank': ['TTTTTTTA']}}, {'in': {'startGene': 'CCCCCCCC', 'endGene': 'CCCCCGGG', 'bank': ['CCCCCCCG', 'CCCCCCGG', 'CCCCCGGG']}}, {'in': {'startGene': 'GATCGATC', 'endGene': 'GATCGATA', 'bank': ['GATCGATA']}}, {'in': {'startGene': 'AACCGGTT', 'endGene': 'AAACGGTA', 'bank': ['AACCGGTA', 'AAACGGTA']}}, {'in': {'startGene': 'AACCGGTT', 'endGene': 'AACCGGTT', 'bank': ['AACCGGTT']}}]

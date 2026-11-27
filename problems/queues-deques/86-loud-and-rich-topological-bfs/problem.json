@@ -1,0 +1,48 @@
+{
+  "title": "Loud and Rich Topological BFS Traversal",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon"
+  ],
+  "description": "There is a group of `n` people labeled from `0` to `n - 1` where each person has a different amount of money and a different level of quietness.\n\nYou are given an array `richer` where `richer[i] = [a_i, b_i]` indicates that `a_i` has definitely more money than `b_i`, and an integer array `quiet` where `quiet[i]` is the quietness of the `i`-th person.\n\nReturn an integer array `answer` where `answer[x] = y` if `y` is the person who has equal to or more money than `x` and has the least quietness.",
+  "constraints": [
+    "n == quiet.length",
+    "1 <= n <= 500",
+    "0 <= quiet[i] < n",
+    "All quiet[i] are unique.",
+    "0 <= richer.length <= n * (n - 1) / 2",
+    "richer[i].length == 2",
+    "0 <= a_i, b_i < n",
+    "a_i != b_i",
+    "The given graph is guaranteed to be a DAG."
+  ],
+  "hints": [
+    "Create directed edges from richer to poorer person.",
+    "Use Kahn's algorithm: when visiting node u, propagate the quietest ancestor to node v."
+  ],
+  "examples": [
+    {
+      "explanation": "richer = [[1,0],[2,1],[3,1],[3,7],[4,3],[5,3],[6,3]], quiet = [3,2,5,4,6,1,7,0] -> answer is [5,5,2,5,4,5,6,7]."
+    }
+  ],
+  "timeComplexity": "O(V + E)",
+  "spaceComplexity": "O(V + E)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "loudAndRich",
+    "params": [
+      {
+        "name": "richer",
+        "type": "int[][]"
+      },
+      {
+        "name": "quiet",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

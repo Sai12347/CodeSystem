@@ -1,0 +1,45 @@
+{
+  "title": "Minimum Flips to Convert Binary Matrix to Zero Matrix",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon"
+  ],
+  "description": "Given an `m x n` binary matrix `mat`. In one step, you can choose one cell and flip it and all the four neighbours of it (the cell itself and any adjacent cell that shares a common edge).\n\nReturn the minimum number of steps required to convert `mat` to a zero matrix or `-1` if you cannot.",
+  "constraints": [
+    "m == mat.length",
+    "n == mat[0].length",
+    "1 <= m, n <= 3",
+    "mat[i][j] is either 0 or 1."
+  ],
+  "hints": [
+    "m * n <= 9, so there are at most 2^9 = 512 possible states.",
+    "Represent each state as an integer bitmask and use BFS."
+  ],
+  "examples": [
+    {
+      "explanation": "mat = [[0,0],[0,1]] -> 3 steps."
+    },
+    {
+      "explanation": "mat = [[0]] -> 0 steps."
+    },
+    {
+      "explanation": "mat = [[1,0,0],[1,0,0]] -> -1 (impossible)."
+    }
+  ],
+  "timeComplexity": "O(2^(m * n))",
+  "spaceComplexity": "O(2^(m * n))",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minFlips",
+    "params": [
+      {
+        "name": "mat",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

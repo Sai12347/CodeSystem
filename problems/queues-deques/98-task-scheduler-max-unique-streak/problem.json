@@ -1,0 +1,40 @@
+{
+  "title": "Task Scheduler Maximum Subarray of Distinct Tasks",
+  "difficulty": "Medium",
+  "subtopic": "Task Scheduler",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta"
+  ],
+  "description": "Given an array of integer task IDs `tasks`, find the maximum length of a contiguous subarray of tasks such that all tasks in the subarray are distinct.",
+  "constraints": [
+    "1 <= tasks.length <= 10^5",
+    "1 <= tasks[i] <= 10^9"
+  ],
+  "hints": [
+    "Use a sliding window [left, right] and a hash set (or last seen index map) to track elements."
+  ],
+  "examples": [
+    {
+      "explanation": "tasks = [4, 2, 4, 5, 6] -> subarray [2, 4, 5, 6] has length 4."
+    },
+    {
+      "explanation": "tasks = [1, 1, 1] -> length 1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxUniqueTaskStreak",
+    "params": [
+      {
+        "name": "tasks",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

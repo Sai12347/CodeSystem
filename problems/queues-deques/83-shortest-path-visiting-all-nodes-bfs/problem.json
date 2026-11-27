@@ -1,0 +1,46 @@
+{
+  "title": "Shortest Path Visiting All Nodes Multi-Source BFS",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "You have an undirected, connected graph of `n` nodes labeled from `0` to `n - 1`. You are given an array `graph` where `graph[i]` is a list of all the nodes connected with node `i` by an edge.\n\nReturn the length of the shortest path that visits every node. You may start and stop at any node, you may revisit nodes multiple times, and you may reuse edges.",
+  "constraints": [
+    "n == graph.length",
+    "1 <= n <= 12",
+    "0 <= graph[i].length < n",
+    "graph[i] does not contain i.",
+    "If graph[a] contains b, then graph[b] contains a.",
+    "The input graph is connected."
+  ],
+  "hints": [
+    "Use BFS with state (node, visited_bitmask).",
+    "Initialize the queue with all nodes at distance 0 with their single-bit masks.",
+    "The first state with mask == (1 << n) - 1 gives the shortest path length."
+  ],
+  "examples": [
+    {
+      "explanation": "graph = [[1,2,3],[0],[0],[0]] -> path 1-0-2-0-3 has length 4."
+    },
+    {
+      "explanation": "graph = [[1],[0,2,4],[1,3,4],[2],[1,2]] -> path length 4."
+    }
+  ],
+  "timeComplexity": "O(n^2 * 2^n)",
+  "spaceComplexity": "O(n * 2^n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "shortestPathLength",
+    "params": [
+      {
+        "name": "graph",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

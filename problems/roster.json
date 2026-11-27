@@ -8948,6 +8948,181 @@
       "Easy",
       "Queue via Stacks",
       null
+    ],
+    [
+      "76-longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit",
+      "Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "77-sliding-window-maximum-index-difference",
+      "Sliding Window Max to Min Index Distance",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "78-task-scheduler-earliest-idle-free-slots",
+      "Check if Tasks Can Run Without CPU Idle Slots",
+      "Medium",
+      "Task Scheduler",
+      null
+    ],
+    [
+      "79-design-circular-queue-with-sum",
+      "Design Circular Queue with Running Sum",
+      "Medium",
+      "Circular Queue",
+      null
+    ],
+    [
+      "80-queue-using-stack-costly-push",
+      "Implement Queue via Stacks with Costly Push",
+      "Easy",
+      "Queue via Stacks",
+      null
+    ],
+    [
+      "81-minimum-flips-in-binary-matrix-bfs",
+      "Minimum Flips to Convert Binary Matrix to Zero Matrix",
+      "Hard",
+      "Deque Operations",
+      null
+    ],
+    [
+      "82-minimum-moves-to-spread-stones-over-grid-bfs",
+      "Minimum Moves to Spread Stones Over 3x3 Grid",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "83-shortest-path-visiting-all-nodes-bfs",
+      "Shortest Path Visiting All Nodes Multi-Source BFS",
+      "Hard",
+      "Deque Operations",
+      null
+    ],
+    [
+      "84-parallel-courses-kahn-bfs",
+      "Parallel Courses Minimum Semesters Kahn BFS",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "85-minimum-fuel-cost-to-report-to-the-capital-bfs",
+      "Minimum Fuel Cost to Report to the Capital Kahn Peeling",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "86-loud-and-rich-topological-bfs",
+      "Loud and Rich Topological BFS Traversal",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "87-find-eventual-safe-states-kahn-bfs",
+      "Find Eventual Safe States Reversed Kahn BFS",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "88-maximum-fruits-harvested-after-at-most-k-steps",
+      "Maximum Fruits Harvested After at Most K Steps",
+      "Hard",
+      "Deque Operations",
+      null
+    ],
+    [
+      "89-sliding-window-distinct-colors-count",
+      "Sliding Window Distinct Colors Count",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "90-task-scheduler-with-cooldown-and-penalties",
+      "Task Scheduler with In-Order Cooldown Execution Time",
+      "Medium",
+      "Task Scheduler",
+      null
+    ],
+    [
+      "91-circular-queue-running-average",
+      "Design Circular Queue Running Average Tracker",
+      "Easy",
+      "Circular Queue",
+      null
+    ],
+    [
+      "92-two-stack-deque-implementation",
+      "Design Double-Ended Queue Using Two Stacks",
+      "Medium",
+      "Queue via Stacks",
+      null
+    ],
+    [
+      "93-as-far-from-water-as-possible-bfs",
+      "As Far from Water as Possible Multi-Source BFS",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "94-shortest-bridge-between-islands-bfs",
+      "Shortest Bridge Between Two Islands BFS",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "95-minimum-genetic-mutation-bfs",
+      "Minimum Genetic Mutation Sequence BFS",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "96-word-ladder-ii-shortest-path-length",
+      "Word Ladder II Shortest Path Distance in Steps",
+      "Hard",
+      "Deque Operations",
+      null
+    ],
+    [
+      "97-circular-queue-median-finder",
+      "Design Circular Buffer Median Tracker",
+      "Hard",
+      "Circular Queue",
+      null
+    ],
+    [
+      "98-task-scheduler-max-unique-streak",
+      "Task Scheduler Maximum Subarray of Distinct Tasks",
+      "Medium",
+      "Task Scheduler",
+      null
+    ],
+    [
+      "99-minimum-knight-moves-target-obstacle-bfs",
+      "Minimum Knight Moves on Grid with Obstacles",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "100-sliding-window-subsequence-min-window",
+      "Minimum Window Subsequence Length",
+      "Hard",
+      "Deque Operations",
+      null
     ]
   ],
   "hash-tables": [

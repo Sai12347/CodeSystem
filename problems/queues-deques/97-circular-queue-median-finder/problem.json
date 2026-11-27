@@ -1,0 +1,61 @@
+{
+  "title": "Design Circular Buffer Median Tracker",
+  "difficulty": "Hard",
+  "subtopic": "Circular Queue",
+  "companies": [
+    "Apple",
+    "Google",
+    "Amazon"
+  ],
+  "description": "Design a circular sliding window data structure `CircularMedianTracker` with a fixed window size that maintains the median of elements.\n\nImplement `CircularMedianTracker`:\n- `CircularMedianTracker(int windowSize)` Initializes tracker with maximum window size `windowSize`.\n- `void add(int val)` Appends `val` to the circular window. If full, the oldest value is evicted.\n- `double findMedian()` Returns the median of the elements currently in the window. If size is even, return the average of the two middle elements.\n- `int size()` Returns the number of elements currently in the window.",
+  "constraints": [
+    "1 <= windowSize <= 1000",
+    "-10^5 <= val <= 10^5",
+    "At most 1000 calls to add, findMedian, and size."
+  ],
+  "hints": [
+    "Maintain a queue of elements for chronological eviction and a sorted list for fast median lookup."
+  ],
+  "examples": [
+    {
+      "explanation": "windowSize = 3: add(1), add(2), findMedian() -> 1.5, add(3), findMedian() -> 2.0, add(4) (evicts 1) -> window is [2, 3, 4], findMedian() -> 3.0."
+    }
+  ],
+  "timeComplexity": "O(windowSize) per add, O(1) findMedian",
+  "spaceComplexity": "O(windowSize)",
+  "compare": "float",
+  "signature": {
+    "kind": "design",
+    "className": "CircularMedianTracker",
+    "constructor": {
+      "params": [
+        {
+          "name": "windowSize",
+          "type": "int"
+        }
+      ]
+    },
+    "methods": [
+      {
+        "name": "add",
+        "params": [
+          {
+            "name": "val",
+            "type": "int"
+          }
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "findMedian",
+        "params": [],
+        "returns": "double"
+      },
+      {
+        "name": "size",
+        "params": [],
+        "returns": "int"
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "title": "Minimum Knight Moves on Grid with Obstacles",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon"
+  ],
+  "description": "On an `n x n` chessboard where rows and columns are 0-indexed from `0` to `n - 1`, a knight starts at cell `start = [startRow, startCol]` and wants to reach `target = [targetRow, targetCol]`.\n\nThere are obstacles at given coordinates `obstacles` where `obstacles[i] = [r_i, c_i]`. The knight cannot land on an obstacle.\n\nReturn the minimum number of moves required for the knight to reach `target`, or `-1` if it is impossible.",
+  "constraints": [
+    "2 <= n <= 50",
+    "start.length == target.length == 2",
+    "0 <= startRow, startCol, targetRow, targetCol < n",
+    "0 <= obstacles.length <= 100",
+    "obstacles[i].length == 2",
+    "start and target will not be on an obstacle."
+  ],
+  "hints": [
+    "Run standard BFS with an ArrayDeque on the n x n board.",
+    "Mark visited cells and obstacles to prevent repeated visits."
+  ],
+  "examples": [
+    {
+      "explanation": "n = 5, start = [0,0], target = [2,1], obstacles = [] -> 1 move."
+    },
+    {
+      "explanation": "n = 3, start = [0,0], target = [1,1], obstacles = [] -> impossible on 3x3 board, return -1."
+    }
+  ],
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(n^2)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minKnightMovesWithObstacles",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "start",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int[]"
+      },
+      {
+        "name": "obstacles",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Word Ladder II Shortest Path Distance in Steps",
+  "difficulty": "Hard",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta"
+  ],
+  "description": "Given two words, `beginWord` and `endWord`, and a dictionary `wordList`, return the number of edges (transitions) in the shortest transformation sequence from `beginWord` to `endWord`.\n\nIf no such transformation sequence exists, return `-1`.",
+  "constraints": [
+    "1 <= beginWord.length <= 10",
+    "endWord.length == beginWord.length",
+    "1 <= wordList.length <= 500",
+    "wordList[i].length == beginWord.length",
+    "beginWord, endWord, and wordList[i] consist of lowercase English letters.",
+    "beginWord != endWord",
+    "All words in wordList are unique."
+  ],
+  "hints": [
+    "Shortest number of transitions is simply ladderLength - 1.",
+    "If endWord is not reachable or not in wordList, return -1."
+  ],
+  "examples": [
+    {
+      "explanation": "beginWord = 'hit', endWord = 'cog', wordList = ['hot','dot','dog','lot','log','cog'] -> 4 transitions."
+    },
+    {
+      "explanation": "beginWord = 'hit', endWord = 'cog', wordList = ['hot','dot','dog','lot','log'] -> -1."
+    }
+  ],
+  "timeComplexity": "O(N * M * 26)",
+  "spaceComplexity": "O(N * M)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minTransformationSteps",
+    "params": [
+      {
+        "name": "beginWord",
+        "type": "String"
+      },
+      {
+        "name": "endWord",
+        "type": "String"
+      },
+      {
+        "name": "wordList",
+        "type": "List<String>"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "title": "Implement Queue via Stacks with Costly Push",
+  "difficulty": "Easy",
+  "subtopic": "Queue via Stacks",
+  "companies": [
+    "Microsoft",
+    "Amazon",
+    "Google"
+  ],
+  "description": "Implement a FIFO queue using two stacks where the `push` operation is costly (takes O(N) time) and the `pop` and `peek` operations are O(1).\n\nImplement `QueueCostlyPush`:\n- `void push(int x)` Pushes element x to the queue by moving elements so x is at the bottom of the main stack.\n- `int pop()` Removes the front element in O(1) time.\n- `int peek()` Returns the front element in O(1) time.\n- `boolean empty()` Returns true if the queue is empty, false otherwise.",
+  "constraints": [
+    "1 <= x <= 1000",
+    "At most 100 calls to push, pop, peek, and empty.",
+    "All pop and peek calls are valid."
+  ],
+  "hints": [
+    "To make pop O(1), push must ensure the oldest element is always on top of stack 1.",
+    "When pushing x: pop all elements from s1 into s2, push x to s1, then pop all from s2 back into s1."
+  ],
+  "examples": [
+    {
+      "explanation": "push(1), push(2), peek() -> 1, pop() -> 1, empty() -> false."
+    }
+  ],
+  "timeComplexity": "O(n) push, O(1) pop/peek/empty",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "design",
+    "className": "QueueCostlyPush",
+    "constructor": {
+      "params": []
+    },
+    "methods": [
+      {
+        "name": "push",
+        "params": [
+          {
+            "name": "x",
+            "type": "int"
+          }
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "pop",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "peek",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "empty",
+        "params": [],
+        "returns": "boolean"
+      }
+    ]
+  }
+}

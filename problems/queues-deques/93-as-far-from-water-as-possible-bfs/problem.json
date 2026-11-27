@@ -1,0 +1,42 @@
+{
+  "title": "As Far from Water as Possible Multi-Source BFS",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Amazon",
+    "Google"
+  ],
+  "description": "Given an `n x n` grid containing only values `0` (water) and `1` (land), find a land cell such that its distance to the nearest water cell is maximized, and return the distance.\n\nIf no water cell or no land cell exists in the grid, return `-1`.\n\nThe distance used here is the Manhattan distance: `|x0 - x1| + |y0 - y1|`.",
+  "constraints": [
+    "n == grid.length",
+    "n == grid[i].length",
+    "1 <= n <= 100",
+    "grid[i][j] is 0 or 1."
+  ],
+  "hints": [
+    "Use multi-source BFS starting with all water cells (0s) in the queue.",
+    "Distance increases level by level; find the maximum distance among land cells (1s)."
+  ],
+  "examples": [
+    {
+      "explanation": "grid = [[1,0,1],[0,0,0],[1,0,1]] -> max distance to water from land is 1."
+    },
+    {
+      "explanation": "grid = [[0,0,0],[0,0,0],[0,0,0]] -> only water, return -1."
+    }
+  ],
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(n^2)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxDistanceToWater",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

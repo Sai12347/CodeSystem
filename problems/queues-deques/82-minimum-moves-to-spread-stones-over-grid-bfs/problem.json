@@ -1,0 +1,42 @@
+{
+  "title": "Minimum Moves to Spread Stones Over 3x3 Grid",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon"
+  ],
+  "description": "You are given a 0-indexed 2D integer array `grid` of size `3 x 3`, representing the number of stones in each cell. The total number of stones in `grid` is 9.\n\nIn one move, you can place a stone from its current cell to any adjacent cell (sharing an edge).\n\nReturn the minimum number of moves required to place exactly one stone in each cell.",
+  "constraints": [
+    "grid.length == 3",
+    "grid[i].length == 3",
+    "0 <= grid[i][j] <= 9",
+    "sum(grid[i][j]) == 9"
+  ],
+  "hints": [
+    "Find all cells with 0 stones and all cells with > 1 stones.",
+    "Use recursion or BFS over the permutations matching excess stones to empty cells with Manhattan distances."
+  ],
+  "examples": [
+    {
+      "explanation": "grid = [[1,1,0],[1,1,1],[1,2,1]] -> 3 moves."
+    },
+    {
+      "explanation": "grid = [[1,3,0],[1,0,0],[1,0,3]] -> 4 moves."
+    }
+  ],
+  "timeComplexity": "O(9!)",
+  "spaceComplexity": "O(9)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimumMoves",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

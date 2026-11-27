@@ -1,0 +1,46 @@
+{
+  "title": "Check if Tasks Can Run Without CPU Idle Slots",
+  "difficulty": "Medium",
+  "subtopic": "Task Scheduler",
+  "companies": [
+    "Meta",
+    "Google",
+    "Microsoft"
+  ],
+  "description": "Given an array of CPU task characters `tasks` and an integer cooldown `n`, return `true` if all tasks can be scheduled such that zero idle CPU intervals are needed, and `false` otherwise.",
+  "constraints": [
+    "1 <= tasks.length <= 10^5",
+    "tasks[i] is an uppercase English letter.",
+    "0 <= n <= 100"
+  ],
+  "hints": [
+    "Calculate the required minimum total intervals for the most frequent task.",
+    "Zero idle slots are needed if and only if the total intervals required by the max frequency tasks does not exceed len(tasks)."
+  ],
+  "examples": [
+    {
+      "explanation": "tasks = ['A','A','A','B','B','B'], n = 2 -> requires 8 intervals for 6 tasks -> 2 idles needed -> false."
+    },
+    {
+      "explanation": "tasks = ['A','B','C','D','E','F'], n = 2 -> 6 intervals for 6 tasks -> true."
+    }
+  ],
+  "timeComplexity": "O(tasks.length)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "canFinishTasksWithoutIdle",
+    "params": [
+      {
+        "name": "tasks",
+        "type": "char[]"
+      },
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

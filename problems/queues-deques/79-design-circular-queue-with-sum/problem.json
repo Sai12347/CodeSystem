@@ -1,0 +1,82 @@
+{
+  "title": "Design Circular Queue with Running Sum",
+  "difficulty": "Medium",
+  "subtopic": "Circular Queue",
+  "companies": [
+    "Amazon",
+    "Apple",
+    "Bloomberg"
+  ],
+  "description": "Design a circular queue data structure that additionally maintains the sum of its elements in O(1) time.\n\nImplement `CircularQueueWithSum`:\n- `CircularQueueWithSum(int k)` Initializes the queue with capacity `k`.\n- `boolean enQueue(int value)` Inserts an element into the circular queue. Returns `true` if successful, `false` if full.\n- `boolean deQueue()` Deletes an element from the circular queue. Returns `true` if successful, `false` if empty.\n- `int sum()` Returns the sum of all elements currently in the circular queue, or `0` if empty.\n- `int front()` Gets the front item. Returns `-1` if empty.\n- `int rear()` Gets the last item. Returns `-1` if empty.\n- `boolean isEmpty()` Checks whether the queue is empty.\n- `boolean isFull()` Checks whether the queue is full.",
+  "constraints": [
+    "1 <= k <= 1000",
+    "0 <= value <= 1000",
+    "At most 1000 calls to all methods."
+  ],
+  "hints": [
+    "Add value to a running sum variable on enQueue.",
+    "Subtract value from running sum on deQueue."
+  ],
+  "examples": [
+    {
+      "explanation": "k = 3: enQueue(1), enQueue(2), sum() -> 3, enQueue(3), sum() -> 6, deQueue() -> true, sum() -> 5."
+    }
+  ],
+  "timeComplexity": "O(1) for all operations",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "design",
+    "className": "CircularQueueWithSum",
+    "constructor": {
+      "params": [
+        {
+          "name": "k",
+          "type": "int"
+        }
+      ]
+    },
+    "methods": [
+      {
+        "name": "enQueue",
+        "params": [
+          {
+            "name": "value",
+            "type": "int"
+          }
+        ],
+        "returns": "boolean"
+      },
+      {
+        "name": "deQueue",
+        "params": [],
+        "returns": "boolean"
+      },
+      {
+        "name": "sum",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "front",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "rear",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "isEmpty",
+        "params": [],
+        "returns": "boolean"
+      },
+      {
+        "name": "isFull",
+        "params": [],
+        "returns": "boolean"
+      }
+    ]
+  }
+}

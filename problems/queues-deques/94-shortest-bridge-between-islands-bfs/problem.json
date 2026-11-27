@@ -1,0 +1,47 @@
+{
+  "title": "Shortest Bridge Between Two Islands BFS",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "You are given an `n x n` binary matrix `grid` where `1` represents land and `0` represents water.\n\nAn island is a 4-directionally connected group of `1`s not connected to any other `1`s. There are exactly two islands in `grid`.\n\nYou may change `0`s to `1`s to connect the two islands to form one island.\n\nReturn the smallest number of `0`s you must flip to connect the two islands.",
+  "constraints": [
+    "2 <= n <= 100",
+    "grid.length == n",
+    "grid[i].length == n",
+    "grid[i][j] is either 0 or 1.",
+    "There are exactly two islands in grid."
+  ],
+  "hints": [
+    "Find the first island using DFS and enqueue all of its boundary cells.",
+    "Run multi-source BFS expanding outwards from the first island until reaching any cell of the second island."
+  ],
+  "examples": [
+    {
+      "explanation": "grid = [[0,1],[1,0]] -> 1 flip."
+    },
+    {
+      "explanation": "grid = [[0,1,0],[0,0,0],[0,0,1]] -> 2 flips."
+    },
+    {
+      "explanation": "grid = [[1,1,1,1,1],[1,0,0,0,1],[1,0,1,0,1],[1,0,0,0,1],[1,1,1,1,1]] -> 1 flip."
+    }
+  ],
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(n^2)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "shortestBridge",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

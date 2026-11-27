@@ -1,0 +1,50 @@
+{
+  "title": "Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Uber"
+  ],
+  "description": "Given an array of integers `nums` and an integer `limit`, return the size of the longest non-empty subarray such that the absolute difference between any two elements of this subarray is less than or equal to `limit`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^9",
+    "0 <= limit <= 10^9"
+  ],
+  "hints": [
+    "Maintain two monotonic deques for the current window: one decreasing (tracking max) and one increasing (tracking min).",
+    "When max_deque[0] - min_deque[0] > limit, slide the left pointer forward until the condition holds."
+  ],
+  "examples": [
+    {
+      "explanation": "nums = [8,2,4,7], limit = 4 -> [2,4,7] has max diff |7 - 2| = 5 > 4, but [2,4] length 2."
+    },
+    {
+      "explanation": "nums = [10,1,2,4,7,2], limit = 5 -> [2,4,7,2] has max diff 5, length 4."
+    },
+    {
+      "explanation": "nums = [4,2,2,2,4,4,2,2], limit = 0 -> [2,2,2] length 3."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestSubarray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "limit",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

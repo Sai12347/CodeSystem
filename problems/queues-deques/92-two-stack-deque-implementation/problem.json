@@ -1,0 +1,81 @@
+{
+  "title": "Design Double-Ended Queue Using Two Stacks",
+  "difficulty": "Medium",
+  "subtopic": "Queue via Stacks",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Google"
+  ],
+  "description": "Design a double-ended queue (deque) using two stacks with standard LIFO stack operations.\n\nImplement `TwoStackDeque`:\n- `void pushFront(int val)` Inserts `val` at the front.\n- `void pushBack(int val)` Inserts `val` at the back.\n- `int popFront()` Removes and returns the front item, or `-1` if empty.\n- `int popBack()` Removes and returns the back item, or `-1` if empty.\n- `int getFront()` Returns the front item without removing, or `-1` if empty.\n- `int getBack()` Returns the back item without removing, or `-1` if empty.\n- `boolean isEmpty()` Returns `true` if empty, `false` otherwise.",
+  "constraints": [
+    "-10^4 <= val <= 10^4",
+    "At most 1000 calls to all methods."
+  ],
+  "hints": [
+    "Use two dynamic stacks (frontStack and backStack).",
+    "When one stack becomes empty during pop or peek, rebalance half of the elements from the non-empty stack."
+  ],
+  "examples": [
+    {
+      "explanation": "pushBack(1), pushBack(2), pushFront(0) -> [0, 1, 2]. getFront() -> 0, getBack() -> 2, popFront() -> 0."
+    }
+  ],
+  "timeComplexity": "O(1) amortized per operation",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "design",
+    "className": "TwoStackDeque",
+    "constructor": {
+      "params": []
+    },
+    "methods": [
+      {
+        "name": "pushFront",
+        "params": [
+          {
+            "name": "val",
+            "type": "int"
+          }
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "pushBack",
+        "params": [
+          {
+            "name": "val",
+            "type": "int"
+          }
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "popFront",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "popBack",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "getFront",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "getBack",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "isEmpty",
+        "params": [],
+        "returns": "boolean"
+      }
+    ]
+  }
+}

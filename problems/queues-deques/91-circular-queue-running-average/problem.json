@@ -1,0 +1,50 @@
+{
+  "title": "Design Circular Queue Running Average Tracker",
+  "difficulty": "Easy",
+  "subtopic": "Circular Queue",
+  "companies": [
+    "Google",
+    "Apple"
+  ],
+  "description": "Given a stream of integers and a window size, calculate the moving average of all integers in the sliding window.\n\nImplement the `CircularMovingAverage` class:\n- `CircularMovingAverage(int size)` Initializes the entity with the size of the window `size`.\n- `double next(int val)` Returns the moving average of the last `size` values of the stream.",
+  "constraints": [
+    "1 <= size <= 1000",
+    "-10^5 <= val <= 10^5",
+    "At most 10^4 calls will be made to next."
+  ],
+  "hints": [
+    "Maintain a circular buffer of capacity size and a running sum."
+  ],
+  "examples": [
+    {
+      "explanation": "size = 3: next(1) -> 1.0, next(10) -> (1+10)/2 = 5.5, next(3) -> (1+10+3)/3 = 4.66667, next(5) -> (10+3+5)/3 = 6.0."
+    }
+  ],
+  "timeComplexity": "O(1) per next",
+  "spaceComplexity": "O(size)",
+  "compare": "float",
+  "signature": {
+    "kind": "design",
+    "className": "CircularMovingAverage",
+    "constructor": {
+      "params": [
+        {
+          "name": "size",
+          "type": "int"
+        }
+      ]
+    },
+    "methods": [
+      {
+        "name": "next",
+        "params": [
+          {
+            "name": "val",
+            "type": "int"
+          }
+        ],
+        "returns": "double"
+      }
+    ]
+  }
+}

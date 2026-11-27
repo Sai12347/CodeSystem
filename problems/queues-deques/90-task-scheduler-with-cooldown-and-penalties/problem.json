@@ -1,0 +1,46 @@
+{
+  "title": "Task Scheduler with In-Order Cooldown Execution Time",
+  "difficulty": "Medium",
+  "subtopic": "Task Scheduler",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft"
+  ],
+  "description": "You are given an array of integer task IDs `tasks` which must be executed strictly in the given order.\n\nIf a task of ID `x` was last completed at time step `t_prev`, it cannot be executed again until time step `t_prev + cooldown + 1`.\n\nReturn the total time taken to execute all tasks in order starting at time step 1.",
+  "constraints": [
+    "1 <= tasks.length <= 10^5",
+    "1 <= tasks[i] <= 10^9",
+    "0 <= cooldown <= 10^5"
+  ],
+  "hints": [
+    "Keep a hash map storing the last executed time of each task ID.",
+    "For each task, cur_time = max(cur_time + 1, last_time[task] + cooldown + 1)."
+  ],
+  "examples": [
+    {
+      "explanation": "tasks = [1, 2, 1, 2, 3, 1], cooldown = 3 -> time steps: 1(task 1), 2(task 2), 5(task 1), 6(task 2), 7(task 3), 9(task 1) -> 9."
+    },
+    {
+      "explanation": "tasks = [5, 8, 8, 5], cooldown = 2 -> 1(5), 2(8), 5(8), 6(5) -> 6."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minTimeToCompleteTasks",
+    "params": [
+      {
+        "name": "tasks",
+        "type": "int[]"
+      },
+      {
+        "name": "cooldown",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}
