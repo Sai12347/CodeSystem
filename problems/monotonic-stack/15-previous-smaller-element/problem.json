@@ -1,0 +1,41 @@
+{
+  "title": "Previous Smaller Element",
+  "difficulty": "Medium",
+  "subtopic": "Next Greater Element",
+  "companies": [
+    "Uber",
+    "Amazon",
+    "Oracle"
+  ],
+  "description": "Given an integer array `nums`, find the previous smaller element for each index `i`.\n\nThe previous smaller element of `nums[i]` is the closest element to its left that is strictly smaller than `nums[i]`.\nIf no such element exists, set the answer for that index to `-1`.\n\nReturn an array `ans` where `ans[i]` is the previous smaller element of `nums[i]`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Use a monotonic increasing stack of values.",
+    "Pop elements that are greater than or equal to current element."
+  ],
+  "examples": [
+    {
+      "explanation": "For [4, 5, 2, 10, 8], previous smaller elements are [-1, 4, -1, 2, 2]."
+    },
+    {
+      "explanation": "For [3, 2, 1], each element is smaller than preceding ones, so [-1, -1, -1]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "previousSmallerElement",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Maximum Index Distance With Strictly Larger Endpoint",
+  "difficulty": "Medium",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "You are given an integer array `nums`. Find the maximum distance `j - i` over all index pairs `(i, j)` such that `0 <= i < j < nums.length` and `nums[i] < nums[j]`. If no such pair exists, return `0`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Any index `i2 > i1` with `nums[i2] >= nums[i1]` can never be the optimal left endpoint, because `i1` is further left and even smaller. Thus candidate left endpoints form a strictly decreasing monotonic stack built left to right.",
+    "Next, scan right endpoints `j` from `n - 1` down to `0`: while the stack is non-empty and `nums[st[-1]] < nums[j]`, pop `i = st.pop()` and update `ans = max(ans, j - i)`. Because `j` only decreases, popping `i` once matched with the largest valid `j` never misses a better pair."
+  ],
+  "examples": [
+    {
+      "explanation": "Pair (1, 5) has nums[1] = 0 < 5 = nums[5] with distance 4 (notice (0, 5) is invalid because 6 > 5)."
+    },
+    {
+      "explanation": "Pair (2, 9) has nums[2] = 1 < 5 = nums[9] with distance 7."
+    },
+    {
+      "explanation": "Array [5, 5, 3, 1] is non-increasing, so no pair satisfies nums[i] < nums[j]; return 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxStrictlyLargerDistance",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Longest Subarray Where First Element Is Minimum",
+  "difficulty": "Easy",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Atlassian"
+  ],
+  "description": "Given an integer array `nums` of length `n`, return the maximum length `r - l + 1` of a contiguous subarray `[l, r]` (`0 <= l <= r < n`) whose leftmost element is less than or equal to every element in the subarray (that is, `nums[l] <= nums[m]` for all `l <= m <= r`).",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Starting at index `l`, you can extend right until the first index `r > l` with `nums[r] < nums[l]` (or `n` if none exists).",
+    "Use a non-decreasing monotonic stack of indices: whenever `nums[i] < nums[st[-1]]`, pop `idx` and update the answer with `i - idx`; remaining indices on the stack extend to `n`."
+  ],
+  "examples": [
+    {
+      "explanation": "Starting at index 1 (value 2), the subarray [2, 5, 3, 4] has length 4 with 2 as its minimum."
+    },
+    {
+      "explanation": "In strictly decreasing [5, 4, 3, 2, 1], no subarray of length > 1 has its leftmost element as minimum, so answer is 1."
+    },
+    {
+      "explanation": "In [3, 3, 3, 3], the entire array of length 4 has leftmost element 3 <= every element."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestLeftmostMin",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

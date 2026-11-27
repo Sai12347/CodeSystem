@@ -1,0 +1,45 @@
+{
+  "title": "Sum of Distances to Next Greater Element",
+  "difficulty": "Easy",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "You are given an integer array `nums`. For each index `i`, define `d[i] = j - i` where `j` is the smallest index strictly greater than `i` satisfying `nums[j] > nums[i]`, or `d[i] = 0` if no such index exists. Return the sum of `d[i]` over all `0 <= i < nums.length` as a 64-bit integer.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Maintain a non-increasing monotonic stack of indices awaiting a strictly greater element to their right.",
+    "Whenever `nums[j] > nums[st[-1]]`, pop `i = st.pop()` and add `j - i` to a 64-bit accumulator."
+  ],
+  "examples": [
+    {
+      "explanation": "Distances for [2, 1, 2, 4, 3] are [3, 1, 1, 0, 0], summing to 5."
+    },
+    {
+      "explanation": "Every element except the last has its next greater element at distance 1: [1, 1, 1, 0], sum = 3."
+    },
+    {
+      "explanation": "In non-increasing [5, 4, 4, 1], no element has a strictly greater element to its right, so sum = 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "sumNextGreaterDistances",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

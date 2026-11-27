@@ -1,0 +1,46 @@
+{
+  "title": "Final Prices With a Special Discount in a Shop",
+  "difficulty": "Easy",
+  "subtopic": "Next Greater Element",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Apple",
+    "Adobe"
+  ],
+  "leetcode": 1475,
+  "description": "You are given an integer array `prices` where `prices[i]` is the price of the `i`-th item in a shop. There is a special discount for items: if you buy the `i`-th item, you receive a discount equal to `prices[j]` where `j` is the smallest index such that `j > i` and `prices[j] <= prices[i]`. If no such index `j` exists, you receive no discount for item `i`. Return an integer array `answer` where `answer[i]` is the final price you will pay for the `i`-th item after applying the discount.",
+  "constraints": [
+    "1 <= prices.length <= 10^5",
+    "1 <= prices[i] <= 10^5"
+  ],
+  "hints": [
+    "Notice the discount is the nearest element to the right that is LESS THAN OR EQUAL TO `prices[i]`.",
+    "Maintain a strictly increasing stack of indices: whenever `prices[i] <= prices[stack[-1]]`, pop `idx` from the stack and subtract `prices[i]` from `answer[idx]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Item 0 gets discount 4 (8-4=4); item 1 gets discount 2 (4-2=2); item 2 gets discount 2 (6-2=4); items 3 and 4 get no discount."
+    },
+    {
+      "explanation": "Prices are strictly increasing, so no item receives any discount."
+    },
+    {
+      "explanation": "Item 0 gets discount 1 (10-1=9); item 1 gets discount 1 (1-1=0); item 2 gets discount 1 (1-1=0); item 3 gets no discount (6)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "finalPrices",
+    "params": [
+      {
+        "name": "prices",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

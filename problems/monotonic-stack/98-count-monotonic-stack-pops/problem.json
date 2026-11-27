@@ -1,0 +1,45 @@
+{
+  "title": "Count Monotonic Stack Pops",
+  "difficulty": "Easy",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "LinkedIn"
+  ],
+  "description": "You are given an integer array `nums`. Simulate the standard left-to-right non-increasing monotonic stack used for Next Greater Element: starting from an empty stack, for each element `x` in `nums` from left to right, repeatedly pop the top of the stack while the stack is non-empty and `stack.top() < x`, and then push `x` onto the stack. Return the total number of pop operations performed across the entire simulation.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Every element is pushed onto the stack once and popped at most once, so simulating the stack directly runs in `O(n)` time.",
+    "Equivalently, an element is eventually popped if and only if there exists a strictly greater element anywhere to its right."
+  ],
+  "examples": [
+    {
+      "explanation": "Trace [3, 1, 2, 4]: push 3 -> [3]; push 1 -> [3,1]; 2 pops 1 (1 pop) -> [3,2]; 4 pops 2 and 3 (2 pops) -> [4]. Total pops = 3."
+    },
+    {
+      "explanation": "In non-increasing [5, 4, 4, 1], no element is ever strictly greater than the stack top, so 0 pops occur."
+    },
+    {
+      "explanation": "In strictly increasing [1, 2, 3, 4, 5], each element after the first pops the previous one, giving 4 pops."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countMonotonicPops",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

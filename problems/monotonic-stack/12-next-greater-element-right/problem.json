@@ -1,0 +1,46 @@
+{
+  "title": "Next Greater Element to the Right",
+  "difficulty": "Easy",
+  "subtopic": "Next Greater Element",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "Given an integer array `nums` of length `n`, return an integer array `res` of length `n` where `res[i]` is the first element strictly greater than `nums[i]` that appears to the right of index `i` (that is, `nums[j]` for the smallest index `j > i` such that `nums[j] > nums[i]`). If no strictly greater element exists to the right of index `i`, set `res[i]` to `-1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Maintain a monotonic decreasing stack of indices whose next greater element has not yet been found.",
+    "As you scan `i` from `0` to `n - 1`, pop every index `idx` from the stack with `nums[idx] < nums[i]` and record `res[idx] = nums[i]`, then push `i`."
+  ],
+  "examples": [
+    {
+      "explanation": "For 2 the next greater is 5; for 1 it is 5; for 5 it is 6; for 6 there is none (-1); for 2 it is 3; for 3 there is none (-1)."
+    },
+    {
+      "explanation": "Every element in a strictly increasing array has the immediately following element as its next greater element, except the last which gets -1."
+    },
+    {
+      "explanation": "In a strictly decreasing array no element has a strictly greater element to its right, so every entry is -1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "nextGreaterRight",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

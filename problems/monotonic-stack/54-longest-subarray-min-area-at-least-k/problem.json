@@ -1,0 +1,51 @@
+{
+  "title": "Longest Subarray With Min-Height Area at Least K",
+  "difficulty": "Medium",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Microsoft",
+    "Uber"
+  ],
+  "description": "Given an array `heights` of `n` non-negative integers and a positive 64-bit integer `target`, find the maximum length `r - l + 1` of a contiguous subarray `[l, r]` (`0 <= l <= r < n`) such that `min(heights[l..r]) * (r - l + 1) >= target`. Return `0` if no such subarray exists.",
+  "constraints": [
+    "1 <= heights.length <= 10^5",
+    "0 <= heights[i] <= 10^9",
+    "1 <= target <= 10^14"
+  ],
+  "hints": [
+    "If a subarray `[l, r]` has minimum value `m = heights[i]` and satisfies `m * (r - l + 1) >= target`, then extending `[l, r]` to the maximal interval where every bar is `>= heights[i]` keeps the minimum equal to `m` while only increasing the length.",
+    "Use monotonic stacks to find each bar's maximal dominance width `W[i] = nextSmaller[i] - prevSmaller[i] - 1`, and return the maximum `W[i]` over all `i` with `heights[i] * W[i] >= target`."
+  ],
+  "examples": [
+    {
+      "explanation": "In [2, 1, 5, 6, 2, 3] with target = 8: subarray [5, 6, 2, 3] has min 2 and length 4 (2 * 4 = 8 >= 8), giving max length 4."
+    },
+    {
+      "explanation": "With target = 12, the largest possible min*len in [2, 1, 5, 6, 2, 3] is 10 (< 12), so return 0."
+    },
+    {
+      "explanation": "In [3, 3, 3, 3] with target = 10, the full array gives 3 * 4 = 12 >= 10, so max length is 4."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestSubarrayMinArea",
+    "params": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "long"
+      }
+    ],
+    "returns": "int"
+  }
+}

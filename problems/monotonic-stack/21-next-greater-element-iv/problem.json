@@ -1,0 +1,47 @@
+{
+  "title": "Next Greater Element IV",
+  "difficulty": "Hard",
+  "subtopic": "Next Greater Element",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Uber",
+    "Bloomberg"
+  ],
+  "leetcode": 2454,
+  "description": "Given a 0-indexed array of non-negative integers `nums` of length `n`, return an integer array `res` of length `n` where `res[i]` is the **second greater integer** of `nums[i]`. The second greater integer of `nums[i]` is `nums[j]` such that `j > i`, `nums[j] > nums[i]`, and there is **strictly one** index `k` satisfying `i < k < j` and `nums[k] > nums[i]`. If fewer than two strictly greater elements exist to the right of index `i`, set `res[i]` to `-1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "0 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Maintain two monotonic decreasing stacks of indices: `s1` holds indices that have not yet seen ANY greater element, and `s2` holds indices that have seen exactly ONE greater element.",
+    "For each `nums[i]`, first resolve and pop every index in `s2` with `nums[idx] < nums[i]`. Next, pop all indices from `s1` with `nums[idx] < nums[i]` and push them onto `s2` in reverse order so `s2` stays monotonically decreasing."
+  ],
+  "examples": [
+    {
+      "explanation": "For 2 (idx 0): 4 is first greater and 9 is second greater -> 9. For 4: 9 is first, 6 is second -> 6. For 0: 9 is first, 6 is second -> 6. Indices 3 and 4 have fewer than two greater elements to their right (-1)."
+    },
+    {
+      "explanation": "In [3, 3], no element has even one greater element to its right, so both are -1."
+    },
+    {
+      "explanation": "In [1, 2, 3, 4, 5], each element's second greater element is two positions to its right, except the last two (-1)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "secondGreaterElement",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

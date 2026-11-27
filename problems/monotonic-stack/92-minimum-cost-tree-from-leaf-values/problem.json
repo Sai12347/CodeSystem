@@ -1,0 +1,47 @@
+{
+  "title": "Minimum Cost Tree From Leaf Values",
+  "difficulty": "Medium",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "Given an array `arr` of positive integers (`arr.length >= 2`), consider all full binary trees where each node has either `0` or `2` children, the leaf values in left-to-right in-order traversal equal `arr`, and the value of every non-leaf node equals the product of the largest leaf value in its left subtree and the largest leaf value in its right subtree. Return the minimum possible sum of all non-leaf node values across all such binary trees. It is guaranteed that the answer fits in a 32-bit signed integer.",
+  "constraints": [
+    "2 <= arr.length <= 1000",
+    "1 <= arr[i] <= 1000"
+  ],
+  "hints": [
+    "Building the tree bottom-up is equivalent to repeatedly merging two adjacent elements `(a, b)` at cost `a * b` and replacing them with `max(a, b)` until one element remains.",
+    "To minimize total cost, always eliminate a local valley element `mid` between two larger-or-equal neighbors using `min(left, right)`: maintain a decreasing monotonic stack so each popped valley `mid` adds `mid * min(st[-1], x)` in `O(n)` total time."
+  ],
+  "examples": [
+    {
+      "explanation": "Merge (2, 4) for cost 8 (max 4), then merge (6, 4) for cost 24; total minimum cost is 32."
+    },
+    {
+      "explanation": "With two leaves [4, 11], there is only one tree with a single non-leaf node of value 4 * 11 = 44."
+    },
+    {
+      "explanation": "For [1, 2, 3, 4], merge (1, 2) -> 2, (2, 3) -> 6, (3, 4) -> 12 for total cost 20."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "mctFromLeafValues",
+    "params": [
+      {
+        "name": "arr",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  },
+  "leetcode": 1130
+}

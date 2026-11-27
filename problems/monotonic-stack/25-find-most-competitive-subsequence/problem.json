@@ -1,0 +1,50 @@
+{
+  "title": "Find the Most Competitive Subsequence",
+  "difficulty": "Medium",
+  "subtopic": "Next Greater Element",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Apple"
+  ],
+  "leetcode": 1673,
+  "description": "Given an integer array `nums` of length `n` and a positive integer `k` (`1 <= k <= n`), return the **most competitive** subsequence of `nums` of length `k`. A subsequence `a` is more competitive than a subsequence `b` of the same length if at the first position where `a` and `b` differ, `a[i] < b[i]` (that is, `a` is lexicographically smaller than `b`).",
+  "constraints": [
+    "1 <= k <= nums.length <= 10^5",
+    "0 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "You can discard at most `rem = n - k` elements from `nums`.",
+    "Maintain a monotonic non-decreasing stack: pop while `rem > 0` and `stack[-1] > nums[i]`, decrementing `rem` on each pop; return the first `k` elements of the stack."
+  ],
+  "examples": [
+    {
+      "explanation": "Among all length-2 subsequences of [3, 5, 2, 6], [2, 6] is lexicographically smallest."
+    },
+    {
+      "explanation": "Dropping 4, 3, 5 leaves [2, 3, 3, 4], which is the lexicographically smallest length-4 subsequence."
+    },
+    {
+      "explanation": "With k = 1, the most competitive subsequence is simply the minimum element [0]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "mostCompetitive",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

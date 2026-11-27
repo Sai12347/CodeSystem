@@ -1,0 +1,47 @@
+{
+  "title": "Number of Visible People Looking Left",
+  "difficulty": "Medium",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Uber"
+  ],
+  "description": "There are `n` people standing in a queue numbered `0` to `n - 1` from left to right. You are given an integer array `heights` of distinct positive integers where `heights[i]` is the height of person `i`. Person `i` can see person `j` to their left (`j < i`) if every person standing strictly between them is shorter than both of them (`heights[m] < min(heights[j], heights[i])` for all `j < m < i`). Return an integer array `res` of length `n` where `res[i]` is the number of people person `i` can see to their left.",
+  "constraints": [
+    "1 <= heights.length <= 10^5",
+    "1 <= heights[i] <= 10^9",
+    "All values of heights are unique."
+  ],
+  "hints": [
+    "Scan left to right with a strictly decreasing monotonic stack of heights: every shorter person popped from the stack is visible to person `i` (and blocked from everyone to the right of `i`).",
+    "After popping all shorter people, if the stack is still non-empty, person `i` can also see the single taller person at the top of the stack (who blocks everyone further left)."
+  ],
+  "examples": [
+    {
+      "explanation": "Person 0 sees 0; person 1 (6) sees 10; person 2 (8) sees 6 and 10; person 3 (5) sees 8; person 4 (11) sees 5, 8, and 10; person 5 (9) sees 11."
+    },
+    {
+      "explanation": "In [5, 1, 2, 3, 10], person 4 (height 10) sees only person 3 (height 3) and person 0 (height 5) because person 3 blocks persons 1 and 2, giving [0, 1, 2, 2, 2]."
+    },
+    {
+      "explanation": "In a strictly decreasing queue [9, 7, 5, 3], each person after index 0 sees only the person immediately to their left."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "canSeePersonsLeft",
+    "params": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

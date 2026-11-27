@@ -1,0 +1,50 @@
+{
+  "title": "Sliding Window Maximum Index",
+  "difficulty": "Easy",
+  "subtopic": "Sliding Window Max",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Uber"
+  ],
+  "description": "Given an integer array `nums` of length `n` and a positive integer `k` (`1 <= k <= n`), return an integer array of length `n - k + 1` containing the 0-based index of the maximum element in each contiguous sliding window of size `k`. If multiple indices in a window tie for the maximum value, return the rightmost (largest) such index.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= k <= nums.length"
+  ],
+  "hints": [
+    "Maintain a strictly decreasing monotonic deque of indices: pop from the back whenever `nums[dq[-1]] <= nums[i]`.",
+    "Because equal values evict earlier indices from the back, the front of the deque is guaranteed to be the rightmost index achieving the window maximum."
+  ],
+  "examples": [
+    {
+      "explanation": "Windows in [5, 3, 5, 2, 5] with k = 3: [5,3,5]->idx 2 (rightmost 5), [3,5,2]->idx 2, [5,2,5]->idx 4 (rightmost 5)."
+    },
+    {
+      "explanation": "In [4, 4, 4, 4] with k = 2, the rightmost index in each window is [1, 2, 3]."
+    },
+    {
+      "explanation": "With k = 1, every window [i..i] returns its own index [0, 1, 2]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "slidingWindowMaxIndex",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

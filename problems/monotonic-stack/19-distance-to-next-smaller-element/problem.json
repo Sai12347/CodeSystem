@@ -1,0 +1,45 @@
+{
+  "title": "Distance to Next Smaller Element",
+  "difficulty": "Easy",
+  "subtopic": "Next Greater Element",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Meta",
+    "Atlassian"
+  ],
+  "description": "Given an integer array `nums` of length `n`, return an integer array `res` of length `n` where `res[i]` is the distance `j - i` to the nearest index `j > i` such that `nums[j] < nums[i]`. If no strictly smaller element exists to the right of index `i`, set `res[i]` to `0`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Maintain a monotonic non-decreasing stack of indices waiting for a strictly smaller element.",
+    "Whenever `nums[i] < nums[stack[-1]]`, pop `idx` and set `res[idx] = i - idx`."
+  ],
+  "examples": [
+    {
+      "explanation": "7 drops to 5 at distance 1; 5 drops to 4 at distance 2; 6 drops to 4 at distance 1; 4 drops to 1 at distance 2; 8 drops to 1 at distance 1; 1 has no smaller right element (0)."
+    },
+    {
+      "explanation": "No element has a strictly smaller value to its right in a non-decreasing array, so all distances are 0."
+    },
+    {
+      "explanation": "In a strictly decreasing array every element drops at the very next index (distance 1), except the last (0)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "distanceToNextSmaller",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

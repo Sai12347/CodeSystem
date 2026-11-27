@@ -1,0 +1,49 @@
+{
+  "title": "Lexicographically Largest Subsequence of Length K",
+  "difficulty": "Medium",
+  "subtopic": "Next Greater Element",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "Given an integer array `nums` of length `n` and an integer `k` (`1 <= k <= n`), return the lexicographically largest subsequence of `nums` of length `k`. A subsequence is formed by deleting `n - k` elements without changing the relative order of the remaining elements. Sequence `a` is lexicographically larger than sequence `b` of the same length if at the first index where they differ, `a[i] > b[i]`.",
+  "constraints": [
+    "1 <= k <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "You are allowed to drop at most `rem = n - k` elements while building the subsequence left to right.",
+    "Maintain a monotonic non-increasing stack: while `rem > 0` and the stack top is strictly smaller than `nums[i]`, pop the stack and decrement `rem`. At the end, return the first `k` elements of the stack."
+  ],
+  "examples": [
+    {
+      "explanation": "Among all length-2 subsequences of [3, 5, 2, 6], [5, 6] is lexicographically largest."
+    },
+    {
+      "explanation": "Picking the earliest possible 9 and then the largest remaining elements yields [9, 6, 4]."
+    },
+    {
+      "explanation": "When k equals the array length, no element can be dropped so the entire array is returned."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "largestSubsequence",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

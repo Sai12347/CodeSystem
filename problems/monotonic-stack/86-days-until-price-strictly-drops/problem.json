@@ -1,0 +1,46 @@
+{
+  "title": "Days Until Price Strictly Drops",
+  "difficulty": "Easy",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Goldman Sachs",
+    "Bloomberg"
+  ],
+  "description": "You are given an integer array `prices` where `prices[i]` is the price of a stock on day `i`. Return an integer array `res` of the same length where `res[i]` is the number of days you must wait after day `i` until a strictly lower price occurs (`j - i` for the smallest `j > i` with `prices[j] < prices[i]`), or `0` if no future day has a strictly lower price.",
+  "constraints": [
+    "1 <= prices.length <= 10^5",
+    "1 <= prices[i] <= 10^9"
+  ],
+  "hints": [
+    "This is the Next Strictly Smaller Element distance problem \u2014 the mirror image of Daily Temperatures.",
+    "Maintain a non-decreasing monotonic stack of unresolved indices: when `prices[i] < prices[st[-1]]`, pop `idx = st.pop()` and set `res[idx] = i - idx`."
+  ],
+  "examples": [
+    {
+      "explanation": "Day 0 (8) drops at day 1 (4, wait 1); day 1 (4) drops at day 4 (2, wait 3); days 2 (6) and 3 (6) drop at day 4 (2, waits 2 and 1); day 4 (2) never drops."
+    },
+    {
+      "explanation": "Prices are non-decreasing, so no day ever sees a strictly lower future price: [0, 0, 0, 0]."
+    },
+    {
+      "explanation": "Prices strictly decrease every day, so every day except the last waits exactly 1 day: [1, 1, 1, 0]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "daysUntilPriceDrops",
+    "params": [
+      {
+        "name": "prices",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

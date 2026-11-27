@@ -1,0 +1,50 @@
+{
+  "title": "Sum of Sliding Window Maximum and Minimum",
+  "difficulty": "Easy",
+  "subtopic": "Sliding Window Max",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Bloomberg",
+    "Microsoft"
+  ],
+  "description": "Given an integer array `nums` of length `n` and a positive integer `k` (`1 <= k <= n`), compute `(windowMax + windowMin)` for every contiguous subarray of length `k`, and return the sum of these values across all `n - k + 1` windows as a 64-bit integer.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= k <= nums.length"
+  ],
+  "hints": [
+    "Maintain two monotonic deques simultaneously: a decreasing deque for `windowMax` and an increasing deque for `windowMin`.",
+    "For each `i >= k - 1`, add `nums[maxDq[0]] + nums[minDq[0]]` into a 64-bit accumulator."
+  ],
+  "examples": [
+    {
+      "explanation": "Windows of size 4 in [2, 5, -1, 7, -3, -1, -2]: (7-1)=6, (7-3)=4, (7-3)=4, (7-3)=4 -> sum = 18."
+    },
+    {
+      "explanation": "With k = 1, each element x contributes 2*x: 2*(3 + (-1) + 4) = 12."
+    },
+    {
+      "explanation": "Single window [10, 20, 30] has max + min = 30 + 10 = 40."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "sumWindowMaxMin",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Count Rectangles Inside a Histogram",
+  "difficulty": "Medium",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Goldman Sachs"
+  ],
+  "description": "Given an array of non-negative integers `heights` representing the bar heights of a histogram where each bar has width `1`, return the total number of distinct axis-aligned unit-grid rectangles (with integer coordinates, `width >= 1`, and `height >= 1`) completely contained inside the histogram. Two rectangles are distinct if they differ in their horizontal span `[l, r]` or their vertical span `[y1, y2]`.",
+  "constraints": [
+    "1 <= heights.length <= 10^5",
+    "0 <= heights[i] <= 10^4"
+  ],
+  "hints": [
+    "For any fixed column range `[l, r]` with minimum height `m = min(heights[l..r])`, the number of valid vertical spans `(y1, y2)` with `0 <= y1 < y2 <= m` is `m * (m + 1) / 2`.",
+    "Maintain a strictly increasing monotonic stack of indices and let `dp[i]` be the number of rectangles whose rightmost column is `i`. If `p` is the nearest index `< i` with `heights[p] < heights[i]` (or `-1`), then `dp[i] = (dp[p] if p >= 0 else 0) + (i - p) * heights[i] * (heights[i] + 1) / 2`."
+  ],
+  "examples": [
+    {
+      "explanation": "Column spans [0,0] and [2,2] each have height 2 (3 rectangles each); the other 4 spans have min height 1 (1 rectangle each); total = 3 + 3 + 4 = 10."
+    },
+    {
+      "explanation": "Every one of the 6 column spans has min height 2 (3 vertical choices each), giving 6 * 3 = 18 rectangles."
+    },
+    {
+      "explanation": "The zero-height bar at index 1 splits the histogram into [3] (6 rectangles) and [2] (3 rectangles), totaling 9."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countHistogramRectangles",
+    "params": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

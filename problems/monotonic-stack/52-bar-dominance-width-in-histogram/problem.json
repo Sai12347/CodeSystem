@@ -1,0 +1,46 @@
+{
+  "title": "Maximum Width per Bar in Histogram",
+  "difficulty": "Easy",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Meta",
+    "LinkedIn"
+  ],
+  "description": "Given an integer array `heights` of length `n` representing bar heights in a histogram, return an integer array `res` of length `n` where `res[i]` is the maximum width `r - l + 1` of a contiguous subarray `[l, r]` containing index `i` (`0 <= l <= i <= r < n`) in which every bar has height greater than or equal to `heights[i]`.",
+  "constraints": [
+    "1 <= heights.length <= 10^5",
+    "-10^9 <= heights[i] <= 10^9"
+  ],
+  "hints": [
+    "For bar `i`, the maximal subarray where `heights[i]` is a minimum stretches from `prevSmaller[i] + 1` to `nextSmaller[i] - 1`.",
+    "Run two strictly increasing monotonic stack passes \u2014 one left-to-right for `prevSmaller` and one right-to-left for `nextSmaller` \u2014 and set `res[i] = nextSmaller[i] - prevSmaller[i] - 1`."
+  ],
+  "examples": [
+    {
+      "explanation": "For [2, 1, 5, 6, 2, 3], bar 1 (height 1) spans all 6 bars; bar 2 (height 5) spans [5, 6] of width 2; bar 4 (height 2) spans [5, 6, 2, 3] of width 4."
+    },
+    {
+      "explanation": "All bars have equal height 4, so every bar spans the entire array of width 4."
+    },
+    {
+      "explanation": "In [1, 2, 3, 4], bar i extends from i to the end, giving widths [4, 3, 2, 1]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxBarWidths",
+    "params": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Buildings With an Ocean View",
+  "difficulty": "Easy",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "There are `n` buildings in a line represented by an integer array `heights` of length `n`. The ocean is located to the right of the buildings. A building at index `i` has an ocean view if every building to its right is strictly shorter than it (`heights[i] > heights[j]` for all `j > i`). Return an integer array containing the indices of all buildings with an ocean view, sorted in ascending order.",
+  "constraints": [
+    "1 <= heights.length <= 10^5",
+    "1 <= heights[i] <= 10^9"
+  ],
+  "hints": [
+    "Maintain a strictly decreasing monotonic stack of building indices while scanning left to right: whenever `heights[i] >= heights[st[-1]]`, building `st[-1]` is blocked by building `i` and must be popped.",
+    "After processing all buildings, the indices remaining in the stack are precisely those with an ocean view, already sorted in ascending order."
+  ],
+  "examples": [
+    {
+      "explanation": "Building 1 (height 2) is blocked by building 2 (height 3); buildings 0, 2, and 3 see the ocean."
+    },
+    {
+      "explanation": "Heights are strictly decreasing, so every building [0, 1, 2, 3] has an ocean view."
+    },
+    {
+      "explanation": "Equal heights block earlier buildings; only the rightmost building (index 3) has an ocean view."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findBuildings",
+    "params": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  },
+  "leetcode": 1762
+}

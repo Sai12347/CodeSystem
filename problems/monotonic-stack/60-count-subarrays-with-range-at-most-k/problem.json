@@ -1,0 +1,51 @@
+{
+  "title": "Count Subarrays With Range at Most K",
+  "difficulty": "Medium",
+  "subtopic": "Sliding Window Max",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Uber",
+    "Microsoft"
+  ],
+  "description": "Given an integer array `nums` of length `n` and a non-negative integer `k`, return the total number of non-empty contiguous subarrays `[l, r]` (`0 <= l <= r < n`) whose range satisfies `max(nums[l..r]) - min(nums[l..r]) <= k`. Return the count as a 64-bit integer.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "0 <= k <= 2 * 10^9"
+  ],
+  "hints": [
+    "If `[left, right]` has `max - min <= k`, then every subarray `[l, right]` with `left <= l <= right` also satisfies `max - min <= k`.",
+    "Maintain two pointers `[left, right]` along with a decreasing max-deque and increasing min-deque: advance `left` while `nums[maxDq[0]] - nums[minDq[0]] > k`, then add `right - left + 1` to the count."
+  ],
+  "examples": [
+    {
+      "explanation": "In [5, 4, 2, 4] with k = 2, valid subarrays are [5],[4],[2],[4],[5,4],[4,2],[2,4],[4,2,4] = 8."
+    },
+    {
+      "explanation": "With k = 0, only subarrays of identical values qualify: [1],[2],[2],[2,2],[3] = 5."
+    },
+    {
+      "explanation": "With k = 10 >= global range, all 4 * 5 / 2 = 10 non-empty subarrays qualify."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSubarraysRangeAtMostK",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

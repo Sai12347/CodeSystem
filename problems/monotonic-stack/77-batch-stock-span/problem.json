@@ -1,0 +1,46 @@
+{
+  "title": "Stock Span Array",
+  "difficulty": "Easy",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Amazon",
+    "Goldman Sachs",
+    "Bloomberg",
+    "Microsoft",
+    "Google"
+  ],
+  "description": "You are given an integer array `prices` where `prices[i]` is the price of a stock on day `i`. Return an integer array `span` of the same length where `span[i]` is the maximum number of consecutive days ending at day `i` (including day `i` and moving backward) during which the stock price was less than or equal to `prices[i]`.",
+  "constraints": [
+    "1 <= prices.length <= 10^5",
+    "1 <= prices[i] <= 10^9"
+  ],
+  "hints": [
+    "For each day `i`, its span ends just after the nearest earlier day `j < i` whose price is strictly greater than `prices[i]` (so `span[i] = i - j`, or `i + 1` if no such `j` exists).",
+    "Maintain a strictly decreasing monotonic stack of indices: before pushing `i`, pop all indices whose price is `<= prices[i]`."
+  ],
+  "examples": [
+    {
+      "explanation": "On day 5 (75), prices [60, 70, 60, 75] are all <= 75, giving span 4; on day 6 (85), [80, 60, 70, 60, 75, 85] gives span 6."
+    },
+    {
+      "explanation": "Every day's price is strictly higher than all previous days, so spans are [1, 2, 3, 4, 5]."
+    },
+    {
+      "explanation": "Prices are strictly decreasing, so every day only includes itself with span 1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "stockSpans",
+    "params": [
+      {
+        "name": "prices",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

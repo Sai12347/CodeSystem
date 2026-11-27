@@ -1,0 +1,46 @@
+{
+  "title": "Maximum Subarray Min-Product",
+  "difficulty": "Medium",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "leetcode": 1856,
+  "description": "The **min-product** of a non-empty array is defined as the minimum value in the array multiplied by the sum of all elements in the array: `min(array) * sum(array)`. Given an array of positive integers `nums` of length `n`, return the maximum min-product of any non-empty contiguous subarray of `nums`. Since the answer may be large, return it modulo `10^9 + 7`. Note that you must maximize the min-product **before** taking the modulo.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^6"
+  ],
+  "hints": [
+    "Because all elements are positive, for any chosen minimum `nums[i]`, you should extend the subarray as far left and right as possible while every element remains `>= nums[i]`.",
+    "Precompute 64-bit prefix sums so any subarray sum is `O(1)`, and use a monotonic increasing stack to find each element's maximal valid span in `O(n)` total time; take `% (10^9 + 7)` only after finding the global maximum."
+  ],
+  "examples": [
+    {
+      "explanation": "The optimal subarray is [2, 3, 2], giving min(2, 3, 2) * (2 + 3 + 2) = 2 * 7 = 14."
+    },
+    {
+      "explanation": "The optimal subarray is [3, 3], giving 3 * (3 + 3) = 18."
+    },
+    {
+      "explanation": "The optimal subarray is [5, 6, 4], giving 4 * (5 + 6 + 4) = 60."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxSumMinProduct",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

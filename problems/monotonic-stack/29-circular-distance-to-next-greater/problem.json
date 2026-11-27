@@ -1,0 +1,45 @@
+{
+  "title": "Circular Distance to Next Greater Element",
+  "difficulty": "Medium",
+  "subtopic": "Next Greater Element",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Uber"
+  ],
+  "description": "Given a circular integer array `nums` of length `n`, return an integer array `res` of length `n` where `res[i]` is the clockwise step distance `(j - i + n) % n` to the nearest index `j` encountered moving forward (wrapping around from `n - 1` to `0`) such that `nums[j] > nums[i]`. If no element in `nums` is strictly greater than `nums[i]`, set `res[i]` to `0`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Iterate `i` from `0` to `2n - 1` and access `nums[i % n]` while keeping a monotonic decreasing stack of indices pushed during the first pass (`i < n`).",
+    "When `nums[i % n] > nums[idx]` for a popped index `idx`, the clockwise distance is simply `i - idx` because `idx < i < idx + n`."
+  ],
+  "examples": [
+    {
+      "explanation": "Index 0 (1) reaches 2 in 1 step; index 1 (2) is the global max (0); index 2 (1) wraps around 2 steps to index 1 (2)."
+    },
+    {
+      "explanation": "Index 0 (5) is the global max (0); index 1 (4) wraps 3 steps to 5; index 2 (3) wraps 2 steps to 5; index 3 (2) wraps 1 step to 5."
+    },
+    {
+      "explanation": "All elements are equal, so no strictly greater element exists and every distance is 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "circularDistanceToNextGreater",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Cartesian Tree Parent Array",
+  "difficulty": "Medium",
+  "subtopic": "Next Greater Element",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Bloomberg"
+  ],
+  "description": "Given an array `nums` of `n` **distinct** integers, construct its unique max-Cartesian tree: the root is the index of the maximum element in `nums`, its left subtree is recursively the max-Cartesian tree of the subarray strictly to the left of the root, and its right subtree is recursively the max-Cartesian tree of the subarray strictly to the right of the root. Return an integer array `parent` of length `n` where `parent[i]` is the index of node `i`'s parent in this tree, or `-1` if `i` is the root.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "All elements of nums are distinct."
+  ],
+  "hints": [
+    "Maintain a monotonic decreasing stack of indices representing the rightmost path (right spine) of the Cartesian tree built over the prefix `nums[0..i-1]`.",
+    "When inserting `i`, pop all indices `j` from the stack with `nums[j] < nums[i]`, keeping track of the last popped index `last`. Then `last` becomes `i`'s left child (`parent[last] = i`), and if the stack is non-empty, `i` becomes the right child of `stack[-1]` (`parent[i] = stack[-1]`)."
+  ],
+  "examples": [
+    {
+      "explanation": "Root is index 4 (9); its left subtree on [3,2,6,1] has root index 2 (6) with parent 4; left of 6 is index 0 (3) with right child index 1 (2); right of 6 is index 3 (1)."
+    },
+    {
+      "explanation": "In a strictly increasing array each element is the left child of the next, with the last element as root."
+    },
+    {
+      "explanation": "In a strictly decreasing array each element is the right child of the previous, with index 0 as root."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "cartesianTreeParents",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

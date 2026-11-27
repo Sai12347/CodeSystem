@@ -1,0 +1,47 @@
+{
+  "title": "Visible Towers in Both Directions",
+  "difficulty": "Medium",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "There are `n` towers in a line with distinct heights given by an integer array `heights`. Tower `i` can see tower `j` (`j != i`) if every tower strictly between `i` and `j` has height strictly smaller than `min(heights[i], heights[j])`. Return an integer array `res` of length `n` where `res[i]` is the total number of other towers visible from tower `i` looking in both directions (left and right).",
+  "constraints": [
+    "1 <= heights.length <= 10^5",
+    "1 <= heights[i] <= 10^9",
+    "All values of heights are unique."
+  ],
+  "hints": [
+    "Visibility is symmetric: tower `i` sees tower `j` if and only if tower `j` sees tower `i`. You can either sum two directional monotonic-stack passes (looking left and looking right) or discover every mutually visible pair in a single left-to-right pass.",
+    "In a single left-to-right decreasing stack pass, whenever index `j` is popped by `i`, increment both `res[i]` and `res[j]`; if the stack remains non-empty afterward, increment both `res[i]` and `res[st[-1]]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Mutually visible pairs in [10, 6, 8, 5, 11, 9] are (0,1), (0,2), (0,4), (1,2), (2,3), (2,4), (3,4), (4,5), giving counts [3, 2, 4, 2, 4, 1]."
+    },
+    {
+      "explanation": "In strictly increasing [1, 2, 3, 4], only adjacent towers see each other: [1, 2, 2, 1]."
+    },
+    {
+      "explanation": "A single tower has no other towers to see, so [0]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "visibleTowers",
+    "params": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "title": "Count Fixed Windows With Range at Most Limit",
+  "difficulty": "Easy",
+  "subtopic": "Sliding Window Max",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Bloomberg",
+    "Atlassian"
+  ],
+  "description": "Given an integer array `nums` of length `n`, a window size `k` (`1 <= k <= n`), and a non-negative integer `limit`, return the number of contiguous length-`k` sliding windows `nums[l .. l + k - 1]` (`0 <= l <= n - k`) whose range satisfies `max - min <= limit`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= k <= nums.length",
+    "0 <= limit <= 2 * 10^9"
+  ],
+  "hints": [
+    "Track both the window maximum and window minimum over fixed-size length-`k` windows using two monotonic deques.",
+    "For each `i >= k - 1`, increment the answer whenever `nums[maxDq[0]] - nums[minDq[0]] <= limit` (using 64-bit subtraction to avoid overflow)."
+  ],
+  "examples": [
+    {
+      "explanation": "Windows of size 3 in [1, 3, 2, 8, 7, 6]: [1,3,2] (range 2 <= 2), [3,2,8] (6), [2,8,7] (6), [8,7,6] (range 2 <= 2) -> 2 windows."
+    },
+    {
+      "explanation": "With limit = 0, only windows whose elements are all identical qualify: [2,2] and [2,2] -> 2."
+    },
+    {
+      "explanation": "With k = 1, every window has range 0 <= limit, so all 4 windows qualify."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countFixedWindowsWithinLimit",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      },
+      {
+        "name": "limit",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

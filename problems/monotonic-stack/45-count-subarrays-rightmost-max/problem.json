@@ -1,0 +1,45 @@
+{
+  "title": "Count Subarrays Where Last Element Is Maximum",
+  "difficulty": "Easy",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Adobe"
+  ],
+  "description": "Given an integer array `nums` of length `n`, return the total number of non-empty contiguous subarrays `[l, r]` (`0 <= l <= r < n`) whose rightmost element `nums[r]` is greater than or equal to every element in the subarray (that is, `nums[r] >= nums[m]` for all `l <= m <= r`). Return the count as a 64-bit integer.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "For a fixed ending index `r`, a subarray `[l, r]` is valid if and only if `l` is strictly to the right of the nearest index `p < r` with `nums[p] > nums[r]`.",
+    "Maintain a strictly decreasing monotonic stack of indices: pop while `nums[st[-1]] <= nums[r]`, then add `r - (st[-1] if st else -1)` to the answer."
+  ],
+  "examples": [
+    {
+      "explanation": "For [3, 1, 2, 2], valid counts per right endpoint are 1, 1, 2, 3, totaling 7."
+    },
+    {
+      "explanation": "Since [1, 2, 3, 4] is increasing, every non-empty subarray ends at its maximum: 4 * 5 / 2 = 10."
+    },
+    {
+      "explanation": "Since [5, 4, 3] is strictly decreasing, only the 3 single-element subarrays qualify."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSubarraysRightmostMax",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Buildings With a Sunrise View",
+  "difficulty": "Easy",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon",
+    "Salesforce"
+  ],
+  "description": "There are `n` buildings in a line represented by an integer array `heights` of length `n`. The sunrise is located to the left of the buildings. A building at index `i` has a sunrise view if every building to its left is strictly shorter than it (`heights[i] > heights[j]` for all `0 <= j < i`). Return an integer array containing the indices of all buildings with a sunrise view, sorted in ascending order.",
+  "constraints": [
+    "1 <= heights.length <= 10^5",
+    "1 <= heights[i] <= 10^9"
+  ],
+  "hints": [
+    "A building at index `i` sees the sunrise if and only if `heights[i]` is strictly greater than the maximum height among all buildings `0..i - 1`.",
+    "Maintain a strictly increasing monotonic stack of indices while scanning left to right: push `i` whenever the stack is empty or `heights[i] > heights[st[-1]]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Building 0 (height 1) always sees the sunrise; building 1 (3 > 1) and building 3 (4 > 3) also have a clear view to the left."
+    },
+    {
+      "explanation": "Heights are strictly decreasing, so building 0 blocks all buildings after it; only [0] is returned."
+    },
+    {
+      "explanation": "Equal heights block later buildings; only building 0 sees the sunrise."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findSunriseBuildings",
+    "params": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

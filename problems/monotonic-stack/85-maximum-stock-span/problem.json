@@ -1,0 +1,45 @@
+{
+  "title": "Maximum Stock Span",
+  "difficulty": "Easy",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Goldman Sachs",
+    "Bloomberg",
+    "Amazon",
+    "Microsoft"
+  ],
+  "description": "You are given an integer array `prices` where `prices[i]` is the price of a stock on day `i`. The stock span of day `i` is the maximum number of consecutive days ending at day `i` (including day `i` and moving backward) for which the stock price was less than or equal to `prices[i]`. Return the maximum stock span across all days.",
+  "constraints": [
+    "1 <= prices.length <= 10^5",
+    "1 <= prices[i] <= 10^9"
+  ],
+  "hints": [
+    "Compute each day's backward stock span using a strictly decreasing monotonic stack of indices.",
+    "Track the running maximum of `i - st[-1]` (or `i + 1` when the stack is empty) in a single `O(n)` pass."
+  ],
+  "examples": [
+    {
+      "explanation": "Spans are [1, 1, 1, 2, 1, 4, 6], so the maximum span is 6 on the last day."
+    },
+    {
+      "explanation": "Prices are strictly decreasing, so every day has span 1 and the maximum is 1."
+    },
+    {
+      "explanation": "All prices are equal, so the final day spans the entire array of length 5."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxStockSpan",
+    "params": [
+      {
+        "name": "prices",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

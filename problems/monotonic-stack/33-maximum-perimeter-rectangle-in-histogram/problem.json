@@ -1,0 +1,45 @@
+{
+  "title": "Maximum Perimeter Rectangle in Histogram",
+  "difficulty": "Medium",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Bloomberg",
+    "Adobe"
+  ],
+  "description": "Given an array of positive integers `heights` representing the bar heights of a histogram where each bar has width `1`, return the maximum perimeter `2 * (width + height)` of any axis-aligned rectangle (with `width >= 1` and `height >= 1`) that fits completely inside the histogram.",
+  "constraints": [
+    "1 <= heights.length <= 10^5",
+    "1 <= heights[i] <= 10^8"
+  ],
+  "hints": [
+    "Because `2 * (width + height)` strictly increases with both `width` and `height`, an optimal rectangle must be vertically maximal (touching the top of its shortest bar) and horizontally maximal (extended as far left and right as possible).",
+    "Use a monotonic increasing stack to enumerate every bar's maximal rectangle `(h, w)` in `O(n)` time and take the maximum of `2 * (h + w)`."
+  ],
+  "examples": [
+    {
+      "explanation": "Bars [5, 6, 5] form a rectangle of height 5 and width 3, giving perimeter 2 * (5 + 3) = 16."
+    },
+    {
+      "explanation": "All 6 bars of height 1 give a rectangle of width 6 and height 1 with perimeter 2 * (6 + 1) = 14."
+    },
+    {
+      "explanation": "The single tall bar of height 10 and width 1 gives perimeter 2 * (10 + 1) = 22, beating the 4x1 rectangle (10)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxRectanglePerimeter",
+    "params": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

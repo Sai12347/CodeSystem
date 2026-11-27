@@ -1,0 +1,45 @@
+{
+  "title": "Distance to Previous Greater Element",
+  "difficulty": "Easy",
+  "subtopic": "Next Greater Element",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Goldman Sachs",
+    "Bloomberg"
+  ],
+  "description": "Given an integer array `nums` of length `n`, return an integer array `res` of length `n` where `res[i]` is the distance `i - j` to the nearest index `j < i` such that `nums[j] > nums[i]`. If no strictly greater element exists to the left of index `i`, set `res[i]` to `0`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Maintain a strictly decreasing stack of indices as you iterate from left to right.",
+    "Pop all indices `j` from the stack with `nums[j] <= nums[i]`; if the stack is non-empty, `res[i] = i - stack[-1]`, otherwise `0`."
+  ],
+  "examples": [
+    {
+      "explanation": "10 has no greater left element (0); 4 sees 10 at dist 1; 2 sees 4 at dist 1; 6 sees 10 at dist 3; 12 has none (0); 5 sees 12 at dist 1."
+    },
+    {
+      "explanation": "In a non-decreasing array no element has a strictly greater element to its left, so all entries are 0."
+    },
+    {
+      "explanation": "In a strictly decreasing array every element after index 0 sees its immediate left neighbor (distance 1)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "distanceToPreviousGreater",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Steps to Make Array Non-decreasing",
+  "difficulty": "Medium",
+  "subtopic": "Next Greater Element",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Uber"
+  ],
+  "leetcode": 2289,
+  "description": "You are given a 0-indexed integer array `nums`. In one step, remove **all** elements `nums[i]` where `nums[i - 1] > nums[i]` for all `0 < i < nums.length` simultaneously. Repeat this operation until `nums` becomes a non-decreasing array (`nums[i - 1] <= nums[i]` for all valid `i`). Return the number of steps performed.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "An element `nums[i]` can only be deleted by some strictly larger element to its left \u2014 specifically, after every smaller-or-equal element standing between that larger element and `nums[i]` has already been deleted.",
+    "Maintain a monotonic decreasing stack of `(value, stepsToRemove)` pairs. When scanning `x`, pop all pairs with `value <= x` while tracking `maxSteps = max(maxSteps, poppedSteps)`. If the stack is still non-empty, `x` dies at step `maxSteps + 1`; otherwise `x` is never removed (`0`)."
+  ],
+  "examples": [
+    {
+      "explanation": "Step 1 removes 3, 3, 8, 5 -> [5, 4, 4, 7, 6, 11, 11]; Step 2 removes 4, 6 -> [5, 4, 7, 11, 11]; Step 3 removes 4 -> [5, 7, 11, 11]. Total = 3 steps."
+    },
+    {
+      "explanation": "The array is already non-decreasing, so 0 steps are needed."
+    },
+    {
+      "explanation": "Step 1 removes 1 and 2 -> [10, 3, 4]; Step 2 removes 3 -> [10, 4]; Step 3 removes 4 -> [10]. Total = 3 steps."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "totalSteps",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

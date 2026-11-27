@@ -1,0 +1,51 @@
+{
+  "title": "Largest Rectangle in Weighted Histogram",
+  "difficulty": "Medium",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "Given two integer arrays `heights` (non-negative) and `widths` (positive) of the same length `n`, where bar `i` has height `heights[i]` and width `widths[i]`, return the area of the largest axis-aligned rectangle that fits completely inside this variable-width histogram.",
+  "constraints": [
+    "1 <= heights.length == widths.length <= 10^5",
+    "0 <= heights[i] <= 10^9",
+    "1 <= widths[i] <= 10^4"
+  ],
+  "hints": [
+    "Precompute 64-bit prefix sums of `widths` (`pref[i + 1] = pref[i] + widths[i]`) so the combined width of any contiguous range of bars `[l..r]` is `pref[r + 1] - pref[l]` in `O(1)` time.",
+    "Run the standard monotonic increasing stack on `heights`: when popping bar `mid` at index `i`, its maximal span starts at `l = stack[-1] + 1` (or `0` if the stack is empty) and ends at `i - 1`, giving area `heights[mid] * (pref[i] - pref[l])`."
+  ],
+  "examples": [
+    {
+      "explanation": "Bar 2 (height 5) extends across bars [2, 3] with combined width 3 + 1 = 4, yielding area 5 * 4 = 20."
+    },
+    {
+      "explanation": "Spanning all three bars at height 2 gives total width 1 + 10 + 1 = 12 and area 2 * 12 = 24, beating the single bars of height 4 (area 4)."
+    },
+    {
+      "explanation": "Zero-height bars prevent spanning across them, so the largest rectangle is the middle bar: 5 * 3 = 15."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "largestWeightedRectangle",
+    "params": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      },
+      {
+        "name": "widths",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

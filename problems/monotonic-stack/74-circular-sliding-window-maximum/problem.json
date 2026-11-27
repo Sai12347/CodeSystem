@@ -1,0 +1,51 @@
+{
+  "title": "Circular Sliding Window Maximum",
+  "difficulty": "Medium",
+  "subtopic": "Sliding Window Max",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Uber",
+    "Microsoft"
+  ],
+  "description": "You are given a circular integer array `nums` of length `n` and an integer `k` (`1 <= k <= n`). Return an integer array `res` of length `n` where `res[i]` is the maximum element among the `k` consecutive elements starting at index `i` and wrapping around to the beginning of `nums`: `nums[i], nums[(i + 1) % n], ..., nums[(i + k - 1) % n]`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= k <= nums.length"
+  ],
+  "hints": [
+    "Unroll the circular array conceptually to length `n + k - 1` by reading `nums[idx % n]` for `0 <= idx < n + k - 1`.",
+    "Run the standard decreasing monotonic deque over these `n + k - 1` virtual indices: once `idx >= k - 1`, the deque front gives `res[idx - k + 1]` in `O(1)` amortized time."
+  ],
+  "examples": [
+    {
+      "explanation": "Windows of size 3 are [1,3,-1]->3, [3,-1,5]->5, [-1,5,1]->5, [5,1,3]->5."
+    },
+    {
+      "explanation": "With k = 1, every window is a single element, so the result equals nums itself."
+    },
+    {
+      "explanation": "With k = n = 4, every circular window contains the entire array, so every entry equals the global maximum 9."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "circularMaxSlidingWindow",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

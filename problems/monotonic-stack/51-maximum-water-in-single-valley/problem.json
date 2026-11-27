@@ -1,0 +1,46 @@
+{
+  "title": "Maximum Water in a Single Valley",
+  "difficulty": "Medium",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Goldman Sachs",
+    "Bloomberg"
+  ],
+  "description": "You are given an elevation map represented by an array `height` of `n` non-negative integers where each bar has width `1`. After raining, the amount of water trapped above bar `i` is `w[i] = max(0, min(leftMax[i], rightMax[i]) - height[i])`, where `leftMax[i] = max(height[0..i])` and `rightMax[i] = max(height[i..n-1])`. A single valley is a maximal contiguous segment of indices where `w[i] > 0`. Return the maximum total trapped water `sum(w[i])` over any single valley as a 64-bit integer, or `0` if no water is trapped anywhere.",
+  "constraints": [
+    "1 <= height.length <= 10^5",
+    "0 <= height[i] <= 10^9"
+  ],
+  "hints": [
+    "First compute `w[i] = max(0, min(leftMax[i], rightMax[i]) - height[i])` for every bar `i` in `O(n)` time using suffix maxima and a running prefix maximum.",
+    "Scan `w[0..n-1]`: accumulate the running sum while `w[i] > 0`, and reset the running sum to `0` whenever `w[i] == 0` (which marks a boundary wall between valleys)."
+  ],
+  "examples": [
+    {
+      "explanation": "Trapped water per bar is [0, 0, 1, 0, 1, 2, 1, 0, 0, 1, 0, 0]. Valleys have sums 1, 4 (1+2+1), and 1; max is 4."
+    },
+    {
+      "explanation": "Trapped water per bar is [0, 5, 0, 5, 0]. The middle bar of height 5 splits it into two valleys of 5 each, so max is 5."
+    },
+    {
+      "explanation": "No water can be trapped on a strictly increasing ramp, so return 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxWaterSingleValley",
+    "params": [
+      {
+        "name": "height",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

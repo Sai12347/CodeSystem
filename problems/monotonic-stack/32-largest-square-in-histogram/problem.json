@@ -1,0 +1,45 @@
+{
+  "title": "Largest Square in Histogram",
+  "difficulty": "Easy",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "Given an array of non-negative integers `heights` representing the bar heights of a histogram where each bar has width `1`, return the area of the largest axis-aligned square that fits completely inside the histogram. If all bars have height `0`, return `0`.",
+  "constraints": [
+    "1 <= heights.length <= 10^5",
+    "0 <= heights[i] <= 10^4"
+  ],
+  "hints": [
+    "For any maximal rectangle of height `h` and width `w` inside the histogram, the largest square that fits inside it has side length `min(h, w)`.",
+    "Use a standard monotonic increasing stack to find each bar's maximal span width `w` in `O(n)` time, track `maxSide = max(maxSide, min(h, w))`, and return `maxSide * maxSide`."
+  ],
+  "examples": [
+    {
+      "explanation": "Bars [5, 6] form a 2x5 region and bars [5, 6, 2, 3] form a 4x2 region; the largest square has side 2 and area 4."
+    },
+    {
+      "explanation": "Bars [4, 4, 4] support a 3x3 square of area 9."
+    },
+    {
+      "explanation": "All bars have height 0, so no square of positive area fits (0)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "largestSquareArea",
+    "params": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

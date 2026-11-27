@@ -1,0 +1,47 @@
+{
+  "title": "Largest Checkerboard Rectangle in Binary Matrix",
+  "difficulty": "Hard",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Bloomberg",
+    "Netflix"
+  ],
+  "description": "Given an `m x n` binary matrix `matrix` containing only `0`s and `1`s, return the area (number of cells) of the largest axis-aligned contiguous submatrix that forms a valid checkerboard pattern, meaning no two orthogonally adjacent cells (sharing a horizontal or vertical edge) inside the submatrix have the same value.",
+  "constraints": [
+    "1 <= matrix.length <= 200",
+    "1 <= matrix[0].length <= 200",
+    "matrix[r][c] is either 0 or 1."
+  ],
+  "hints": [
+    "A submatrix is a valid checkerboard if and only if `matrix[r][c] ^ ((r + c) & 1)` is identical (either all `0` or all `1`) at every cell `(r, c)` of the submatrix.",
+    "Transform each cell into `parity = matrix[r][c] ^ ((r + c) & 1)` and run Maximal Rectangle (histogram heights + monotonic stack) twice: once treating `parity == 0` as valid and once treating `parity == 1` as valid."
+  ],
+  "examples": [
+    {
+      "explanation": "The entire 3x3 matrix alternates 0 and 1 in both directions, giving area 9."
+    },
+    {
+      "explanation": "All cells are 1, so no two adjacent cells differ; the largest valid checkerboard rectangle is any 1x1 cell with area 1."
+    },
+    {
+      "explanation": "Rows 0..2 and columns 1..3 form a 3x3 checkerboard ([0,1,0], [1,0,1], [0,1,0]), giving area 9."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "largestCheckerboardRectangle",
+    "params": [
+      {
+        "name": "matrix",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

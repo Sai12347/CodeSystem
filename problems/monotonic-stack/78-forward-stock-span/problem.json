@@ -1,0 +1,45 @@
+{
+  "title": "Forward Stock Span",
+  "difficulty": "Easy",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Goldman Sachs",
+    "Bloomberg",
+    "Amazon",
+    "Microsoft"
+  ],
+  "description": "You are given an integer array `prices` where `prices[i]` is the price of a stock on day `i`. Return an integer array `span` of the same length where `span[i]` is the maximum number of consecutive days starting at day `i` (including day `i` and moving forward) during which the stock price remains less than or equal to `prices[i]`.",
+  "constraints": [
+    "1 <= prices.length <= 10^5",
+    "1 <= prices[i] <= 10^9"
+  ],
+  "hints": [
+    "For each day `i`, its forward span extends up to (but not including) the nearest future day `j > i` whose price is strictly greater than `prices[i]`.",
+    "Scan from right to left (`i = n - 1` down to `0`) with a strictly decreasing monotonic stack of indices, popping indices with price `<= prices[i]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Day 0 (100) dominates all 7 days; day 1 (80) dominates [80, 60, 70, 60, 75] before 85 stops it, giving span 5."
+    },
+    {
+      "explanation": "Prices strictly increase, so every day is immediately followed by a higher price and has forward span 1."
+    },
+    {
+      "explanation": "Prices strictly decrease, so day i dominates all remaining n - i days: [5, 4, 3, 2, 1]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "forwardStockSpans",
+    "params": [
+      {
+        "name": "prices",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

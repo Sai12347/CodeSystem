@@ -1,0 +1,45 @@
+{
+  "title": "Next Greater or Equal Element to the Right",
+  "difficulty": "Easy",
+  "subtopic": "Next Greater Element",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Bloomberg",
+    "Salesforce"
+  ],
+  "description": "Given an integer array `nums` of length `n`, return an integer array `res` of length `n` where `res[i]` is the first element greater than or equal to `nums[i]` that appears strictly to the right of index `i` (that is, `nums[j]` for the smallest index `j > i` such that `nums[j] >= nums[i]`). If no such element exists to the right of index `i`, set `res[i]` to `-1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Because equal values now qualify, the stack should remain strictly decreasing from bottom to top.",
+    "When `nums[i] >= nums[stack[-1]]`, pop the index from the stack and record `res[idx] = nums[i]`."
+  ],
+  "examples": [
+    {
+      "explanation": "3 matches equal 3 at idx 2; 2 matches 3; 3 matches 5; 5 matches equal 5; last 5 has none (-1)."
+    },
+    {
+      "explanation": "In a strictly decreasing array no element has a greater-or-equal value to its right."
+    },
+    {
+      "explanation": "Every equal element matches the next 4, except the last element which has no element to its right (-1)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "nextGreaterOrEqualRight",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

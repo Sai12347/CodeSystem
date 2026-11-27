@@ -1,0 +1,45 @@
+{
+  "title": "Next Smaller Element in Circular Array",
+  "difficulty": "Medium",
+  "subtopic": "Next Greater Element",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Uber"
+  ],
+  "description": "Given a circular integer array `nums` of length `n` (where the element immediately after `nums[n - 1]` wraps around to `nums[0]`), return an integer array `res` of length `n` where `res[i]` is the first element strictly smaller than `nums[i]` encountered when moving forward (clockwise) from index `i`. If no strictly smaller element exists anywhere in `nums`, set `res[i]` to `-1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Simulate circular wrap-around by iterating `i` from `0` to `2n - 1` and inspecting `nums[i % n]`.",
+    "Maintain a monotonic non-decreasing stack of indices (pushing indices only during the first pass `i < n`), popping any index whose value is strictly greater than `nums[i % n]`."
+  ],
+  "examples": [
+    {
+      "explanation": "3's next smaller is 1; 1 is the global minimum (-1); 2 wraps around to 1."
+    },
+    {
+      "explanation": "5 -> 4, 4 -> 3, 3 -> 2, 2 -> 1, and 1 is the global minimum (-1)."
+    },
+    {
+      "explanation": "All elements equal 7, so no strictly smaller element exists for any index."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "nextSmallerCircular",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

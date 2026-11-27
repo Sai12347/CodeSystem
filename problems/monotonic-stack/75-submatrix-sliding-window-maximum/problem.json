@@ -1,0 +1,51 @@
+{
+  "title": "2D Sliding Window Maximum",
+  "difficulty": "Medium",
+  "subtopic": "Sliding Window Max",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "You are given an `m x n` integer matrix `grid` and an integer `k` (`1 <= k <= min(m, n)`). Return an `(m - k + 1) x (n - k + 1)` integer matrix `res` where `res[r][c]` is the maximum value inside the `k x k` submatrix whose top-left corner is at `(r, c)` (covering rows `r..r + k - 1` and columns `c..c + k - 1`).",
+  "constraints": [
+    "1 <= grid.length, grid[0].length <= 500",
+    "1 <= k <= min(grid.length, grid[0].length)",
+    "-10^9 <= grid[r][c] <= 10^9"
+  ],
+  "hints": [
+    "The maximum over a 2D `k x k` rectangle decomposes into two 1D passes: first take the horizontal sliding-window maximum of width `k` in every row, producing an `m x (n - k + 1)` intermediate matrix.",
+    "Next, take the vertical sliding-window maximum of height `k` down every column of that intermediate matrix using a decreasing monotonic deque; total time is `O(m * n)`."
+  ],
+  "examples": [
+    {
+      "explanation": "The four 2x2 submatrices have maximums 5, 6 (top row) and 8, 9 (bottom row)."
+    },
+    {
+      "explanation": "With k = 1, each 1x1 submatrix is the cell itself."
+    },
+    {
+      "explanation": "With k = 2 on a 2x3 grid, the two 2x2 windows yield max(-1,-5,-2,-3)=-1 and max(-5,-4,-3,-6)=-3."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxSubmatrixWindow",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[][]"
+  }
+}

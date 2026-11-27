@@ -1,0 +1,46 @@
+{
+  "title": "Maximum of Minimums for Every Window Size",
+  "difficulty": "Hard",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Meta",
+    "Goldman Sachs"
+  ],
+  "description": "Given an integer array `nums` of length `n`, return an integer array `res` of length `n` where `res[k - 1]` (for each window size `k` from `1` to `n`) is the maximum value among the minimums of all contiguous subarrays of `nums` of length `k`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Using a monotonic increasing stack, find for each `nums[i]` the largest window size `span = right[i] - left[i] - 1` in which `nums[i]` is the minimum element.",
+    "Record `res[span - 1] = max(res[span - 1], nums[i])`. Since a value that is the minimum of a window of size `span` also guarantees a minimum `>= nums[i]` for every smaller window size `1..span`, sweep `res` from right to left taking suffix maximums: `res[k] = max(res[k], res[k + 1])`."
+  ],
+  "examples": [
+    {
+      "explanation": "For k=1 the max is 70; for k=2 windows have mins [10,20,30,10,10,30] (max 30); for k=3 mins are [10,20,10,10,10] (max 20); for k>=4 every window contains 10."
+    },
+    {
+      "explanation": "In [1, 2, 3, 4], the rightmost window of size k achieves the largest minimum: 4, 3, 2, 1."
+    },
+    {
+      "explanation": "All elements are 5, so every window of every size has minimum 5."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxOfMinimums",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

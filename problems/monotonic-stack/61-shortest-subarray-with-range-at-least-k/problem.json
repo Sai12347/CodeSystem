@@ -1,0 +1,51 @@
+{
+  "title": "Shortest Subarray With Range at Least K",
+  "difficulty": "Medium",
+  "subtopic": "Sliding Window Max",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Bloomberg",
+    "Uber"
+  ],
+  "description": "Given an integer array `nums` of length `n` and a non-negative integer `k`, return the length of the shortest non-empty contiguous subarray `[l, r]` (`0 <= l <= r < n`) whose range satisfies `max(nums[l..r]) - min(nums[l..r]) >= k`. If no such subarray exists, return `-1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "0 <= k <= 2 * 10^9"
+  ],
+  "hints": [
+    "Expanding a subarray can only keep or increase `max - min`, while shrinking from the left can only keep or decrease `max - min`.",
+    "Maintain two pointers `[left, right]` with a max-deque and min-deque: whenever `left <= right` and `nums[maxDq[0]] - nums[minDq[0]] >= k`, update the best length and advance `left`."
+  ],
+  "examples": [
+    {
+      "explanation": "Subarray [2, 8] has range 6 >= 5 and length 2, which is the shortest possible."
+    },
+    {
+      "explanation": "The maximum range across the entire array [1, 2, 3] is 2 < 5, so return -1."
+    },
+    {
+      "explanation": "With k = 0, any single-element subarray has range 0 >= 0, so the shortest length is 1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "shortestSubarrayRangeAtLeastK",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

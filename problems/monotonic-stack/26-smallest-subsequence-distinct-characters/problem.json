@@ -1,0 +1,47 @@
+{
+  "title": "Smallest Subsequence of Distinct Characters",
+  "difficulty": "Medium",
+  "subtopic": "Next Greater Element",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Apple"
+  ],
+  "leetcode": 1081,
+  "description": "Given a string `s` consisting of lowercase English letters, return the lexicographically smallest subsequence of `s` that contains all the distinct characters of `s` exactly once.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s consists of lowercase English letters ('a' through 'z')."
+  ],
+  "hints": [
+    "Precompute `last[c]`, the last index at which each character `c` appears in `s`.",
+    "Scan `s` with a stack and an `inStack` set: skip `c` if it is already in the stack; otherwise pop every larger character `top > c` from the stack as long as `last[top] > i` (meaning `top` will appear again later), then push `c`."
+  ],
+  "examples": [
+    {
+      "explanation": "Distinct characters are a, b, c; 'abc' is the lexicographically smallest subsequence containing all three."
+    },
+    {
+      "explanation": "Distinct characters are a, b, c, d; choosing 'acdb' places 'a' and 'c' as early as possible while keeping 'd' and 'b' in order."
+    },
+    {
+      "explanation": "Only one distinct character 'z' exists, so the answer is 'z'."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "smallestSubsequence",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "String"
+  }
+}

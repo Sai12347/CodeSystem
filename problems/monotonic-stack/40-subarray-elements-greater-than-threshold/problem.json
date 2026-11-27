@@ -1,0 +1,50 @@
+{
+  "title": "Largest Valid Subarray Above Varying Threshold",
+  "difficulty": "Hard",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Goldman Sachs"
+  ],
+  "description": "Given an array of positive integers `nums` of length `n` and a positive integer `threshold`, return the **largest** integer `k` (`1 <= k <= n`) such that there exists at least one contiguous subarray of `nums` of length `k` in which every element is strictly greater than `threshold / k` (equivalently, `min(subarray) * k > threshold` using exact integer arithmetic). If no such subarray exists, return `-1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^9",
+    "1 <= threshold <= 10^9"
+  ],
+  "hints": [
+    "Extending any valid subarray `[l, r]` to the full maximal span where its minimum element `nums[m]` remains the minimum only increases `k` while keeping `min(subarray)` unchanged, so `min * k > threshold` stays true with an even larger length.",
+    "Use a monotonic increasing stack to find each element's maximal span width `w`; among all bars where `(long) nums[mid] * w > threshold`, return the maximum `w` (or `-1` if none qualify)."
+  ],
+  "examples": [
+    {
+      "explanation": "Subarray [3, 4, 3] has length 3 and minimum 3; 3 * 3 = 9 > 6. Any subarray of length 4 or 5 includes 1, and 1 * 5 = 5 <= 6, so the largest valid k is 3."
+    },
+    {
+      "explanation": "The entire array of length 5 has minimum 5, and 5 * 5 = 25 > 7, so k = 5."
+    },
+    {
+      "explanation": "Every subarray has min * k <= 3 <= 6, so no valid subarray exists (-1)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "largestValidSubarray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "threshold",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "title": "Maximum Subsequence Sum With Bounded Gaps",
+  "difficulty": "Hard",
+  "subtopic": "Sliding Window Max",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Netflix",
+    "Bloomberg"
+  ],
+  "description": "You are given an integer array `nums` of length `n` and two integers `minGap` and `maxGap` satisfying `1 <= minGap <= maxGap <= n`. Choose a non-empty subsequence of indices `0 <= i_0 < i_1 < ... < i_m < n` such that every consecutive pair of chosen indices satisfies `minGap <= i_t - i_{t-1} <= maxGap`. Return the maximum possible sum `nums[i_0] + nums[i_1] + ... + nums[i_m]` as a 64-bit integer.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= minGap <= maxGap <= nums.length"
+  ],
+  "hints": [
+    "Let `dp[i]` be the maximum valid subsequence sum ending at index `i`. Then `dp[i] = nums[i] + max(0, max_{j in [i - maxGap, i - minGap]} dp[j])`.",
+    "Maintain a monotonic decreasing deque over the delayed sliding window `[i - maxGap, i - minGap]`: insert index `i - minGap` (when `>= 0`), evict indices `< i - maxGap`, and read `dp[dq[0]]` in `O(1)` amortized time."
+  ],
+  "examples": [
+    {
+      "explanation": "In [10, 2, -10, 5, 20] with gaps in [2, 3], picking indices 1 (value 2) and 4 (value 20) has gap 3 and sum 22."
+    },
+    {
+      "explanation": "With all negative values [-5, -2, -8, -3], the best non-empty subsequence picks the single largest element -2."
+    },
+    {
+      "explanation": "With minGap = 1 and maxGap = 1, consecutive chosen indices must be adjacent, so this reduces to maximum subarray sum: [4, -1, 2, 1] -> 6."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxBoundedGapSubsequence",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "minGap",
+        "type": "int"
+      },
+      {
+        "name": "maxGap",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

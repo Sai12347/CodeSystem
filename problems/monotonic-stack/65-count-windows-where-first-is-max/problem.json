@@ -1,0 +1,50 @@
+{
+  "title": "Count Fixed Windows Where First Element Is Maximum",
+  "difficulty": "Easy",
+  "subtopic": "Sliding Window Max",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Adobe"
+  ],
+  "description": "Given an integer array `nums` of length `n` and a positive integer `k` (`1 <= k <= n`), return the number of contiguous sliding windows `[l, l + k - 1]` (`0 <= l <= n - k`) whose first element `nums[l]` is greater than or equal to every element in that window.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= k <= nums.length"
+  ],
+  "hints": [
+    "For any window `[l, l + k - 1]`, `nums[l]` is greater than or equal to every element in the window if and only if `nums[l] == max(nums[l .. l + k - 1])`.",
+    "Compute the maximum of every length-`k` window using a monotonic decreasing deque and count how many windows satisfy `nums[i - k + 1] == nums[dq[0]]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Windows of size 3 in [5, 3, 5, 2, 1]: [5,3,5] (first=5==max), [3,5,2] (3!=5), [5,2,1] (first=5==max) -> 2 windows."
+    },
+    {
+      "explanation": "In strictly increasing [1, 2, 3, 4] with k = 2, no window starts with its maximum -> 0."
+    },
+    {
+      "explanation": "With k = 1, every window has 1 element so all 4 windows qualify."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countWindowsFirstIsMax",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Count Mutually Visible Pairs in Array",
+  "difficulty": "Medium",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Uber",
+    "Bloomberg"
+  ],
+  "description": "You are given an integer array `heights` of length `n` representing people standing in a line. Two indices `i < j` are considered mutually visible if and only if every strictly inner element `heights[m]` (`i < m < j`) is strictly smaller than `min(heights[i], heights[j])`. In particular, every adjacent pair `(i, i + 1)` has no inner elements and is always mutually visible. Return the total number of mutually visible pairs `(i, j)` with `0 <= i < j < n` as a 64-bit integer.",
+  "constraints": [
+    "1 <= heights.length <= 10^5",
+    "-10^9 <= heights[i] <= 10^9"
+  ],
+  "hints": [
+    "Any element `heights[m] >= heights[i]` blocks index `i` from seeing every index strictly to the right of `m`, because `heights[m] >= min(heights[i], heights[k])` for all `k > m`.",
+    "Maintain a strictly decreasing monotonic stack as you scan left to right: pop every element `< heights[j]` (each forms a visible pair with `j`), then if the stack is non-empty add `1` for the top element, popping it as well if it equals `heights[j]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Mutually visible pairs in [10, 6, 8, 5, 11] are (0,1), (0,2), (0,4), (1,2), (2,3), (2,4), (3,4) = 7 pairs."
+    },
+    {
+      "explanation": "In [5, 5, 5], only adjacent pairs (0,1) and (1,2) are visible because index 1 has height 5, which is not strictly less than min(5, 5) = 5."
+    },
+    {
+      "explanation": "In [10, 5, 5, 6], visible pairs are (0,1), (0,3), (1,2), (2,3) = 4 pairs; (0,2) and (1,3) are blocked by an equal height 5."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countMutuallyVisiblePairs",
+    "params": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

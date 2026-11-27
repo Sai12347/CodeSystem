@@ -1,0 +1,50 @@
+{
+  "title": "Maximum of Sliding Window Minimums",
+  "difficulty": "Easy",
+  "subtopic": "Sliding Window Max",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Google",
+    "Meta"
+  ],
+  "description": "Given an integer array `nums` of length `n` and a positive integer `k` (`1 <= k <= n`), consider every contiguous subarray (window) of length `k`. Return the maximum value among the minimums of all `n - k + 1` windows.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= k <= nums.length"
+  ],
+  "hints": [
+    "Compute the minimum of every length-`k` sliding window in `O(1)` amortized time per step using a monotonic increasing deque.",
+    "Keep a running maximum over the front of the deque once the window reaches size `k`."
+  ],
+  "examples": [
+    {
+      "explanation": "Window minimums of size 3 in [2, 5, 4, 6, 8] are min(2,5,4)=2, min(5,4,6)=4, min(4,6,8)=4; their maximum is 4."
+    },
+    {
+      "explanation": "With k = 1, the window minimums are the elements themselves, so the maximum is 9."
+    },
+    {
+      "explanation": "With k = n, the only window is the entire array, whose minimum is -10."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxOfWindowMinimums",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Largest Histogram Rectangle With Min Width",
+  "difficulty": "Medium",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Oracle"
+  ],
+  "description": "Given an array of non-negative integers `heights` representing the bar heights of a histogram (each bar has width `1`) and a positive integer `minWidth`, return the area of the largest axis-aligned rectangle fitting completely inside the histogram whose width is **at least** `minWidth`. If `heights.length < minWidth`, return `0`.",
+  "constraints": [
+    "1 <= heights.length <= 10^5",
+    "0 <= heights[i] <= 10^4",
+    "1 <= minWidth <= 10^5"
+  ],
+  "hints": [
+    "Extending any valid rectangle of width `>= minWidth` horizontally to the full maximal span of its shortest bar only increases its width (so it remains `>= minWidth`) and increases its area.",
+    "Run a monotonic increasing stack to compute each bar's maximal span width `w`; whenever `w >= minWidth`, update `best = max(best, h * w)`."
+  ],
+  "examples": [
+    {
+      "explanation": "Although [5, 6] has area 10, its width is 2 < minWidth (3). The best rectangle with width >= 3 is [5, 6, 2, 3] of height 2 and width 4 (area 8)."
+    },
+    {
+      "explanation": "The trailing bars [4, 4, 4] form a rectangle of width 3 >= minWidth and height 4, giving area 12."
+    },
+    {
+      "explanation": "The histogram only has 2 bars, which is less than minWidth = 3, so no valid rectangle exists (0)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "largestRectangleMinWidth",
+    "params": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      },
+      {
+        "name": "minWidth",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

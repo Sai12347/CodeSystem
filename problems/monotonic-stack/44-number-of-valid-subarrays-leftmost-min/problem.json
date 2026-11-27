@@ -1,0 +1,45 @@
+{
+  "title": "Number of Valid Subarrays",
+  "difficulty": "Easy",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Meta"
+  ],
+  "description": "Given an integer array `nums` of length `n`, return the total number of non-empty contiguous subarrays `[l, r]` (`0 <= l <= r < n`) whose leftmost element `nums[l]` is less than or equal to every other element in the subarray (that is, `nums[l] <= nums[m]` for all `l <= m <= r`). Return the count as a 64-bit integer.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "For a fixed starting index `l`, a subarray `[l, r]` is valid until the first index `r` where `nums[r] < nums[l]`.",
+    "Maintain a non-decreasing monotonic stack of values while scanning left to right: after popping elements strictly greater than `nums[i]` and pushing `nums[i]`, every element currently on the stack starts a valid subarray ending at `i`."
+  ],
+  "examples": [
+    {
+      "explanation": "Valid subarrays of [1, 4, 2, 5, 3] are [1],[1,4],[1,4,2],[1,4,2,5],[1,4,2,5,3],[4],[2],[2,5],[2,5,3],[5],[3], totaling 11."
+    },
+    {
+      "explanation": "Since [3, 2, 1] is strictly decreasing, only the 3 single-element subarrays are valid."
+    },
+    {
+      "explanation": "Since [2, 2, 2] is all equal, all 3 * 4 / 2 = 6 non-empty subarrays are valid."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "validSubarrays",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

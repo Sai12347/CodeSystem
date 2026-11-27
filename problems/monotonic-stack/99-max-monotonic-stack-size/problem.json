@@ -1,0 +1,45 @@
+{
+  "title": "Maximum Monotonic Stack Size",
+  "difficulty": "Easy",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Oracle"
+  ],
+  "description": "You are given an integer array `nums`. Simulate the standard left-to-right non-increasing monotonic stack: starting from an empty stack, for each element `x` in `nums` from left to right, repeatedly pop the top of the stack while the stack is non-empty and `stack.top() < x`, and then push `x` onto the stack. Return the maximum number of elements present in the stack at any point during the simulation.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Simulate the monotonic stack in a single left-to-right pass, updating `maxSize = max(maxSize, len(stack))` immediately after each push.",
+    "Notice that pops only shrink the stack, so the stack size peaks right after pushing an element (often right before a large spike clears the stack)."
+  ],
+  "examples": [
+    {
+      "explanation": "Stack states for [5, 3, 2, 4, 1]: [5], [5,3], [5,3,2] (size 3), [5,4], [5,4,1] (size 3). Maximum size is 3."
+    },
+    {
+      "explanation": "In strictly increasing [1, 2, 3, 4], every push pops the previous element, so stack size never exceeds 1."
+    },
+    {
+      "explanation": "In non-increasing [8, 6, 6, 2], nothing is ever popped, so stack reaches size 4."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxMonotonicStackSize",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Largest Histogram Rectangle With Max Width",
+  "difficulty": "Medium",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Uber"
+  ],
+  "description": "Given an array of non-negative integers `heights` representing the bar heights of a histogram (each bar has width `1`) and a positive integer `maxWidth`, return the area of the largest axis-aligned rectangle fitting completely inside the histogram whose width is **at most** `maxWidth`.",
+  "constraints": [
+    "1 <= heights.length <= 10^5",
+    "0 <= heights[i] <= 10^4",
+    "1 <= maxWidth <= 10^5"
+  ],
+  "hints": [
+    "Any optimal rectangle of width `<= maxWidth` is bounded above by the height of its shortest bar `heights[m]`.",
+    "Find each bar's unconstrained maximal span width `w` using a monotonic increasing stack, clamp the width to `min(w, maxWidth)`, and take the maximum of `heights[m] * min(w, maxWidth)`."
+  ],
+  "examples": [
+    {
+      "explanation": "Bars [5, 6] form a 5x2 rectangle of area 10 (width 2 <= maxWidth 2); wider bars like height 2 are capped at width 2 (area 4)."
+    },
+    {
+      "explanation": "All 5 bars have height 4, but width is capped at maxWidth = 3, giving 4 * 3 = 12."
+    },
+    {
+      "explanation": "With maxWidth = 1, only single bars are allowed, so the tallest bar (8) gives area 8."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "largestRectangleMaxWidth",
+    "params": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      },
+      {
+        "name": "maxWidth",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

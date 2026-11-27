@@ -7798,6 +7798,629 @@
       "Medium",
       "Next Greater Element",
       456
+    ],
+    [
+      "12-next-greater-element-right",
+      "Next Greater Element to the Right",
+      "Easy",
+      "Next Greater Element",
+      null
+    ],
+    [
+      "13-next-smaller-element-right",
+      "Next Smaller Element to the Right",
+      "Easy",
+      "Next Greater Element",
+      null
+    ],
+    [
+      "14-previous-greater-element",
+      "Previous Greater Element",
+      "Medium",
+      "Next Greater Element",
+      null
+    ],
+    [
+      "15-previous-smaller-element",
+      "Previous Smaller Element",
+      "Medium",
+      "Next Greater Element",
+      null
+    ],
+    [
+      "16-next-greater-element-i",
+      "Next Greater Element I",
+      "Easy",
+      "Next Greater Element",
+      496
+    ],
+    [
+      "17-final-prices-with-special-discount",
+      "Final Prices With a Special Discount in a Shop",
+      "Easy",
+      "Next Greater Element",
+      1475
+    ],
+    [
+      "18-next-smaller-element-circular",
+      "Next Smaller Element in Circular Array",
+      "Medium",
+      "Next Greater Element",
+      null
+    ],
+    [
+      "19-distance-to-next-smaller-element",
+      "Distance to Next Smaller Element",
+      "Easy",
+      "Next Greater Element",
+      null
+    ],
+    [
+      "20-distance-to-previous-greater-element",
+      "Distance to Previous Greater Element",
+      "Easy",
+      "Next Greater Element",
+      null
+    ],
+    [
+      "21-next-greater-element-iv",
+      "Next Greater Element IV",
+      "Hard",
+      "Next Greater Element",
+      2454
+    ],
+    [
+      "22-sum-of-subarray-maximums",
+      "Sum of Subarray Maximums",
+      "Medium",
+      "Next Greater Element",
+      null
+    ],
+    [
+      "23-next-greater-or-equal-right",
+      "Next Greater or Equal Element to the Right",
+      "Easy",
+      "Next Greater Element",
+      null
+    ],
+    [
+      "24-lexicographically-largest-subsequence-k",
+      "Lexicographically Largest Subsequence of Length K",
+      "Medium",
+      "Next Greater Element",
+      null
+    ],
+    [
+      "25-find-most-competitive-subsequence",
+      "Find the Most Competitive Subsequence",
+      "Medium",
+      "Next Greater Element",
+      1673
+    ],
+    [
+      "26-smallest-subsequence-distinct-characters",
+      "Smallest Subsequence of Distinct Characters",
+      "Medium",
+      "Next Greater Element",
+      1081
+    ],
+    [
+      "27-steps-to-make-array-non-decreasing",
+      "Steps to Make Array Non-decreasing",
+      "Medium",
+      "Next Greater Element",
+      2289
+    ],
+    [
+      "28-sum-of-total-strength-of-wizards",
+      "Sum of Total Strength of Wizards",
+      "Hard",
+      "Next Greater Element",
+      2281
+    ],
+    [
+      "29-circular-distance-to-next-greater",
+      "Circular Distance to Next Greater Element",
+      "Medium",
+      "Next Greater Element",
+      null
+    ],
+    [
+      "30-cartesian-tree-parent-array",
+      "Cartesian Tree Parent Array",
+      "Medium",
+      "Next Greater Element",
+      null
+    ],
+    [
+      "31-verify-preorder-bst-sequence",
+      "Verify Preorder Sequence in Binary Search Tree",
+      "Medium",
+      "Next Greater Element",
+      255
+    ],
+    [
+      "32-largest-square-in-histogram",
+      "Largest Square in Histogram",
+      "Easy",
+      "Histogram Area",
+      null
+    ],
+    [
+      "33-maximum-perimeter-rectangle-in-histogram",
+      "Maximum Perimeter Rectangle in Histogram",
+      "Medium",
+      "Histogram Area",
+      null
+    ],
+    [
+      "34-maximum-subarray-min-product",
+      "Maximum Subarray Min-Product",
+      "Medium",
+      "Histogram Area",
+      1856
+    ],
+    [
+      "35-count-valid-histogram-rectangles",
+      "Count Rectangles Inside a Histogram",
+      "Medium",
+      "Histogram Area",
+      null
+    ],
+    [
+      "36-largest-rectangle-histogram-max-width",
+      "Largest Histogram Rectangle With Max Width",
+      "Medium",
+      "Histogram Area",
+      null
+    ],
+    [
+      "37-largest-rectangle-histogram-min-width",
+      "Largest Histogram Rectangle With Min Width",
+      "Medium",
+      "Histogram Area",
+      null
+    ],
+    [
+      "38-max-of-minimums-for-every-window-size",
+      "Maximum of Minimums for Every Window Size",
+      "Hard",
+      "Histogram Area",
+      null
+    ],
+    [
+      "39-min-of-maximums-for-every-window-size",
+      "Minimum of Maximums for Every Window Size",
+      "Hard",
+      "Histogram Area",
+      null
+    ],
+    [
+      "40-subarray-elements-greater-than-threshold",
+      "Largest Valid Subarray Above Varying Threshold",
+      "Hard",
+      "Histogram Area",
+      null
+    ],
+    [
+      "41-largest-rectangle-weighted-histogram",
+      "Largest Rectangle in Weighted Histogram",
+      "Medium",
+      "Histogram Area",
+      null
+    ],
+    [
+      "42-minimum-increments-target-histogram",
+      "Minimum Increments on Subarrays to Form Target Array",
+      "Easy",
+      "Histogram Area",
+      null
+    ],
+    [
+      "43-count-mutually-visible-pairs",
+      "Count Mutually Visible Pairs in Array",
+      "Medium",
+      "Histogram Area",
+      null
+    ],
+    [
+      "44-number-of-valid-subarrays-leftmost-min",
+      "Number of Valid Subarrays",
+      "Easy",
+      "Histogram Area",
+      null
+    ],
+    [
+      "45-count-subarrays-rightmost-max",
+      "Count Subarrays Where Last Element Is Maximum",
+      "Easy",
+      "Histogram Area",
+      null
+    ],
+    [
+      "46-longest-subarray-leftmost-min",
+      "Longest Subarray Where First Element Is Minimum",
+      "Easy",
+      "Histogram Area",
+      null
+    ],
+    [
+      "47-longest-subarray-rightmost-max",
+      "Longest Subarray Where Last Element Is Maximum",
+      "Easy",
+      "Histogram Area",
+      null
+    ],
+    [
+      "48-beautiful-towers-max-sum",
+      "Beautiful Towers Maximum Sum",
+      "Medium",
+      "Histogram Area",
+      null
+    ],
+    [
+      "49-largest-uniform-value-rectangle",
+      "Largest Uniform-Value Rectangle in Matrix",
+      "Hard",
+      "Histogram Area",
+      null
+    ],
+    [
+      "50-largest-checkerboard-rectangle",
+      "Largest Checkerboard Rectangle in Binary Matrix",
+      "Hard",
+      "Histogram Area",
+      null
+    ],
+    [
+      "51-maximum-water-in-single-valley",
+      "Maximum Water in a Single Valley",
+      "Medium",
+      "Histogram Area",
+      null
+    ],
+    [
+      "52-bar-dominance-width-in-histogram",
+      "Maximum Width per Bar in Histogram",
+      "Easy",
+      "Histogram Area",
+      null
+    ],
+    [
+      "53-largest-histogram-rectangle-height-cap",
+      "Largest Histogram Rectangle With Height Limit",
+      "Easy",
+      "Histogram Area",
+      null
+    ],
+    [
+      "54-longest-subarray-min-area-at-least-k",
+      "Longest Subarray With Min-Height Area at Least K",
+      "Medium",
+      "Histogram Area",
+      null
+    ],
+    [
+      "55-sliding-window-minimum",
+      "Sliding Window Minimum",
+      "Easy",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "56-sliding-window-max-minus-min",
+      "Sliding Window Range",
+      "Easy",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "57-max-of-sliding-window-minimums",
+      "Maximum of Sliding Window Minimums",
+      "Easy",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "58-min-of-sliding-window-maximums",
+      "Minimum of Sliding Window Maximums",
+      "Easy",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "59-sum-of-window-max-and-min",
+      "Sum of Sliding Window Maximum and Minimum",
+      "Easy",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "60-count-subarrays-with-range-at-most-k",
+      "Count Subarrays With Range at Most K",
+      "Medium",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "61-shortest-subarray-with-range-at-least-k",
+      "Shortest Subarray With Range at Least K",
+      "Medium",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "62-minimum-cost-jump-within-k",
+      "Minimum Cost Jump Within Distance K",
+      "Medium",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "63-max-value-of-equation",
+      "Max Value of Equation",
+      "Hard",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "64-max-subsequence-sum-bounded-gaps",
+      "Maximum Subsequence Sum With Bounded Gaps",
+      "Hard",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "65-count-windows-where-first-is-max",
+      "Count Fixed Windows Where First Element Is Maximum",
+      "Easy",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "66-maximum-subarray-sum-bounded-length",
+      "Maximum Subarray Sum With Bounded Length",
+      "Medium",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "67-minimum-subarray-sum-bounded-length",
+      "Minimum Subarray Sum With Bounded Length",
+      "Medium",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "68-sliding-window-maximum-index",
+      "Sliding Window Maximum Index",
+      "Easy",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "69-sliding-window-minimum-index",
+      "Sliding Window Minimum Index",
+      "Easy",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "70-count-windows-with-range-at-most-limit",
+      "Count Fixed Windows With Range at Most Limit",
+      "Easy",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "71-max-profit-within-k-days",
+      "Maximum Profit Within K Days",
+      "Easy",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "72-max-pair-sum-within-distance-k",
+      "Maximum Pair Sum Within Distance K",
+      "Easy",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "73-minimum-coins-for-fruits",
+      "Minimum Number of Coins for Fruits",
+      "Medium",
+      "Sliding Window Max",
+      2944
+    ],
+    [
+      "74-circular-sliding-window-maximum",
+      "Circular Sliding Window Maximum",
+      "Medium",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "75-submatrix-sliding-window-maximum",
+      "2D Sliding Window Maximum",
+      "Medium",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "76-submatrix-sliding-window-minimum",
+      "2D Sliding Window Minimum",
+      "Medium",
+      "Sliding Window Max",
+      null
+    ],
+    [
+      "77-batch-stock-span",
+      "Stock Span Array",
+      "Easy",
+      "Stock Span",
+      null
+    ],
+    [
+      "78-forward-stock-span",
+      "Forward Stock Span",
+      "Easy",
+      "Stock Span",
+      null
+    ],
+    [
+      "79-strict-stock-span",
+      "Strict Stock Span",
+      "Easy",
+      "Stock Span",
+      null
+    ],
+    [
+      "80-minimum-price-span",
+      "Minimum Price Span",
+      "Easy",
+      "Stock Span",
+      null
+    ],
+    [
+      "81-buildings-with-an-ocean-view",
+      "Buildings With an Ocean View",
+      "Easy",
+      "Stock Span",
+      1762
+    ],
+    [
+      "82-buildings-with-a-sunrise-view",
+      "Buildings With a Sunrise View",
+      "Easy",
+      "Stock Span",
+      null
+    ],
+    [
+      "83-visible-people-looking-left",
+      "Number of Visible People Looking Left",
+      "Medium",
+      "Stock Span",
+      null
+    ],
+    [
+      "84-sum-of-stock-spans",
+      "Sum of Stock Spans",
+      "Easy",
+      "Stock Span",
+      null
+    ],
+    [
+      "85-maximum-stock-span",
+      "Maximum Stock Span",
+      "Easy",
+      "Stock Span",
+      null
+    ],
+    [
+      "86-days-until-price-strictly-drops",
+      "Days Until Price Strictly Drops",
+      "Easy",
+      "Stock Span",
+      null
+    ],
+    [
+      "87-car-fleet-ii",
+      "Car Fleet II",
+      "Hard",
+      "Stock Span",
+      1776
+    ],
+    [
+      "88-visible-towers-both-directions",
+      "Visible Towers in Both Directions",
+      "Medium",
+      "Stock Span",
+      null
+    ],
+    [
+      "89-tallest-tower-dominance-span",
+      "Tallest Tower Dominance Span",
+      "Easy",
+      "Stock Span",
+      null
+    ],
+    [
+      "90-shortest-tower-dominance-span",
+      "Shortest Tower Dominance Span",
+      "Easy",
+      "Stock Span",
+      null
+    ],
+    [
+      "91-max-index-distance-strictly-larger",
+      "Maximum Index Distance With Strictly Larger Endpoint",
+      "Medium",
+      "Stock Span",
+      null
+    ],
+    [
+      "92-minimum-cost-tree-from-leaf-values",
+      "Minimum Cost Tree From Leaf Values",
+      "Medium",
+      "Stock Span",
+      1130
+    ],
+    [
+      "93-sum-of-visible-pair-distances",
+      "Sum of Mutually Visible Pair Distances",
+      "Medium",
+      "Stock Span",
+      null
+    ],
+    [
+      "94-maximum-distance-between-visible-towers",
+      "Maximum Distance Between Visible Towers",
+      "Medium",
+      "Stock Span",
+      null
+    ],
+    [
+      "95-sum-of-distances-to-next-greater",
+      "Sum of Distances to Next Greater Element",
+      "Easy",
+      "Stock Span",
+      null
+    ],
+    [
+      "96-remove-elements-with-greater-to-right",
+      "Remove Elements With Greater Element to the Right",
+      "Medium",
+      "Stock Span",
+      null
+    ],
+    [
+      "97-filter-elements-with-no-smaller-to-left",
+      "Keep Elements With No Smaller Element to the Left",
+      "Easy",
+      "Stock Span",
+      null
+    ],
+    [
+      "98-count-monotonic-stack-pops",
+      "Count Monotonic Stack Pops",
+      "Easy",
+      "Stock Span",
+      null
+    ],
+    [
+      "99-max-monotonic-stack-size",
+      "Maximum Monotonic Stack Size",
+      "Easy",
+      "Stock Span",
+      null
+    ],
+    [
+      "100-maximum-number-of-books-you-can-take",
+      "Maximum Number of Books You Can Take",
+      "Hard",
+      "Stock Span",
+      2355
     ]
   ],
   "queues-deques": [

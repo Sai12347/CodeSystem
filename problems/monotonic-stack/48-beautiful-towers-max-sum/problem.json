@@ -1,0 +1,46 @@
+{
+  "title": "Beautiful Towers Maximum Sum",
+  "difficulty": "Medium",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Goldman Sachs"
+  ],
+  "description": "You are given an integer array `maxHeights` of length `n` consisting of positive integers. You must build `n` towers with integer heights `heights[0..n-1]` satisfying two conditions: (1) `1 <= heights[i] <= maxHeights[i]` for every `0 <= i < n`, and (2) `heights` is a mountain array, meaning there exists a peak index `p` (`0 <= p < n`) such that `heights[0] <= heights[1] <= ... <= heights[p]` and `heights[p] >= heights[p + 1] >= ... >= heights[n - 1]`. Return the maximum possible sum of `heights` as a 64-bit integer.",
+  "constraints": [
+    "1 <= maxHeights.length <= 10^5",
+    "1 <= maxHeights[i] <= 10^9"
+  ],
+  "hints": [
+    "For any chosen peak `p`, the optimal left prefix ends at `maxHeights[p]` and caps every earlier tower by the suffix minimum up to `p`; symmetrically for the right suffix.",
+    "Use a monotonic increasing stack from left to right to compute `pref[i]` (best non-decreasing prefix sum ending with height `maxHeights[i]`) in `O(n)` total time, and a second stack right to left for `suff[i]`; answer is `max(pref[i] + suff[i] - maxHeights[i])`."
+  ],
+  "examples": [
+    {
+      "explanation": "Choosing peak at index 0 gives mountain heights [5, 3, 3, 1, 1], summing to 13 (higher than peak at index 2 which gives [3, 3, 4, 1, 1] = 12)."
+    },
+    {
+      "explanation": "Choosing peak at index 3 gives mountain heights [3, 3, 3, 9, 2, 2], summing to 22."
+    },
+    {
+      "explanation": "Choosing peak at index 2 (or 3) gives mountain heights [2, 2, 5, 5, 2, 2], summing to 18."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumSumOfHeights",
+    "params": [
+      {
+        "name": "maxHeights",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

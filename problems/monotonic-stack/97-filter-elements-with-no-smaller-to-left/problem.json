@@ -1,0 +1,45 @@
+{
+  "title": "Keep Elements With No Smaller Element to the Left",
+  "difficulty": "Easy",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Atlassian"
+  ],
+  "description": "You are given an integer array `nums`. Return an integer array containing only those elements `nums[i]` that have no strictly smaller element anywhere to their left (`nums[j] >= nums[i]` for all `0 <= j < i`), preserving their original relative order. Elements equal to the running minimum are kept.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "An element `nums[i]` has no strictly smaller element to its left if and only if `nums[i]` is less than or equal to the minimum of all elements before it.",
+    "Maintain a non-increasing monotonic stack while scanning left to right: append `x` whenever the stack is empty or `x <= st[-1]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Running minimums encountered in [5, 7, 5, 3, 4, 3, 1] are 5, 5, 3, 3, 1; 7 and 4 have smaller elements to their left."
+    },
+    {
+      "explanation": "In strictly increasing [1, 2, 3, 4], only the first element 1 has no smaller element to its left."
+    },
+    {
+      "explanation": "All elements of [6, 6, 6] tie the running minimum, so all are kept."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "keepNoSmallerToLeft",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

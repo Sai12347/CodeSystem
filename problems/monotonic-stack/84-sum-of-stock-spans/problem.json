@@ -1,0 +1,45 @@
+{
+  "title": "Sum of Stock Spans",
+  "difficulty": "Easy",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Goldman Sachs",
+    "Bloomberg",
+    "Amazon",
+    "Oracle"
+  ],
+  "description": "You are given an integer array `prices` where `prices[i]` is the price of a stock on day `i`. The stock span of day `i` is the maximum number of consecutive days ending at day `i` (including day `i` and moving backward) for which the stock price was less than or equal to `prices[i]`. Return the sum of the stock spans across all days as a 64-bit integer.",
+  "constraints": [
+    "1 <= prices.length <= 10^5",
+    "1 <= prices[i] <= 10^9"
+  ],
+  "hints": [
+    "Use a strictly decreasing monotonic stack of indices to compute each day's span `i - prevGreater` (or `i + 1` if none exists) in `O(1)` amortized time.",
+    "Accumulate the sum in a 64-bit integer (`long` in Java), because a non-decreasing array of length `n` has span sum `n * (n + 1) / 2`, which exceeds 32-bit signed integers for `n = 10^5`."
+  ],
+  "examples": [
+    {
+      "explanation": "Individual spans are [1, 1, 1, 2, 1, 4, 6], whose sum is 16."
+    },
+    {
+      "explanation": "Spans for [10, 20, 30, 40] are [1, 2, 3, 4], summing to 10."
+    },
+    {
+      "explanation": "Spans for strictly decreasing [40, 30, 20, 10] are [1, 1, 1, 1], summing to 4."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "sumOfStockSpans",
+    "params": [
+      {
+        "name": "prices",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

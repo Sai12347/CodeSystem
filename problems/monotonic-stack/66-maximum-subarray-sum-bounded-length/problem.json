@@ -1,0 +1,55 @@
+{
+  "title": "Maximum Subarray Sum With Bounded Length",
+  "difficulty": "Medium",
+  "subtopic": "Sliding Window Max",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Goldman Sachs",
+    "Bloomberg"
+  ],
+  "description": "Given an integer array `nums` of length `n` and two integers `minLen` and `maxLen` satisfying `1 <= minLen <= maxLen <= n`, return the maximum sum of any contiguous subarray whose length lies in `[minLen, maxLen]` inclusive, as a 64-bit integer.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= minLen <= maxLen <= nums.length"
+  ],
+  "hints": [
+    "Using prefix sums `pref[0..n]`, a subarray ending at index `end - 1` of length in `[minLen, maxLen]` has sum `pref[end] - pref[l]` for `max(0, end - maxLen) <= l <= end - minLen`.",
+    "To maximize `pref[end] - pref[l]`, maintain a monotonic increasing deque of prefix indices `l` so `pref[dq[0]]` is always the minimum prefix sum in the valid window."
+  ],
+  "examples": [
+    {
+      "explanation": "In [2, -1, 3, -2, 4] with lengths in [2, 3], subarray [3, -2, 4] of length 3 has sum 5 (best possible)."
+    },
+    {
+      "explanation": "In [-5, -2, -8, -1] with lengths in [2, 3], best is [-5, -2] of sum -7."
+    },
+    {
+      "explanation": "With minLen = maxLen = 3, only length-3 subarrays are allowed: [1, 2, 3]=6 and [2, 3, 4]=9 -> 9."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxSubarraySumBoundedLength",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "minLen",
+        "type": "int"
+      },
+      {
+        "name": "maxLen",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

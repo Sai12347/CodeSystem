@@ -1,0 +1,45 @@
+{
+  "title": "Maximum Distance Between Visible Towers",
+  "difficulty": "Medium",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Microsoft"
+  ],
+  "description": "You are given an integer array `heights` of length `n >= 2` (which may contain duplicate heights). Two towers at indices `i < j` are mutually visible if and only if every tower strictly between them is strictly shorter than both: `heights[m] < min(heights[i], heights[j])` for all `i < m < j`. Return the maximum distance `j - i` over all mutually visible pairs `(i, j)`.",
+  "constraints": [
+    "2 <= heights.length <= 10^5",
+    "1 <= heights[i] <= 10^9"
+  ],
+  "hints": [
+    "Every mutually visible pair `(i, j)` is encountered during a single left-to-right pass with a strictly decreasing monotonic stack of indices.",
+    "Track `max(j - i)` for every popped index `i` (`heights[i] < heights[j]`) and for the remaining stack top `st[-1]` (popping `st[-1]` too if `heights[st[-1]] == heights[j]`)."
+  ],
+  "examples": [
+    {
+      "explanation": "Towers 0 (10) and 4 (10) have heights [3, 6, 2] strictly between them, all < 10, giving maximum distance 4."
+    },
+    {
+      "explanation": "In [5, 2, 5, 1, 5], pairs (0, 2) and (2, 4) have distance 2, while (0, 4) is blocked by index 2 (height 5); maximum is 2."
+    },
+    {
+      "explanation": "All heights are equal, so only adjacent towers are mutually visible; maximum distance is 1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxVisibleDistance",
+    "params": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

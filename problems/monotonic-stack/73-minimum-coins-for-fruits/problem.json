@@ -1,0 +1,46 @@
+{
+  "title": "Minimum Number of Coins for Fruits",
+  "difficulty": "Medium",
+  "subtopic": "Sliding Window Max",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "You are given a 0-indexed integer array `prices` of length `n`, where `prices[i]` is the number of coins needed to purchase the `(i + 1)`-th fruit (1-indexed). Purchasing the `k`-th fruit (`1 <= k <= n`) allows you to take the next `k` fruits \u2014 fruits `k + 1` through `min(n, 2 * k)` \u2014 for free. Even if a fruit is available for free, you may still choose to purchase it to receive its own free-fruit offer. Return the minimum total number of coins required to acquire all `n` fruits.",
+  "constraints": [
+    "1 <= prices.length <= 10^5",
+    "1 <= prices[i] <= 10^4"
+  ],
+  "hints": [
+    "Define `dp[i]` (1-indexed, for `1 <= i <= n + 1`) as the minimum coins needed to acquire fruits `i..n` assuming fruit `i` is purchased, with base case `dp[n + 1] = 0`. Purchasing fruit `i` covers up to fruit `2 * i`, so `dp[i] = prices[i - 1] + min(dp[j] for i + 1 <= j <= min(n + 1, 2 * i + 1))`.",
+    "Compute `dp[i]` from `i = n` down to `1`: as `i` decreases, the window `[i + 1, min(n + 1, 2 * i + 1)]` slides monotonically to the left, so an increasing monotonic deque maintains the window minimum in `O(1)` amortized time per step."
+  ],
+  "examples": [
+    {
+      "explanation": "Purchase fruit 1 (cost 3, gets fruit 2 free) and purchase fruit 2 (cost 1, gets fruit 3 free) for a total of 4 coins."
+    },
+    {
+      "explanation": "Purchase fruit 1 (cost 1, gets fruit 2 free), skip fruit 2, and purchase fruit 3 (cost 1, gets fruit 4 free) for a total of 2 coins."
+    },
+    {
+      "explanation": "Purchase fruit 1 (cost 5, gets fruit 2 free), skip fruit 2, and purchase fruit 3 (cost 1, gets fruits 4 and 5 free) for a minimum total of 6 coins."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimumCoins",
+    "params": [
+      {
+        "name": "prices",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  },
+  "leetcode": 2944
+}

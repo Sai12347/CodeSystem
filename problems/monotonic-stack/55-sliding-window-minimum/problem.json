@@ -1,0 +1,51 @@
+{
+  "title": "Sliding Window Minimum",
+  "difficulty": "Easy",
+  "subtopic": "Sliding Window Max",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "You are given an integer array `nums` of length `n` and a positive integer `k` (`1 <= k <= n`). A sliding window of size `k` moves from the very left of the array to the very right, advancing by one position each step. Return an integer array of length `n - k + 1` containing the minimum element inside each window.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= k <= nums.length"
+  ],
+  "hints": [
+    "Whenever a newer element `nums[i]` is less than or equal to an older element inside the same window, the older element can never be the minimum of this or any future window.",
+    "Maintain a monotonic increasing deque of indices: evict out-of-window indices from the front and larger-or-equal elements from the back so the front always holds the window minimum."
+  ],
+  "examples": [
+    {
+      "explanation": "Window minimums for [1,3,-1], [3,-1,-3], [-1,-3,5], [-3,5,3], [5,3,6], [3,6,7] are [-1, -3, -3, -3, 3, 3]."
+    },
+    {
+      "explanation": "Single element with k = 1 gives [5]."
+    },
+    {
+      "explanation": "With k = 4 equal to the array length, there is one window whose minimum is 1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minSlidingWindow",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Sliding Window Range",
+  "difficulty": "Easy",
+  "subtopic": "Sliding Window Max",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Uber",
+    "Goldman Sachs"
+  ],
+  "description": "Given an integer array `nums` of length `n` and a window size `k` (`1 <= k <= n`), return an integer array of length `n - k + 1` where the `i`-th value is the range `max - min` of the contiguous window `nums[i .. i + k - 1]`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= k <= nums.length"
+  ],
+  "hints": [
+    "Track both the sliding window maximum and sliding window minimum simultaneously in a single pass.",
+    "Maintain a decreasing deque for the window maximum and an increasing deque for the window minimum; at each step `i >= k - 1`, record `nums[maxDq[0]] - nums[minDq[0]]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Windows [4,2,7], [2,7,1], [7,1,5] have ranges 7-2=5, 7-1=6, 7-1=6."
+    },
+    {
+      "explanation": "Every window of size 1 has max == min, so all ranges are 0."
+    },
+    {
+      "explanation": "All elements are equal, so every window has range 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "slidingWindowRange",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

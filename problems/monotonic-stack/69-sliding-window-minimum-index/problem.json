@@ -1,0 +1,50 @@
+{
+  "title": "Sliding Window Minimum Index",
+  "difficulty": "Easy",
+  "subtopic": "Sliding Window Max",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Salesforce"
+  ],
+  "description": "Given an integer array `nums` of length `n` and a positive integer `k` (`1 <= k <= n`), return an integer array of length `n - k + 1` containing the 0-based index of the minimum element in each contiguous sliding window of size `k`. If multiple indices in a window tie for the minimum value, return the leftmost (smallest) such index.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= k <= nums.length"
+  ],
+  "hints": [
+    "Maintain a non-decreasing monotonic deque of indices: pop from the back only when `nums[dq[-1]] > nums[i]` (strict inequality).",
+    "Keeping earlier equal values ahead of later ones ensures the front of the deque is always the leftmost index achieving the window minimum."
+  ],
+  "examples": [
+    {
+      "explanation": "Windows in [2, 5, 2, 4, 2] with k = 3: [2,5,2]->idx 0 (leftmost 2), [5,2,4]->idx 2, [2,4,2]->idx 2 (leftmost 2)."
+    },
+    {
+      "explanation": "In [4, 4, 4, 4] with k = 2, the leftmost index in each window is [0, 1, 2]."
+    },
+    {
+      "explanation": "With k = 1, every window returns its own index [0, 1, 2]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "slidingWindowMinIndex",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

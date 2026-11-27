@@ -1,0 +1,45 @@
+{
+  "title": "Remove Elements With Greater Element to the Right",
+  "difficulty": "Medium",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Adobe"
+  ],
+  "description": "You are given an integer array `nums`. Remove every element `nums[i]` for which there exists an index `j > i` with `nums[j] > nums[i]` (a strictly greater element anywhere to its right), and return the remaining elements in their original relative order. Elements that only have equal or smaller values to their right are kept.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Maintain a non-increasing monotonic stack of values while scanning left to right: whenever `x > st[-1]`, the top element has a strictly greater element to its right and must be popped.",
+    "After processing the whole array, the stack holds the exact surviving elements in their original order."
+  ],
+  "examples": [
+    {
+      "explanation": "5 and 2 are removed by 13, and 3 is removed by 8, leaving [13, 8]."
+    },
+    {
+      "explanation": "Equal elements are not strictly greater, so all elements of [5, 5, 5] survive."
+    },
+    {
+      "explanation": "Every element except the last is smaller than the last element 4, leaving only [4]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "removeWithGreaterToRight",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

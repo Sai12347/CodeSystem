@@ -1,0 +1,46 @@
+{
+  "title": "Next Smaller Element to the Right",
+  "difficulty": "Easy",
+  "subtopic": "Next Greater Element",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Adobe",
+    "Oracle"
+  ],
+  "description": "Given an integer array `nums` of length `n`, return an integer array `res` of length `n` where `res[i]` is the first element strictly smaller than `nums[i]` that appears to the right of index `i` (that is, `nums[j]` for the smallest index `j > i` such that `nums[j] < nums[i]`). If no strictly smaller element exists to the right of index `i`, set `res[i]` to `-1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Maintain a monotonic non-decreasing stack of indices whose next smaller element has not yet been resolved.",
+    "When `nums[i] < nums[stack[-1]]`, pop the index from the stack and assign `res[idx] = nums[i]`."
+  ],
+  "examples": [
+    {
+      "explanation": "For 4 -> 2, 8 -> 5, 5 -> 2, 2 -> -1, 25 -> -1."
+    },
+    {
+      "explanation": "In a non-decreasing array no element has a strictly smaller value to its right, so all entries are -1."
+    },
+    {
+      "explanation": "In a strictly decreasing array each element's next smaller element is its immediate right neighbor, except the last."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "nextSmallerRight",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

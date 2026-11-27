@@ -1,0 +1,55 @@
+{
+  "title": "Minimum Subarray Sum With Bounded Length",
+  "difficulty": "Medium",
+  "subtopic": "Sliding Window Max",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "Given an integer array `nums` of length `n` and two integers `minLen` and `maxLen` satisfying `1 <= minLen <= maxLen <= n`, return the minimum sum of any contiguous subarray whose length lies in `[minLen, maxLen]` inclusive, as a 64-bit integer.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= minLen <= maxLen <= nums.length"
+  ],
+  "hints": [
+    "Express the sum of subarray `[l, end - 1]` as `pref[end] - pref[l]`, where `max(0, end - maxLen) <= l <= end - minLen`.",
+    "To minimize `pref[end] - pref[l]`, maintain a monotonic decreasing deque of prefix indices `l` so `pref[dq[0]]` always holds the maximum prefix sum in the valid window."
+  ],
+  "examples": [
+    {
+      "explanation": "In [3, -4, 2, -5, 1] with lengths in [2, 3], subarray [-4, 2, -5] has length 3 and minimum sum -7."
+    },
+    {
+      "explanation": "In [4, 2, 7, 1, 5] with lengths in [2, 3], both [4, 2] and [1, 5] have length 2 and sum 6, which is the minimum."
+    },
+    {
+      "explanation": "With minLen = maxLen = 2, length-2 subarrays are [10, -2] = 8 and [-2, 3] = 1, so the minimum is 1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minSubarraySumBoundedLength",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "minLen",
+        "type": "int"
+      },
+      {
+        "name": "maxLen",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

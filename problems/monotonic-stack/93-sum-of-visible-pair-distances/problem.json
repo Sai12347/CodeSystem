@@ -1,0 +1,46 @@
+{
+  "title": "Sum of Mutually Visible Pair Distances",
+  "difficulty": "Medium",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Uber",
+    "Bloomberg"
+  ],
+  "description": "You are given an integer array `heights` of length `n` (which may contain duplicate heights). Two indices `i < j` are mutually visible if and only if every element strictly between them is strictly less than both endpoints: `heights[m] < min(heights[i], heights[j])` for all `i < m < j`. (In particular, every adjacent pair `(i, i + 1)` is mutually visible.) Return the sum of `(j - i)` over all mutually visible pairs `(i, j)` with `0 <= i < j < n` as a 64-bit integer.",
+  "constraints": [
+    "1 <= heights.length <= 10^5",
+    "1 <= heights[i] <= 10^9"
+  ],
+  "hints": [
+    "Maintain a strictly decreasing monotonic stack of indices as you scan `j` from `0` to `n - 1`. Every popped index `i` with `heights[i] < heights[j]` forms a mutually visible pair `(i, j)`.",
+    "After popping strictly shorter indices, if the stack is non-empty, `st[-1]` also forms a mutually visible pair `(st[-1], j)`. If `heights[st[-1]] == heights[j]`, pop `st[-1]` as well because `j` blocks `st[-1]` from seeing any future index and `st[-1]` already blocks `j` from seeing anything further left."
+  ],
+  "examples": [
+    {
+      "explanation": "In [5, 2, 5, 1, 5], visible pairs are (0,1)=1, (0,2)=2, (1,2)=1, (2,3)=1, (2,4)=2, (3,4)=1; notice (0,4) is blocked by index 2 (height 5). Total = 8."
+    },
+    {
+      "explanation": "In [10, 5, 5, 10], visible pairs are (0,1)=1, (1,2)=1, (2,3)=1, and (0,3)=3 (both inner elements are 5 < 10). Total = 6."
+    },
+    {
+      "explanation": "In [1, 2, 3, 4], only the 3 adjacent pairs are visible, each of distance 1; total = 3."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "sumVisiblePairDistances",
+    "params": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

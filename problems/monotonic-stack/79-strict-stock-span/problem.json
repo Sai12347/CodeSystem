@@ -1,0 +1,45 @@
+{
+  "title": "Strict Stock Span",
+  "difficulty": "Easy",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Goldman Sachs",
+    "Bloomberg",
+    "Amazon",
+    "Adobe"
+  ],
+  "description": "You are given an integer array `prices` where `prices[i]` is the price of a stock on day `i`. Return an integer array `span` of the same length where `span[i]` equals `1` plus the maximum number of consecutive days immediately preceding day `i` whose stock price was strictly less than `prices[i]`. Equal prices do not extend the span.",
+  "constraints": [
+    "1 <= prices.length <= 10^5",
+    "1 <= prices[i] <= 10^9"
+  ],
+  "hints": [
+    "Unlike the standard stock span, equal prices stop the backward scan, so you need the nearest earlier index `j < i` with `prices[j] >= prices[i]`.",
+    "Maintain a non-increasing monotonic stack of indices, popping only while `prices[st[-1]] < prices[i]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Equal prices block extension: day 1 (5) cannot include day 0 (5), so [5, 5, 10, 10] produces [1, 1, 3, 1]."
+    },
+    {
+      "explanation": "Day 4 (60) stops at day 2 (60), giving span 2 instead of 3; day 6 (85) spans back to day 0 (100), giving span 6."
+    },
+    {
+      "explanation": "Strictly increasing prices allow every day to extend all the way to day 0: [1, 2, 3, 4]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "strictStockSpans",
+    "params": [
+      {
+        "name": "prices",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

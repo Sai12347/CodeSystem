@@ -1,0 +1,47 @@
+{
+  "title": "Maximum Number of Books You Can Take",
+  "difficulty": "Hard",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "You are given a 0-indexed integer array `books` of length `n`, where `books[i]` is the number of books on the `i`-th shelf. You will choose a contiguous section of shelves `[l, r]` (`0 <= l <= r < n`) and take `taken[i]` books from each shelf `i` (`0 <= taken[i] <= books[i]`) such that for every `l <= i < r`, you take strictly fewer books from shelf `i` than from shelf `i + 1` (`taken[i] < taken[i + 1]`). Return the maximum total number of books you can take as a 64-bit integer.",
+  "constraints": [
+    "1 <= books.length <= 10^5",
+    "0 <= books[i] <= 10^5"
+  ],
+  "hints": [
+    "Let `dp[i]` be the maximum number of books taken from a contiguous section ending at shelf `i` (where it is always optimal to take all `books[i]` from shelf `i`). Going left from `i`, taking `books[i] - (i - j)` books stays within `books[j]` as long as `books[j] - j >= books[i] - i`.",
+    "Use a strictly increasing monotonic stack on the shifted key `books[i] - i` to find the nearest earlier bottleneck `j < i` with `books[j] - j < books[i] - i`: between `j + 1` and `i` you take a pure arithmetic progression of length `cnt = min(i - j, books[i])`, plus `dp[j]` if `j >= 0`."
+  ],
+  "examples": [
+    {
+      "explanation": "Take [1, 2, 7, 9] from shelves 1..4 (total 19 books), which satisfies 1 < 2 < 7 < 9 and respects shelf capacities."
+    },
+    {
+      "explanation": "Take [1, 3, 4] from shelves 2..4 (total 8 books); shelf 2 caps shelf 2 at 1, so shelf 1 cannot contribute positively."
+    },
+    {
+      "explanation": "Take [1, 2, 3, 7] from shelves 0..3 (total 13 books)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumBooks",
+    "params": [
+      {
+        "name": "books",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  },
+  "leetcode": 2355
+}

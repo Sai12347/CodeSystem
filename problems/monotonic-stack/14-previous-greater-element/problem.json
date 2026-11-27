@@ -1,0 +1,41 @@
+{
+  "title": "Previous Greater Element",
+  "difficulty": "Medium",
+  "subtopic": "Next Greater Element",
+  "companies": [
+    "Google",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "Given an integer array `nums`, find the previous greater element for each index `i`.\n\nThe previous greater element of `nums[i]` is the closest element to its left that is strictly greater than `nums[i]`.\nIf no such element exists, set the answer for that index to `-1`.\n\nReturn an array `ans` where `ans[i]` is the previous greater element of `nums[i]`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Traverse from left to right while maintaining a monotonic decreasing stack of values.",
+    "Pop elements from the stack that are less than or equal to current element."
+  ],
+  "examples": [
+    {
+      "explanation": "For [10, 4, 2, 20, 40, 12, 30], previous greater elements are [-1, 10, 4, -1, -1, 40, 40]."
+    },
+    {
+      "explanation": "For [10, 20, 30], each element is larger than all elements to its left, so [-1, -1, -1]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "previousGreaterElement",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

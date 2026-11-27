@@ -1,0 +1,45 @@
+{
+  "title": "Shortest Tower Dominance Span",
+  "difficulty": "Easy",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "You are given an integer array `heights` of length `n`. Return an integer array `res` of length `n` where `res[i]` is the length of the longest contiguous subarray containing index `i` in which every element is greater than or equal to `heights[i]`.",
+  "constraints": [
+    "1 <= heights.length <= 10^5",
+    "1 <= heights[i] <= 10^9"
+  ],
+  "hints": [
+    "Index `i` is the minimum over all indices strictly between its previous strictly smaller element `L[i]` (or `-1`) and its next strictly smaller element `R[i]` (or `n`), giving length `R[i] - L[i] - 1`.",
+    "Compute `L` and `R` with left-to-right and right-to-left strictly increasing monotonic stacks (popping `>=`)."
+  ],
+  "examples": [
+    {
+      "explanation": "For [3, 1, 4, 1, 5], both 1s dominate the full array (len 5), while 3, 4, and 5 each only dominate themselves (len 1)."
+    },
+    {
+      "explanation": "All elements equal 8, so every index dominates the entire array of length 4."
+    },
+    {
+      "explanation": "In strictly increasing [1, 2, 3, 4], index i dominates [i..n-1], giving [4, 3, 2, 1]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "shortestDominanceSpan",
+    "params": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

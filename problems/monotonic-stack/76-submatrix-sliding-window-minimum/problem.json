@@ -1,0 +1,51 @@
+{
+  "title": "2D Sliding Window Minimum",
+  "difficulty": "Medium",
+  "subtopic": "Sliding Window Max",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Meta",
+    "Adobe"
+  ],
+  "description": "You are given an `m x n` integer matrix `grid` and an integer `k` (`1 <= k <= min(m, n)`). Return an `(m - k + 1) x (n - k + 1)` integer matrix `res` where `res[r][c]` is the minimum value inside the `k x k` submatrix whose top-left corner is at `(r, c)` (covering rows `r..r + k - 1` and columns `c..c + k - 1`).",
+  "constraints": [
+    "1 <= grid.length, grid[0].length <= 500",
+    "1 <= k <= min(grid.length, grid[0].length)",
+    "-10^9 <= grid[r][c] <= 10^9"
+  ],
+  "hints": [
+    "Factor the 2D `k x k` minimum into two independent 1D passes: first compute the horizontal sliding-window minimum of width `k` for each row.",
+    "Then run a vertical sliding-window minimum of height `k` down each column of the intermediate table using an increasing monotonic deque in `O(m * n)` total time."
+  ],
+  "examples": [
+    {
+      "explanation": "The four 2x2 submatrices have minimums 1, 2 (top row) and 4, 5 (bottom row)."
+    },
+    {
+      "explanation": "With k = 1, every 1x1 submatrix equals the original cell."
+    },
+    {
+      "explanation": "With k = 2 on a 2x3 grid, the two 2x2 windows have minimums -5 and -6."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minSubmatrixWindow",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[][]"
+  }
+}

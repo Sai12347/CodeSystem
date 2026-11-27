@@ -1,0 +1,45 @@
+{
+  "title": "Tallest Tower Dominance Span",
+  "difficulty": "Easy",
+  "subtopic": "Stock Span",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Goldman Sachs"
+  ],
+  "description": "You are given an integer array `heights` of length `n`. Return an integer array `res` of length `n` where `res[i]` is the length of the longest contiguous subarray containing index `i` in which every element is less than or equal to `heights[i]`.",
+  "constraints": [
+    "1 <= heights.length <= 10^5",
+    "1 <= heights[i] <= 10^9"
+  ],
+  "hints": [
+    "Index `i` dominates all elements strictly between its previous strictly greater element `L[i]` (or `-1`) and its next strictly greater element `R[i]` (or `n`), giving length `R[i] - L[i] - 1`.",
+    "Compute `L` with a left-to-right strictly decreasing stack (popping `<=`) and `R` with a right-to-left strictly decreasing stack (popping `<=`)."
+  ],
+  "examples": [
+    {
+      "explanation": "For [3, 1, 4, 2, 4], index 0 (3) dominates [3, 1] (len 2), index 1 (1) only [1] (len 1), index 2 (4) dominates the whole array (len 5), index 3 (2) only [2] (len 1), and index 4 (4) dominates the whole array (len 5)."
+    },
+    {
+      "explanation": "All elements are equal to 5, so every index dominates the entire array of length 4."
+    },
+    {
+      "explanation": "In strictly increasing [1, 2, 3, 4], index i dominates [0..i], giving [1, 2, 3, 4]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "tallestDominanceSpan",
+    "params": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

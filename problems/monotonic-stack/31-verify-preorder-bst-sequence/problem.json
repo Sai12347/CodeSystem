@@ -1,0 +1,48 @@
+{
+  "title": "Verify Preorder Sequence in Binary Search Tree",
+  "difficulty": "Medium",
+  "subtopic": "Next Greater Element",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "LinkedIn"
+  ],
+  "leetcode": 255,
+  "description": "Given an array of **distinct** integers `preorder`, return `true` if `preorder` is the valid preorder traversal sequence of some Binary Search Tree (BST), and `false` otherwise. In a BST, every value in a node's left subtree is strictly smaller than the node's value, and every value in its right subtree is strictly greater than the node's value.",
+  "constraints": [
+    "1 <= preorder.length <= 10^5",
+    "-10^9 <= preorder[i] <= 10^9",
+    "All elements of preorder are distinct."
+  ],
+  "hints": [
+    "Simulate the preorder traversal using a monotonic decreasing stack that tracks the current path going down left children, along with a `lowerBound` for all future nodes.",
+    "Whenever the current value `x` is greater than the stack top, pop all smaller ancestors and update `lowerBound` to the last popped ancestor (you have entered its right subtree). If any subsequent value is `< lowerBound`, the sequence is invalid."
+  ],
+  "examples": [
+    {
+      "explanation": "Root 5 has left subtree [2, 1, 3] (all < 5) and right subtree [6] (> 5), forming a valid BST."
+    },
+    {
+      "explanation": "After visiting 5 -> 2 -> 6 (entering 5's right subtree), seeing 3 (< 5) violates the BST property."
+    },
+    {
+      "explanation": "A strictly increasing sequence is a valid right-skewed BST."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "verifyPreorder",
+    "params": [
+      {
+        "name": "preorder",
+        "type": "int[]"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

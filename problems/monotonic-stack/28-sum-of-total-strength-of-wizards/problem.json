@@ -1,0 +1,46 @@
+{
+  "title": "Sum of Total Strength of Wizards",
+  "difficulty": "Hard",
+  "subtopic": "Next Greater Element",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Goldman Sachs"
+  ],
+  "leetcode": 2281,
+  "description": "As the ruler of a kingdom, you have an army of wizards represented by a 0-indexed array of positive integers `strength`, where `strength[i]` is the strength of the `i`-th wizard. For a non-empty contiguous group of wizards (a subarray), its **total strength** is defined as the product of the weakest wizard's strength in the group and the sum of all wizards' strengths in the group: `min(subarray) * sum(subarray)`. Return the sum of the total strengths of all non-empty contiguous groups of wizards, modulo `10^9 + 7`.",
+  "constraints": [
+    "1 <= strength.length <= 10^5",
+    "1 <= strength[i] <= 10^9"
+  ],
+  "hints": [
+    "Use a monotonic increasing stack to find for each index `i` its previous strictly smaller index `L` and next smaller-or-equal index `R`, so `strength[i]` is the minimum for all subarrays `[l, r]` with `L < l <= i <= r < R`.",
+    "The sum of all such subarray sums equals `(i - L) * sum_{r=i}^{R-1} pref[r + 1] - (R - i) * sum_{l=L+1}^{i} pref[l]`, which can be evaluated in `O(1)` using prefix sums of the prefix sums `pref`."
+  ],
+  "examples": [
+    {
+      "explanation": "Total strengths: [1]->1, [3]->9, [1]->1, [2]->4, [1,3]->4, [3,1]->4, [1,2]->3, [1,3,1]->5, [3,1,2]->6, [1,3,1,2]->7; sum = 44."
+    },
+    {
+      "explanation": "Subarrays of [5, 4, 6]: [5]->25, [4]->16, [6]->36, [5,4]->36, [4,6]->40, [5,4,6]->60; sum = 213."
+    },
+    {
+      "explanation": "Single wizard [10] has total strength 10 * 10 = 100."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "totalStrength",
+    "params": [
+      {
+        "name": "strength",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

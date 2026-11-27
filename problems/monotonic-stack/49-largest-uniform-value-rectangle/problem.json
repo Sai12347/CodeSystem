@@ -1,0 +1,47 @@
+{
+  "title": "Largest Uniform-Value Rectangle in Matrix",
+  "difficulty": "Hard",
+  "subtopic": "Histogram Area",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Apple",
+    "Microsoft"
+  ],
+  "description": "Given an `m x n` integer matrix `matrix`, return the area (number of cells) of the largest axis-aligned contiguous submatrix whose cells all contain the exact same integer value.",
+  "constraints": [
+    "1 <= matrix.length <= 200",
+    "1 <= matrix[0].length <= 200",
+    "-10^9 <= matrix[r][c] <= 10^9"
+  ],
+  "hints": [
+    "Maintain `heights[c]`, the length of the contiguous vertical run of identical values ending at `(r, c)`: increment `heights[c]` if `matrix[r][c] == matrix[r - 1][c]`, otherwise reset it to `1`.",
+    "Within each row `r`, split columns into maximal contiguous horizontal segments of equal `matrix[r][c]` values and run the `O(segment_len)` monotonic-stack Largest Rectangle in Histogram on each segment."
+  ],
+  "examples": [
+    {
+      "explanation": "The 2x3 block of 2s in rows 0..1 and columns 1..3 has area 6."
+    },
+    {
+      "explanation": "Every cell has a distinct value, so the largest uniform-value rectangle is any 1x1 cell with area 1."
+    },
+    {
+      "explanation": "All 3x3 cells contain -5, so the entire matrix forms a uniform rectangle of area 9."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "largestUniformRectangle",
+    "params": [
+      {
+        "name": "matrix",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}
