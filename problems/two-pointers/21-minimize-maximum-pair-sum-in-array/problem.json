@@ -1,0 +1,45 @@
+{
+  "title": "Minimize Maximum Pair Sum in Array",
+  "difficulty": "Medium",
+  "subtopic": "Converging Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "The pair sum of a pair `(a, b)` is equal to `a + b`. Given an array `nums` of even length `n`, pair up all elements of `nums` into `n / 2` pairs such that each element is in exactly one pair and the maximum pair sum is minimized. Return the minimized maximum pair sum.",
+  "constraints": [
+    "2 <= nums.length <= 10^5",
+    "nums.length is even.",
+    "1 <= nums[i] <= 10^5"
+  ],
+  "hints": [
+    "To avoid creating an unnecessarily large pair sum, pair the largest remaining number with the smallest remaining number.",
+    "Sort `nums`, then use converging pointers `left` and `right` to compute `max(nums[left] + nums[right])` across all `n / 2` pairs."
+  ],
+  "examples": [
+    {
+      "explanation": "Optimal pairing is (3, 3) and (5, 2), with pair sums 6 and 7, so the maximum pair sum is 7."
+    },
+    {
+      "explanation": "Optimal pairing is (3, 5), (4, 4), and (6, 2), all summing to 8, so the answer is 8."
+    },
+    {
+      "explanation": "With only two elements, the single pair (1, 10) has sum 11."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minPairSum",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

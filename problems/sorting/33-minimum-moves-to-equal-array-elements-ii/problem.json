@@ -1,0 +1,45 @@
+{
+  "title": "Minimum Moves to Equal Array Elements II",
+  "difficulty": "Medium",
+  "subtopic": "Quick Sort",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "Given an integer array `nums` of length `n`, return the minimum number of moves required to make all array elements equal, where in a single move you can increment or decrement one element by `1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "The sum of absolute deviations `sum(|nums[i] - x|)` is minimized when `x` is a median of `nums` (for even `n`, any value between the two middle sorted elements gives the exact same minimum).",
+    "Find the median in `O(n)` average time with 3-way randomized Quickselect, then sum `|nums[i] - median|` using a 64-bit integer."
+  ],
+  "examples": [
+    {
+      "explanation": "The median of [1, 2, 3] is 2: moving 1 -> 2 and 3 -> 2 takes 2 moves."
+    },
+    {
+      "explanation": "Sorted array is [1, 2, 9, 10]; targeting any value in [2, 9] (e.g. 9) costs |1-9|+|2-9|+|9-9|+|10-9| = 16."
+    },
+    {
+      "explanation": "All elements are already equal, so 0 moves are required."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minMoves2",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Number of Sub-arrays With Odd Sum",
+  "difficulty": "Medium",
+  "subtopic": "Hash + Prefix",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Bloomberg",
+    "Apple"
+  ],
+  "description": "Given an array of integers `arr`, return the number of contiguous subarrays whose sum is odd. Since the answer may be large, return it modulo `10^9 + 7`.",
+  "constraints": [
+    "1 <= arr.length <= 10^5",
+    "1 <= arr[i] <= 100"
+  ],
+  "hints": [
+    "A subarray `arr[l..r]` has an odd sum iff the prefix sums at `r + 1` and `l` have opposite parities (one even, one odd).",
+    "Maintain counts `even` (initially `1` for the empty prefix) and `odd` (initially `0`); at each step, toggle the running parity and add the opposite parity count to the answer."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarrays with odd sum are [1], [3], [5], and [1, 3, 5], giving 4."
+    },
+    {
+      "explanation": "Every element is even, so every subarray has an even sum and the count is 0."
+    },
+    {
+      "explanation": "There are 4 even prefix sums (including empty) and 4 odd prefix sums, forming 4 * 4 = 16 odd-sum subarrays."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "numOfSubarrays",
+    "params": [
+      {
+        "name": "arr",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

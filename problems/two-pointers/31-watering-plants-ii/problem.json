@@ -1,0 +1,53 @@
+{
+  "title": "Watering Plants II",
+  "difficulty": "Medium",
+  "subtopic": "Converging Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Bloomberg"
+  ],
+  "description": "Alice and Bob want to water `n` plants arranged in a row, where `plants[i]` is the amount of water the `i`-th plant needs. Alice starts at plant `0` moving right with a full can of `capacityA`, and Bob starts at plant `n - 1` moving left with a full can of `capacityB`. They water simultaneously: if either lacks enough water for their current plant, they refill to full capacity first. If both reach the same middle plant simultaneously, the person with more current water waters it (Alice waters it on a tie), refilling first if needed. Return the total number of times they must refill.",
+  "constraints": [
+    "1 <= plants.length <= 10^5",
+    "1 <= plants[i] <= 10^9",
+    "max(plants[i]) <= capacityA, capacityB <= 10^9"
+  ],
+  "hints": [
+    "Simulate Alice from `left = 0` moving right and Bob from `right = n - 1` moving left while `left < right`, tracking their current water levels `waterA` and `waterB`.",
+    "After the loop, if `left == right`, the person with `max(waterA, waterB)` handles the middle plant, requiring one additional refill if and only if `max(waterA, waterB) < plants[left]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Alice waters plant 0 (3 left) and plant 1 (1 left). Bob waters plant 3 (2 left), refills for plant 2 (2 left). Total refills: 1."
+    },
+    {
+      "explanation": "Alice waters plant 0 (1 left) and refills for plant 1. Bob waters plant 3 (1 left) and refills for plant 2. Total refills: 2."
+    },
+    {
+      "explanation": "Both meet at plant 0; Alice has more water (10 >= 5) and waters it without refilling, so total refills is 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimumRefill",
+    "params": [
+      {
+        "name": "plants",
+        "type": "int[]"
+      },
+      {
+        "name": "capacityA",
+        "type": "int"
+      },
+      {
+        "name": "capacityB",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

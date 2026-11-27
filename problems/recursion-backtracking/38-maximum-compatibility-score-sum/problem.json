@@ -1,0 +1,52 @@
+{
+  "title": "Maximum Compatibility Score Sum",
+  "difficulty": "Medium",
+  "subtopic": "Permutations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Uber"
+  ],
+  "leetcode": 1947,
+  "description": "There is a survey consisting of `n` questions where each question's answer is `0` or `1`. You are given two `m x n` binary matrices `students` and `mentors`, where `students[i]` is the answer array of the `i`-th student and `mentors[j]` is the answer array of the `j`-th mentor. Each student must be assigned to exactly one distinct mentor. The compatibility score of a student-mentor pair is the number of questions on which they gave the same answer. Return the maximum possible sum of compatibility scores across all valid one-to-one assignments.",
+  "constraints": [
+    "1 <= m, n <= 8",
+    "students.length == mentors.length == m",
+    "students[i].length == mentors[j].length == n",
+    "students[i][k] and mentors[j][k] are either 0 or 1."
+  ],
+  "hints": [
+    "Precompute an `m x m` matrix `compat[i][j]` storing the number of matching answers between student `i` and mentor `j`.",
+    "Use bitmask memoized recursion `dfs(mask)` where `mask` tracks which mentors are already assigned (so the next student is `popcount(mask)`), giving `O(m * 2^m + m^2 * n)` time."
+  ],
+  "examples": [
+    {
+      "explanation": "Assigning student 0->mentor 2 (score 3), student 1->mentor 1 (score 2), and student 2->mentor 0 (score 3) yields 3 + 2 + 3 = 8."
+    },
+    {
+      "explanation": "Every pair has compatibility 0 because all students answered 0 and all mentors answered 1."
+    },
+    {
+      "explanation": "Student 0 and mentor 0 match on 2 of the 3 questions, giving 2."
+    }
+  ],
+  "timeComplexity": "O(m * 2^m + m^2 * n)",
+  "spaceComplexity": "O(2^m + m^2)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxCompatibilitySum",
+    "params": [
+      {
+        "name": "students",
+        "type": "int[][]"
+      },
+      {
+        "name": "mentors",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Divide Players Into Teams of Equal Skill",
+  "difficulty": "Medium",
+  "subtopic": "Converging Pointers",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given a positive integer array `skill` of even length `n` where `skill[i]` denotes the skill of the `i`-th player. Divide all players into `n / 2` teams of size `2` such that the total skill of every team is equal. The chemistry of a team is equal to the product of the skills of the two players on that team. Return the sum of the chemistry of all teams, or return `-1` if there is no way to divide the players into teams of equal total skill.",
+  "constraints": [
+    "2 <= skill.length <= 10^5",
+    "skill.length is even.",
+    "1 <= skill[i] <= 1000"
+  ],
+  "hints": [
+    "For every team to have the same total skill, the smallest player must be paired with the largest player, the second smallest with the second largest, and so on.",
+    "Sort `skill`, set `target = skill[0] + skill[n - 1]`, and use converging pointers to verify every pair sums to `target` while accumulating the 64-bit chemistry sum."
+  ],
+  "examples": [
+    {
+      "explanation": "Sort to [1, 2, 3, 3, 4, 5] and form teams (1, 5), (2, 4), (3, 3) each summing to 6; chemistry sum is 5 + 8 + 9 = 22."
+    },
+    {
+      "explanation": "The single team (3, 4) has chemistry 3 * 4 = 12."
+    },
+    {
+      "explanation": "No pairing of [1, 1, 2, 3] produces two teams with equal total skill, so return -1."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "dividePlayers",
+    "params": [
+      {
+        "name": "skill",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

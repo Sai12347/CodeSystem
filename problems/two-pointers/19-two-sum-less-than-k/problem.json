@@ -1,0 +1,49 @@
+{
+  "title": "Two Sum Less Than K",
+  "difficulty": "Easy",
+  "subtopic": "Converging Pointers",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta"
+  ],
+  "description": "Given an array of positive integers `nums` and an integer `k`, return the maximum sum `s` such that there exist indices `i < j` with `nums[i] + nums[j] == s` and `s < k`. If no such pair exists, return `-1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^4",
+    "1 <= nums[i] <= 10^4",
+    "1 <= k <= 2 * 10^4"
+  ],
+  "hints": [
+    "Sort the array in non-decreasing order and place one pointer at the start and one at the end.",
+    "If `nums[left] + nums[right] < k`, update the best sum and move `left` right to try a larger sum; otherwise move `right` left to reduce the sum."
+  ],
+  "examples": [
+    {
+      "explanation": "Pairing 34 and 24 yields 58, which is strictly less than 60 and maximal."
+    },
+    {
+      "explanation": "The smallest pair sum is 10 + 20 = 30 >= 15, so no valid pair exists and we return -1."
+    },
+    {
+      "explanation": "Pairing 3 and 5 gives 8 < 9, which is the largest possible sum below 9."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "twoSumLessThanK",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

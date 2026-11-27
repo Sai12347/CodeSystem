@@ -1,0 +1,43 @@
+{
+  "title": "Digit Cube Sum Cycle Length",
+  "difficulty": "Easy",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Amazon",
+    "Adobe",
+    "Salesforce"
+  ],
+  "description": "Starting from a positive integer `n`, define `f(x)` as the sum of the cubes of the decimal digits of `x` (for example, `f(12) = 1^3 + 2^3 = 9`). Repeatedly apply `x = f(x)` to generate a sequence. Return the length of the cycle that this sequence eventually enters (a fixed point such as `1` or `153` has cycle length `1`).",
+  "constraints": [
+    "1 <= n <= 10^9"
+  ],
+  "hints": [
+    "For any `n <= 10^9`, `f(n)` is at most `9 * 9^3 = 6561`, so the sequence rapidly enters a small finite cycle.",
+    "Use Floyd's tortoise-and-hare algorithm to find a meeting point on the cycle, then step around the cycle once to measure its length."
+  ],
+  "examples": [
+    {
+      "explanation": "4 -> 64 -> 280 -> 520 -> 133 -> 55 -> 250 -> 133, entering the 3-cycle {133, 55, 250}."
+    },
+    {
+      "explanation": "136 -> 244 -> 136 forms a cycle of length 2."
+    },
+    {
+      "explanation": "153 -> 1^3 + 5^3 + 3^3 = 153 is a fixed point, so the cycle length is 1."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "cubeSumCycleLength",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

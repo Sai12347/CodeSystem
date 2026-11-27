@@ -1,0 +1,57 @@
+{
+  "title": "Maximum Cell After 2D Submatrix Additions",
+  "difficulty": "Medium",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Adobe"
+  ],
+  "description": "You are given integers `m` and `n` specifying the dimensions of an `m x n` matrix initialized to all zeros, and a 2D integer array `updates` where each entry `updates[i] = [r1, c1, r2, c2, val]` adds `val` to every cell `(r, c)` with `r1 <= r <= r2` and `c1 <= c <= c2`. Return the maximum value of any cell in the matrix after all updates are applied (`long`).",
+  "constraints": [
+    "1 <= m, n <= 500",
+    "0 <= updates.length <= 10^5",
+    "updates[i].length == 5",
+    "0 <= r1 <= r2 < m",
+    "0 <= c1 <= c2 < n",
+    "-10^9 <= val <= 10^9"
+  ],
+  "hints": [
+    "Use a 2D difference array of size `(m + 2) x (n + 2)` with 1-based indexing so every update touches only 4 corners.",
+    "For `[r1, c1, r2, c2, val]`, add `val` at `(r1+1, c1+1)` and `(r2+2, c2+2)` and subtract `val` at `(r1+1, c2+2)` and `(r2+2, c1+1)`, then run a 2D prefix sum."
+  ],
+  "examples": [
+    {
+      "explanation": "The two submatrix additions overlap at cell (1, 1), producing 2 + 3 = 5, which is the maximum."
+    },
+    {
+      "explanation": "Row 0 cells become -5 and row 1 cells become -4, so the maximum cell value is -4."
+    },
+    {
+      "explanation": "With no updates, every cell remains 0."
+    }
+  ],
+  "timeComplexity": "O(m * n + q)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxCellAfter2DAdditions",
+    "params": [
+      {
+        "name": "m",
+        "type": "int"
+      },
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "updates",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "long"
+  }
+}

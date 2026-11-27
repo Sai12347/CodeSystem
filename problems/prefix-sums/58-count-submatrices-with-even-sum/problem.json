@@ -1,0 +1,44 @@
+{
+  "title": "Count Submatrices With Even Sum",
+  "difficulty": "Medium",
+  "subtopic": "2D Submatrix Sum",
+  "companies": [
+    "Amazon",
+    "Google",
+    "LinkedIn"
+  ],
+  "description": "You are given an `m x n` integer matrix `grid` (entries may be positive, negative, or zero).\n\nReturn the total number of non-empty rectangular submatrices of `grid` whose element sum is **even**.",
+  "constraints": [
+    "1 <= m, n <= 40",
+    "-10^4 <= grid[i][j] <= 10^4"
+  ],
+  "hints": [
+    "Fix top and bottom rows `(r1, r2)` and track the parity (`0` for even, `1` for odd) of each compressed column sum.",
+    "In 1D, a subarray has an even sum iff its endpoint prefix sums share the same parity, so count matching parities in `O(n)` using just two counters (`evenCount`, `oddCount`)."
+  ],
+  "examples": [
+    {
+      "explanation": "The 5 even-sum submatrices are [2] (2), [4] (4), [[1], [3]] (4), [[2], [4]] (6), and the entire 2x2 grid (10)."
+    },
+    {
+      "explanation": "All 4 single cells are odd, while both 1x2 rows, both 2x1 columns, and the full 2x2 grid contain an even number of odds, giving 5 even-sum submatrices."
+    },
+    {
+      "explanation": "Every cell is even, so all 9 non-empty submatrices have an even sum."
+    }
+  ],
+  "timeComplexity": "O(m^2 * n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countEvenSumSubmatrices",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

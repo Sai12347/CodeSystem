@@ -1,0 +1,56 @@
+{
+  "title": "Kth Lexicographical Combination",
+  "difficulty": "Easy",
+  "subtopic": "Combinations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Atlassian"
+  ],
+  "description": "Given a string `characters` of distinct lowercase English letters sorted in strictly ascending order, a positive integer `combLength`, and a 1-indexed integer `k`, return the `k`-th lexicographically smallest combination (subsequence) of length `combLength` formed from `characters`. It is guaranteed that `1 <= k <= C(characters.length, combLength)`.",
+  "constraints": [
+    "1 <= combLength <= characters.length <= 26",
+    "characters consists of distinct lowercase English letters in strictly ascending order.",
+    "1 <= k <= C(characters.length, combLength)",
+    "1 <= k <= 10^9"
+  ],
+  "hints": [
+    "If you fix the next chosen character at index `i`, there are `C(n - 1 - i, remaining - 1)` valid combinations that start with that choice.",
+    "Walk `i` forward from the previous chosen index + 1: if `k <= count`, append `characters[i]` and move to the next position; otherwise subtract `count` from `k`."
+  ],
+  "examples": [
+    {
+      "explanation": "Length-2 combinations of 'abc' are 'ab', 'ac', 'bc'; the 2nd is 'ac'."
+    },
+    {
+      "explanation": "Length-3 combinations of 'abcd' are 'abc', 'abd', 'acd', 'bcd'; the 4th is 'bcd'."
+    },
+    {
+      "explanation": "Length-1 combinations of 'abcdef' are 'a'..'f'; the 1st is 'a'."
+    }
+  ],
+  "timeComplexity": "O(n * combLength)",
+  "spaceComplexity": "O(n * combLength)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "kthCombination",
+    "params": [
+      {
+        "name": "characters",
+        "type": "String"
+      },
+      {
+        "name": "combLength",
+        "type": "int"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "String"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Generate All Binary Strings",
+  "difficulty": "Easy",
+  "subtopic": "Subsets",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Apple",
+    "Adobe"
+  ],
+  "description": "Given a positive integer `n`, return a list of all `2^n` binary strings of length `n` (consisting only of `'0'` and `'1'`), sorted in lexicographical order.",
+  "constraints": [
+    "1 <= n <= 10"
+  ],
+  "hints": [
+    "At each index `0..n-1`, make two recursive choices: set `buf[idx] = '0'` and recurse, then set `buf[idx] = '1'` and recurse.",
+    "Because `'0' < '1'`, branching on `'0'` before `'1'` emits every string directly in lexicographical order."
+  ],
+  "examples": [
+    {
+      "explanation": "For n = 1, the 2^1 = 2 binary strings are [\"0\", \"1\"]."
+    },
+    {
+      "explanation": "For n = 2, the 2^2 = 4 binary strings in lexicographical order are [\"00\", \"01\", \"10\", \"11\"]."
+    }
+  ],
+  "timeComplexity": "O(n * 2^n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "generateBinaryStrings",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "List<String>"
+  }
+}

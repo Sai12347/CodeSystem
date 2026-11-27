@@ -1,0 +1,49 @@
+{
+  "title": "Maximum Perimeter Sum of a K by K Submatrix",
+  "difficulty": "Medium",
+  "subtopic": "2D Submatrix Sum",
+  "companies": [
+    "Google",
+    "Adobe",
+    "Oracle"
+  ],
+  "description": "You are given an `m x n` integer matrix `grid` and an integer `k` (`2 <= k <= min(m, n)`).\n\nThe **border** (outer ring) of a `k x k` submatrix consists of all cells on its top row, bottom row, left column, or right column (each corner counted once; when `k == 2`, all 4 cells belong to the border, and when `k >= 3`, the strict `(k - 2) x (k - 2)` interior is excluded).\n\nReturn the **maximum** border sum over all `k x k` submatrices of `grid`.",
+  "constraints": [
+    "2 <= m, n <= 300",
+    "2 <= k <= min(m, n)",
+    "-10^5 <= grid[i][j] <= 10^5"
+  ],
+  "hints": [
+    "Precompute a 2D prefix sum table `pref` so any rectangular submatrix sum can be queried in `O(1)` time.",
+    "For any `k x k` submatrix, its border sum equals `outerSum - innerSum`, where `innerSum` is the sum of the centered `(k - 2) x (k - 2)` submatrix (or `0` when `k == 2`)."
+  ],
+  "examples": [
+    {
+      "explanation": "The only 3x3 submatrix excludes the interior cell 100, leaving outer cells summing to 1+2+3+4+6+7+8+9 = 40."
+    },
+    {
+      "explanation": "For k = 2 there is no strict interior, so the bottom-right 2x2 submatrix [[5, 6], [8, 9]] achieves the maximum border sum of 28."
+    },
+    {
+      "explanation": "The top-left 3x3 submatrix excludes the interior value -100, giving border sum -73 - (-100) = 27, which beats all other 3x3 borders."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxBorderSumKByK",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

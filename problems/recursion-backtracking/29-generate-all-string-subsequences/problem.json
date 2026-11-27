@@ -1,0 +1,45 @@
+{
+  "title": "Generate All Non-Empty Subsequences",
+  "difficulty": "Easy",
+  "subtopic": "Subsets",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Salesforce"
+  ],
+  "description": "Given a string `s` consisting of distinct lowercase English letters, return a list of all `2^n - 1` non-empty subsequences of `s`, sorted in lexicographical order. A subsequence is formed by deleting zero or more characters from `s` without changing the relative order of the remaining characters.",
+  "constraints": [
+    "1 <= s.length <= 10",
+    "s consists of distinct lowercase English letters."
+  ],
+  "hints": [
+    "Use recursive include/exclude backtracking over the characters of `s` to generate all `2^n - 1` non-empty subsequences.",
+    "Sort the resulting list lexicographically before returning it (note that the characters of `s` themselves need not be in alphabetical order)."
+  ],
+  "examples": [
+    {
+      "explanation": "The 7 non-empty subsequences of \"abc\" sorted lexicographically are [\"a\", \"ab\", \"abc\", \"ac\", \"b\", \"bc\", \"c\"]."
+    },
+    {
+      "explanation": "For \"cba\", the 7 non-empty subsequences preserve original relative order (\"cb\", \"ca\", \"ba\", etc.), then the list is sorted lexicographically."
+    },
+    {
+      "explanation": "A single character \"z\" has only one non-empty subsequence: [\"z\"]."
+    }
+  ],
+  "timeComplexity": "O(n^2 * 2^n)",
+  "spaceComplexity": "O(n * 2^n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "allSubsequences",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "List<String>"
+  }
+}

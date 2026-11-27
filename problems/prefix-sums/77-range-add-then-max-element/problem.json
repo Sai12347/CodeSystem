@@ -1,0 +1,52 @@
+{
+  "title": "Maximum Value After Range Additions",
+  "difficulty": "Easy",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Goldman Sachs",
+    "Oracle"
+  ],
+  "description": "You are given a positive integer `n` and a 2D integer array `updates` where each entry `updates[i] = [l, r, val]` adds `val` to every element in the inclusive index range `[l, r]`. Starting from an all-zero array of length `n`, apply all updates and return the maximum element value in the final array as a 64-bit integer (`long`).",
+  "constraints": [
+    "1 <= n <= 10^5",
+    "0 <= updates.length <= 10^5",
+    "updates[i].length == 3",
+    "0 <= l <= r < n",
+    "-10^9 <= val <= 10^9"
+  ],
+  "hints": [
+    "Record each range addition `[l, r, val]` in O(1) using a 64-bit difference array: `diff[l] += val` and `diff[r + 1] -= val`.",
+    "Reconstruct the final array values via prefix sum and track the maximum, remembering that all final values can be negative if negative updates cover the whole array."
+  ],
+  "examples": [
+    {
+      "explanation": "The final array is [100, 200, 300, 200, 100], whose maximum element is 300."
+    },
+    {
+      "explanation": "The final array is [-5, -7, -7, -5], whose maximum element is -5."
+    },
+    {
+      "explanation": "No updates are applied, so every element is 0 and the maximum is 0."
+    }
+  ],
+  "timeComplexity": "O(n + q)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxAfterRangeAdditions",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "updates",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "long"
+  }
+}

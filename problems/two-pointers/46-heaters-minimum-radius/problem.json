@@ -1,0 +1,48 @@
+{
+  "title": "Heaters Minimum Radius",
+  "difficulty": "Medium",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Bloomberg"
+  ],
+  "description": "Winter is coming, and you need to design a standard heater with a fixed warm radius to warm all the houses located along a horizontal line.\n\nGiven two integer arrays `houses` and `heaters` representing the positions of houses and heaters on the line, return the minimum radius `r` such that every house is within distance `r` of at least one heater (i.e., `|houses[i] - heaters[j]| <= r`).",
+  "constraints": [
+    "1 <= houses.length, heaters.length <= 3 * 10^4",
+    "1 <= houses[i], heaters[i] <= 10^9"
+  ],
+  "hints": [
+    "Sort both `houses` and `heaters` in non-decreasing order so the closest heater to each house moves monotonically to the right.",
+    "Advance the heater pointer `j` while `|heaters[j + 1] - house| <= |heaters[j] - house|` (using `<=` properly skips duplicate heater coordinates)."
+  ],
+  "examples": [
+    {
+      "explanation": "With a single heater at position 2, radius 1 covers houses 1, 2, and 3."
+    },
+    {
+      "explanation": "Heaters at positions 1 and 4 cover houses 1, 2, 3, and 4 with radius 1."
+    },
+    {
+      "explanation": "House 1 is distance 1 and house 5 is distance 3 from the heater at 2, so the minimum radius is 3."
+    }
+  ],
+  "timeComplexity": "O(n log n + m log m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findRadius",
+    "params": [
+      {
+        "name": "houses",
+        "type": "int[]"
+      },
+      {
+        "name": "heaters",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

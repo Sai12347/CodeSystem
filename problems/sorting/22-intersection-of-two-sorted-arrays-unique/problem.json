@@ -1,0 +1,51 @@
+{
+  "title": "Intersection of Two Sorted Arrays",
+  "difficulty": "Easy",
+  "subtopic": "Merge Sort",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon",
+    "Apple",
+    "LinkedIn"
+  ],
+  "description": "Given two integer arrays `a` and `b` sorted in non-decreasing order (either may be empty or contain duplicates), return a new integer array containing all distinct elements present in both `a` and `b`, sorted in strictly increasing order.",
+  "constraints": [
+    "0 <= a.length, b.length <= 10^5",
+    "-10^9 <= a[i], b[i] <= 10^9",
+    "Both a and b are sorted in non-decreasing order."
+  ],
+  "hints": [
+    "Advance two pointers `i` and `j` across `a` and `b`: whenever `a[i] < b[j]`, increment `i`; whenever `a[i] > b[j]`, increment `j`.",
+    "When `a[i] == b[j]`, append the value only if the result is empty or its last element differs from `a[i]`, then advance both pointers."
+  ],
+  "examples": [
+    {
+      "explanation": "The elements appearing in both arrays are 2 and 4, deduplicated to [2, 4]."
+    },
+    {
+      "explanation": "The two arrays share no common elements, so return []."
+    },
+    {
+      "explanation": "All occurrences of -3 and 0 collapse to single entries [-3, 0]."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(min(n, m))",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "intersectionSorted",
+    "params": [
+      {
+        "name": "a",
+        "type": "int[]"
+      },
+      {
+        "name": "b",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

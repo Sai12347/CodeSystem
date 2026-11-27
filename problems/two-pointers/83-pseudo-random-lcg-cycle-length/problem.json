@@ -1,0 +1,56 @@
+{
+  "title": "Linear Congruential Sequence Cycle Length",
+  "difficulty": "Medium",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Goldman Sachs",
+    "Bloomberg",
+    "Google"
+  ],
+  "description": "A linear congruential generator defines a sequence starting at `x_0` by the recurrence `x_{k+1} = (a * x_k + c) % m`. Given integers `a`, `c`, `m`, and `x0`, return the length of the eventually repeating cycle of this sequence using O(1) extra space.",
+  "constraints": [
+    "1 <= m <= 10^5",
+    "0 <= a, c, x0 < m"
+  ],
+  "hints": [
+    "Because all values lie in `0..m-1`, the sequence must eventually repeat and enter a cycle of length at most `m`.",
+    "Use Floyd's tortoise-and-hare pointers with 64-bit intermediate multiplication `(long) a * x + c` to avoid 32-bit overflow before taking `% m`."
+  ],
+  "examples": [
+    {
+      "explanation": "0 -> 1 -> 3 -> 7 -> 7 -> ..., which settles into fixed point 7 of cycle length 1."
+    },
+    {
+      "explanation": "0 -> 1 -> 6 -> 7 -> 4 -> 5 -> 2 -> 3 -> 0, achieving full period 8."
+    },
+    {
+      "explanation": "1 -> 2 -> 4 -> 1 has cycle length 3."
+    }
+  ],
+  "timeComplexity": "O(m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "lcgCycleLength",
+    "params": [
+      {
+        "name": "a",
+        "type": "int"
+      },
+      {
+        "name": "c",
+        "type": "int"
+      },
+      {
+        "name": "m",
+        "type": "int"
+      },
+      {
+        "name": "x0",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

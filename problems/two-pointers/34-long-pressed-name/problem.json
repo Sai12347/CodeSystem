@@ -1,0 +1,48 @@
+{
+  "title": "Long Pressed Name",
+  "difficulty": "Easy",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "Your friend is typing their `name` into a keyboard. Sometimes, when typing a character, the key might get long-pressed and the character will be typed 1 or more times. Examine the `typed` characters of the keyboard and return `true` if it is possible that `typed` was produced from `name` with some characters possibly long-pressed, and `false` otherwise.",
+  "constraints": [
+    "1 <= name.length, typed.length <= 1000",
+    "name and typed consist of only lowercase English letters."
+  ],
+  "hints": [
+    "Advance pointer `j` through `typed` and trailing pointer `i` through `name`: when `name[i] == typed[j]`, advance both pointers.",
+    "When they do not match, `typed[j]` is only valid as a long press if `j > 0` and `typed[j] == typed[j - 1]`; at the end, `i` must have reached `len(name)`."
+  ],
+  "examples": [
+    {
+      "explanation": "Characters 'a' and 'e' in 'alex' were long-pressed to produce 'aaleex'."
+    },
+    {
+      "explanation": "'e' must appear twice in 'saeed', but 'ssaaedd' only contains one 'e'."
+    },
+    {
+      "explanation": "Every character group in 'leelee' is matched with at least as many repetitions in 'lleeelee'."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "isLongPressedName",
+    "params": [
+      {
+        "name": "name",
+        "type": "String"
+      },
+      {
+        "name": "typed",
+        "type": "String"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

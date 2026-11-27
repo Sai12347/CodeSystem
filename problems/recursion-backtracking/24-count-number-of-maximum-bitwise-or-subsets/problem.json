@@ -1,0 +1,46 @@
+{
+  "title": "Count Number of Maximum Bitwise-OR Subsets",
+  "difficulty": "Medium",
+  "subtopic": "Subsets",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Bloomberg"
+  ],
+  "leetcode": 2044,
+  "description": "Given an integer array `nums` of positive integers, find the maximum possible bitwise OR of any subset of `nums`, and return the number of different non-empty index-subsets whose bitwise OR equals that maximum value. Two subsets are considered different if they choose different sets of indices.",
+  "constraints": [
+    "1 <= nums.length <= 16",
+    "1 <= nums[i] <= 10^5"
+  ],
+  "hints": [
+    "Since bitwise OR can only set bits (never clear them), the maximum possible bitwise OR is simply the bitwise OR of all elements in `nums`.",
+    "During backtracking, as soon as `curOr == maxOr`, every subset of the remaining `n - idx` elements also achieves `maxOr`, so you can immediately return `2^(n - idx)`."
+  ],
+  "examples": [
+    {
+      "explanation": "The maximum OR is 3 | 1 = 3. Subsets achieving 3 are [3] and [3, 1], giving 2."
+    },
+    {
+      "explanation": "Every non-empty subset of [2, 2, 2] has OR equal to 2, so all 2^3 - 1 = 7 subsets qualify."
+    },
+    {
+      "explanation": "The maximum OR is 7; there are 6 subsets of [3, 2, 1, 5] whose bitwise OR equals 7."
+    }
+  ],
+  "timeComplexity": "O(2^n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countMaxOrSubsets",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

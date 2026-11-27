@@ -1,0 +1,49 @@
+{
+  "title": "Get the Maximum Score",
+  "difficulty": "Hard",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "You are given two **strictly increasing** arrays of positive integers `nums1` and `nums2`.\n\nA valid path is defined as follows:\n- Choose either `nums1` or `nums2` to traverse from left to right.\n- Whenever you reach a value that exists in both arrays, you may switch to the other array and continue moving right.\n- Each unique value along the path is added to your score only once.\n\nReturn the maximum possible score over all valid paths, modulo `10^9 + 7`. Note that you must maximize the total score **before** applying the modulo.",
+  "constraints": [
+    "1 <= nums1.length, nums2.length <= 10^5",
+    "1 <= nums1[i], nums2[i] <= 10^7",
+    "`nums1` and `nums2` are strictly increasing."
+  ],
+  "hints": [
+    "Common values partition both arrays into independent segments; between consecutive common values you cannot switch arrays.",
+    "Walk both arrays with two pointers maintaining 64-bit running segment sums `s1` and `s2`; at each common element, merge both into `max(s1, s2) + val` without taking modulo until the very end."
+  ],
+  "examples": [
+    {
+      "explanation": "The optimal path is 2 -> 4 -> 6 -> 8 -> 10 (switching at 4 and 8), yielding 2 + 4 + 6 + 8 + 10 = 30."
+    },
+    {
+      "explanation": "Switching from nums1 to nums2 at 5 gives the optimal path 1 -> 3 -> 5 -> 100 with score 109."
+    },
+    {
+      "explanation": "There are no common elements, so taking nums2 entirely gives the maximum score 6 + 7 + 8 + 9 + 10 = 40."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxSum",
+    "params": [
+      {
+        "name": "nums1",
+        "type": "int[]"
+      },
+      {
+        "name": "nums2",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

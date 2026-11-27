@@ -1,0 +1,44 @@
+{
+  "title": "Count Submatrices With Strictly Positive Sum",
+  "difficulty": "Medium",
+  "subtopic": "2D Submatrix Sum",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Goldman Sachs"
+  ],
+  "description": "You are given an `m x n` integer matrix `grid` whose entries may be positive, negative, or zero.\n\nReturn the total number of non-empty rectangular submatrices of `grid` whose element sum is **strictly greater than `0`**.",
+  "constraints": [
+    "1 <= m, n <= 30",
+    "-10^4 <= grid[i][j] <= 10^4"
+  ],
+  "hints": [
+    "Fix top and bottom rows `(r1, r2)` and compress the subgrid into a 1D array of column sums `col`.",
+    "A 1D subarray `col[i..j-1]` has strictly positive sum iff `pref[i] < pref[j]`; count such pairs in `O(n log n)` using merge sort on `pref`."
+  ],
+  "examples": [
+    {
+      "explanation": "The 5 submatrices with sum > 0 are [1] (1), [3] (3), [3, -1] (2), [[1], [3]] (4), and the full 2x2 grid (1)."
+    },
+    {
+      "explanation": "Every cell is <= 0, so no submatrix can have a strictly positive sum."
+    },
+    {
+      "explanation": "Every cell is positive, so all 9 non-empty submatrices have sum > 0."
+    }
+  ],
+  "timeComplexity": "O(m^2 * n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countPositiveSumSubmatrices",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

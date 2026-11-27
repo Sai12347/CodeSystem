@@ -1,0 +1,51 @@
+{
+  "title": "Count Elements Less Than Target in Rotated Array",
+  "difficulty": "Medium",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Adobe",
+    "Uber"
+  ],
+  "description": "Given a rotated strictly increasing array `nums` of distinct integers and an integer `target`, return the number of elements in `nums` that are strictly less than `target`. You must solve this in `O(log n)` time and `O(1)` extra space.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i], target <= 10^9",
+    "All elements of nums are distinct.",
+    "nums is a strictly increasing array rotated some number of times."
+  ],
+  "hints": [
+    "Find the rotation pivot `p` (index of the minimum element) in `O(log n)` time.",
+    "On the virtually unrotated array `A[i] = nums[(p + i) % n]`, binary search for the lower bound of `target`; that index equals the count of elements strictly less than `target`."
+  ],
+  "examples": [
+    {
+      "explanation": "The elements strictly less than 4 are 1, 2, and 3, giving a count of 3."
+    },
+    {
+      "explanation": "1 is the minimum element, so 0 elements are strictly less than 1."
+    },
+    {
+      "explanation": "All 6 elements are strictly less than 10."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countLessThan",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

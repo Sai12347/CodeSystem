@@ -1,0 +1,52 @@
+{
+  "title": "Find Smallest Letter Greater Than Target",
+  "difficulty": "Easy",
+  "subtopic": "Standard Bisect",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "LinkedIn"
+  ],
+  "description": "You are given an array of lowercase English letters `letters` sorted in non-decreasing order, and a target character `target`. There are at least two different characters in `letters`. Return the smallest character in `letters` that is lexicographically strictly greater than `target`. If no such character exists, wrap around and return the first character `letters[0]`. You must write an algorithm with `O(log n)` runtime complexity.",
+  "constraints": [
+    "2 <= letters.length <= 10^4",
+    "letters[i] is a lowercase English letter ('a' to 'z').",
+    "letters is sorted in non-decreasing order.",
+    "letters contains at least two different characters.",
+    "target is a lowercase English letter ('a' to 'z')."
+  ],
+  "hints": [
+    "Because `letters` is sorted, use binary search (upper bound) to find the first index `i` where `letters[i] > target`.",
+    "If `i == letters.length`, no letter is strictly greater than `target`, so wrap around using `letters[i % letters.length]`."
+  ],
+  "examples": [
+    {
+      "explanation": "The smallest character in ['c', 'f', 'j'] strictly greater than 'a' is 'c'."
+    },
+    {
+      "explanation": "We need strictly greater than 'c', so 'c' itself does not qualify; the next character is 'f'."
+    },
+    {
+      "explanation": "No character in ['x', 'x', 'y', 'y'] is greater than 'z', so we wrap around and return letters[0] = 'x'."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "nextGreatestLetter",
+    "params": [
+      {
+        "name": "letters",
+        "type": "char[]"
+      },
+      {
+        "name": "target",
+        "type": "char"
+      }
+    ],
+    "returns": "char"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Count K-by-K Submatrices With All Ones",
+  "difficulty": "Easy",
+  "subtopic": "2D Submatrix Sum",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "Given an `m x n` binary matrix `grid` containing only `0`s and `1`s and an integer `k` (`1 <= k <= min(m, n)`), return the number of contiguous `k x k` submatrices consisting entirely of `1`s.",
+  "constraints": [
+    "1 <= grid.length, grid[0].length <= 200",
+    "grid[i][j] is either 0 or 1.",
+    "1 <= k <= min(grid.length, grid[0].length)"
+  ],
+  "hints": [
+    "A `k x k` submatrix of a binary grid contains all `1`s if and only if the sum of its elements equals `k * k`.",
+    "Build a 2D prefix sum table `pref` and check every `k x k` window in O(1) each for a total time of O(m * n)."
+  ],
+  "examples": [
+    {
+      "explanation": "Three 2x2 submatrices (top-left, top-right, and bottom-left) have sum 4 = 2 * 2; only the bottom-right includes the 0 at (2, 2)."
+    },
+    {
+      "explanation": "Both 2x2 submatrices in the 2x3 all-ones grid consist entirely of 1s, giving 2."
+    },
+    {
+      "explanation": "The only 2x2 submatrix contains two 0s, so the count is 0."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countAllOnesSubmatrices",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

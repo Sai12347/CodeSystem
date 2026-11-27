@@ -1,0 +1,50 @@
+{
+  "title": "Combinations",
+  "difficulty": "Medium",
+  "subtopic": "Combinations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "Given two integers `n` and `k`, return all possible combinations of `k` distinct numbers chosen from the range `[1, n]`. You may return the combinations in any order, and the numbers within each combination may be in any order.",
+  "constraints": [
+    "1 <= n <= 12",
+    "1 <= k <= n"
+  ],
+  "hints": [
+    "Build combinations in strictly increasing order by passing a `start` value to your recursive helper so duplicates like `[1, 2]` and `[2, 1]` are never generated.",
+    "Prune branches early: if you still need `need = k - len(path)` numbers, `start` cannot exceed `n - need + 1`."
+  ],
+  "examples": [
+    {
+      "explanation": "There are C(4, 2) = 6 combinations of 2 numbers from 1..4: [1,2], [1,3], [1,4], [2,3], [2,4], [3,4]."
+    },
+    {
+      "explanation": "With n = 1 and k = 1, the only combination is [[1]]."
+    },
+    {
+      "explanation": "With n = 4 and k = 4, all four elements must be chosen: [[1, 2, 3, 4]]."
+    }
+  ],
+  "timeComplexity": "O(k * C(n, k))",
+  "spaceComplexity": "O(k)",
+  "compare": "sortedDeep",
+  "signature": {
+    "kind": "function",
+    "method": "combine",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "List<List<Integer>>"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Special Permutations",
+  "difficulty": "Hard",
+  "subtopic": "Permutations",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Uber"
+  ],
+  "leetcode": 2741,
+  "description": "You are given a 0-indexed integer array `nums` containing `n` distinct positive integers. A permutation of `nums` is called special if for every index `0 <= i < n - 1`, either `nums[i] % nums[i + 1] == 0` or `nums[i + 1] % nums[i] == 0`. Return the total number of special permutations modulo `10^9 + 7`.",
+  "constraints": [
+    "2 <= nums.length <= 14",
+    "1 <= nums[i] <= 10^9",
+    "All elements of nums are distinct."
+  ],
+  "hints": [
+    "Build an undirected compatibility graph where `i` and `j` share an edge iff `nums[i] % nums[j] == 0` or `nums[j] % nums[i] == 0`.",
+    "Count Hamiltonian paths in this graph using bitmask dynamic programming (or memoized recursion) on state `(mask, last)` in `O(n^2 * 2^n)` time, taking results modulo `10^9 + 7`."
+  ],
+  "examples": [
+    {
+      "explanation": "The 2 special permutations of [2, 3, 6] are [2, 6, 3] and [3, 6, 2]."
+    },
+    {
+      "explanation": "The 2 special permutations of [1, 4, 3] are [3, 1, 4] and [4, 1, 3]."
+    },
+    {
+      "explanation": "No two elements of [2, 3, 5] divide each other, so there are 0 special permutations."
+    }
+  ],
+  "timeComplexity": "O(n^2 * 2^n)",
+  "spaceComplexity": "O(n * 2^n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "specialPerm",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

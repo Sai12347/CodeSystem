@@ -1,0 +1,45 @@
+{
+  "title": "Sort Even and Odd Indices Independently",
+  "difficulty": "Easy",
+  "subtopic": "Custom Comparators",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Oracle"
+  ],
+  "description": "Given a 0-indexed integer array `nums`, rearrange its values according to two independent rules: (1) sort the values at odd indices of `nums` in non-increasing order, and (2) sort the values at even indices of `nums` in non-decreasing order. Return the resulting array.",
+  "constraints": [
+    "1 <= nums.length <= 10^4",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Extract elements at even indices (`0, 2, 4, ...`) and odd indices (`1, 3, 5, ...`) into two separate arrays.",
+    "Sort the even-index array ascending and the odd-index array descending, then write them back into their respective parity positions."
+  ],
+  "examples": [
+    {
+      "explanation": "Even indices [4, 2] become [2, 4] and odd indices [1, 3] become [3, 1], giving [2, 3, 4, 1]."
+    },
+    {
+      "explanation": "Only one even index and one odd index exist, so [2, 1] stays [2, 1]."
+    },
+    {
+      "explanation": "Even indices [9, 3, 1] sort ascending to [1, 3, 9]; odd indices [2, 8] sort descending to [8, 2]."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "sortEvenOdd",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

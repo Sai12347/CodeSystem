@@ -1,0 +1,49 @@
+{
+  "title": "Tail Length Before Cycle",
+  "difficulty": "Medium",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Google",
+    "Uber",
+    "Oracle"
+  ],
+  "description": "You are given an integer array `nextIdx` of length `n` (`0 <= nextIdx[i] < n`) and a starting index `start`. Following `x = nextIdx[x]` from `start` traverses a possibly empty tail of edges before entering a cycle. Return the number of edges (`mu >= 0`) from `start` until the cycle entry is first reached (`0` if `start` already lies on the cycle), using O(1) extra space.",
+  "constraints": [
+    "1 <= nextIdx.length <= 10^5",
+    "0 <= nextIdx[i] < nextIdx.length",
+    "0 <= start < nextIdx.length"
+  ],
+  "hints": [
+    "First find the Floyd meeting point inside the cycle using 1-step and 2-step pointers.",
+    "Reset one pointer to `start` and advance both pointers 1 step at a time; the number of steps taken until they meet equals the tail length `mu`."
+  ],
+  "examples": [
+    {
+      "explanation": "0 -> 1 -> 2 -> 3 -> 1 enters the cycle at index 1 after 1 edge."
+    },
+    {
+      "explanation": "0 -> 1 -> 2 -> 0 means start=0 is already on the cycle, so the tail length is 0."
+    },
+    {
+      "explanation": "0 -> 1 -> 2 -> 3 -> 4 -> 3 enters the cycle at index 3 after 3 edges."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "tailLength",
+    "params": [
+      {
+        "name": "nextIdx",
+        "type": "int[]"
+      },
+      {
+        "name": "start",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

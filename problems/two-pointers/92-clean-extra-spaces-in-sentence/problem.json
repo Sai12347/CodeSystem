@@ -1,0 +1,44 @@
+{
+  "title": "Normalize Whitespace in Sentence",
+  "difficulty": "Easy",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Microsoft",
+    "Meta",
+    "Atlassian"
+  ],
+  "description": "You are given a string `s` consisting of ASCII English letters and space characters `' '`. Remove all leading and trailing spaces, and collapse every internal run of one or more spaces into a single space `' '`. Return the normalized string.",
+  "constraints": [
+    "0 <= s.length <= 10^5",
+    "s consists only of English letters ('a'-'z', 'A'-'Z') and spaces (' ')."
+  ],
+  "hints": [
+    "Use a fast read pointer to skip leading spaces, then copy non-space characters while emitting at most one space after each word.",
+    "After the single pass finishes, trim a single trailing space if one was appended."
+  ],
+  "examples": [
+    {
+      "explanation": "Leading/trailing spaces are stripped and the internal spaces collapse to one: \"hello world\"."
+    },
+    {
+      "explanation": "All spaces are removed when there are no words, yielding \"\"."
+    },
+    {
+      "explanation": "Multiple spaces between words collapse to a single space: \"a b c\"."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "normalizeSpaces",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "String"
+  }
+}

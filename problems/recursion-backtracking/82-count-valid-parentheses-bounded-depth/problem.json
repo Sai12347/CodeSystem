@@ -1,0 +1,50 @@
+{
+  "title": "Count Valid Parentheses With Bounded Depth",
+  "difficulty": "Easy",
+  "subtopic": "Constraint Pruning",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Atlassian"
+  ],
+  "description": "Given two positive integers `n` and `maxDepth`, return the number of distinct valid balanced parentheses strings consisting of `n` pairs of `'('` and `')'` (length `2 * n`) whose maximum nesting depth never exceeds `maxDepth`. The nesting depth at any prefix is the number of unmatched `'('` characters currently open.",
+  "constraints": [
+    "1 <= n <= 12",
+    "1 <= maxDepth <= n"
+  ],
+  "hints": [
+    "Track the remaining positions (or remaining `'('` and `')'` counts) together with the current open depth `depth`.",
+    "Prune any branch where `depth < 0`, `depth > maxDepth`, or `depth > remainingSteps`, and memoize on `(pos, depth)` for an `O(n * maxDepth)` solution."
+  ],
+  "examples": [
+    {
+      "explanation": "Of the 5 balanced strings for n = 3, only \"((()))\" exceeds depth 2, leaving 4 valid strings."
+    },
+    {
+      "explanation": "With maxDepth = 1, only \"()()()\" stays within depth 1."
+    },
+    {
+      "explanation": "With maxDepth = n = 3, all 5 Catalan strings of 3 pairs are allowed."
+    }
+  ],
+  "timeComplexity": "O(n * maxDepth)",
+  "spaceComplexity": "O(n * maxDepth)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countBoundedParentheses",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "maxDepth",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

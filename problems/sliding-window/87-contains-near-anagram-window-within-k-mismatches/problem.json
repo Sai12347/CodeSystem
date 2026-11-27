@@ -1,0 +1,54 @@
+{
+  "title": "Contains Near-Anagram Window Within K Mismatches",
+  "difficulty": "Medium",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Google",
+    "Adobe",
+    "Bloomberg"
+  ],
+  "description": "You are given two strings `s` and `p` of lowercase English letters and a non-negative integer `k`. Return `true` if `s` has at least one contiguous substring of length `p.length` that can be transformed into an anagram of `p` by replacing at most `k` characters; otherwise return `false`. For any window of length `p.length`, the minimum replacements required equals `sum_{c='a'..'z'} max(0, freq_p[c] - freq_win[c])`.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "1 <= p.length <= 10^5",
+    "0 <= k <= 10^5",
+    "s and p consist of lowercase English letters."
+  ],
+  "hints": [
+    "Track `deficit = sum(max(0, pFreq[c] - winFreq[c]))` incrementally as the fixed window of length `p.length` slides across `s`.",
+    "Adding character `c` decreases `deficit` by 1 if `winFreq[c] < pFreq[c]` before incrementing; removing `c` increases `deficit` by 1 if `winFreq[c] < pFreq[c]` after decrementing."
+  ],
+  "examples": [
+    {
+      "explanation": "The substring \"abc\" needs only 1 replacement ('a' -> 'z') to become an anagram of \"cbz\", which is within k = 1."
+    },
+    {
+      "explanation": "Every length-3 window \"aaa\" is missing both 'b' and 'c' (2 replacements > 1), so return false."
+    },
+    {
+      "explanation": "No substring of length 3 exists in \"xy\", so return false."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "containsNearAnagram",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "p",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

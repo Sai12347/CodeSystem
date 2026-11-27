@@ -1,0 +1,48 @@
+{
+  "title": "Reorder Data in Log Files",
+  "difficulty": "Medium",
+  "subtopic": "Custom Comparators",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "You are given an array of `logs`. Each log is a space-delimited string of words where the first word is an alphanumeric identifier. There are two types of logs: letter-logs (all words after the identifier consist of lowercase English letters) and digit-logs (all words after the identifier consist of digits). Reorder the logs so that: (1) all letter-logs come before all digit-logs; (2) letter-logs are sorted lexicographically by their contents, and if their contents are the same, sorted lexicographically by their identifiers; (3) digit-logs maintain their original relative ordering. Return the reordered array of logs.",
+  "constraints": [
+    "1 <= logs.length <= 1000",
+    "3 <= logs[i].length <= 100",
+    "All tokens of logs[i] are separated by a single space.",
+    "Every log has an identifier and at least one word after the identifier."
+  ],
+  "hints": [
+    "Split each log at the first space into `(identifier, content)` and inspect `content[0]` to classify whether it is a digit-log or a letter-log.",
+    "Collect letter-logs and digit-logs separately, sort only the letter-logs by `(content, identifier)`, and append the untouched digit-logs at the end."
+  ],
+  "examples": [
+    {
+      "explanation": "Letter-logs sort by content ('art can', 'own kit dig', 'art zero') before digit-logs which stay in original order."
+    },
+    {
+      "explanation": "Letter-logs 'g1 act car', 'a8 act zoo', 'ab1 off key dog' precede digit-logs 'a1 9 2 3 1' and 'zo4 4 7'."
+    },
+    {
+      "explanation": "Identical contents 'same content' are broken by identifier ('a1' < 'b2')."
+    }
+  ],
+  "timeComplexity": "O(m * n log n)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "reorderLogFiles",
+    "params": [
+      {
+        "name": "logs",
+        "type": "String[]"
+      }
+    ],
+    "returns": "String[]"
+  }
+}

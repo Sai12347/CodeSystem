@@ -1,0 +1,49 @@
+{
+  "title": "Longest Even Odd Subarray With Threshold",
+  "difficulty": "Easy",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft"
+  ],
+  "description": "You are given a 0-indexed integer array `nums` and an integer `threshold`. Return the length of the longest contiguous subarray `nums[l..r]` that satisfies all three conditions: `nums[l] % 2 == 0`, adjacent elements have alternating parity (`nums[i] % 2 != nums[i + 1] % 2` for all `l <= i < r`), and `nums[i] <= threshold` for all `l <= i <= r`. Return `0` if no valid subarray exists.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^5",
+    "1 <= threshold <= 10^5"
+  ],
+  "hints": [
+    "Advance a slow pointer `i` to the next even number `<= threshold`, then expand a fast pointer `j` as long as `nums[j] <= threshold` and its parity alternates with `nums[j - 1]`.",
+    "No valid subarray starting strictly inside `(i, j)` can extend past `j - 1`, so jumping directly to `i = j` gives an exact O(n) pass."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarray [2, 5, 4] starts with an even number, alternates even-odd-even, and stays <= 5, giving length 3."
+    },
+    {
+      "explanation": "Only [2] satisfies all constraints, giving length 1."
+    },
+    {
+      "explanation": "The subarray [2, 3, 4] stays <= 4 and alternates parity, giving length 3 (5 exceeds threshold)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestAlternatingSubarray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "threshold",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Array Partition",
+  "difficulty": "Easy",
+  "subtopic": "Quick Sort",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Apple",
+    "Microsoft"
+  ],
+  "description": "Given an integer array `nums` of length `2n`, group these integers into `n` disjoint pairs `(a_1, b_1), (a_2, b_2), ..., (a_n, b_n)` such that the sum `min(a_1, b_1) + min(a_2, b_2) + ... + min(a_n, b_n)` is as large as possible. Return the maximized sum.",
+  "constraints": [
+    "2 <= nums.length <= 2 * 10^4",
+    "nums.length is even.",
+    "-10^4 <= nums[i] <= 10^4"
+  ],
+  "hints": [
+    "Every pair sacrifices its larger element; to minimize wasted value, pair each number with another number as close to it as possible.",
+    "Sort `nums` in non-decreasing order and sum the elements at all even indices `0, 2, 4, ...`."
+  ],
+  "examples": [
+    {
+      "explanation": "Optimal pairing is (1, 2) and (3, 4), giving min(1, 2) + min(3, 4) = 1 + 3 = 4."
+    },
+    {
+      "explanation": "Optimal pairing is (1, 2), (2, 5), (6, 6), giving 1 + 2 + 6 = 9."
+    },
+    {
+      "explanation": "Optimal pairing is (-5, -3) and (0, 2), giving -5 + 0 = -5."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "arrayPairSum",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

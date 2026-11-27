@@ -1,0 +1,46 @@
+{
+  "title": "Count N-Rooks With Obstacles",
+  "difficulty": "Medium",
+  "subtopic": "Board Puzzles",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Goldman Sachs"
+  ],
+  "description": "Given an `n x n` binary matrix `board` where `0` denotes an empty square and `1` denotes a blocked obstacle, return the total number of distinct ways to place `n` identical rooks on empty squares such that no two rooks attack each other (no two rooks share the same row or the same column).",
+  "constraints": [
+    "1 <= board.length <= 9",
+    "board[i].length == board.length",
+    "board[i][j] is 0 or 1."
+  ],
+  "hints": [
+    "Exactly one rook must be placed in each row `r = 0..n - 1`, and the set of occupied columns forms a bitmask `colMask`.",
+    "Memoize the recursive count `dfs(row, colMask)` (or run bottom-up bitmask DP) to reduce the time complexity from `O(n!)` down to `O(n * 2^n)`."
+  ],
+  "examples": [
+    {
+      "explanation": "With (0, 0) blocked on a 2x2 board, the only valid placement puts rooks at (0, 1) and (1, 0)."
+    },
+    {
+      "explanation": "An empty 3x3 board has 3! = 6 ways to place 3 non-attacking rooks."
+    },
+    {
+      "explanation": "Row 1 is completely blocked, so no valid placement of 2 rooks exists."
+    }
+  ],
+  "timeComplexity": "O(n * 2^n)",
+  "spaceComplexity": "O(2^n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countNRooks",
+    "params": [
+      {
+        "name": "board",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

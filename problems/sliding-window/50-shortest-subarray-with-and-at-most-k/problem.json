@@ -1,0 +1,49 @@
+{
+  "title": "Shortest Subarray With Bitwise AND At Most K",
+  "difficulty": "Medium",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft"
+  ],
+  "description": "You are given an array `nums` of **non-negative** integers and a non-negative integer `k`.\n\nReturn the length of the **shortest** non-empty contiguous subarray of `nums` whose bitwise AND of all its elements is less than or equal to `k`. If no such subarray exists, return `-1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "0 <= nums[i] <= 10^9",
+    "0 <= k <= 10^9"
+  ],
+  "hints": [
+    "Extending a subarray can only clear bits in its bitwise AND (monotonically non-increasing), while shrinking from the left can only restore bits (monotonically non-decreasing).",
+    "Maintain a 30-element array `zero_count[b]` counting how many elements in the current window have bit `b` equal to `0`; bit `b` is `1` in the window AND if and only if `zero_count[b] == 0`."
+  ],
+  "examples": [
+    {
+      "explanation": "3 & 5 = 1 and 5 & 6 = 4 are both > 0, whereas 3 & 5 & 6 = 0 <= 0, so the shortest valid subarray has length 3."
+    },
+    {
+      "explanation": "The single element [2] already has bitwise AND 2 <= 2, giving minimum length 1."
+    },
+    {
+      "explanation": "Every non-empty subarray has bitwise AND >= 7 > 5, so return -1."
+    }
+  ],
+  "timeComplexity": "O(n log M)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimumSubarrayLength",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

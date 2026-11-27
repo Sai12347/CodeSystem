@@ -1,0 +1,50 @@
+{
+  "title": "Count Submatrices With Sum Divisible by K",
+  "difficulty": "Hard",
+  "subtopic": "2D Submatrix Sum",
+  "companies": [
+    "Google",
+    "Meta",
+    "Goldman Sachs",
+    "Uber"
+  ],
+  "description": "You are given an `m x n` integer matrix `grid` (which may contain negative integers) and a positive integer `k`.\n\nReturn the total number of non-empty rectangular submatrices of `grid` whose element sum is divisible by `k` (that is, `sum % k == 0`).",
+  "constraints": [
+    "1 <= m, n <= 35",
+    "-10^4 <= grid[i][j] <= 10^4",
+    "1 <= k <= 10^4"
+  ],
+  "hints": [
+    "Compress every row range `[r1..r2]` into a 1D array of column sums `col`.",
+    "Two prefix sums produce a subarray divisible by `k` iff they have the same non-negative remainder modulo `k` (`((pref % k) + k) % k` in languages where `%` can be negative)."
+  ],
+  "examples": [
+    {
+      "explanation": "The 3 submatrices divisible by 3 are [3] (sum 3), [1, 2] (sum 3), and [[2], [4]] (sum 6)."
+    },
+    {
+      "explanation": "Every cell is even, so all 9 non-empty submatrices have sums divisible by 2."
+    },
+    {
+      "explanation": "The 2 submatrices divisible by 3 are [-3] (sum -3) and [-1, -2] (sum -3)."
+    }
+  ],
+  "timeComplexity": "O(m^2 * n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSubmatricesDivisibleByK",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Move Pieces to Obtain a String",
+  "difficulty": "Medium",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft"
+  ],
+  "description": "You are given two strings `start` and `target`, both of length `n`, consisting only of the characters `'L'`, `'R'`, and `'_'`. The characters `'L'` and `'R'` represent pieces where `'L'` can move one position to the left only if there is a blank space `'_'` directly to its left, and `'R'` can move one position to the right only if there is a blank space `'_'` directly to its right. Return `true` if it is possible to obtain `target` from `start` after any number of moves, and `false` otherwise.",
+  "constraints": [
+    "1 <= start.length <= 10^5",
+    "start.length == target.length",
+    "Both start and target consist only of 'L', 'R', and '_'."
+  ],
+  "hints": [
+    "Pieces cannot pass through one another, so the sequence of `'L'` and `'R'` characters after stripping `'_'` must be identical in `start` and `target`.",
+    "Use two pointers `i` and `j` skipping `'_'` in `start` and `target`: every matched `'L'` requires `i >= j` and every matched `'R'` requires `i <= j`."
+  ],
+  "examples": [
+    {
+      "explanation": "Move the 'L' piece to index 0 and both 'R' pieces to the rightmost indices to obtain 'L______RR'."
+    },
+    {
+      "explanation": "'R' and 'L' cannot cross each other to reverse their order, so return false."
+    },
+    {
+      "explanation": "'R' can only move right, never left from index 1 to index 0, so return false."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "canChange",
+    "params": [
+      {
+        "name": "start",
+        "type": "String"
+      },
+      {
+        "name": "target",
+        "type": "String"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

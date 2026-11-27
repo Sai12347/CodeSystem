@@ -1,0 +1,49 @@
+{
+  "title": "Count Good Triplets in an Array",
+  "difficulty": "Hard",
+  "subtopic": "Merge Sort",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Bloomberg"
+  ],
+  "description": "You are given two 0-indexed integer arrays `nums1` and `nums2` of equal length `n`, both of which are permutations of `[0, 1, ..., n - 1]`. A good triplet is a set of 3 distinct values `(x, y, z)` that appear in strictly increasing index order in both `nums1` and `nums2`; that is, `pos1[x] < pos1[y] < pos1[z]` and `pos2[x] < pos2[y] < pos2[z]`. Return the total number of good triplets.",
+  "constraints": [
+    "3 <= nums1.length == nums2.length <= 10^5",
+    "nums1 and nums2 are permutations of [0, 1, ..., n - 1]."
+  ],
+  "hints": [
+    "Map every value `v` to its position `pos2[v]` in `nums2`, and define `arr[i] = pos2[nums1[i]]`. A good triplet corresponds to indices `i < j < k` with `arr[i] < arr[j] < arr[k]`.",
+    "Fix the middle index `j`. Use merge sort to compute `leftSmaller[j]` (count of `i < j` with `arr[i] < arr[j]`). Since `arr` is a permutation of `0..n-1`, the number of elements `> arr[j]` to its right is `(n - 1 - j) - (arr[j] - leftSmaller[j])`."
+  ],
+  "examples": [
+    {
+      "explanation": "The only value triplet appearing in increasing order in both [2,0,1,3] and [0,1,2,3] is (0, 1, 3)."
+    },
+    {
+      "explanation": "In [4,0,1,3,2] and [4,1,0,2,3], the 4 good triplets are (4,0,3), (4,0,2), (4,1,3), and (4,1,2)."
+    },
+    {
+      "explanation": "When nums2 is the reverse of nums1, no two values preserve order, so there are 0 good triplets."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "goodTriplets",
+    "params": [
+      {
+        "name": "nums1",
+        "type": "int[]"
+      },
+      {
+        "name": "nums2",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

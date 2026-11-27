@@ -1,0 +1,49 @@
+{
+  "title": "Sum of K Largest Elements",
+  "difficulty": "Easy",
+  "subtopic": "Quick Sort",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Oracle"
+  ],
+  "description": "Given an integer array `nums` of length `n` and an integer `k` (`0 <= k <= n`), return the 64-bit sum of the `k` largest elements in `nums` (counting duplicates). If `k == 0`, return `0`.",
+  "constraints": [
+    "0 <= k <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "You do not need the `k` largest elements to be sorted in order to sum them.",
+    "Use 3-way randomized Quickselect to partition the `(n - k)`-th smallest element so that `nums[n - k .. n - 1]` contains the `k` largest elements, then sum that suffix in `O(n)` average time."
+  ],
+  "examples": [
+    {
+      "explanation": "The 2 largest elements of [3, 1, 5, 2, 4] are 5 and 4, summing to 9."
+    },
+    {
+      "explanation": "The 3 largest elements of [-5, -1, -3, -2] are -1, -2, and -3, summing to -6."
+    },
+    {
+      "explanation": "When k = 0, the sum of 0 elements is 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "sumKLargest",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

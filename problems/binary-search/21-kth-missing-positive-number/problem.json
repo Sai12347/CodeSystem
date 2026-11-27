@@ -1,0 +1,52 @@
+{
+  "title": "Kth Missing Positive Number",
+  "difficulty": "Easy",
+  "subtopic": "Standard Bisect",
+  "companies": [
+    "Meta",
+    "Amazon",
+    "Google",
+    "Apple",
+    "Microsoft"
+  ],
+  "description": "Given an array `arr` of positive integers sorted in strictly increasing order and a positive integer `k`, return the `k`-th positive integer that is missing from `arr`. You must write an algorithm with `O(log n)` runtime complexity.",
+  "constraints": [
+    "1 <= arr.length <= 10^4",
+    "1 <= arr[i] <= 10^5",
+    "1 <= k <= 10^5",
+    "arr[i] < arr[j] for 0 <= i < j < arr.length"
+  ],
+  "hints": [
+    "Before index `i`, there are `arr[i] - (i + 1)` missing positive integers, and this count is non-decreasing with `i`.",
+    "Binary search for the first index `lo` where `arr[lo] - (lo + 1) >= k`. Exactly `lo` elements of `arr` are smaller than the answer, so the `k`-th missing positive integer is `lo + k`."
+  ],
+  "examples": [
+    {
+      "explanation": "The missing positive integers are [1, 5, 6, 8, 9, 10, ...], and the 5th one is 9."
+    },
+    {
+      "explanation": "No positive integers are missing before 4, so the missing ones are [5, 6, 7, ...], making 6 the 2nd missing positive integer."
+    },
+    {
+      "explanation": "Positive integers 1, 2, 3, 4 are all missing before 5, so the 3rd missing positive integer is 3."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findKthPositive",
+    "params": [
+      {
+        "name": "arr",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Find the Longest Semi-Repetitive Substring",
+  "difficulty": "Medium",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Bloomberg"
+  ],
+  "description": "You are given a 0-indexed string `s` consisting of digits from `'0'` to `'9'`.\n\nA string `t` is called **semi-repetitive** if there is **at most one** consecutive pair of the same digits inside `t` (i.e., at most one index `i` with `t[i] == t[i + 1]`).\n\nReturn the length of the **longest** semi-repetitive substring of `s`.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "`s` consists only of digits `'0'` through `'9'`."
+  ],
+  "hints": [
+    "Maintain a sliding window `[left..right]` and track the count `pairs` of adjacent equal characters inside the window.",
+    "Whenever `s[right] == s[right - 1]`, increment `pairs`; while `pairs > 1`, check whether `s[left] == s[left + 1]` before incrementing `left`."
+  ],
+  "examples": [
+    {
+      "explanation": "The substrings \"5223\" and \"2233\" each contain only one adjacent pair of identical digits, giving length 4."
+    },
+    {
+      "explanation": "No two adjacent digits are equal, so the entire string \"5494\" of length 4 is semi-repetitive."
+    },
+    {
+      "explanation": "Any substring of length 3 or more has at least two adjacent equal pairs, so the longest valid substring is \"11\" of length 2."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestSemiRepetitiveSubstring",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

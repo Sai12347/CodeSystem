@@ -1,0 +1,49 @@
+{
+  "title": "Longest Substring Without Any Forbidden Character",
+  "difficulty": "Easy",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Amazon",
+    "Apple",
+    "Oracle"
+  ],
+  "description": "You are given two strings `s` and `forbidden` consisting of lowercase English letters. Return the length of the longest contiguous substring of `s` that contains no character appearing in `forbidden`. If every character of `s` is forbidden, return `0`.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "0 <= forbidden.length <= 10^5",
+    "s and forbidden consist of lowercase English letters."
+  ],
+  "hints": [
+    "Store all characters of `forbidden` in a 26-element boolean lookup array.",
+    "Scan `s` with a window that resets immediately after any forbidden character and extends by 1 on each allowed character."
+  ],
+  "examples": [
+    {
+      "explanation": "Removing 'b' splits \"abacaba\" into \"a\", \"aca\", and \"a\"; the longest allowed substring is \"aca\" of length 3."
+    },
+    {
+      "explanation": "Every character in \"xyz\" is forbidden, so the longest valid substring has length 0."
+    },
+    {
+      "explanation": "No characters are forbidden, so the entire string \"hello\" of length 5 is valid."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestWithoutForbidden",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "forbidden",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

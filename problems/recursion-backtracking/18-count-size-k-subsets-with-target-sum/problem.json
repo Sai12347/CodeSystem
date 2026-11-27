@@ -1,0 +1,55 @@
+{
+  "title": "Count Size-K Subsets With Target Sum",
+  "difficulty": "Easy",
+  "subtopic": "Subsets",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Bloomberg",
+    "Uber"
+  ],
+  "description": "Given an integer array `nums` (which may contain negative numbers, zeros, or duplicates), an integer `k`, and an integer `target`, return the number of index-subsets of `nums` of exact size `k` whose elements sum to `target`. Two subsets are counted separately if they choose different sets of indices, even when their element values are equal. When `k == 0`, the empty subset has sum `0`.",
+  "constraints": [
+    "1 <= nums.length <= 18",
+    "0 <= k <= nums.length",
+    "-10^4 <= nums[i] <= 10^4",
+    "-2 * 10^5 <= target <= 2 * 10^5"
+  ],
+  "hints": [
+    "Sort `nums` in non-decreasing order and precompute prefix sums so you can find the minimum and maximum possible sums of any `need` remaining elements in `O(1)` time.",
+    "Prune any recursive branch where fewer than `need` elements remain or where `target - currentSum` falls outside `[minPossible, maxPossible]`."
+  ],
+  "examples": [
+    {
+      "explanation": "The size-2 subsets of [1, 2, 3, 4] summing to 5 are [1, 4] and [2, 3], giving 2."
+    },
+    {
+      "explanation": "With [2, 2, 2], all C(3, 2) = 3 pairs of distinct indices sum to 4."
+    },
+    {
+      "explanation": "With k = 0 and target = 0, only the empty subset qualifies, returning 1."
+    }
+  ],
+  "timeComplexity": "O(C(n, k))",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSizeKSubsets",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

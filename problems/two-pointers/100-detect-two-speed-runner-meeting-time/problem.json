@@ -1,0 +1,54 @@
+{
+  "title": "Minimum Steps for Two-Speed Runners to Meet",
+  "difficulty": "Hard",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Google",
+    "Meta",
+    "Uber",
+    "Goldman Sachs"
+  ],
+  "description": "You are given an integer array `nextIdx` of length `n` (`0 <= nextIdx[i] < n`) defining a directed functional graph `i -> nextIdx[i]`, along with two starting indices `start1` and `start2`. At tick `t = 0`, runner 1 is at `start1` and runner 2 is at `start2`. On each tick, runner 1 advances 1 step (`p = nextIdx[p]`) while runner 2 simultaneously advances 2 steps (`q = nextIdx[nextIdx[q]]`). Return the earliest tick `t >= 0` at which both runners occupy the same index (`p == q`), or `-1` if they never meet.",
+  "constraints": [
+    "1 <= nextIdx.length <= 10^5",
+    "0 <= nextIdx[i] < nextIdx.length",
+    "0 <= start1, start2 < nextIdx.length"
+  ],
+  "hints": [
+    "Once both runners enter cycles, they can only meet if they are on the same cycle of length `L`; because their relative speed is `2 - 1 = 1` (always coprime to `L`), they are guaranteed to meet within `< L` ticks after both enter that cycle.",
+    "Since each runner enters its cycle in at most `n - L` ticks, any possible meeting must occur at some tick `t <= n - 1` \u2014 otherwise the runners lie on disjoint cycles and will never meet."
+  ],
+  "examples": [
+    {
+      "explanation": "t=0: (0,2), t=1: (1,4), t=2: (2,3), t=3: (3,2), t=4: (4,4), so they first meet at tick 4."
+    },
+    {
+      "explanation": "Runner 1 cycles on {0, 1} while runner 2 cycles on {2, 3}; the cycles are disjoint so they never meet (-1)."
+    },
+    {
+      "explanation": "t=0: (1,0), t=1: (2,2), meeting on the tail at tick 1 before entering the cycle."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "earliestMeetingTick",
+    "params": [
+      {
+        "name": "nextIdx",
+        "type": "int[]"
+      },
+      {
+        "name": "start1",
+        "type": "int"
+      },
+      {
+        "name": "start2",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

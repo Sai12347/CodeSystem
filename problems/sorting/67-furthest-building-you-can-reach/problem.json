@@ -1,0 +1,56 @@
+{
+  "title": "Furthest Building You Can Reach",
+  "difficulty": "Medium",
+  "subtopic": "Heap Sort",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Meta",
+    "Uber"
+  ],
+  "description": "You are given an integer array `heights` representing the heights of buildings, along with integers `bricks` and `ladders`. You start at building `0` and move sequentially to building `i + 1`: if `heights[i + 1] <= heights[i]`, you do not need bricks or ladders; if `heights[i + 1] > heights[i]`, you must use either `heights[i + 1] - heights[i]` bricks or `1` ladder. Return the furthest 0-based building index you can reach using bricks and ladders optimally.",
+  "constraints": [
+    "1 <= heights.length <= 10^5",
+    "1 <= heights[i] <= 10^6",
+    "0 <= bricks <= 10^9",
+    "0 <= ladders <= heights.length"
+  ],
+  "hints": [
+    "Ladders are best saved for the largest positive height jumps encountered along the prefix.",
+    "Keep a min-heap of the `ladders` largest climbs seen so far; whenever the heap exceeds `ladders`, pay for the smallest climb in the heap using `bricks`."
+  ],
+  "examples": [
+    {
+      "explanation": "Climb 2->7 uses 5 bricks and climb 6->9 uses 1 ladder, reaching index 4; you cannot climb 9->14."
+    },
+    {
+      "explanation": "Use the 2 ladders on climbs 4->12 (8) and 3->18 (15), and 7 bricks on climbs 2->7 (5) and 18->20 (2), reaching index 7."
+    },
+    {
+      "explanation": "Use 16 of your 17 bricks for the single upward climb 3->19 to reach the last building at index 3."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "furthestBuilding",
+    "params": [
+      {
+        "name": "heights",
+        "type": "int[]"
+      },
+      {
+        "name": "bricks",
+        "type": "int"
+      },
+      {
+        "name": "ladders",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

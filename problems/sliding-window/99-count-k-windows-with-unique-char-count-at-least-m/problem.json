@@ -1,0 +1,54 @@
+{
+  "title": "Count K-Length Substrings With At Least M Distinct Characters",
+  "difficulty": "Medium",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Amazon",
+    "Meta",
+    "Atlassian"
+  ],
+  "description": "You are given a string `s` consisting of lowercase English letters and two positive integers `k` and `m`. Return the number of contiguous substrings of `s` of length `k` that contain at least `m` distinct characters.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "1 <= k <= 10^5",
+    "1 <= m <= 26",
+    "s consists of lowercase English letters."
+  ],
+  "hints": [
+    "If `k > s.length` or `m > k`, no length-`k` substring can contain `m` distinct characters.",
+    "Slide a fixed window of size `k` maintaining character counts and `distinct`; increment the answer whenever `distinct >= m`."
+  ],
+  "examples": [
+    {
+      "explanation": "The length-3 substrings \"aab\" (2), \"aba\" (2), \"bab\" (2), and \"abc\" (3) all have at least 2 distinct characters, giving 4."
+    },
+    {
+      "explanation": "Among \"aaa\", \"aab\", \"abb\", and \"bbb\", only \"aab\" and \"abb\" have at least 2 distinct characters, giving 2."
+    },
+    {
+      "explanation": "A substring of length 2 can have at most 2 distinct characters, so 0 windows reach m = 3."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countKWindowsAtLeastMDistinct",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      },
+      {
+        "name": "m",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

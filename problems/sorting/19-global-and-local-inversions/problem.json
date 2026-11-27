@@ -1,0 +1,46 @@
+{
+  "title": "Global and Local Inversions",
+  "difficulty": "Medium",
+  "subtopic": "Merge Sort",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Apple",
+    "Adobe"
+  ],
+  "description": "You are given an integer array `nums` of length `n` that is a permutation of all integers in the range `[0, n - 1]`. A global inversion is a pair `(i, j)` with `0 <= i < j < n` and `nums[i] > nums[j]`. A local inversion is an index `i` with `0 <= i < n - 1` and `nums[i] > nums[i + 1]`. Return `true` if the number of global inversions equals the number of local inversions, and `false` otherwise.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "0 <= nums[i] < nums.length",
+    "All elements of nums are unique (a permutation of 0..n-1)."
+  ],
+  "hints": [
+    "Every local inversion is also a global inversion, so their counts are equal if and only if there is no non-local inversion (`j >= i + 2` with `nums[i] > nums[j]`).",
+    "Because `nums` is a permutation of `0..n-1`, there is no non-local inversion if and only if every value is displaced by at most 1 from its sorted index: `|nums[i] - i| <= 1` for all `i`."
+  ],
+  "examples": [
+    {
+      "explanation": "[1, 0, 2] has 1 global inversion (1,0) and 1 local inversion (1,0), so return true."
+    },
+    {
+      "explanation": "[1, 2, 0] has 2 global inversions (1,0) and (2,0), but only 1 local inversion (2,0), so return false."
+    },
+    {
+      "explanation": "[0, 1, 2, 3] has 0 global inversions and 0 local inversions, so return true."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "isIdealPermutation",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

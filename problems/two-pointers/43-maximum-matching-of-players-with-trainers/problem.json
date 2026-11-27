@@ -1,0 +1,49 @@
+{
+  "title": "Maximum Matching of Players With Trainers",
+  "difficulty": "Medium",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given a 0-indexed integer array `players`, where `players[i]` represents the ability of the `i`-th player, and a 0-indexed integer array `trainers`, where `trainers[j]` represents the training capacity of the `j`-th trainer. The `i`-th player can match with the `j`-th trainer if `players[i] <= trainers[j]`. Each player can be matched with at most one trainer and each trainer can be matched with at most one player. Return the maximum number of matchings possible.",
+  "constraints": [
+    "1 <= players.length, trainers.length <= 10^5",
+    "1 <= players[i], trainers[j] <= 10^9"
+  ],
+  "hints": [
+    "Sort both `players` and `trainers` in non-decreasing order.",
+    "Use two pointers `i` and `j`: greedily match the weakest unmatched player with the weakest available trainer whose capacity is at least `players[i]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Player 4 matches trainer 5 and player 7 matches trainer 8, giving 2 matchings."
+    },
+    {
+      "explanation": "Only one trainer is available (capacity 10), so at most 1 player can be matched."
+    },
+    {
+      "explanation": "Every player exceeds every trainer's capacity, so 0 matchings are possible."
+    }
+  ],
+  "timeComplexity": "O(n log n + m log m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "matchPlayersAndTrainers",
+    "params": [
+      {
+        "name": "players",
+        "type": "int[]"
+      },
+      {
+        "name": "trainers",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

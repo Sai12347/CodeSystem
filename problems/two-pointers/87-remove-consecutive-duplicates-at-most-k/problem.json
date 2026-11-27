@@ -1,0 +1,50 @@
+{
+  "title": "Keep At Most K Duplicates in Sorted Array",
+  "difficulty": "Medium",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Meta",
+    "Amazon",
+    "Microsoft"
+  ],
+  "description": "You are given a sorted non-decreasing integer array `nums` and a positive integer `k`. Remove extra duplicates so that each distinct value appears at most `k` times while preserving relative order, and return the resulting compacted array.",
+  "constraints": [
+    "0 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= k <= 10^5",
+    "nums is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "Maintain a slow write pointer `write` for the valid compacted prefix and a fast read pointer scanning `nums`.",
+    "Because `nums` is sorted, the current element `x` can be kept if and only if `write < k` or `x != nums[write - k]`."
+  ],
+  "examples": [
+    {
+      "explanation": "With k = 2, keep at most two copies of 1 and 2, giving [1, 1, 2, 2, 3]."
+    },
+    {
+      "explanation": "With k = 1, keep only one copy of each distinct value, giving [0, 1, 2, 3]."
+    },
+    {
+      "explanation": "With k = 3, the four 5s are capped at three, giving [5, 5, 5, 6, 6]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "keepAtMostK",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

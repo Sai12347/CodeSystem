@@ -1,0 +1,55 @@
+{
+  "title": "Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold",
+  "difficulty": "Medium",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Bloomberg",
+    "Microsoft"
+  ],
+  "description": "Given an array of integers `arr` and two integers `k` and `threshold`, return the number of contiguous subarrays of size `k` whose average is greater than or equal to `threshold`.",
+  "constraints": [
+    "1 <= arr.length <= 10^5",
+    "1 <= arr[i] <= 10^4",
+    "1 <= k <= arr.length",
+    "0 <= threshold <= 10^4"
+  ],
+  "hints": [
+    "Avoid floating-point division: a subarray of length `k` has average `>= threshold` if and only if its sum is `>= k * threshold`.",
+    "Slide a fixed window of size `k` across `arr` in O(n) time, counting every window whose sum meets or exceeds `k * threshold`."
+  ],
+  "examples": [
+    {
+      "explanation": "Subarrays [2, 5, 5], [5, 5, 5], and [5, 5, 8] have averages 4, 5, and 6 (>= 4), so return 3."
+    },
+    {
+      "explanation": "The first 6 subarrays of length 3 all have averages strictly greater than 5, giving 6."
+    },
+    {
+      "explanation": "Every length-2 subarray has average 1 < 2, so return 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "numOfSubarrays",
+    "params": [
+      {
+        "name": "arr",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      },
+      {
+        "name": "threshold",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

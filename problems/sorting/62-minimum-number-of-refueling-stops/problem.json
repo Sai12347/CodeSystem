@@ -1,0 +1,57 @@
+{
+  "title": "Minimum Number of Refueling Stops",
+  "difficulty": "Hard",
+  "subtopic": "Heap Sort",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Uber",
+    "Microsoft",
+    "Meta"
+  ],
+  "description": "A car travels from position `0` to a destination `target` miles east, starting with `startFuel` liters of fuel (burning 1 liter per mile). Along the route are gas stations given as `stations[i] = [position_i, fuel_i]` sorted in strictly increasing order of `position_i` (`0 < position_i < target`). The car has an unlimited tank and may stop at any station to transfer all of that station's fuel into the tank. Return the minimum number of refueling stops needed to reach `target`, or `-1` if reaching `target` is impossible.",
+  "constraints": [
+    "1 <= target, startFuel <= 10^9",
+    "0 <= stations.length <= 500",
+    "0 < stations[i][0] < target",
+    "stations[i][0] < stations[i + 1][0]",
+    "1 <= stations[i][1] <= 10^9"
+  ],
+  "hints": [
+    "Drive as far as possible without stopping, remembering every station you pass as a potential refueling option.",
+    "Whenever your fuel is insufficient to reach the next position (or `target`), retroactively refuel at the passed station with the largest fuel using a max-heap."
+  ],
+  "examples": [
+    {
+      "explanation": "Start with 1 liter, already enough to reach target = 1 with 0 stops."
+    },
+    {
+      "explanation": "With 1 liter you cannot even reach the first station at mile 10, so return -1."
+    },
+    {
+      "explanation": "Stop at mile 10 (+60 -> 70) and mile 60 (+40 -> 110 >= 100), taking 2 stops."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minRefuelStops",
+    "params": [
+      {
+        "name": "target",
+        "type": "int"
+      },
+      {
+        "name": "startFuel",
+        "type": "int"
+      },
+      {
+        "name": "stations",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

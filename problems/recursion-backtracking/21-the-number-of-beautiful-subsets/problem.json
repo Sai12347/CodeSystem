@@ -1,0 +1,51 @@
+{
+  "title": "The Number of Beautiful Subsets",
+  "difficulty": "Medium",
+  "subtopic": "Subsets",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Uber"
+  ],
+  "leetcode": 2597,
+  "description": "You are given an array `nums` of positive integers and a positive integer `k`. A subset of `nums` is called beautiful if it does not contain two integers with an absolute difference equal to `k`. Return the number of non-empty beautiful subsets of `nums`. Subsets choosing different sets of indices are counted separately even if they contain equal values.",
+  "constraints": [
+    "1 <= nums.length <= 18",
+    "1 <= nums[i] <= 1000",
+    "1 <= k <= 1000"
+  ],
+  "hints": [
+    "Two numbers can only conflict (differ by `k`) if they have the same remainder modulo `k`, so subsets chosen from different residue classes modulo `k` are completely independent.",
+    "Within each residue class, sort the distinct values and run House Robber DP: choosing at least one copy of a value with frequency `c` gives `2^c - 1` ways, and multiply the totals across all residue classes before subtracting 1 for the empty subset."
+  ],
+  "examples": [
+    {
+      "explanation": "The beautiful subsets of [2, 4, 6] with k = 2 are [2], [4], [6], and [2, 6] (total 4)."
+    },
+    {
+      "explanation": "A single-element array [1] has only 1 non-empty subset, which is vacuously beautiful."
+    },
+    {
+      "explanation": "For [1, 1, 2, 3] with k = 1, valid subsets avoid taking 2 alongside 1 or 3: [1] (x2), [1,1], [2], [3], [1,3] (x2), and [1,1,3], giving 8."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "beautifulSubsets",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

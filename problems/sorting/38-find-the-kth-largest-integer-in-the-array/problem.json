@@ -1,0 +1,50 @@
+{
+  "title": "Find the Kth Largest Integer in the Array",
+  "difficulty": "Medium",
+  "subtopic": "Quick Sort",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given an array of strings `nums` and an integer `k` (`1 <= k <= nums.length`). Each string in `nums` represents a non-negative integer without leading zeros (except `\"0\"` itself). Return the string representing the `k`-th largest integer in `nums` (1-indexed, counting duplicates). Note that values may have up to 100 digits and cannot fit in 64-bit integers.",
+  "constraints": [
+    "1 <= k <= nums.length <= 10^4",
+    "1 <= nums[i].length <= 100",
+    "nums[i] consists of only digits and has no leading zeros (except \"0\")."
+  ],
+  "hints": [
+    "Because there are no leading zeros, you can compare two numeric strings without BigInteger conversion: the longer string is strictly larger, and strings of equal length compare lexicographically.",
+    "Use 3-way randomized Quickselect with this string comparator to find the `(k - 1)`-th largest value in `O(n * L)` average time, where `L` is the maximum string length."
+  ],
+  "examples": [
+    {
+      "explanation": "Sorted descending: ['10', '7', '6', '3']; the 4th largest is '3'."
+    },
+    {
+      "explanation": "Sorted descending: ['21', '12', '2', '1']; the 3rd largest is '2'."
+    },
+    {
+      "explanation": "Both elements are '0', so the 2nd largest is '0'."
+    }
+  ],
+  "timeComplexity": "O(n * L)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "kthLargestNumber",
+    "params": [
+      {
+        "name": "nums",
+        "type": "String[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "String"
+  }
+}

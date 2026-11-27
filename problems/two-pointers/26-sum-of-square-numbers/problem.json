@@ -1,0 +1,44 @@
+{
+  "title": "Sum of Square Numbers",
+  "difficulty": "Medium",
+  "subtopic": "Converging Pointers",
+  "companies": [
+    "Amazon",
+    "LinkedIn",
+    "Google",
+    "Bloomberg"
+  ],
+  "description": "Given a non-negative integer `c`, decide whether there exist two non-negative integers `a` and `b` such that `a^2 + b^2 == c`. Return `true` if such integers exist, and `false` otherwise.",
+  "constraints": [
+    "0 <= c <= 2^31 - 1"
+  ],
+  "hints": [
+    "Any valid `a` and `b` must lie in `[0, floor(sqrt(c))]`. Place converging pointers `a = 0` and `b = floor(sqrt(c))`.",
+    "Compute `a * a + b * b` using 64-bit integers to avoid 32-bit overflow when `c` is near `2^31 - 1`, incrementing `a` if the sum is too small and decrementing `b` if it is too large."
+  ],
+  "examples": [
+    {
+      "explanation": "1^2 + 2^2 = 1 + 4 = 5, so return true."
+    },
+    {
+      "explanation": "No pair of integers squares to 3, so return false."
+    },
+    {
+      "explanation": "0^2 + 2^2 = 4, so return true."
+    }
+  ],
+  "timeComplexity": "O(sqrt(c))",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "judgeSquareSum",
+    "params": [
+      {
+        "name": "c",
+        "type": "int"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

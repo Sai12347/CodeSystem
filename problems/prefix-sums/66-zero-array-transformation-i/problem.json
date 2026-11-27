@@ -1,0 +1,50 @@
+{
+  "title": "Zero Array Transformation I",
+  "difficulty": "Medium",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "You are given an integer array `nums` of non-negative integers and a 2D array `queries` where `queries[i] = [l_i, r_i]`.\n\nFor each query, you may choose any subset of indices in `[l_i, r_i]` (inclusive) and decrement the value at each chosen index by `1`. Return `true` if it is possible to transform `nums` into an array of all zeros after processing all queries sequentially, or `false` otherwise.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "0 <= nums[i] <= 10^5",
+    "0 <= queries.length <= 10^5",
+    "0 <= l_i <= r_i < nums.length"
+  ],
+  "hints": [
+    "Since each query independently lets you choose whether to decrement any index inside `[l, r]`, index `i` can be reduced to `0` iff at least `nums[i]` queries cover index `i`.",
+    "Compute the query coverage at every index in `O(n + q)` using a difference array and verify `coverage[i] >= nums[i]` for all `i`."
+  ],
+  "examples": [
+    {
+      "explanation": "Query [0, 2] covers all indices once, allowing us to decrement indices 0 and 2 to reach [0, 0, 0]."
+    },
+    {
+      "explanation": "The two queries cover index 0 only once, which cannot reduce nums[0] = 4 to 0, so return false."
+    },
+    {
+      "explanation": "The array is already all zeros, so no queries are needed and we return true."
+    }
+  ],
+  "timeComplexity": "O(n + q)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "isZeroArray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "queries",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

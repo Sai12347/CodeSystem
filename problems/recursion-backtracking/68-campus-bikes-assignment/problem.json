@@ -1,0 +1,51 @@
+{
+  "title": "Minimum Manhattan Distance Bike Assignment",
+  "difficulty": "Medium",
+  "subtopic": "Constraint Pruning",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Uber",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "On a 2D campus grid, you are given `workers` and `bikes`, where `workers[i] = [x_i, y_i]` is the position of the `i`-th worker and `bikes[j] = [bx_j, by_j]` is the position of the `j`-th bike (`workers.length <= bikes.length`). Assign one distinct bike to each worker so that the sum of Manhattan distances `|x_i - bx_j| + |y_i - by_j|` across all workers is minimized. Return that minimum total Manhattan distance.",
+  "constraints": [
+    "1 <= workers.length <= bikes.length <= 10",
+    "workers[i].length == bikes[j].length == 2",
+    "0 <= workers[i][0], workers[i][1], bikes[j][0], bikes[j][1] < 1000"
+  ],
+  "hints": [
+    "Assign workers in index order `0, 1, ..., n - 1` and represent the set of already-assigned bikes as a bitmask of length `m`.",
+    "Memoize `(workerIdx, bikeMask)` \u2014 or use bottom-up bitmask DP since `workerIdx == popcount(bikeMask)` \u2014 to solve in `O(m * 2^m)` time."
+  ],
+  "examples": [
+    {
+      "explanation": "Assign worker 0 (0,0) -> bike 0 (1,2) (dist 3) and worker 1 (2,1) -> bike 1 (3,3) (dist 3) for minimum total distance 6."
+    },
+    {
+      "explanation": "Assign worker 0 (0,0) -> bike 0 (1,0) (dist 1), worker 1 (1,1) -> bike 1 (2,2) (dist 2), and worker 2 (2,0) -> bike 2 (2,1) (dist 1); total = 4."
+    },
+    {
+      "explanation": "With 1 worker at (0,0) and 3 bikes, the closest bike at (2,1) has Manhattan distance 3."
+    }
+  ],
+  "timeComplexity": "O(m * 2^m)",
+  "spaceComplexity": "O(2^m)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "assignBikes",
+    "params": [
+      {
+        "name": "workers",
+        "type": "int[][]"
+      },
+      {
+        "name": "bikes",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

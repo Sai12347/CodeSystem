@@ -1,0 +1,46 @@
+{
+  "title": "Fixed Point in Sorted Array",
+  "difficulty": "Easy",
+  "subtopic": "Standard Bisect",
+  "companies": [
+    "Uber",
+    "Amazon",
+    "Google",
+    "Apple"
+  ],
+  "description": "Given an array of distinct integers `arr` sorted in strictly increasing order, return the smallest 0-based index `i` that satisfies `arr[i] == i`. If no such index exists, return `-1`. You must write an algorithm with `O(log n)` runtime complexity.",
+  "constraints": [
+    "1 <= arr.length <= 10^5",
+    "-10^9 <= arr[i] <= 10^9",
+    "arr is sorted in strictly increasing order."
+  ],
+  "hints": [
+    "Because `arr` is strictly increasing with integer values, `arr[i + 1] >= arr[i] + 1`, which implies `arr[i] - i` is monotonically non-decreasing.",
+    "Binary search for the smallest index `lo` where `arr[lo] >= lo`. Return `lo` if `lo < n` and `arr[lo] == lo`, otherwise `-1`."
+  ],
+  "examples": [
+    {
+      "explanation": "For i = 3, arr[3] = 3, and no earlier index satisfies arr[i] == i."
+    },
+    {
+      "explanation": "At index 0, arr[0] = 0, which is the smallest valid fixed point."
+    },
+    {
+      "explanation": "No index i satisfies arr[i] == i, so return -1."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "fixedPoint",
+    "params": [
+      {
+        "name": "arr",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

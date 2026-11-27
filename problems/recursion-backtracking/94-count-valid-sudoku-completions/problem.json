@@ -1,0 +1,50 @@
+{
+  "title": "Count Sudoku Completions",
+  "difficulty": "Hard",
+  "subtopic": "Board Puzzles",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Apple",
+    "Uber"
+  ],
+  "description": "Given a `9 x 9` integer matrix `board` representing a partially filled Sudoku puzzle where `0` represents an empty cell and integers `1` through `9` represent fixed clues, return the total number of distinct valid `9 x 9` Sudoku solutions that complete `board`. In a valid Sudoku, every row, every column, and every `3 x 3` sub-box contains each digit `1..9` exactly once. The initial filled clues are guaranteed to have no row, column, or box conflicts.",
+  "constraints": [
+    "board.length == 9",
+    "board[i].length == 9",
+    "0 <= board[i][j] <= 9",
+    "Initial non-zero digits satisfy Sudoku row, column, and 3x3 box rules.",
+    "There are at most 25 empty cells in board, and the total number of solutions fits in a 32-bit signed integer."
+  ],
+  "hints": [
+    "Represent the digits already used in each row, column, and `3 x 3` box as 9-bit bitmasks so legal candidates for `(r, c)` are computed in `O(1)` via `0x1FF & ~(row[r] | col[c] | box[b])`.",
+    "Use the Minimum Remaining Values (MRV) heuristic: at each recursive step, select the empty cell with the fewest legal digits (pruning immediately if any empty cell has 0 candidates)."
+  ],
+  "examples": [
+    {
+      "explanation": "The board is already a complete valid Sudoku (0 empty cells), so there is exactly 1 completion."
+    },
+    {
+      "explanation": "The 4 empty cells form an interchangeable {1, 2} rectangle across rows 0 and 3, admitting exactly 2 valid completions."
+    },
+    {
+      "explanation": "Although the initial clues have no direct conflict, cell (0, 2) must be 5 in row 0 while column 2 already contains 5, leaving 0 valid completions."
+    }
+  ],
+  "timeComplexity": "O(9^E) heavily pruned",
+  "spaceComplexity": "O(E)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSudokuSolutions",
+    "params": [
+      {
+        "name": "board",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

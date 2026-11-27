@@ -1,0 +1,46 @@
+{
+  "title": "Minimum Largest Cell on Left-to-Right Grid Path",
+  "difficulty": "Medium",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Uber",
+    "Meta"
+  ],
+  "description": "You are given an `m x n` integer matrix `grid` of non-negative integers. You want to travel from ANY cell in the leftmost column (column `0`) to ANY cell in the rightmost column (column `n - 1`) by moving 4-directionally (up, down, left, right). Find the minimum threshold `T` such that there exists a valid path from column `0` to column `n - 1` visiting only cells `(r, c)` with `grid[r][c] <= T`.",
+  "constraints": [
+    "1 <= grid.length <= 200",
+    "1 <= grid[i].length <= 200",
+    "0 <= grid[r][c] <= 10^9"
+  ],
+  "hints": [
+    "Whether a left-to-right path exists using only cells `<= T` is monotonic in `T`, so binary search `T` in `[max(min(col 0), min(col n-1)), max(grid)]`.",
+    "To check a candidate `T`, run a multi-source BFS initialized with every cell `(r, 0)` having `grid[r][0] <= T`, and return `true` as soon as any cell in column `n - 1` is reached."
+  ],
+  "examples": [
+    {
+      "explanation": "The path (1, 0)=1 -> (1, 1)=3 -> (1, 2)=2 crosses from column 0 to column 2 with maximum cell value 3."
+    },
+    {
+      "explanation": "Walking straight across row 2 (2 -> 2 -> 2) crosses with maximum value 2."
+    },
+    {
+      "explanation": "With only 1 column, starting at (1, 0)=3 already reaches the rightmost column with threshold 3."
+    }
+  ],
+  "timeComplexity": "O(m * n * log(maxVal))",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minLargestCellLeftToRight",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

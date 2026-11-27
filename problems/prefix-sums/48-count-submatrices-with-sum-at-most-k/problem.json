@@ -1,0 +1,49 @@
+{
+  "title": "Count All Submatrices With Sum At Most K",
+  "difficulty": "Medium",
+  "subtopic": "2D Submatrix Sum",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon"
+  ],
+  "description": "You are given an `m x n` matrix `grid` of **non-negative** integers and a non-negative integer `k`.\n\nReturn the total number of non-empty rectangular submatrices of `grid` whose element sum is **at most** `k`.",
+  "constraints": [
+    "1 <= m, n <= 35",
+    "0 <= grid[i][j] <= 10^4",
+    "0 <= k <= 10^7"
+  ],
+  "hints": [
+    "Fix a pair of top and bottom rows `(r1, r2)` and compress the rows between them into a 1D array of column sums `col[c]`.",
+    "Because every entry is non-negative, the 1D column sums are non-negative, so a sliding window counts all valid column ranges `[left..right]` with sum `<= k` in `O(n)` time per row pair."
+  ],
+  "examples": [
+    {
+      "explanation": "The 6 submatrices with sum <= 5 are the four 1x1 cells (sums 1, 2, 3, 4), the 1x2 submatrix [1, 2] (sum 3), and the 2x1 submatrix [[1], [3]] (sum 4)."
+    },
+    {
+      "explanation": "Every non-empty submatrix of an all-zero 2x2 grid has sum 0 <= 0, giving 3 * 3 = 9 submatrices."
+    },
+    {
+      "explanation": "The smallest cell in the grid is 5 > 4, so no submatrix has sum at most 4."
+    }
+  ],
+  "timeComplexity": "O(m^2 * n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSubmatricesAtMostK",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

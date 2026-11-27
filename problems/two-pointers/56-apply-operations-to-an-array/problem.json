@@ -1,0 +1,44 @@
+{
+  "title": "Apply Operations to an Array",
+  "difficulty": "Easy",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Adobe"
+  ],
+  "description": "You are given a 0-indexed array `nums` of size `n` consisting of **non-negative** integers.\n\nApply `n - 1` operations sequentially for `i = 0, 1, ..., n - 2`: if `nums[i] == nums[i + 1]`, multiply `nums[i]` by `2` and set `nums[i + 1]` to `0`; otherwise skip this operation.\n\nAfter performing all operations, shift all `0`s to the end of the array while preserving the relative order of the non-zero elements, and return the resulting array.",
+  "constraints": [
+    "2 <= nums.length <= 2000",
+    "0 <= nums[i] <= 1000"
+  ],
+  "hints": [
+    "Perform the adjacent doubling pass from index `0` to `n - 2` first.",
+    "Then use a trailing write pointer `w = 0` to compact all non-zero values to the front and fill the remainder with zeros in `O(1)` extra space."
+  ],
+  "examples": [
+    {
+      "explanation": "Operations merge index (1,2) into [4,0] and (3,4) into [2,0], yielding [1,4,0,2,0,0], which compacts to [1,4,2,0,0,0]."
+    },
+    {
+      "explanation": "No adjacent elements are equal; shifting 0 to the end gives [1, 0]."
+    },
+    {
+      "explanation": "Index (0,1) merges to [4, 0] and index (2,3) merges to [4, 0], compacting to [4, 4, 0, 0]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "applyOperations",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

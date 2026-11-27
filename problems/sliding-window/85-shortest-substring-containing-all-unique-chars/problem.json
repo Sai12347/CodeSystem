@@ -1,0 +1,44 @@
+{
+  "title": "Smallest Window Containing All Distinct Characters",
+  "difficulty": "Medium",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "You are given a non-empty string `s` consisting of lowercase English letters. Return the length of the shortest contiguous substring of `s` that contains every distinct character appearing anywhere in `s`.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s consists of lowercase English letters."
+  ],
+  "hints": [
+    "First count the total number of distinct characters `target` present in `s`.",
+    "Slide a window `[left..right]` tracking its distinct character count; whenever it equals `target`, update the minimum length and shrink from `left`."
+  ],
+  "examples": [
+    {
+      "explanation": "The distinct characters are {a, b, c, d}; the shortest window containing all four is \"dbca\" of length 4."
+    },
+    {
+      "explanation": "The distinct characters are {a, b}; the shortest window containing both is \"ab\" of length 2."
+    },
+    {
+      "explanation": "Only one distinct character ('z') exists in \"zzzz\", so a single character window of length 1 suffices."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "smallestWindowAllDistinct",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

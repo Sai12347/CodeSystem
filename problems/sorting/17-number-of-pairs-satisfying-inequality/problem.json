@@ -1,0 +1,54 @@
+{
+  "title": "Number of Pairs Satisfying Inequality",
+  "difficulty": "Hard",
+  "subtopic": "Merge Sort",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "You are given two 0-indexed integer arrays `nums1` and `nums2` of equal length `n`, and an integer `diff`. Return the total number of pairs `(i, j)` such that `0 <= i < j < n` and `nums1[i] - nums1[j] <= nums2[i] - nums2[j] + diff`.",
+  "constraints": [
+    "2 <= nums1.length == nums2.length <= 10^5",
+    "-10^4 <= nums1[i], nums2[i] <= 10^4",
+    "-10^4 <= diff <= 10^4"
+  ],
+  "hints": [
+    "Rearrange the inequality to group indices `i` and `j` separately: `(nums1[i] - nums2[i]) <= (nums1[j] - nums2[j]) + diff`.",
+    "Define `d[k] = nums1[k] - nums2[k]`. Now use merge sort on `d`: before merging two sorted halves, count pairs `(i, j)` with `d[i] <= d[j] + diff` in linear time using two pointers."
+  ],
+  "examples": [
+    {
+      "explanation": "d = [1, 0, 4]; with diff = 1, pairs (0,1), (0,2), and (1,2) all satisfy d[i] <= d[j] + 1, so the answer is 3."
+    },
+    {
+      "explanation": "d = [0, -4, 4]; with diff = -1, both (0, 2) (0 <= 3) and (1, 2) (-4 <= 3) satisfy d[i] <= d[j] - 1, giving 2 pairs."
+    },
+    {
+      "explanation": "d = [3, 1, -1]; with diff = -5, no pair satisfies d[i] <= d[j] - 5, so the answer is 0."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "numberOfPairs",
+    "params": [
+      {
+        "name": "nums1",
+        "type": "int[]"
+      },
+      {
+        "name": "nums2",
+        "type": "int[]"
+      },
+      {
+        "name": "diff",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

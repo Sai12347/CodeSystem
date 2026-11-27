@@ -1,0 +1,50 @@
+{
+  "title": "Count Subsets With Product at Most K",
+  "difficulty": "Medium",
+  "subtopic": "Subsets",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Goldman Sachs",
+    "Bloomberg"
+  ],
+  "description": "Given an array of positive integers `nums` (`nums[i] >= 1`) and a positive integer `k`, return the total number of non-empty index-subsets of `nums` whose element product is less than or equal to `k`. Two subsets choosing different sets of indices are counted separately even if their element values are equal.",
+  "constraints": [
+    "1 <= nums.length <= 18",
+    "1 <= nums[i] <= 10^4",
+    "1 <= k <= 10^9"
+  ],
+  "hints": [
+    "Every `1` in `nums` multiplies the subset product by `1`, so separate out the `ones` count and solve the problem for elements strictly greater than `1` (and `<= k`), then multiply the total valid subset count (including the empty subset) by `2^ones` before subtracting `1`.",
+    "Split the remaining elements (`> 1`) into two halves, generate all subset products `<= k` in each half, sort both halves, and use two pointers with 64-bit multiplication to count pairs whose product is `<= k`."
+  ],
+  "examples": [
+    {
+      "explanation": "Valid non-empty subsets of [2, 4, 5, 3] with product <= 12 are [2], [4], [5], [3], [2,4], [2,5], [2,3], and [4,3], giving 8."
+    },
+    {
+      "explanation": "Every non-empty subset of [1, 1, 1] has product 1 <= 1, giving 2^3 - 1 = 7."
+    },
+    {
+      "explanation": "Every element exceeds k = 3, so no non-empty subset qualifies; return 0."
+    }
+  ],
+  "timeComplexity": "O(n * 2^(n/2))",
+  "spaceComplexity": "O(2^(n/2))",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSubsetsProductAtMostK",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

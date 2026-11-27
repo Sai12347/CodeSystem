@@ -1,0 +1,45 @@
+{
+  "title": "Validate Binary Min-Heap Array",
+  "difficulty": "Easy",
+  "subtopic": "Heap Sort",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Google",
+    "Adobe"
+  ],
+  "description": "Given an integer array `nums`, return `true` if `nums` represents a valid 0-indexed binary min-heap, and `false` otherwise. An array satisfies the binary min-heap property if for every index `i`, `nums[i] <= nums[2*i + 1]` whenever `2*i + 1 < nums.length` and `nums[i] <= nums[2*i + 2]` whenever `2*i + 2 < nums.length`. Empty and single-element arrays are valid min-heaps.",
+  "constraints": [
+    "0 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Only indices `0` through `floor(n / 2) - 1` have children in a 0-indexed binary heap.",
+    "Verify every parent is less than or equal to its existing left and right children in one linear pass."
+  ],
+  "examples": [
+    {
+      "explanation": "Every parent is <= its children: 1 <= (3, 2), 3 <= (7, 5), 2 <= 4."
+    },
+    {
+      "explanation": "Parent at index 1 has value 5, which is greater than its left child 2 at index 3."
+    },
+    {
+      "explanation": "All equal elements satisfy parent <= child everywhere."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "isMinHeap",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

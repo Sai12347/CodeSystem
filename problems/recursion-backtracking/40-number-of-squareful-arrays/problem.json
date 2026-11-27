@@ -1,0 +1,46 @@
+{
+  "title": "Number of Squareful Arrays",
+  "difficulty": "Hard",
+  "subtopic": "Permutations",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Goldman Sachs"
+  ],
+  "leetcode": 996,
+  "description": "An integer array is called squareful if the sum of every pair of adjacent elements is a perfect square. Given an integer array `nums` (which may contain duplicates), return the number of distinct permutations of `nums` that are squareful. Two permutations `perm1` and `perm2` are different if and only if there exists an index `i` such that `perm1[i] != perm2[i]`. A single-element array has no adjacent pairs and is considered squareful (returning `1`).",
+  "constraints": [
+    "1 <= nums.length <= 12",
+    "0 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Count the frequency of each distinct value in `nums` and build an adjacency list connecting distinct values `u` and `v` whenever `u + v` is a perfect square (use 64-bit arithmetic to avoid overflow).",
+    "Run DFS starting from every distinct value, traversing only edges to neighbors with remaining frequency > 0; tracking frequencies naturally counts only distinct permutations."
+  ],
+  "examples": [
+    {
+      "explanation": "The 2 squareful permutations of [1, 17, 8] are [1, 8, 17] (1+8=9, 8+17=25) and [17, 8, 1]."
+    },
+    {
+      "explanation": "The only distinct permutation of [2, 2, 2] is [2, 2, 2], where every adjacent sum is 4 = 2^2, giving 1."
+    },
+    {
+      "explanation": "For [1, 2, 3], no ordering makes every adjacent sum a perfect square, returning 0."
+    }
+  ],
+  "timeComplexity": "O(n!)",
+  "spaceComplexity": "O(n^2)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "numSquarefulPerms",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

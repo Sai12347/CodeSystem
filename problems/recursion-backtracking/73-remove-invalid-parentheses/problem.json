@@ -1,0 +1,49 @@
+{
+  "title": "Remove Invalid Parentheses",
+  "difficulty": "Hard",
+  "subtopic": "Constraint Pruning",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Bloomberg",
+    "Uber"
+  ],
+  "leetcode": 301,
+  "description": "Given a string `s` that contains parentheses `'('` and `')'` along with lowercase English letters, remove the minimum number of invalid parentheses to make the input string valid. A string is valid if every opening parenthesis `'('` is properly matched with a closing parenthesis `')'` in order; letters may appear anywhere and must never be removed. Return a list of all unique valid strings formed by removing the minimum number of parentheses. You may return the results in any order.",
+  "constraints": [
+    "1 <= s.length <= 20",
+    "s consists of lowercase English letters and parentheses '(' and ')'.",
+    "There are at most 20 parentheses in s."
+  ],
+  "hints": [
+    "First scan `s` left to right to determine the exact minimum number of `'('` (`remL`) and `')'` (`remR`) that must be removed.",
+    "Run DFS backtracking with exact removal budgets `remL` and `remR`, pruning immediately whenever `openCount < 0`, `remL < 0`, `remR < 0`, or the remaining characters cannot satisfy `remL + remR` or close all open parentheses."
+  ],
+  "examples": [
+    {
+      "explanation": "Removing one ')' yields two distinct valid expressions: \"(())()\" and \"()()()\"."
+    },
+    {
+      "explanation": "Removing one ')' while preserving the letter 'a' produces \"(a())()\" and \"(a)()()\"."
+    },
+    {
+      "explanation": "Both parentheses are invalid, so removing both leaves the empty string \"\"."
+    }
+  ],
+  "timeComplexity": "O(2^n)",
+  "spaceComplexity": "O(n)",
+  "compare": "sorted",
+  "signature": {
+    "kind": "function",
+    "method": "removeInvalidParentheses",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "List<String>"
+  }
+}

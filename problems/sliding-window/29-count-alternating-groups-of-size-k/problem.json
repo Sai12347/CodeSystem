@@ -1,0 +1,50 @@
+{
+  "title": "Alternating Groups II",
+  "difficulty": "Medium",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Apple"
+  ],
+  "description": "There is a circle of red and blue tiles represented by a binary integer array `colors` where `colors[i] == 0` means tile `i` is red and `colors[i] == 1` means tile `i` is blue. An alternating group is any `k` contiguous tiles in the circle with alternating colors (every tile in the group except the first and last has a different color from both its left and right neighbors). Note that since `colors` represents a circle, the first and last tiles are adjacent. Return the number of alternating groups of size `k`.",
+  "constraints": [
+    "3 <= colors.length <= 10^5",
+    "0 <= colors[i] <= 1",
+    "3 <= k <= colors.length"
+  ],
+  "hints": [
+    "To handle wrap-around cleanly without allocating a doubled array, iterate `i` from `0` to `n + k - 2` and access `colors[i % n]`.",
+    "Track `alt`, the length of the current consecutive alternating run ending at `i`. Whenever `alt >= k`, the length-`k` window ending at `i` is a valid alternating group."
+  ],
+  "examples": [
+    {
+      "explanation": "The 3 alternating groups of size 3 start at indices 0 ([0,1,0]), 1 ([1,0,1]), and 2 ([0,1,0])."
+    },
+    {
+      "explanation": "Wrapping around the circle, groups starting at index 3 ([0,1,0,1,0,1]) and index 4 ([1,0,1,0,1,0]) are valid, giving 2."
+    },
+    {
+      "explanation": "No 4 consecutive circular tiles alternate without a repeated adjacent color, so return 0."
+    }
+  ],
+  "timeComplexity": "O(n + k)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "numberOfAlternatingGroups",
+    "params": [
+      {
+        "name": "colors",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

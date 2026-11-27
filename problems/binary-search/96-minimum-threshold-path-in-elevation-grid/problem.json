@@ -1,0 +1,46 @@
+{
+  "title": "Minimum Threshold Path in Elevation Grid",
+  "difficulty": "Hard",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Uber"
+  ],
+  "description": "You are given an `m x n` integer matrix `grid` of non-negative elevations. Starting at the top-left cell `(0, 0)`, you want to reach the bottom-right cell `(m - 1, n - 1)` by moving 4-directionally (up, down, left, right). Find the minimum threshold `T` such that there exists a valid path from `(0, 0)` to `(m - 1, n - 1)` visiting only cells `(r, c)` with `grid[r][c] <= T`.",
+  "constraints": [
+    "1 <= grid.length <= 200",
+    "1 <= grid[i].length <= 200",
+    "0 <= grid[r][c] <= 10^9"
+  ],
+  "hints": [
+    "If a path exists with threshold `T`, it also exists for any `T' > T`, so the minimum threshold can be found via binary search.",
+    "Search `T` in `[max(grid[0][0], grid[m-1][n-1]), max(grid)]` and check reachability from `(0, 0)` to `(m - 1, n - 1)` using BFS over cells with value `<= T`."
+  ],
+  "examples": [
+    {
+      "explanation": "Any path must end at (1, 1) with elevation 3, and (0, 0) -> (1, 0) -> (1, 1) only visits values <= 3."
+    },
+    {
+      "explanation": "The winding path 0->1->2->3->4->5->16->15->14->13->12->11->10->9->8->7->6 reaches (4, 4) with maximum cell value 16."
+    },
+    {
+      "explanation": "Starting at (0, 0) already requires T >= 5, and moving (0,0)->(0,1)->(0,2)->(1,2)->(2,2) stays <= 5."
+    }
+  ],
+  "timeComplexity": "O(m * n * log(maxVal))",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minThresholdPath",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

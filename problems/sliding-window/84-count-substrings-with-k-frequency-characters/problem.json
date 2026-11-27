@@ -1,0 +1,49 @@
+{
+  "title": "Count Substrings With K-Frequency Characters",
+  "difficulty": "Medium",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "You are given a string `s` consisting of lowercase English letters and a positive integer `k`. Return the total number of contiguous substrings of `s` where at least one character occurs at least `k` times.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "1 <= k <= s.length",
+    "s consists of lowercase English letters."
+  ],
+  "hints": [
+    "As you expand `right`, the only character whose frequency can newly reach `k` is `s[right]`.",
+    "While `freq[s[right]] >= k`, every substring `[left..r]` with `r >= right` is valid, so add `n - right` to the answer and shrink from `left`."
+  ],
+  "examples": [
+    {
+      "explanation": "The 4 valid substrings with a character occurring at least twice are \"aba\", \"abac\", \"abacb\", and \"bacb\"."
+    },
+    {
+      "explanation": "With k = 1, every non-empty substring of \"abcde\" qualifies, giving 5 * 6 / 2 = 15."
+    },
+    {
+      "explanation": "All characters in \"abcde\" are distinct, so no substring has a character occurring twice."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "numberOfSubstrings",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

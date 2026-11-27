@@ -1,0 +1,50 @@
+{
+  "title": "Defuse the Bomb",
+  "difficulty": "Easy",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Apple",
+    "Bloomberg"
+  ],
+  "description": "You have a circular integer array `code` of length `n` and a key `k`. To decrypt the code, replace every element simultaneously according to the following rules: if `k > 0`, replace `code[i]` with the sum of the next `k` elements; if `k < 0`, replace `code[i]` with the sum of the previous `|k|` elements; if `k == 0`, replace `code[i]` with `0`. Because the array is circular, the next element after `code[n - 1]` is `code[0]`, and the previous element before `code[0]` is `code[n - 1]`. Return the decrypted array.",
+  "constraints": [
+    "1 <= code.length <= 10^4",
+    "1 <= code[i] <= 1000",
+    "-(code.length - 1) <= k <= code.length - 1"
+  ],
+  "hints": [
+    "If `k == 0`, return an array of `n` zeros immediately.",
+    "Otherwise, compute the initial window sum for index `0` (`[1..k]` if `k > 0`, or `[n + k..n - 1]` if `k < 0`), then slide both window endpoints forward by 1 modulo `n` for each index `i`."
+  ],
+  "examples": [
+    {
+      "explanation": "With k = 3, each index sums the next 3 circular elements: [7+1+4, 1+4+5, 4+5+7, 5+7+1] = [12, 10, 16, 13]."
+    },
+    {
+      "explanation": "With k = 0, every element is replaced with 0."
+    },
+    {
+      "explanation": "With k = -2, each index sums the previous 2 circular elements: [3+9, 2+3, 4+2, 9+4] = [12, 5, 6, 13]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "decrypt",
+    "params": [
+      {
+        "name": "code",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

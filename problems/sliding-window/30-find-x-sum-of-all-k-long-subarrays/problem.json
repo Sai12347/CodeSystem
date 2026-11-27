@@ -1,0 +1,54 @@
+{
+  "title": "Find X-Sum of All K-Long Subarrays I",
+  "difficulty": "Easy",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "You are given an array `nums` of `n` integers and two integers `k` and `x`. The x-sum of a subarray is computed by counting the occurrences of each element in the subarray, keeping only the occurrences of the top `x` most frequent elements (breaking ties in favor of the larger element value), and summing the resulting array. If a subarray has fewer than `x` distinct elements, its x-sum is simply the sum of all its elements. Return an integer array `answer` of length `n - k + 1` where `answer[i]` is the x-sum of `nums[i..i + k - 1]`.",
+  "constraints": [
+    "1 <= nums.length <= 1000",
+    "1 <= nums[i] <= 50",
+    "1 <= x <= k <= nums.length"
+  ],
+  "hints": [
+    "Maintain a frequency array `freq[1..50]` as a fixed window of size `k` slides across `nums`.",
+    "For each window, sort the present `(freq[v], v)` pairs in descending order (frequency first, then value) and sum `freq[v] * v` for the top `x` entries."
+  ],
+  "examples": [
+    {
+      "explanation": "Window [1,1,2,2,3,4] keeps 2(x2) and 1(x2) -> 6; [1,2,2,3,4,2] keeps 2(x3) and 4(x1) -> 10; [2,2,3,4,2,3] keeps 2(x3) and 3(x2) -> 12."
+    },
+    {
+      "explanation": "Every length-2 window has at most 2 distinct elements, so each x-sum equals the full window sum: [11, 15, 15, 15, 12]."
+    },
+    {
+      "explanation": "Each window is [5, 5, 5], whose top 1 element contributes 5 * 3 = 15."
+    }
+  ],
+  "timeComplexity": "O(n * V log V)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findXSum",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      },
+      {
+        "name": "x",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

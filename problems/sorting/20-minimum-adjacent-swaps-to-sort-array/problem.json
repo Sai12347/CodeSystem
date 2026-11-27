@@ -1,0 +1,45 @@
+{
+  "title": "Minimum Adjacent Swaps to Sort Array",
+  "difficulty": "Medium",
+  "subtopic": "Merge Sort",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Goldman Sachs",
+    "Uber"
+  ],
+  "description": "Given an integer array `nums` of length `n` (which may contain duplicate values), return the minimum number of adjacent element swaps required to sort `nums` in non-decreasing order. In one operation, you may swap `nums[i]` and `nums[i + 1]` for any `0 <= i < n - 1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Swapping two equal elements never helps, and every swap of two adjacent elements changes the number of strict inversions `(i < j, nums[i] > nums[j])` by at most 1.",
+    "Therefore, the minimum number of adjacent swaps equals the exact number of strict inversions in `nums`, which can be computed in `O(n log n)` time with merge sort."
+  ],
+  "examples": [
+    {
+      "explanation": "For [3, 1, 2]: swap (3,1) -> [1, 3, 2], swap (3,2) -> [1, 2, 3], taking 2 swaps."
+    },
+    {
+      "explanation": "For [2, 1, 2, 1]: 3 adjacent swaps yield [1, 1, 2, 2] without ever swapping equal elements."
+    },
+    {
+      "explanation": "The array [-3, -1, 0, 4] is already sorted, requiring 0 swaps."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minAdjacentSwaps",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

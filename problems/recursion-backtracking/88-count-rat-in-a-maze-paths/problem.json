@@ -1,0 +1,46 @@
+{
+  "title": "Count Rat in a Maze Paths",
+  "difficulty": "Easy",
+  "subtopic": "Board Puzzles",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Google",
+    "Oracle"
+  ],
+  "description": "Given an `n x n` binary matrix `maze` where `1` represents an open cell and `0` represents a blocked cell, return the total number of distinct simple 4-directional paths (up, down, left, right) from `(0, 0)` to `(n - 1, n - 1)` that pass only through open (`1`) cells without visiting any cell more than once. If `(0, 0)` or `(n - 1, n - 1)` is `0`, return `0`. If `n == 1` and `maze[0][0] == 1`, return `1`.",
+  "constraints": [
+    "1 <= maze.length <= 6",
+    "maze[i].length == maze.length",
+    "maze[i][j] is 0 or 1."
+  ],
+  "hints": [
+    "Return `0` immediately if `maze[0][0] == 0` or `maze[n - 1][n - 1] == 0`.",
+    "Use DFS backtracking marking visited cells as `0` in-place before exploring the 4 neighbors, returning `1` when `(r, c) == (n - 1, n - 1)`, and restoring `1` on backtrack."
+  ],
+  "examples": [
+    {
+      "explanation": "On an open 2x2 grid there are 2 simple paths: (0,0)->(1,0)->(1,1) and (0,0)->(0,1)->(1,1)."
+    },
+    {
+      "explanation": "There are 2 valid simple paths from (0,0) to (3,3)."
+    },
+    {
+      "explanation": "Start cell (0,0) is blocked, so 0 paths exist."
+    }
+  ],
+  "timeComplexity": "O(3^(n^2))",
+  "spaceComplexity": "O(n^2)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countMazePaths",
+    "params": [
+      {
+        "name": "maze",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,5 @@
+def visible():
+    return [{'in': {'strs': ['aba', 'cdc', 'eae']}}, {'in': {'strs': ['aaa', 'aaa', 'aa']}}, {'in': {'strs': ['aabbcc', 'aabbcc', 'cb']}}]
+
+def hidden():
+    return [{'in': {'strs': ['aabbcc', 'aabbcc', 'c']}}, {'in': {'strs': ['abcd', 'abcd', 'ab', 'xyz']}}, {'in': {'strs': ['a', 'b', 'c', 'd']}}, {'in': {'strs': ['x', 'x', 'x']}}, {'in': {'strs': ['a', 'ab', 'abc', 'abcd']}}, {'in': {'strs': ['abcd', 'abcd', 'abc', 'ab', 'a']}}, {'in': {'strs': ['aabbcc', 'aabbcc', 'bc', 'bcc', 'aabbccc']}}, {'in': {'strs': ['abcde', 'abcde', 'acdf', 'bcde', 'abce', 'xyz', 'xyz', 'pqrst', 'pqrst', 'z']}}, {'in': {'strs': ['d', 'db', 'dda', 'bbba', 'dcdea', 'beeabc', 'ebcbaea', 'bcbbdade', 'eaccaaddd', 'daacaedcbc', 'b', 'ad', 'bec', 'acdc', 'edeee', 'edcabc', 'bcbebda', 'ccdbacac', 'daededaee', 'cdcabdeded', 'b', 'ac', 'cac', 'ddaa', 'cadca', 'bceded', 'adcbbac', 'aebedbad', 'cdddeacbc', 'decbdceaaa', 'd', 'ed', 'eeb', 'ecad', 'caaaa', 'cbadaa', 'aeaaccc', 'eddeaede', 'ccbbbbbed', 'bcdcbabaae', 'a', 'ee', 'eae', 'deed', 'edccb', 'eacada', 'eebeaea', 'debebcdc', 'edeeeaaec', 'ddbabbdcdd']}}]

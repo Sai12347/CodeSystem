@@ -1,0 +1,50 @@
+{
+  "title": "House Robber IV",
+  "difficulty": "Medium",
+  "subtopic": "Search on Answer Space",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "There are several consecutive houses along a street, each storing money `nums[i]`. A robber refuses to steal from two **adjacent** houses and wants to steal from **at least `k`** houses.\n\nThe robber's **capability** is the maximum amount of money stolen from any single robbed house. Return the **minimum** capability required to rob at least `k` non-adjacent houses.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^9",
+    "1 <= k <= (nums.length + 1) / 2"
+  ],
+  "hints": [
+    "If you fix a capability threshold `cap`, a house is eligible iff `nums[i] <= cap`.",
+    "To maximize how many non-adjacent eligible houses you can pick, scan left to right and greedily rob every eligible house (skipping the next index); binary search the smallest `cap` achieving count `>= k`."
+  ],
+  "examples": [
+    {
+      "explanation": "Robbing indices 0 (value 2) and 2 (value 5) steals from 2 non-adjacent houses with capability max(2, 5) = 5."
+    },
+    {
+      "explanation": "Robbing indices 0 (value 2) and 4 (value 1) achieves the minimum capability 2."
+    },
+    {
+      "explanation": "The only 3 non-adjacent houses are indices 0, 2, and 4 (values 5, 2, 3), giving capability 5."
+    }
+  ],
+  "timeComplexity": "O(n log M)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minCapability",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

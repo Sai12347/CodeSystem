@@ -1,0 +1,53 @@
+{
+  "title": "Count Subarrays With At Most K Elements Exceeding Threshold",
+  "difficulty": "Easy",
+  "subtopic": "At Most K Elements",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Goldman Sachs"
+  ],
+  "description": "Given an integer array `nums`, an integer `threshold`, and a non-negative integer `k`, return the total number of non-empty contiguous subarrays that contain **at most** `k` elements strictly greater than `threshold` (`nums[i] > threshold`).",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i], threshold <= 10^9",
+    "0 <= k <= nums.length"
+  ],
+  "hints": [
+    "Each element either exceeds `threshold` (`nums[i] > threshold`) or does not; elements equal to `threshold` do not count as exceeding it.",
+    "Maintain a sliding window `[left..right]` counting elements strictly greater than `threshold`; shrink `left` while `exceed > k`, then add `right - left + 1` to the 64-bit answer."
+  ],
+  "examples": [
+    {
+      "explanation": "Only 5 (index 1) and 6 (index 3) exceed 3; out of 10 subarrays, only [2, 5, 3, 6] and [5, 3, 6] contain both, leaving 8 valid subarrays."
+    },
+    {
+      "explanation": "No element is strictly greater than 3, so all 6 non-empty subarrays qualify."
+    },
+    {
+      "explanation": "Every element exceeds 5, so with k = 0 no non-empty subarray qualifies."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSubarraysAtMostKExceeding",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "threshold",
+        "type": "int"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

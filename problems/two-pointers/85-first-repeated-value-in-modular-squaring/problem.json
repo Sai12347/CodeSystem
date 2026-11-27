@@ -1,0 +1,52 @@
+{
+  "title": "Modular Squaring Cycle Length",
+  "difficulty": "Medium",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Google",
+    "Goldman Sachs",
+    "Bloomberg"
+  ],
+  "description": "Given integers `x0`, `c`, and `m`, define the Pollard-rho style modular squaring sequence starting at `x_0 = x0` by `x_{k+1} = (x_k * x_k + c) % m`. Return the length of the cycle eventually entered by this sequence using O(1) extra space.",
+  "constraints": [
+    "2 <= m <= 10^5",
+    "0 <= x0, c < m"
+  ],
+  "hints": [
+    "Since each term lies in `0..m-1`, the sequence must eventually enter a cycle.",
+    "Apply Floyd's fast and slow pointers using 64-bit arithmetic `(long) x * x + c` so squaring does not overflow 32-bit signed integers."
+  ],
+  "examples": [
+    {
+      "explanation": "Starting at 2 with c=1, m=15: 2 -> 5 -> 11 -> 2 -> ..., which has cycle length 3."
+    },
+    {
+      "explanation": "Starting at 0 with c=0, m=10: 0 -> 0 is a fixed point of length 1."
+    },
+    {
+      "explanation": "Starting at 2 with c=1, m=21: 2 -> 5 -> 5 -> ..., settling at fixed point 5 (length 1)."
+    }
+  ],
+  "timeComplexity": "O(m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "modSquareCycleLength",
+    "params": [
+      {
+        "name": "x0",
+        "type": "int"
+      },
+      {
+        "name": "c",
+        "type": "int"
+      },
+      {
+        "name": "m",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

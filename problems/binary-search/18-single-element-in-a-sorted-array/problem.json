@@ -1,0 +1,48 @@
+{
+  "title": "Single Element in a Sorted Array",
+  "difficulty": "Medium",
+  "subtopic": "Standard Bisect",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "You are given a sorted integer array `nums` consisting of only integers where every element appears exactly twice, except for one element which appears exactly once. Return the single element that appears only once. Your solution must run in `O(log n)` time and `O(1)` extra space.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "nums.length is odd.",
+    "0 <= nums[i] <= 10^5",
+    "nums is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "Before the single element, every pair starts at an even index (`nums[2k] == nums[2k + 1]`). After the single element, pairs start at odd indices.",
+    "Force `mid` to be even (decrement by 1 if odd). If `nums[mid] == nums[mid + 1]`, the single element lies to the right (`lo = mid + 2`); otherwise it is at or to the left of `mid` (`hi = mid`)."
+  ],
+  "examples": [
+    {
+      "explanation": "Every number except 2 appears twice, so 2 is the unique element."
+    },
+    {
+      "explanation": "Pairs (3,3), (7,7), and (11,11) surround the single element 10."
+    },
+    {
+      "explanation": "With a single-element array [5], the unique element is 5."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "singleNonDuplicate",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

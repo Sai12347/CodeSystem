@@ -1,0 +1,50 @@
+{
+  "title": "Union of Two Sorted Arrays",
+  "difficulty": "Easy",
+  "subtopic": "Merge Sort",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Meta",
+    "Oracle"
+  ],
+  "description": "Given two integer arrays `a` and `b` sorted in non-decreasing order (either may be empty or contain duplicates), return a new integer array containing all distinct elements present in either `a` or `b`, sorted in strictly increasing order.",
+  "constraints": [
+    "0 <= a.length, b.length <= 10^5",
+    "-10^9 <= a[i], b[i] <= 10^9",
+    "Both a and b are sorted in non-decreasing order."
+  ],
+  "hints": [
+    "Use the linear two-pointer merge scan from merge sort to traverse `a` and `b` in parallel.",
+    "Before appending the smaller candidate value to the result, check whether it equals the last appended element to eliminate duplicates in `O(1)` time."
+  ],
+  "examples": [
+    {
+      "explanation": "Combining distinct elements of [1, 2, 2, 4] and [2, 3, 4, 5] gives [1, 2, 3, 4, 5]."
+    },
+    {
+      "explanation": "When one array is empty, we simply return the deduplicated elements of the other array."
+    },
+    {
+      "explanation": "Negative values and duplicates across both arrays collapse into [-5, -2, 0, 3]."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(n + m)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "unionSorted",
+    "params": [
+      {
+        "name": "a",
+        "type": "int[]"
+      },
+      {
+        "name": "b",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

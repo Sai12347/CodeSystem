@@ -1,0 +1,44 @@
+{
+  "title": "Consecutive Characters",
+  "difficulty": "Easy",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta"
+  ],
+  "description": "The power of a string is the maximum length of a non-empty substring that contains only one unique character. Given a non-empty string `s` of lowercase English letters, return the power of `s`.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s consists of only lowercase English letters."
+  ],
+  "hints": [
+    "Fix a slow pointer `i` at the start of a run of identical characters and advance a fast pointer `j` while `s[j] == s[i]`.",
+    "Record `max(best, j - i)` and jump `i = j` so each character is inspected once."
+  ],
+  "examples": [
+    {
+      "explanation": "The substring \"ee\" has length 2 and is the longest single-character run."
+    },
+    {
+      "explanation": "The substring \"eeeee\" has length 5."
+    },
+    {
+      "explanation": "A single-character string has power 1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxPower",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

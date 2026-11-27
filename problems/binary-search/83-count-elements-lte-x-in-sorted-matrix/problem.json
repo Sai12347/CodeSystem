@@ -1,0 +1,51 @@
+{
+  "title": "Count Elements Less Than or Equal to Target in Sorted Matrix",
+  "difficulty": "Easy",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "You are given an `m x n` integer matrix `matrix` where every row is sorted in non-decreasing order and every column is sorted in non-decreasing order, along with an integer `target`. Return the number of elements in `matrix` that are less than or equal to `target` in `O(m + n)` time.",
+  "constraints": [
+    "1 <= matrix.length <= 500",
+    "1 <= matrix[i].length <= 500",
+    "-10^9 <= matrix[i][j], target <= 10^9",
+    "Every row and every column of matrix is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "Start at the bottom-left corner `(m - 1, 0)` (or top-right corner `(0, n - 1)`).",
+    "At `(r, c)`, if `matrix[r][c] <= target`, then every cell above it in column `c` is also `<= target`, so add `r + 1` and move right; otherwise move up."
+  ],
+  "examples": [
+    {
+      "explanation": "The elements <= 12 are 1, 5, 9, 10, 11, and 12, totaling 6."
+    },
+    {
+      "explanation": "The elements <= -1 are -5, -2, and -1, totaling 3."
+    },
+    {
+      "explanation": "Every element in the matrix is strictly greater than 1, so return 0."
+    }
+  ],
+  "timeComplexity": "O(m + n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countLessOrEqual",
+    "params": [
+      {
+        "name": "matrix",
+        "type": "int[][]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

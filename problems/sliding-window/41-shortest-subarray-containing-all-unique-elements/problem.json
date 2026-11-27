@@ -1,0 +1,46 @@
+{
+  "title": "Shortest Subarray Containing All Distinct Elements",
+  "difficulty": "Medium",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "Given a non-empty integer array `nums`, return the length of the shortest contiguous subarray of `nums` that contains at least one occurrence of every distinct integer value present in `nums`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "First count `totalDistinct`, the number of unique values in the entire array `nums`.",
+    "Expand a dynamic sliding window `[l, r]` with a frequency map; whenever the window contains all `totalDistinct` values, shrink `l` as far as possible while maintaining validity and record the minimum length."
+  ],
+  "examples": [
+    {
+      "explanation": "The distinct values are {1, 3, 4, 7}; the shortest subarray containing all four is [7, 3, 1, 3, 4] of length 5."
+    },
+    {
+      "explanation": "The distinct values are {1, 2}; [1, 2] and [2, 1] both have length 2."
+    },
+    {
+      "explanation": "There is only 1 distinct value (5), so any single-element subarray of length 1 suffices."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "shortestSubarrayWithAllDistinct",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

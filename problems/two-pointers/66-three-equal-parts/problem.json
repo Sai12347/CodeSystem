@@ -1,0 +1,44 @@
+{
+  "title": "Three Equal Parts",
+  "difficulty": "Hard",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Bloomberg"
+  ],
+  "description": "You are given a binary array `arr` consisting of `0`s and `1`s. Divide the array into **3 non-empty parts** `arr[0..i]`, `arr[i+1..j-1]`, and `arr[j..n-1]` (with `0 <= i` and `i + 1 < j < n`) such that all three parts represent the **same binary value** (ignoring leading zeros).\n\nReturn `[i, j]` if such a split exists, or `[-1, -1]` if it is impossible. If all elements in `arr` are `0` (so multiple splits are valid), return `[0, 2]`.",
+  "constraints": [
+    "3 <= arr.length <= 3 * 10^4",
+    "`arr[k]` is `0` or `1`."
+  ],
+  "hints": [
+    "Every part must contain the exact same number of `1`s (`ones / 3`), and the third part fixes the exact bit pattern including all trailing zeros.",
+    "Place three pointers at the first `1` of each part (`p1`, `p2`, `p3`) and advance all three simultaneously until `p3` reaches `n`; if every bit matches, return `[p1 - 1, p2]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Splitting at [0, 3] produces [1], [0, 1], and [0, 1], all equal to binary 1."
+    },
+    {
+      "explanation": "There are four 1s in the array, which cannot be divided evenly among 3 parts, so return [-1, -1]."
+    },
+    {
+      "explanation": "Splitting at [0, 2] produces [1], [1], and [0, 0, 1], all equal to binary 1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "threeEqualParts",
+    "params": [
+      {
+        "name": "arr",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

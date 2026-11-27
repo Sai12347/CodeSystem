@@ -1,0 +1,51 @@
+{
+  "title": "Frequency of the Most Frequent Element",
+  "difficulty": "Medium",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Uber"
+  ],
+  "description": "The frequency of an element is the number of times it occurs in an array. You are given an integer array `nums` of positive integers and an integer `k`. In one operation, you can choose any index of `nums` and increment the element at that index by `1`. Return the maximum possible frequency of an element after performing at most `k` operations.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^5",
+    "1 <= k <= 10^5"
+  ],
+  "hints": [
+    "Sort `nums` in ascending order: to maximize the frequency of target value `nums[r]`, it is always optimal to increment a contiguous block of elements immediately to its left.",
+    "Maintain a sliding window `[l, r]` and its 64-bit `windowSum`. The operations required to raise every element in `[l, r]` to `nums[r]` is `nums[r] * (r - l + 1) - windowSum`; shrink `l` whenever this cost exceeds `k`."
+  ],
+  "examples": [
+    {
+      "explanation": "Increment 1 three times and 2 two times (5 operations total) to get [4, 4, 4], frequency 3."
+    },
+    {
+      "explanation": "Using at most 5 operations, we can make [4, 4], [8, 8], or [13, 13], giving maximum frequency 2."
+    },
+    {
+      "explanation": "The smallest difference between any two elements is 3 > 2, so the maximum achievable frequency is 1."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxFrequency",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

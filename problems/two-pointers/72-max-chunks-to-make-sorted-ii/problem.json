@@ -1,0 +1,44 @@
+{
+  "title": "Max Chunks To Make Sorted II",
+  "difficulty": "Hard",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft"
+  ],
+  "description": "You are given an integer array `arr` (which may contain duplicates).\n\nWe split `arr` into some number of **chunks** (contiguous partitions), and individually sort each chunk. After concatenating them in their original chunk order, the result must equal the fully sorted array.\n\nReturn the **largest** number of chunks we can make to sort the array.",
+  "constraints": [
+    "1 <= arr.length <= 2000",
+    "0 <= arr[i] <= 10^8"
+  ],
+  "hints": [
+    "A valid partition boundary can be placed between index `i` and `i + 1` if and only if every element in `arr[0..i]` is less than or equal to every element in `arr[i+1..n-1]`.",
+    "Precompute suffix minimums `suffix_min[i] = min(arr[i..n-1])`, then scan left to right maintaining `prefix_max` and count every index `i < n - 1` where `prefix_max <= suffix_min[i + 1]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Because the array is strictly decreasing, any split leaves an inversion across the boundary, so at most 1 chunk is possible."
+    },
+    {
+      "explanation": "We can split into 4 chunks: [2, 1], [3], [4], [4]."
+    },
+    {
+      "explanation": "The array is already sorted, so every element can be its own chunk (5 chunks)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxChunksToSorted",
+    "params": [
+      {
+        "name": "arr",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

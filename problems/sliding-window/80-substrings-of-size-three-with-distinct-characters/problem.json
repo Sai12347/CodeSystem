@@ -1,0 +1,44 @@
+{
+  "title": "Substrings of Size Three with Distinct Characters",
+  "difficulty": "Easy",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Apple"
+  ],
+  "description": "A string is called good if there are no repeated characters in it. Given a string `s` consisting of lowercase English letters, return the number of good contiguous substrings of `s` of length `3`. Note that multiple occurrences of the same substring at different starting positions are counted separately.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s consists of lowercase English letters."
+  ],
+  "hints": [
+    "Slide a fixed window of size 3 across `s` from index `0` to `s.length - 3`.",
+    "A 3-character window `[i..i+2]` has all distinct characters if and only if `s[i] != s[i+1]`, `s[i] != s[i+2]`, and `s[i+1] != s[i+2]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Length-3 substrings are \"xyz\", \"yzz\", \"zza\", \"zaz\"; only \"xyz\" has 3 distinct characters."
+    },
+    {
+      "explanation": "The 4 good length-3 substrings are \"abc\", \"bca\", \"cab\", and \"abc\" (counted twice at different positions)."
+    },
+    {
+      "explanation": "\"ab\" has length 2 < 3, so there are 0 substrings of length 3."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countGoodSubstrings",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

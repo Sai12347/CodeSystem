@@ -1,0 +1,46 @@
+{
+  "title": "Minimum Swaps to Sort Distinct Array",
+  "difficulty": "Medium",
+  "subtopic": "Dutch Flag",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "Given an integer array `nums` of `n` distinct integers, return the minimum number of arbitrary swaps (swapping elements at any two indices) needed to sort `nums` in strictly increasing order.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "All elements of nums are distinct."
+  ],
+  "hints": [
+    "Pair each value with its original index and sort the pairs by value to determine where each element belongs in the sorted array.",
+    "Follow the resulting permutation cycles: each cycle of length `L` requires `L - 1` swaps."
+  ],
+  "examples": [
+    {
+      "explanation": "Swapping 4 with 1 and 3 with 2 sorts [4, 3, 2, 1] in 2 swaps."
+    },
+    {
+      "explanation": "Swapping 5 with 2 and 4 with 3 sorts [1, 5, 4, 3, 2] into [1, 2, 3, 4, 5] in 2 swaps."
+    },
+    {
+      "explanation": "Already strictly increasing, so 0 swaps are needed."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minSwapsDistinct",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

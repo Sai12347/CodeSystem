@@ -1,0 +1,46 @@
+{
+  "title": "Split a String Into the Max Number of Unique Substrings",
+  "difficulty": "Medium",
+  "subtopic": "Subsets",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Bloomberg"
+  ],
+  "leetcode": 1593,
+  "description": "Given a string `s`, return the maximum number of unique non-empty substrings into which `s` can be split such that concatenating the substrings in order equals `s`.",
+  "constraints": [
+    "1 <= s.length <= 16",
+    "s contains only lowercase English letters."
+  ],
+  "hints": [
+    "At each index `start`, try every substring `s[start:end]` that is not yet in your `seen` hash set, recurse from `end`, and backtrack.",
+    "Prune any branch where `len(seen) + (n - start) <= best`, because the remaining `n - start` characters can produce at most `n - start` additional substrings."
+  ],
+  "examples": [
+    {
+      "explanation": "\"ababccc\" can be split into 5 unique substrings: [\"a\", \"b\", \"ab\", \"c\", \"cc\"]."
+    },
+    {
+      "explanation": "\"aba\" can be split into 2 unique substrings: [\"a\", \"ba\"] or [\"ab\", \"a\"]."
+    },
+    {
+      "explanation": "\"aa\" cannot be split into two \"a\" substrings since they are not unique, so the maximum is 1 ([\"aa\"])."
+    }
+  ],
+  "timeComplexity": "O(n * 2^n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxUniqueSplit",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

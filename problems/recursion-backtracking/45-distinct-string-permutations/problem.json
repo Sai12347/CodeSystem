@@ -1,0 +1,46 @@
+{
+  "title": "All Distinct Permutations of a String",
+  "difficulty": "Easy",
+  "subtopic": "Permutations",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Google",
+    "Meta",
+    "Adobe"
+  ],
+  "description": "Given a string `s` consisting of lowercase English letters (which may contain duplicate characters), return a list of all distinct permutations of `s` sorted in strictly ascending lexicographical order.",
+  "constraints": [
+    "1 <= s.length <= 6",
+    "s consists of lowercase English letters."
+  ],
+  "hints": [
+    "Sort the characters of `s` first so backtracking naturally visits permutations in lexicographical order.",
+    "Track which indices are currently used, and skip placing `chars[i]` if `chars[i] == chars[i - 1]` and index `i - 1` is not currently used."
+  ],
+  "examples": [
+    {
+      "explanation": "The three unique rearrangements of 'aab' in lexicographical order are 'aab', 'aba', and 'baa'."
+    },
+    {
+      "explanation": "All 3! = 6 permutations of 'abc' are distinct and returned in sorted order."
+    },
+    {
+      "explanation": "Because all characters are identical, 'aa' has only one distinct permutation: ['aa']."
+    }
+  ],
+  "timeComplexity": "O(n * n!)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "distinctPermutations",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "List<String>"
+  }
+}

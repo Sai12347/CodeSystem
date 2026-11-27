@@ -1,0 +1,48 @@
+{
+  "title": "Median in a Row-Wise Sorted Matrix",
+  "difficulty": "Medium",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Meta"
+  ],
+  "description": "You are given an `m x n` integer matrix `mat` where every row is sorted in non-decreasing order and the total number of elements `m * n` is guaranteed to be odd. Return the exact median of all elements in the matrix without flattening and sorting the matrix.",
+  "constraints": [
+    "1 <= mat.length <= 500",
+    "1 <= mat[i].length <= 500",
+    "mat.length * mat[0].length is odd.",
+    "-10^9 <= mat[i][j] <= 10^9",
+    "Every row of mat is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "The median is the smallest integer `x` such that at least `(m * n + 1) / 2` elements in the matrix are `<= x`.",
+    "Binary search `x` in `[min(row[0]), max(row[-1])]` and count elements `<= x` by summing `upper_bound(row, x)` over all `m` rows."
+  ],
+  "examples": [
+    {
+      "explanation": "All 9 elements sorted are [1, 2, 3, 3, 5, 6, 6, 9, 9], whose 5th (middle) element is 5."
+    },
+    {
+      "explanation": "The single sorted row [1, 2, 3] has median 2."
+    },
+    {
+      "explanation": "All 9 elements sorted are [-5, -3, -1, 0, 1, 2, 3, 4, 10], whose middle element is 1."
+    }
+  ],
+  "timeComplexity": "O(m log n log(max - min))",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "matrixMedian",
+    "params": [
+      {
+        "name": "mat",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Count Inversions",
+  "difficulty": "Medium",
+  "subtopic": "Merge Sort",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Meta",
+    "Adobe"
+  ],
+  "description": "Given an integer array `nums` of length `n`, return the total number of inversions in `nums`. An inversion is a pair of indices `(i, j)` such that `0 <= i < j < n` and `nums[i] > nums[j]`. Equal elements do not form an inversion. Your solution should run in `O(n log n)` time using merge sort.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "During the merge step of merge sort, both the left half `nums[l..mid]` and the right half `nums[mid+1..r]` are already sorted.",
+    "Whenever `left[i] > right[j]`, every remaining element `left[i..mid]` is also strictly greater than `right[j]`, contributing `mid - i + 1` inversions at once."
+  ],
+  "examples": [
+    {
+      "explanation": "The inversions are (2, 1), (4, 1), and (4, 3) \u2014 3 pairs in total."
+    },
+    {
+      "explanation": "The array is already sorted in non-decreasing order, so there are 0 inversions."
+    },
+    {
+      "explanation": "Every pair of indices forms an inversion in a strictly decreasing array of length 4: 4 * 3 / 2 = 6."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countInversions",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

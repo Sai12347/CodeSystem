@@ -1,0 +1,50 @@
+{
+  "title": "Minimum Weighted Distance to Meeting Point",
+  "difficulty": "Medium",
+  "subtopic": "Quick Sort",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Uber",
+    "Goldman Sachs"
+  ],
+  "description": "You are given `n` points on a 1D line at integer coordinates `pos[i]` with positive integer weights `weights[i]`. Choose an integer meeting point `x` that minimizes the total weighted distance `sum(weights[i] * |pos[i] - x|)` over all `0 <= i < n`, and return this minimum total weighted distance.",
+  "constraints": [
+    "1 <= pos.length == weights.length <= 10^5",
+    "-10^6 <= pos[i] <= 10^6",
+    "1 <= weights[i] <= 10^6"
+  ],
+  "hints": [
+    "Just as the unweighted L1 distance is minimized at the median, the weighted L1 distance is minimized at the weighted median: the coordinate where cumulative weight reaches at least `(totalWeight + 1) // 2`.",
+    "Adapt 3-way randomized Quickselect to sum the weights of the `< pivot` and `== pivot` partitions so you find the weighted median in `O(n)` average time."
+  ],
+  "examples": [
+    {
+      "explanation": "Total weight is 6; cumulative weight reaches 3 at pos = 5 (weight 1 at 1, weight 3 at 5), giving cost 1*4 + 3*0 + 2*5 = 14."
+    },
+    {
+      "explanation": "Heavy weight 10 at pos = 2 pulls the weighted median to 2, yielding cost 10*0 + 1*8 = 8."
+    },
+    {
+      "explanation": "With a single point, choosing x = pos[0] gives distance 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minWeightedDistance",
+    "params": [
+      {
+        "name": "pos",
+        "type": "int[]"
+      },
+      {
+        "name": "weights",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

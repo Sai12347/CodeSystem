@@ -1,0 +1,45 @@
+{
+  "title": "Find Longest Special Substring That Occurs Thrice",
+  "difficulty": "Medium",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Bloomberg"
+  ],
+  "description": "A string is called **special** if it is non-empty and consists of only a single repeated character (for example, `\"a\"`, `\"bbb\"`, or `\"cccc\"`). Given a string `s` consisting of lowercase English letters, return the length of the longest special substring of `s` that occurs at least `3` times in `s` (overlapping occurrences are allowed). If no special substring occurs at least `3` times, return `-1`.",
+  "constraints": [
+    "3 <= s.length <= 10^5",
+    "s consists of lowercase English letters."
+  ],
+  "hints": [
+    "Group `s` into maximal runs of identical characters; for each letter `'a'..'z'`, only the three longest run lengths `r1 >= r2 >= r3` can determine the answer.",
+    "From those top three runs, a letter can achieve length `max(r1 - 2, min(r1 - 1, r2), r3)` at least three times."
+  ],
+  "examples": [
+    {
+      "explanation": "The special substring \"aa\" occurs 3 times (at indices 0, 1, and 2), giving maximum length 2."
+    },
+    {
+      "explanation": "No character occurs 3 times in \"abcdef\", so return -1."
+    },
+    {
+      "explanation": "The special substring \"a\" occurs 3 times, giving maximum length 1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumLengthSpecialThrice",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

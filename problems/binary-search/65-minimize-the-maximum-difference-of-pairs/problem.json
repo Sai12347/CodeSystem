@@ -1,0 +1,50 @@
+{
+  "title": "Minimize the Maximum Difference of Pairs",
+  "difficulty": "Medium",
+  "subtopic": "Search on Answer Space",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Netflix"
+  ],
+  "description": "You are given a 0-indexed integer array `nums` and an integer `p`.\n\nFind `p` **disjoint** index pairs `(i_1, j_1), ..., (i_p, j_p)` (no index may appear in more than one pair) such that the **maximum** difference `|nums[i_k] - nums[j_k]|` across all `p` pairs is **minimized**.\n\nReturn that minimized maximum difference. Note that if `p == 0`, the maximum of an empty set is `0`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "0 <= nums[i] <= 10^9",
+    "0 <= p <= nums.length / 2"
+  ],
+  "hints": [
+    "After sorting `nums`, an optimal choice of pairs can always match adjacent elements.",
+    "Binary search the maximum allowed difference `d` over `[0, nums[n - 1] - nums[0]]`: scan left to right and greedily pair `(i, i + 1)` whenever `nums[i + 1] - nums[i] <= d` (skipping ahead by 2), checking if at least `p` pairs are formed."
+  ],
+  "examples": [
+    {
+      "explanation": "Sorting gives [1, 1, 2, 3, 7, 10]; choosing pairs (1, 1) and (2, 3) achieves maximum difference max(0, 1) = 1."
+    },
+    {
+      "explanation": "Choosing the two 2s gives 1 pair with difference 0."
+    },
+    {
+      "explanation": "Sorting gives [1, 2, 2, 2, 3, 3, 4]; pairing (1, 2), (2, 2), and (3, 3) yields maximum difference 1."
+    }
+  ],
+  "timeComplexity": "O(n log n + n log D)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimizeMax",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "p",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

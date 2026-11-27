@@ -1,0 +1,51 @@
+{
+  "title": "Count Occurrences of Target in Row-Sorted Matrix",
+  "difficulty": "Easy",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Bloomberg",
+    "Atlassian"
+  ],
+  "description": "You are given an `m x n` integer matrix `mat` where every row is sorted in non-decreasing order (columns are not necessarily sorted) and an integer `target`. Return the total number of times `target` appears across all rows of `mat` in `O(m log n)` time.",
+  "constraints": [
+    "1 <= mat.length <= 500",
+    "1 <= mat[i].length <= 500",
+    "-10^9 <= mat[i][j], target <= 10^9",
+    "Every row of mat is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "Because each row is sorted, all occurrences of `target` in a row are contiguous.",
+    "For each row where `row[0] <= target <= row[n - 1]`, add `upper_bound(row, target) - lower_bound(row, target)` in `O(log n)` time."
+  ],
+  "examples": [
+    {
+      "explanation": "Target 2 appears 2 times in row 0, 2 times in row 1, and 1 time in row 2, totaling 5."
+    },
+    {
+      "explanation": "Target 7 does not appear in any row, so return 0."
+    },
+    {
+      "explanation": "All 4 entries equal 4, giving 4."
+    }
+  ],
+  "timeComplexity": "O(m log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countOccurrencesMatrix",
+    "params": [
+      {
+        "name": "mat",
+        "type": "int[][]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

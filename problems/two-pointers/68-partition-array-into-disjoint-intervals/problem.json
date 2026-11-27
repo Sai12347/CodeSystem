@@ -1,0 +1,45 @@
+{
+  "title": "Partition Array into Disjoint Intervals",
+  "difficulty": "Medium",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Bloomberg"
+  ],
+  "description": "Given an integer array `nums`, partition it into two contiguous non-empty subarrays `left` and `right` such that:\n- Every element in `left` is less than or equal to every element in `right`.\n- `left` and `right` are both non-empty.\n- `left` has the **smallest** possible length.\n\nReturn the length of `left` after such a partitioning. Test cases are generated such that a valid partition always exists.",
+  "constraints": [
+    "2 <= nums.length <= 10^5",
+    "0 <= nums[i] <= 10^6",
+    "There is guaranteed to be at least one valid partition."
+  ],
+  "hints": [
+    "Track `left_max` (the maximum inside the current `left` prefix), `curr_max` (the maximum seen so far), and `partition_idx`.",
+    "Whenever `nums[i] < left_max`, element `i` must belong to `left`, so extend `partition_idx = i` and update `left_max = curr_max`."
+  ],
+  "examples": [
+    {
+      "explanation": "Partitioning into left = [5, 0, 3] (max 5) and right = [8, 6] (min 6) gives the shortest valid left length of 3."
+    },
+    {
+      "explanation": "Partitioning into left = [1, 1, 1, 0] (max 1) and right = [6, 12] (min 6) gives length 4."
+    },
+    {
+      "explanation": "With [1, 1], left = [1] and right = [1] satisfies 1 <= 1, giving minimum length 1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "partitionDisjoint",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

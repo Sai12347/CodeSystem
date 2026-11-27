@@ -1,0 +1,50 @@
+{
+  "title": "Make Sum Divisible by P",
+  "difficulty": "Medium",
+  "subtopic": "Hash + Prefix",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given an array of positive integers `nums` and a positive integer `p`. Remove the smallest contiguous subarray (possibly empty, but you are not allowed to remove the entire array) so that the sum of the remaining elements is divisible by `p`. Return the length of the smallest subarray that must be removed, or `-1` if it is impossible.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^9",
+    "1 <= p <= 10^9"
+  ],
+  "hints": [
+    "Let `rem = sum(nums) % p`. If `rem == 0`, return `0`. Otherwise, removing subarray `nums[l..r]` makes the remaining sum divisible by `p` iff `sum(nums[l..r]) % p == rem`.",
+    "Track the latest index for each prefix sum modulo `p` in a hash map; at index `i` with prefix remainder `cur`, look up `(cur - rem + p) % p`."
+  ],
+  "examples": [
+    {
+      "explanation": "Total sum is 10 (10 % 6 = 4). Removing the length-1 subarray [4] leaves sum 6, which is divisible by 6."
+    },
+    {
+      "explanation": "Total sum is 16 (16 % 9 = 7). Removing [5, 2] of length 2 leaves sum 9, divisible by 9."
+    },
+    {
+      "explanation": "Total sum is 6, which is already divisible by 3, so remove 0 elements."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minSubarray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "p",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Sort a K-Sorted Array",
+  "difficulty": "Medium",
+  "subtopic": "Heap Sort",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Meta",
+    "Uber"
+  ],
+  "description": "Given an integer array `nums` and an integer `k` (`0 <= k < nums.length`) such that every element in `nums` is at most `k` positions away from its target index in the ascending sorted array, return the fully sorted array. Aim for `O(n log(k + 1))` time and `O(k)` auxiliary space using a min-heap.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "0 <= k < nums.length",
+    "-10^9 <= nums[i] <= 10^9",
+    "Every element in nums is at most k positions away from its sorted index."
+  ],
+  "hints": [
+    "The smallest element of the entire array must appear among the first `k + 1` elements.",
+    "Maintain a min-heap of size `k + 1`: push the first `k + 1` elements, then repeatedly pop the minimum into the result and push the next element."
+  ],
+  "examples": [
+    {
+      "explanation": "Each element is within 3 positions of its sorted index; sorting yields [2, 3, 5, 6, 8, 9, 10]."
+    },
+    {
+      "explanation": "With k = 0 the array is already sorted: [1, 4, 7, 9]."
+    },
+    {
+      "explanation": "Negative and duplicate values are sorted cleanly within distance 2: [-5, -2, -2, 0, 3, 4]."
+    }
+  ],
+  "timeComplexity": "O(n log k)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "sortKSortedArray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

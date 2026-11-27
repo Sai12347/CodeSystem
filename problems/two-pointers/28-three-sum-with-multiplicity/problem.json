@@ -1,0 +1,50 @@
+{
+  "title": "3Sum With Multiplicity",
+  "difficulty": "Medium",
+  "subtopic": "Converging Pointers",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Goldman Sachs"
+  ],
+  "description": "Given an integer array `arr` and an integer `target`, return the number of tuples `(i, j, k)` such that `0 <= i < j < k < arr.length` and `arr[i] + arr[j] + arr[k] == target`. Since the answer can be very large, return it modulo `10^9 + 7`.",
+  "constraints": [
+    "3 <= arr.length <= 3000",
+    "0 <= arr[i] <= 100",
+    "0 <= target <= 300"
+  ],
+  "hints": [
+    "Sort `arr`, fix index `i`, and use converging pointers `left = i + 1` and `right = n - 1` to find pairs summing to `target - arr[i]`.",
+    "When `arr[left] + arr[right] == rem`, handle two cases carefully: if `arr[left] != arr[right]`, multiply the duplicate run lengths at both ends; if `arr[left] == arr[right]`, add `m * (m - 1) / 2` where `m = right - left + 1` and break."
+  ],
+  "examples": [
+    {
+      "explanation": "Enumerating by values: (1, 2, 5) occurs 8 times, (1, 3, 4) occurs 8 times, (2, 2, 4) occurs 2 times, and (2, 3, 3) occurs 2 times, totaling 20."
+    },
+    {
+      "explanation": "Choosing one 1 (2 ways) and two 2s (C(4, 2) = 6 ways) gives 2 * 6 = 12 tuples."
+    },
+    {
+      "explanation": "Only the single triplet (2, 1, 3) sums to 6, returning 1."
+    }
+  ],
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "threeSumMulti",
+    "params": [
+      {
+        "name": "arr",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

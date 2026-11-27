@@ -1,0 +1,45 @@
+{
+  "title": "Array Nesting",
+  "difficulty": "Medium",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Apple",
+    "Google",
+    "Amazon"
+  ],
+  "description": "You are given an integer array `nums` of length `n` that is a permutation of the numbers in the range `[0, n - 1]`. For any starting index `k`, define the set `S[k] = {nums[k], nums[nums[k]], nums[nums[nums[k]]], ...}` stopping right before a duplicate element appears. Return the length of the longest such set `S[k]`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "0 <= nums[i] < nums.length",
+    "All values of nums are distinct."
+  ],
+  "hints": [
+    "Because `nums` is a permutation of `0..n-1`, the directed graph `i -> nums[i]` decomposes cleanly into disjoint cycles.",
+    "Traverse each unvisited cycle once, marking visited indices in-place with `-1` to achieve O(n) time and O(1) extra space."
+  ],
+  "examples": [
+    {
+      "explanation": "Starting at index 0 gives the cycle {5, 6, 2, 0} of length 4, which is the longest."
+    },
+    {
+      "explanation": "Every element maps to itself, so every cycle has length 1."
+    },
+    {
+      "explanation": "All four indices form a single cycle 0 -> 1 -> 2 -> 3 -> 0 of length 4."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "arrayNesting",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

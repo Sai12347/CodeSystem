@@ -1,0 +1,55 @@
+{
+  "title": "Check if Word Can Be Placed In Crossword",
+  "difficulty": "Medium",
+  "subtopic": "Board Puzzles",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "leetcode": 2018,
+  "description": "You are given an `m x n` character matrix `board` representing a crossword puzzle where `' '` is an empty cell, `'#'` is a blocked cell, and lowercase English letters `'a'..'z'` are already placed characters, along with a non-empty lowercase string `word`. Return `true` if `word` can be placed horizontally (left-to-right or right-to-left) or vertically (top-to-bottom or bottom-to-top) such that: (1) every cell along the placement is `' '` or already contains the matching letter of `word`, (2) the placement does not pass through any `'#'`, and (3) the cells immediately preceding the start and immediately following the end of the placement are either out of bounds or `'#'`. Otherwise return `false`.",
+  "constraints": [
+    "1 <= board.length <= 200",
+    "1 <= board[i].length <= 200",
+    "1 <= m * n <= 4000",
+    "board[i][j] is ' ', '#', or a lowercase English letter.",
+    "1 <= word.length <= max(m, n)",
+    "word consists only of lowercase English letters."
+  ],
+  "hints": [
+    "Every valid placement must occupy a maximal contiguous horizontal or vertical run of non-`'#'` cells whose length equals `word.length`.",
+    "Scan each row and each column in `O(m * n)` total time, splitting on `'#'`; whenever a segment has length `word.length`, test whether it matches `word` forward or in reverse."
+  ],
+  "examples": [
+    {
+      "explanation": "\"abc\" can be placed vertically top-to-bottom in column 1, whose maximal slot [' ', ' ', 'c'] matches \"abc\"."
+    },
+    {
+      "explanation": "Every maximal horizontal slot has length 1 and every maximal vertical slot has length 3, so \"ac\" (length 2) cannot fit."
+    },
+    {
+      "explanation": "\"ca\" can be placed horizontally right-to-left in row 2's maximal slot [' ', 'c'] of length 2."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "placeWordInCrossword",
+    "params": [
+      {
+        "name": "board",
+        "type": "char[][]"
+      },
+      {
+        "name": "word",
+        "type": "String"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

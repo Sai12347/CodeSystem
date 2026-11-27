@@ -1,0 +1,48 @@
+{
+  "title": "Count Permutations With Allowed Positions",
+  "difficulty": "Medium",
+  "subtopic": "Permutations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Bloomberg",
+    "Goldman Sachs",
+    "Meta"
+  ],
+  "description": "Given an `n x n` binary matrix `allowed` where `allowed[i][j]` is `1` if value `j` is permitted at index `i` and `0` otherwise, return the number of permutations `p` of `[0, 1, ..., n - 1]` such that `allowed[i][p[i]] == 1` for every `0 <= i < n`.",
+  "constraints": [
+    "1 <= n <= 10",
+    "allowed.length == n",
+    "allowed[i].length == n",
+    "allowed[i][j] is either 0 or 1."
+  ],
+  "hints": [
+    "Think of assigning rows `0, 1, ..., n - 1` in order, remembering only the bitmask of columns already taken.",
+    "Because the number of set bits in `mask` uniquely determines the current row `i = popcount(mask)`, a 1D bitmask DP table `dp[mask]` solves the problem in `O(n * 2^n)` time."
+  ],
+  "examples": [
+    {
+      "explanation": "All positions are allowed on a 2x2 grid, so both permutations [0, 1] and [1, 0] are valid (2)."
+    },
+    {
+      "explanation": "With diagonal forbidden (derangements of 3 elements), only [1, 2, 0] and [2, 0, 1] are valid (2)."
+    },
+    {
+      "explanation": "Row 1 has no allowed columns, so 0 valid permutations exist."
+    }
+  ],
+  "timeComplexity": "O(n * 2^n)",
+  "spaceComplexity": "O(2^n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countAllowedPermutations",
+    "params": [
+      {
+        "name": "allowed",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

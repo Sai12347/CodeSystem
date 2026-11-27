@@ -1,0 +1,54 @@
+{
+  "title": "Maximum Number of Robots Within Budget",
+  "difficulty": "Hard",
+  "subtopic": "At Most K Elements",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Uber"
+  ],
+  "description": "You have `n` robots indexed `0` through `n - 1`. You are given two integer arrays `chargeTimes` and `runningCosts` of length `n`, and a non-negative `long` integer `budget`. The total cost of running `k` consecutive robots from index `l` to `r` (`k = r - l + 1`) is `max(chargeTimes[l..r]) + k * sum(runningCosts[l..r])`. Return the maximum number of consecutive robots you can run such that the total cost does not exceed `budget`. If no single robot fits within `budget`, return `0`.",
+  "constraints": [
+    "1 <= chargeTimes.length == runningCosts.length <= 5 * 10^4",
+    "1 <= chargeTimes[i], runningCosts[i] <= 10^5",
+    "0 <= budget <= 10^15"
+  ],
+  "hints": [
+    "Because all charge times and running costs are positive, shrinking a window from the left can only reduce its total cost, enabling a two-pointer sliding window.",
+    "Maintain a monotonic decreasing deque of indices to query `max(chargeTimes[left..right])` in O(1) amortized time alongside the running sum of `runningCosts`."
+  ],
+  "examples": [
+    {
+      "explanation": "Running robots 0..2 gives max(3, 6, 1) + 3 * (2 + 1 + 3) = 6 + 18 = 24 <= 25, so 3 consecutive robots can run."
+    },
+    {
+      "explanation": "Every single robot costs at least 20 (11+10=21, 12+8=20, 19+7=26), exceeding budget 19, so return 0."
+    },
+    {
+      "explanation": "All 4 robots together cost max(1, 2, 3, 4) + 4 * 4 = 20 <= 20, so return 4."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumRobots",
+    "params": [
+      {
+        "name": "chargeTimes",
+        "type": "int[]"
+      },
+      {
+        "name": "runningCosts",
+        "type": "int[]"
+      },
+      {
+        "name": "budget",
+        "type": "long"
+      }
+    ],
+    "returns": "int"
+  }
+}

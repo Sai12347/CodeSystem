@@ -1,0 +1,53 @@
+{
+  "title": "Distribute Repeating Integers",
+  "difficulty": "Hard",
+  "subtopic": "Constraint Pruning",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "leetcode": 1655,
+  "description": "You are given an integer array `nums` containing at most 50 distinct values, and an integer array `quantity` where `quantity[j]` is the number of integers the `j`-th customer ordered. Determine whether it is possible to distribute elements from `nums` so that every customer `j` receives `quantity[j]` copies of the exact same integer value, using each element of `nums` at most once. Return `true` if such a distribution exists, and `false` otherwise.",
+  "constraints": [
+    "1 <= nums.length <= 10^4",
+    "1 <= nums[i] <= 1000",
+    "1 <= quantity.length <= 10",
+    "1 <= quantity[j] <= 10^4",
+    "nums contains at most 50 distinct values."
+  ],
+  "hints": [
+    "Only the frequencies of distinct values in `nums` matter; discard any frequency smaller than `min(quantity)` and sort `quantity` in descending order so the most constrained orders are placed first.",
+    "At each recursion depth, skip trying two frequency buckets that currently hold the exact same remaining count, as they produce symmetric subproblems."
+  ],
+  "examples": [
+    {
+      "explanation": "The counts are {1:1, 2:1, 3:1, 4:1}; no single integer appears twice, so customer 0 cannot receive 2 identical copies."
+    },
+    {
+      "explanation": "The value 3 appears 3 times, so we can give two 3s to customer 0."
+    },
+    {
+      "explanation": "We have three 1s and two 2s, satisfying orders of size 2 and 2 using 1s for one customer and 2s for the other."
+    }
+  ],
+  "timeComplexity": "O(m * k^m) pruned",
+  "spaceComplexity": "O(k + m)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "canDistribute",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "quantity",
+        "type": "int[]"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

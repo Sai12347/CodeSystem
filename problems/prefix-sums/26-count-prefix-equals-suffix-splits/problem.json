@@ -1,0 +1,45 @@
+{
+  "title": "Count Balanced Prefix-Suffix Splits",
+  "difficulty": "Easy",
+  "subtopic": "1D Prefix Sum",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Goldman Sachs",
+    "Oracle"
+  ],
+  "description": "Given an integer array `nums` of length `n`, count the number of split indices `i` (`0 <= i < n - 1`) such that the prefix sum `nums[0] + ... + nums[i]` is strictly equal to the suffix sum `nums[i + 1] + ... + nums[n - 1]`. Both parts must be non-empty.",
+  "constraints": [
+    "2 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Compute the total sum `total` in 64-bit arithmetic; if `total` is odd, no balanced split can exist.",
+    "Otherwise, iterate `i` from `0` to `n - 2` maintaining the running prefix sum `left` and count every position where `2 * left == total`."
+  ],
+  "examples": [
+    {
+      "explanation": "Only i = 1 splits [1, 2, 3] into [1, 2] (sum 3) and [3] (sum 3), so the count is 1."
+    },
+    {
+      "explanation": "Every split i = 0, 1, 2 divides [0, 0, 0, 0] into two zero-sum parts, giving 3."
+    },
+    {
+      "explanation": "The total sum is 7 (odd), so no split can make prefix and suffix sums equal."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countBalancedSplits",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Minimum Number of K Consecutive Bit Flips",
+  "difficulty": "Hard",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Bloomberg"
+  ],
+  "description": "You are given a binary array `nums` (containing only `0` and `1`) and an integer `k`.\n\nA **k-bit flip** chooses a contiguous subarray of length `k` from `nums` and simultaneously changes every `0` in that subarray to `1` and every `1` to `0`.\n\nReturn the **minimum** number of k-bit flips required so that there are no `0`s in `nums`. If it is impossible, return `-1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "nums[i] is either 0 or 1",
+    "1 <= k <= nums.length"
+  ],
+  "hints": [
+    "Process indices greedily from left to right: the first remaining `0` at index `i` can only be fixed by starting a length-`k` flip at index `i`.",
+    "Use a parity difference array `diff[n + 1]` and a running flip parity `curFlips`: starting a flip at `i` toggles `curFlips ^= 1` and schedules its end with `diff[i + k] ^= 1`."
+  ],
+  "examples": [
+    {
+      "explanation": "With k = 1, flip index 0 and index 2 individually for 2 flips."
+    },
+    {
+      "explanation": "Flipping [0, 1] or [1, 2] cannot eliminate the single 0 at index 2 without creating another 0, so return -1."
+    },
+    {
+      "explanation": "Flip subarrays starting at indices 0, 4, and 5 (3 flips total) to turn the entire array into 1s."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minKBitFlips",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

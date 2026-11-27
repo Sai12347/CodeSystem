@@ -1,0 +1,50 @@
+{
+  "title": "Count Substrings With Exactly K Distinct Characters",
+  "difficulty": "Medium",
+  "subtopic": "At Most K Elements",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Oracle"
+  ],
+  "description": "Given a string `s` consisting only of lowercase English letters and an integer `k`, return the total number of contiguous substrings of `s` that contain **exactly** `k` distinct characters.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "`s` consists only of lowercase English letters.",
+    "1 <= k <= 26"
+  ],
+  "hints": [
+    "Apply the exact-to-at-most reduction: `exact(k) = at_most(k) - at_most(k - 1)`.",
+    "Use a fixed 26-element frequency array in `at_most(limit)` to count substrings with at most `limit` distinct characters in `O(n)` time and `O(1)` space."
+  ],
+  "examples": [
+    {
+      "explanation": "The 3 substrings with exactly 2 distinct characters are \"ab\", \"ba\", and \"aba\"."
+    },
+    {
+      "explanation": "The 7 substrings with 1 distinct character are each of the 6 single characters plus \"aa\"."
+    },
+    {
+      "explanation": "\"abc\" only contains 3 distinct characters in total, so 0 substrings have 4 distinct characters."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSubstringsExactKDistinct",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

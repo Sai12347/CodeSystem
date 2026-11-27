@@ -1,0 +1,45 @@
+{
+  "title": "Minimum Length of String After Deleting Similar Ends",
+  "difficulty": "Medium",
+  "subtopic": "Converging Pointers",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "Given a string `s` consisting only of characters `'a'`, `'b'`, and `'c'`, you may repeatedly perform the following operation: choose a non-empty prefix of `s` where all characters are equal and a non-empty suffix of `s` where all characters are equal, such that the prefix and suffix do not intersect at any index and share the same character, then delete both the prefix and the suffix. Return the minimum possible length of `s` after applying this operation any number of times.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s consists only of characters 'a', 'b', and 'c'."
+  ],
+  "hints": [
+    "Whenever the first and last remaining characters match, greedily remove the entire contiguous run of that character from both ends.",
+    "Stop as soon as `left >= right` or `s[left] != s[right]`; note that a single remaining character (`left == right`) cannot be split into disjoint non-empty prefix and suffix."
+  ],
+  "examples": [
+    {
+      "explanation": "The ends 'c' and 'a' differ, so no operation can be performed and length remains 2."
+    },
+    {
+      "explanation": "Delete 'c' from both ends -> 'abaaba', delete 'a' -> 'baab', delete 'b' -> 'aa', delete 'a' -> empty string of length 0."
+    },
+    {
+      "explanation": "Delete 'aa' and 'a' -> 'bccabb', then delete 'b' and 'bb' -> 'cca' of length 3."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimumLength",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

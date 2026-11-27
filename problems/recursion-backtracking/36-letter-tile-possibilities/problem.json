@@ -1,0 +1,46 @@
+{
+  "title": "Letter Tile Possibilities",
+  "difficulty": "Medium",
+  "subtopic": "Permutations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "leetcode": 1079,
+  "description": "You have `n` tiles, where each tile has one uppercase English letter `tiles[i]` printed on it. Return the number of distinct non-empty sequences of letters you can form using the letters printed on those tiles, using each physical tile at most once per sequence.",
+  "constraints": [
+    "1 <= tiles.length <= 7",
+    "tiles consists only of uppercase English letters."
+  ],
+  "hints": [
+    "Count the frequency of each of the 26 uppercase letters instead of tracking individual tile indices, which automatically avoids duplicate permutations of identical letters.",
+    "In your recursive function, for every letter with remaining count > 0, decrement its count, add `1 + dfs()` (counting the sequence ending here plus all extensions), and restore the count."
+  ],
+  "examples": [
+    {
+      "explanation": "The 8 distinct sequences from \"AAB\" are \"A\", \"B\", \"AA\", \"AB\", \"BA\", \"AAB\", \"ABA\", and \"BAA\"."
+    },
+    {
+      "explanation": "From \"AAABBC\", there are 188 distinct non-empty letter sequences."
+    },
+    {
+      "explanation": "A single tile \"V\" yields only 1 sequence: \"V\"."
+    }
+  ],
+  "timeComplexity": "O(n!)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "numTilePossibilities",
+    "params": [
+      {
+        "name": "tiles",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

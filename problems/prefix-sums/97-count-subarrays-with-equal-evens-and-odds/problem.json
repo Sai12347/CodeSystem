@@ -1,0 +1,45 @@
+{
+  "title": "Count Subarrays With Equal Evens and Odds",
+  "difficulty": "Easy",
+  "subtopic": "Hash + Prefix",
+  "companies": [
+    "Amazon",
+    "Adobe",
+    "Bloomberg",
+    "Atlassian"
+  ],
+  "description": "You are given an integer array `nums` (which may contain negative integers, zero, and positive integers). Return the number of non-empty contiguous subarrays that contain an equal number of even and odd integers (`long`).",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Map every even integer to `+1` and every odd integer to `-1` (using bitwise `x & 1` handles negative integers cleanly).",
+    "Count subarrays with sum `0` by tallying equal prefix balances in a hash map initialized with `{0: 1}`."
+  ],
+  "examples": [
+    {
+      "explanation": "The valid subarrays are [1, 2], [2, 3], [3, 4], and [1, 2, 3, 4], totaling 4."
+    },
+    {
+      "explanation": "Parity alternates even, odd, even, odd (since -2 and 0 are even and -3, 5 are odd), yielding 4 valid subarrays."
+    },
+    {
+      "explanation": "Every element is even, so 0 subarrays have equal evens and odds."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countEqualEvensOdds",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

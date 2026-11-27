@@ -1,0 +1,50 @@
+{
+  "title": "Compare Version Numbers",
+  "difficulty": "Medium",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Microsoft",
+    "Amazon",
+    "Apple"
+  ],
+  "description": "Given two version strings `version1` and `version2`, compare them.\n\nA version string consists of **revisions** separated by dots `'.'`. The value of a revision is its integer conversion ignoring any leading zeros. Missing trailing revisions are treated as `0`.\n\nReturn:\n- `-1` if `version1 < version2`\n- `1` if `version1 > version2`\n- `0` if they are equal.",
+  "constraints": [
+    "1 <= version1.length, version2.length <= 500",
+    "`version1` and `version2` only contain digits and `'.'`.",
+    "`version1` and `version2` are valid version numbers with no empty revisions.",
+    "Every revision's integer value fits in a 32-bit signed integer."
+  ],
+  "hints": [
+    "Walk both strings simultaneously with two pointers `i` and `j`, parsing one dot-separated integer revision from each string per step.",
+    "When one pointer reaches the end of its string, treat its missing revisions as `0` while continuing until both strings are exhausted."
+  ],
+  "examples": [
+    {
+      "explanation": "Ignoring leading zeros, revision 2 is 2 in version1 and 10 in version2; since 2 < 10, return -1."
+    },
+    {
+      "explanation": "Leading zeros are ignored, so 1.01 and 1.001 both represent revisions [1, 1] and are equal (0)."
+    },
+    {
+      "explanation": "Missing trailing revisions default to 0, so 1.0 and 1.0.0.0 are equal (0)."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "compareVersion",
+    "params": [
+      {
+        "name": "version1",
+        "type": "String"
+      },
+      {
+        "name": "version2",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

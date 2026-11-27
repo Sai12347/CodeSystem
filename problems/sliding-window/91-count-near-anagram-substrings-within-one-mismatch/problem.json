@@ -1,0 +1,49 @@
+{
+  "title": "Count Near-Anagram Substrings Within One Mismatch",
+  "difficulty": "Medium",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Salesforce"
+  ],
+  "description": "You are given two strings `s` and `p` consisting of lowercase English letters. Return the number of contiguous substrings of `s` of length `p.length` that can be turned into an anagram of `p` using at most `1` character replacement (i.e., `sum_{c='a'..'z'} max(0, freq_p[c] - freq_win[c]) <= 1`).",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "1 <= p.length <= 10^5",
+    "s and p consist of lowercase English letters."
+  ],
+  "hints": [
+    "Use a fixed sliding window of size `p.length` and maintain `deficit = sum(max(0, pFreq[c] - winFreq[c]))` in O(1) per step.",
+    "Every length-`p.length` window with `deficit <= 1` can be turned into an anagram of `p` with at most one replacement."
+  ],
+  "examples": [
+    {
+      "explanation": "Length-3 windows are \"abc\" (1 replacement), \"bcd\" (1 replacement), and \"cde\" (2 replacements), giving 2 valid windows."
+    },
+    {
+      "explanation": "All three length-2 windows (\"ab\", \"ba\", \"ab\") are exact anagrams (0 replacements <= 1), giving 3."
+    },
+    {
+      "explanation": "Every length-3 window \"zzz\" requires 3 replacements to match \"abc\", giving 0."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countNearAnagramsOneMismatch",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "p",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

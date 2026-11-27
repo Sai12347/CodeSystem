@@ -1,0 +1,46 @@
+{
+  "title": "Last Stone Weight",
+  "difficulty": "Easy",
+  "subtopic": "Heap Sort",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "You are given an array of positive integers `stones` where `stones[i]` is the weight of the `i`-th stone. On each turn, choose the two heaviest remaining stones with weights `x <= y` and smash them together: if `x == y`, both stones are destroyed; if `x < y`, the stone of weight `x` is destroyed and the stone of weight `y` now has weight `y - x`. Repeat until at most one stone remains, and return the weight of that last stone, or `0` if no stones remain.",
+  "constraints": [
+    "1 <= stones.length <= 10^4",
+    "1 <= stones[i] <= 10^9"
+  ],
+  "hints": [
+    "You repeatedly need the two largest elements and occasionally insert their difference back.",
+    "A max-heap supports both extracting the two largest weights and inserting the remainder in `O(log n)` time per turn."
+  ],
+  "examples": [
+    {
+      "explanation": "Smash 8 & 7 -> 1; 4 & 2 -> 2; 2 & 1 -> 1; 1 & 1 -> 0; remaining stone has weight 1."
+    },
+    {
+      "explanation": "Only one stone of weight 5 remains immediately."
+    },
+    {
+      "explanation": "4 & 4 smash to 0, leaving 0."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "lastStoneWeight",
+    "params": [
+      {
+        "name": "stones",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

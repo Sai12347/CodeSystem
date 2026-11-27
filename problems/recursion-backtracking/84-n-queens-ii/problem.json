@@ -1,0 +1,44 @@
+{
+  "title": "N-Queens II",
+  "difficulty": "Hard",
+  "subtopic": "Board Puzzles",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Apple",
+    "Bloomberg"
+  ],
+  "leetcode": 52,
+  "description": "The n-queens puzzle asks how many distinct ways `n` queens can be placed on an `n x n` chessboard so that no two queens attack each other (no two queens share the same row, column, or diagonal). Given an integer `n`, return the total number of distinct valid solutions.",
+  "constraints": [
+    "1 <= n <= 10"
+  ],
+  "hints": [
+    "Place exactly one queen per row from row `0` to row `n - 1`.",
+    "Encode attacked columns, main diagonals, and anti-diagonals as bitmasks `cols`, `d1`, and `d2`, and iterate directly over available bits `avail = allMask & ~(cols | d1 | d2)` using `bit = avail & -avail`."
+  ],
+  "examples": [
+    {
+      "explanation": "There are exactly 2 distinct solutions to the 4-queens puzzle."
+    },
+    {
+      "explanation": "A single queen on a 1x1 board has 1 valid placement."
+    }
+  ],
+  "timeComplexity": "O(n!)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "totalNQueens",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

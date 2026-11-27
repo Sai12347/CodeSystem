@@ -1,0 +1,47 @@
+{
+  "title": "Rightmost Column With At Least One Zero",
+  "difficulty": "Easy",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Meta",
+    "Amazon",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "You are given an `m x n` binary matrix `mat` containing only `0`s and `1`s where every row is sorted in non-decreasing order (all `0`s precede all `1`s in each row). Return the 0-based index of the rightmost column that contains at least one `0`, or `-1` if the matrix contains no `0`s.",
+  "constraints": [
+    "1 <= mat.length <= 500",
+    "1 <= mat[i].length <= 500",
+    "mat[i][j] is either 0 or 1.",
+    "Every row of mat is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "In each row, `0`s form a prefix, so finding the last `0` in a row via binary search gives an `O(m log n)` solution.",
+    "For `O(m + n)` time, start at the top-left corner `(0, 0)`: whenever `mat[r][c] == 0`, record `ans = c` and step right; otherwise step down."
+  ],
+  "examples": [
+    {
+      "explanation": "Row 1 has zeros at columns 0 and 1, while no row has a zero at column 2, so the rightmost column with a zero is 1."
+    },
+    {
+      "explanation": "Every cell in the matrix is 1, so return -1."
+    },
+    {
+      "explanation": "Row 0 has a zero at column 2 (the last column), so return 2."
+    }
+  ],
+  "timeComplexity": "O(m + n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "rightmostColumnWithZero",
+    "params": [
+      {
+        "name": "mat",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Longest Subarray With Sum Divisible by K",
+  "difficulty": "Medium",
+  "subtopic": "Hash + Prefix",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Apple"
+  ],
+  "description": "You are given an integer array `nums` (which may contain negative integers and zeros) and a positive integer `k`. Return the length of the longest non-empty contiguous subarray whose sum is divisible by `k`. If no such subarray exists, return `0`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= k <= 10^5"
+  ],
+  "hints": [
+    "A subarray `nums[l..r]` has sum divisible by `k` iff `prefixSum[r + 1]` and `prefixSum[l]` have the same non-negative remainder modulo `k`.",
+    "Normalize negative remainders into `[0, k - 1]` using `((rem + x) % k + k) % k` and store the earliest index of each remainder (initializing remainder `0` at `-1`)."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarray [7, 6, 1, 4] has sum 18, which is divisible by 3, with maximum length 4."
+    },
+    {
+      "explanation": "The subarray [2, -5, 12, -11, -1] has sum -3, divisible by 3, giving maximum length 5."
+    },
+    {
+      "explanation": "Subarrays have sums 1, 1, and 2, none divisible by 5, so return 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(min(n, k))",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestSubarrayDivByK",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

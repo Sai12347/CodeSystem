@@ -1,0 +1,5 @@
+def visible():
+    return [{'in': {'s': 'abccba'}}, {'in': {'s': 'cabba'}}, {'in': {'s': 'abcde'}}]
+
+def hidden():
+    return [{'in': {'s': 'a'}}, {'in': {'s': 'aa'}}, {'in': {'s': 'aaaaaaa'}}, {'in': {'s': 'abcdefghijjihgfedcba'}}, {'in': {'s': 'dabccbae'}}, {'in': {'s': 'abacaba'}}, {'in': {'s': 'abcabccba'}}, {'in': {'s': 'jjiiihhggff'}}, {'in': {'s': 'fhdhifhfahjhgagdaehbcdjchdefhgfhijjeffdfcaaiadbjebcbjhhciaeaihafecffdaceijdifcihbjafgcbjgdjdcjheheghcigccgheagfdjcdjdifeiaijccgibgijehdiccggifcdgcbfagaehhbcdffchcgjbjeifjicjhedgfhbjhjecfagdicchabdgjeadjigchgichiejadgdbiiegeaefeajaaafedhcfhcajcheajdahbjdhdghcaagjdaidgcicbafihjacfcffhhfcciaaieieifhjffdffcdhhideaihgjgefgejifihhcbhaecdigifajbhgdaajijdjiebaieejjbfgeeicijjecbbfeafjhgbbdacfebfegbdaacbjgjhehifcebaeihdbhhgidhffahgegaciedgcdfjgggaihibebfebfefgaahbbicghdbgdfbhfjchifieajgecibdcbiibggigdhifaiicbgfhifcgddjedcfbijfbedfahjjadhaffdehccfjdbcddifccgbdgdefcaddahgfcebghfigeccfdicedhfeigacfejfgjcgahifchhbfggjaefhhbdcbcjchhfgidjhghhaceecbfjhdgbiicgfbdgbjdeeafeaahfbgjjfgheeicbbdcibbbheibbafcibigaeh'}}]

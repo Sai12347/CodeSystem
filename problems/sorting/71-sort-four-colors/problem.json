@@ -1,0 +1,46 @@
+{
+  "title": "Sort Four Colors",
+  "difficulty": "Medium",
+  "subtopic": "Dutch Flag",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Microsoft",
+    "Uber"
+  ],
+  "description": "Given an integer array `nums` where every element is `0`, `1`, `2`, or `3`, sort the array in non-decreasing order in `O(n)` time and `O(1)` extra space (without using a built-in sort), and return the sorted array.",
+  "constraints": [
+    "0 <= nums.length <= 10^5",
+    "nums[i] is 0, 1, 2, or 3."
+  ],
+  "hints": [
+    "Generalize the 3-way Dutch National Flag partition to four regions using boundary pointers `p0`, `p1`, scan index `i`, and right boundary `p3`.",
+    "Maintain invariant: `[0..p0-1]` are `0`s, `[p0..p1-1]` are `1`s, `[p1..i-1]` are `2`s, `[i..p3]` are unprocessed, and `[p3+1..n-1]` are `3`s. On `0`, swap `(i, p1)` then `(p1, p0)` and advance `p0, p1, i`."
+  ],
+  "examples": [
+    {
+      "explanation": "Sorting [3, 1, 0, 2, 3, 0, 1, 2] yields [0, 0, 1, 1, 2, 2, 3, 3]."
+    },
+    {
+      "explanation": "Reverse-sorted [3, 2, 1, 0] becomes [0, 1, 2, 3]."
+    },
+    {
+      "explanation": "Array missing color 1 sorts cleanly to [0, 2, 2, 3, 3]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "sortFourColors",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

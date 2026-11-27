@@ -1,0 +1,57 @@
+{
+  "title": "Last Day Where You Can Still Cross",
+  "difficulty": "Hard",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Apple"
+  ],
+  "description": "There is a 1-based binary matrix of size `row x col` where `0` represents land and `1` represents water. Initially on day `0`, the entire matrix is land. On each day `d` (`1 <= d <= row * col`), the cell `cells[d - 1] = [r, c]` (1-indexed) becomes covered with water. You may start from any land cell in the top row and walk 4-directionally through land cells to any land cell in the bottom row. Return the last day on which it is still possible to walk from the top row to the bottom row.",
+  "constraints": [
+    "2 <= row, col <= 200",
+    "4 <= row * col <= 2 * 10^4",
+    "cells.length == row * col",
+    "1 <= cells[i][0] <= row",
+    "1 <= cells[i][1] <= col",
+    "All values in cells are unique."
+  ],
+  "hints": [
+    "Once crossing becomes impossible on day `d`, it remains impossible for all days `> d`, so the last crossable day can be found via binary search on `[0, row * col]`.",
+    "To test day `d`, mark `cells[0..d-1]` as flooded and run a multi-source BFS starting from all unflooded cells in row `0` to check if row `row - 1` is reachable."
+  ],
+  "examples": [
+    {
+      "explanation": "After day 2, cells (1, 1) and (2, 1) are flooded, leaving column 2 open as a path; day 3 floods (1, 2) and blocks crossing."
+    },
+    {
+      "explanation": "After day 1, (1, 2) -> (2, 2) is open, but day 2 floods (1, 2) so the entire top row is underwater."
+    },
+    {
+      "explanation": "After day 3, the path (1, 3) -> (2, 3) -> (2, 2) -> (3, 2) still crosses from top to bottom; day 4 floods (2, 2) and blocks crossing."
+    }
+  ],
+  "timeComplexity": "O(row * col * log(row * col))",
+  "spaceComplexity": "O(row * col)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "latestDayToCross",
+    "params": [
+      {
+        "name": "row",
+        "type": "int"
+      },
+      {
+        "name": "col",
+        "type": "int"
+      },
+      {
+        "name": "cells",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

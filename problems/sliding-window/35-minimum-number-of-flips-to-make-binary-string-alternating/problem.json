@@ -1,0 +1,45 @@
+{
+  "title": "Minimum Number of Flips to Make the Binary String Alternating",
+  "difficulty": "Medium",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given a binary string `s`. You are allowed to perform two types of operations any number of times: Type-1 removes the first character of `s` and appends it to the end (cyclic rotation) at zero cost; Type-2 picks any character in `s` and flips it (`'0'` to `'1'` or `'1'` to `'0'`) at cost 1. Return the minimum number of Type-2 operations needed to make `s` alternating (no two adjacent characters are equal).",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s[i] is either '0' or '1'."
+  ],
+  "hints": [
+    "Every cyclic rotation of `s` is a length-`n` contiguous window of the doubled string `s + s`.",
+    "Slide a fixed window of size `n` across `i = 0 .. 2*n - 2` (indexing `s[i % n]`), tracking mismatches `diff` against the alternating pattern `010101...`. The mismatches against `101010...` is `n - diff`, so take `min(diff, n - diff)`."
+  ],
+  "examples": [
+    {
+      "explanation": "Rotating twice gives '100011', which can be turned into '101010' with 2 bit flips."
+    },
+    {
+      "explanation": "'010' is already alternating, so 0 flips are required."
+    },
+    {
+      "explanation": "Flipping index 1 turns '1110' into '1010' in 1 flip."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minFlips",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

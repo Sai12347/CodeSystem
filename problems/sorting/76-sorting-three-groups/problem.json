@@ -1,0 +1,45 @@
+{
+  "title": "Sorting Three Groups",
+  "difficulty": "Medium",
+  "subtopic": "Dutch Flag",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "Given an integer array `nums` where every element belongs to `{1, 2, 3}`, in one operation you may remove any element from `nums` (or equivalently change it to another value in `{1, 2, 3}`). Return the minimum number of operations needed to make `nums` non-decreasing.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 3"
+  ],
+  "hints": [
+    "Maintain three DP states `dp1`, `dp2`, and `dp3` representing the minimum operations needed so that the prefix processed so far is non-decreasing with all elements `<= 1`, `<= 2`, and `<= 3`, respectively.",
+    "For each element `x`, update `dp1 += (x != 1)`, `dp2 = min(dp1, dp2 + (x != 2))`, and `dp3 = min(dp2, dp3 + (x != 3))`."
+  ],
+  "examples": [
+    {
+      "explanation": "Remove the first element (2) and the two 1s, or remove the 3 and two 2s; keeping [1, 2, 3] or [1, 1, 2] requires removing 3 elements."
+    },
+    {
+      "explanation": "Remove the 3 at index 1 and the 2 at index 3 to leave [1, 2, 3], or remove the 3 at index 1 and 1 at index 2; minimum is 2 operations."
+    },
+    {
+      "explanation": "Remove the single 1 at the end to leave [2, 2, 2, 3, 3], requiring 1 operation."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimumOperations",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

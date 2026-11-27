@@ -1,0 +1,45 @@
+{
+  "title": "Minimum Number of Moves to Make Palindrome",
+  "difficulty": "Hard",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Bloomberg"
+  ],
+  "description": "You are given a string `s` consisting only of lowercase English letters. In one **move**, you can select any two **adjacent** characters of `s` and swap them.\n\nReturn the **minimum** number of moves needed to make `s` a palindrome. It is guaranteed that `s` can always be rearranged into a palindrome.",
+  "constraints": [
+    "1 <= s.length <= 2000",
+    "`s` consists only of lowercase English letters.",
+    "`s` can be converted to a palindrome using a finite number of moves."
+  ],
+  "hints": [
+    "Use two pointers `left = 0` and `right = n - 1` to match characters from the outside in. For `s[left]`, greedily search leftward from `right` for its nearest matching character `k`.",
+    "If `k > left`, bubble `s[k]` right to position `right` and advance both pointers; if `k == left`, `s[left]` is the unique center character, so swap `s[left]` with `s[left + 1]` and retry."
+  ],
+  "examples": [
+    {
+      "explanation": "Swapping the last two characters turns \"aabb\" into \"abab\", and swapping indices (1, 2) produces \"abba\" in 2 moves."
+    },
+    {
+      "explanation": "In \"letelt\", 2 adjacent swaps transform it into the palindrome \"lettel\"."
+    },
+    {
+      "explanation": "\"racecar\" is already a palindrome, so 0 moves are needed."
+    }
+  ],
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minMovesToMakePalindrome",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Sort Semantic Versions",
+  "difficulty": "Medium",
+  "subtopic": "Custom Comparators",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Atlassian",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "Given an array of version strings `versions` where each string consists of one or more non-negative integer components separated by dots `'.'` (for example, `\"1.02.0\"`, `\"1.2\"`, `\"2.0.1\"`), sort `versions` in ascending numerical order by comparing components from left to right. Missing trailing components are treated as `0`, and leading zeros within a component are ignored when comparing numerically. If two version strings are numerically equal (such as `\"1.2\"` and `\"1.02.0\"`), break ties first by shorter string length, and if their lengths are also equal, lexicographically by ASCII order. Return the sorted array of strings.",
+  "constraints": [
+    "1 <= versions.length <= 5000",
+    "1 <= versions[i].length <= 50",
+    "versions[i] consists of digits and '.', with no leading, trailing, or consecutive dots.",
+    "Every numeric component fits in a 32-bit signed non-negative integer (0 <= component <= 10^9)."
+  ],
+  "hints": [
+    "Parse each version into a list of integer components and strip all trailing zeros; two versions are numerically equal if and only if their trimmed integer tuples are identical.",
+    "Comparing trimmed non-negative integer tuples lexicographically matches padded-zero numerical comparison exactly; append `(len(s), s)` to the sort key for deterministic tie-breaking."
+  ],
+  "examples": [
+    {
+      "explanation": "Numerically 1.2 == 1.02.0 < 1.10 < 2.0.1; between '1.2' and '1.02.0', shorter length '1.2' comes first."
+    },
+    {
+      "explanation": "All three versions equal 0 numerically; tie-breaking orders by length ('0' < '00' < '0.0')."
+    },
+    {
+      "explanation": "Comparing components numerically puts 1.2.3 before 1.10.1 and 1.10.1 before 1.10.2."
+    }
+  ],
+  "timeComplexity": "O(n * L log n)",
+  "spaceComplexity": "O(n * L)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "sortVersions",
+    "params": [
+      {
+        "name": "versions",
+        "type": "String[]"
+      }
+    ],
+    "returns": "String[]"
+  }
+}

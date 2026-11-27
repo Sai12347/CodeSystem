@@ -1,0 +1,44 @@
+{
+  "title": "Maximum Length Substring With Two Occurrences",
+  "difficulty": "Easy",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Atlassian"
+  ],
+  "description": "You are given a string `s` consisting of lowercase English letters. Return the maximum length of a contiguous substring of `s` such that every character in the substring appears at most two times.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s consists of lowercase English letters."
+  ],
+  "hints": [
+    "Maintain a sliding window `[left..right]` with a 26-element frequency array.",
+    "Whenever `cnt[s[right]] > 2`, advance `left` and decrement `cnt[s[left]]` until the count of `s[right]` drops back to `2`."
+  ],
+  "examples": [
+    {
+      "explanation": "The substring \"bcba\" has length 4 and contains each character at most twice, which is optimal."
+    },
+    {
+      "explanation": "At most two 'a' characters can be included, giving \"aa\" of length 2."
+    },
+    {
+      "explanation": "In \"aabbcc\", every character already occurs at most twice, so the full length 6 is valid."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumLengthSubstring",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Lexicographically Smallest Concatenation",
+  "difficulty": "Medium",
+  "subtopic": "Custom Comparators",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "Given an array of non-empty strings `words` consisting of lowercase English letters, arrange all strings in `words` in some order and concatenate them to produce the lexicographically smallest possible string. Return that string.",
+  "constraints": [
+    "1 <= words.length <= 5000",
+    "1 <= words[i].length <= 20",
+    "words[i] consists only of lowercase English letters."
+  ],
+  "hints": [
+    "Between any two strings `a` and `b`, `a` should precede `b` if and only if `a + b < b + a` lexicographically.",
+    "This comparator defines a strict weak ordering (it is transitive), so sorting `words` with `cmp(a, b) = compare(a + b, b + a)` and concatenating them yields the global minimum."
+  ],
+  "examples": [
+    {
+      "explanation": "Since 'ba' + 'b' = 'bab' < 'bba' = 'b' + 'ba', ordering ['a', 'ba', 'b'] produces the smallest string 'abab'."
+    },
+    {
+      "explanation": "Concatenating 'cb', 'c', 'cba' in order 'c', 'cb', 'cba' gives 'ccbcba', whereas 'cbacbc' is smaller ('cba' < 'cb' < 'c')."
+    },
+    {
+      "explanation": "All strings are identical ('aa'), so concatenation is 'aaaaaa'."
+    }
+  ],
+  "timeComplexity": "O(n * L log n)",
+  "spaceComplexity": "O(n * L)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "smallestConcatenation",
+    "params": [
+      {
+        "name": "words",
+        "type": "String[]"
+      }
+    ],
+    "returns": "String"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Merge Sorted Runs",
+  "difficulty": "Medium",
+  "subtopic": "Merge Sort",
+  "companies": [
+    "Google",
+    "Apple",
+    "Microsoft",
+    "Oracle"
+  ],
+  "description": "Given an integer array `nums` (which may be empty or partially sorted), sort `nums` in non-decreasing order using natural merge sort: first scan `nums` to locate all maximal contiguous non-decreasing runs, then repeatedly merge adjacent pairs of runs in passes until a single sorted run remains. Return the sorted array.",
+  "constraints": [
+    "0 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Scan left to right to record run boundaries `[start, end)`: a run ends at index `i` whenever `nums[i] > nums[i + 1]` (or at `n - 1`).",
+    "In each pass, merge run pairs `(0, 1), (2, 3), ...` into a scratch buffer (carrying over an odd last run as-is) and swap buffers; after `ceil(log2(r))` passes on `r` runs, the array is sorted."
+  ],
+  "examples": [
+    {
+      "explanation": "The maximal runs are [1, 4, 7], [2, 5, 6], and [0, 3]; pairwise merging yields [0, 1, 2, 3, 4, 5, 6, 7]."
+    },
+    {
+      "explanation": "The array is already a single non-decreasing run, so 0 merges are needed."
+    },
+    {
+      "explanation": "In a strictly decreasing array each element is its own run of length 1, merging to [1, 2, 3, 4, 5]."
+    }
+  ],
+  "timeComplexity": "O(n log r)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "mergeSortedRuns",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

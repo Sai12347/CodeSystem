@@ -1,0 +1,50 @@
+{
+  "title": "Count Subarrays With Score Less Than K",
+  "difficulty": "Hard",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Uber"
+  ],
+  "description": "The **score** of an array is defined as the product of its sum and its length: `score(arr) = sum(arr) * arr.length`.\n\nGiven a positive integer array `nums` and an integer `k`, return the number of non-empty contiguous subarrays of `nums` whose score is **strictly less** than `k`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^5",
+    "1 <= k <= 10^15"
+  ],
+  "hints": [
+    "Because every element is strictly positive, both the subarray sum and subarray length strictly decrease when shrinking from the left, making the score strictly monotonic.",
+    "Expand `right`, add `nums[right]` to a 64-bit `window_sum`, shrink `left` while `window_sum * (right - left + 1) >= k`, and add `right - left + 1` valid subarrays ending at `right`."
+  ],
+  "examples": [
+    {
+      "explanation": "The 6 valid subarrays with score < 10 are [2], [1], [4], [3], [5], and [2, 1] (score 3 * 2 = 6)."
+    },
+    {
+      "explanation": "Every subarray except [1, 1, 1] (score 3 * 3 = 9 >= 5) has score < 5, yielding 5 subarrays."
+    },
+    {
+      "explanation": "Even single-element subarrays have score >= 5, so 0 subarrays satisfy score < 5."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSubarrays",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Maximum Sum of Row Plus Column Intersection",
+  "difficulty": "Easy",
+  "subtopic": "2D Submatrix Sum",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Goldman Sachs",
+    "Adobe"
+  ],
+  "description": "Given an `m x n` integer matrix `grid`, for each cell `(r, c)` define its cross sum as the sum of all elements in row `r` plus the sum of all elements in column `c`, counting the intersection cell `grid[r][c]` only once: `rowSum[r] + colSum[c] - grid[r][c]`. Return the maximum cross sum over all cells `(r, c)` in the matrix.",
+  "constraints": [
+    "1 <= grid.length, grid[0].length <= 200",
+    "-10^4 <= grid[i][j] <= 10^4"
+  ],
+  "hints": [
+    "Precompute the sum of each row in `rowSum[m]` and the sum of each column in `colSum[n]` in O(m * n) time.",
+    "Evaluate `rowSum[r] + colSum[c] - grid[r][c]` for every cell `(r, c)` and return the maximum."
+  ],
+  "examples": [
+    {
+      "explanation": "Row sums are [6, 15] and column sums are [5, 7, 9]; cell (1, 2) gives 15 + 9 - 6 = 18."
+    },
+    {
+      "explanation": "Row sums are [-7, -4] and column sums are [-8, -3]; cell (1, 1) gives -4 + (-3) - (-1) = -6."
+    },
+    {
+      "explanation": "With a single cell [[42]], rowSum[0] + colSum[0] - grid[0][0] = 42 + 42 - 42 = 42."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(m + n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxRowPlusColSum",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

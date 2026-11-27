@@ -1,0 +1,44 @@
+{
+  "title": "Minimum Swaps to Group All 1s Together",
+  "difficulty": "Medium",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Meta"
+  ],
+  "description": "Given a binary array `data`, return the minimum number of swaps required to group all `1`s present in the array together in **any** contiguous subarray. In one swap, you may exchange the elements at any two indices (not necessarily adjacent).",
+  "constraints": [
+    "1 <= data.length <= 10^5",
+    "`data[i]` is either `0` or `1`."
+  ],
+  "hints": [
+    "Let `ones` be the total count of `1`s in `data`; the final contiguous block of `1`s must occupy some window of length `ones`.",
+    "Slide two pointers `left` and `right` maintaining a window of size `ones` to find the maximum number of `1`s already inside any window; the answer is `ones - max_ones`."
+  ],
+  "examples": [
+    {
+      "explanation": "There are 3 ones; placing them at indices [0..2] needs 1 swap (swapping index 1 and index 4)."
+    },
+    {
+      "explanation": "There is only 1 one, so it is already grouped with 0 swaps."
+    },
+    {
+      "explanation": "There are 6 ones in total, and the best contiguous window of length 6 already contains 3 ones, so 6 - 3 = 3 swaps are needed."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minSwaps",
+    "params": [
+      {
+        "name": "data",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

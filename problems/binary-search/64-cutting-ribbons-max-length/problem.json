@@ -1,0 +1,50 @@
+{
+  "title": "Cutting Ribbons",
+  "difficulty": "Medium",
+  "subtopic": "Search on Answer Space",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon",
+    "Salesforce"
+  ],
+  "description": "You are given an integer array `ribbons`, where `ribbons[i]` is the length of the `i`-th ribbon, and an integer `k`.\n\nYou may cut any ribbon into any number of integer-length segments (or discard excess length), and your goal is to obtain at least `k` ribbons all of the **same positive integer length**.\n\nReturn the **maximum** possible integer length of each of the `k` ribbons, or `0` if you cannot obtain `k` ribbons of length at least `1`.",
+  "constraints": [
+    "1 <= ribbons.length <= 10^5",
+    "1 <= ribbons[i] <= 10^5",
+    "1 <= k <= 10^9"
+  ],
+  "hints": [
+    "For any candidate piece length `L >= 1`, the total number of pieces you can cut is `sum(r // L)`.",
+    "Binary search `L` over `[0, max(ribbons)]` for the largest length yielding at least `k` pieces."
+  ],
+  "examples": [
+    {
+      "explanation": "Cutting each ribbon to length 5 produces 1 + 1 + 1 = 3 ribbons of length 5."
+    },
+    {
+      "explanation": "Cutting to length 4 produces 1 + 1 + 2 = 4 ribbons, whereas length 5 only produces 3."
+    },
+    {
+      "explanation": "Total ribbon length is 5 + 7 + 9 = 21 < 22, so it is impossible to obtain 22 ribbons of length >= 1."
+    }
+  ],
+  "timeComplexity": "O(n log M)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxLength",
+    "params": [
+      {
+        "name": "ribbons",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -2217,6 +2217,594 @@
       "Medium",
       "Partition Pointers",
       581
+    ],
+    [
+      "17-three-sum-smaller",
+      "3Sum Smaller",
+      "Medium",
+      "Converging Pointers",
+      null
+    ],
+    [
+      "18-valid-triangle-number",
+      "Valid Triangle Number",
+      "Medium",
+      "Converging Pointers",
+      null
+    ],
+    [
+      "19-two-sum-less-than-k",
+      "Two Sum Less Than K",
+      "Easy",
+      "Converging Pointers",
+      null
+    ],
+    [
+      "20-max-number-of-k-sum-pairs",
+      "Max Number of K-Sum Pairs",
+      "Medium",
+      "Converging Pointers",
+      null
+    ],
+    [
+      "21-minimize-maximum-pair-sum-in-array",
+      "Minimize Maximum Pair Sum in Array",
+      "Medium",
+      "Converging Pointers",
+      null
+    ],
+    [
+      "22-bag-of-tokens",
+      "Bag of Tokens",
+      "Medium",
+      "Converging Pointers",
+      null
+    ],
+    [
+      "23-minimum-length-of-string-after-deleting-similar-ends",
+      "Minimum Length of String After Deleting Similar Ends",
+      "Medium",
+      "Converging Pointers",
+      null
+    ],
+    [
+      "24-reverse-vowels-of-a-string",
+      "Reverse Vowels of a String",
+      "Easy",
+      "Converging Pointers",
+      null
+    ],
+    [
+      "25-count-pairs-whose-sum-is-less-than-target",
+      "Count Pairs Whose Sum Is Less Than Target",
+      "Easy",
+      "Converging Pointers",
+      null
+    ],
+    [
+      "26-sum-of-square-numbers",
+      "Sum of Square Numbers",
+      "Medium",
+      "Converging Pointers",
+      null
+    ],
+    [
+      "27-number-of-subsequences-that-satisfy-given-sum",
+      "Number of Subsequences That Satisfy the Given Sum Condition",
+      "Medium",
+      "Converging Pointers",
+      null
+    ],
+    [
+      "28-three-sum-with-multiplicity",
+      "3Sum With Multiplicity",
+      "Medium",
+      "Converging Pointers",
+      null
+    ],
+    [
+      "29-divide-players-into-teams-of-equal-skill",
+      "Divide Players Into Teams of Equal Skill",
+      "Medium",
+      "Converging Pointers",
+      null
+    ],
+    [
+      "30-largest-positive-integer-with-its-negative",
+      "Largest Positive Integer That Exists With Its Negative",
+      "Easy",
+      "Converging Pointers",
+      null
+    ],
+    [
+      "31-watering-plants-ii",
+      "Watering Plants II",
+      "Medium",
+      "Converging Pointers",
+      null
+    ],
+    [
+      "32-maximum-score-of-a-good-subarray",
+      "Maximum Score of a Good Subarray",
+      "Hard",
+      "Converging Pointers",
+      null
+    ],
+    [
+      "33-subsequence-with-minimum-score",
+      "Subsequence With the Minimum Score",
+      "Hard",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "34-long-pressed-name",
+      "Long Pressed Name",
+      "Easy",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "35-find-the-distance-value-between-two-arrays",
+      "Find the Distance Value Between Two Arrays",
+      "Easy",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "36-next-greater-element-iii",
+      "Next Greater Element III",
+      "Medium",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "37-swap-adjacent-in-lr-string",
+      "Swap Adjacent in LR String",
+      "Medium",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "38-move-pieces-to-obtain-a-string",
+      "Move Pieces to Obtain a String",
+      "Medium",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "39-expressive-words",
+      "Expressive Words",
+      "Medium",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "40-longest-uncommon-subsequence-ii",
+      "Longest Uncommon Subsequence II",
+      "Medium",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "41-append-characters-to-string-to-make-subsequence",
+      "Append Characters to String to Make Subsequence",
+      "Medium",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "42-make-string-a-subsequence-using-cyclic-increments",
+      "Make String a Subsequence Using Cyclic Increments",
+      "Medium",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "43-maximum-matching-of-players-with-trainers",
+      "Maximum Matching of Players With Trainers",
+      "Medium",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "44-most-profit-assigning-work",
+      "Most Profit Assigning Work",
+      "Medium",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "45-friends-of-appropriate-ages",
+      "Friends Of Appropriate Ages",
+      "Medium",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "46-heaters-minimum-radius",
+      "Heaters Minimum Radius",
+      "Medium",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "47-maximum-distance-between-a-pair-of-values",
+      "Maximum Distance Between a Pair of Values",
+      "Medium",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "48-smallest-difference-pair-two-arrays",
+      "Smallest Absolute Difference Between Two Arrays",
+      "Easy",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "49-k-diff-pairs-in-an-array",
+      "K-diff Pairs in an Array",
+      "Medium",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "50-minimum-common-value",
+      "Minimum Common Value",
+      "Easy",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "51-compare-version-numbers",
+      "Compare Version Numbers",
+      "Medium",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "52-sentence-similarity-iii",
+      "Sentence Similarity III",
+      "Medium",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "53-get-the-maximum-score",
+      "Get the Maximum Score",
+      "Hard",
+      "Trailing Pointers",
+      null
+    ],
+    [
+      "54-partition-array-according-to-given-pivot",
+      "Partition Array According to Given Pivot",
+      "Medium",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "55-rearrange-array-elements-by-sign",
+      "Rearrange Array Elements by Sign",
+      "Medium",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "56-apply-operations-to-an-array",
+      "Apply Operations to an Array",
+      "Easy",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "57-duplicate-zeros",
+      "Duplicate Zeros",
+      "Easy",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "58-remove-duplicates-from-sorted-array-ii",
+      "Remove Duplicates from Sorted Array II",
+      "Medium",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "59-sort-transformed-array",
+      "Sort Transformed Array",
+      "Medium",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "60-separate-black-and-white-balls",
+      "Separate Black and White Balls",
+      "Medium",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "61-minimum-swaps-to-group-all-ones-together",
+      "Minimum Swaps to Group All 1s Together",
+      "Medium",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "62-minimum-adjacent-swaps-to-make-palindrome",
+      "Minimum Number of Moves to Make Palindrome",
+      "Hard",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "63-minimum-time-to-make-rope-colorful",
+      "Minimum Time to Make Rope Colorful",
+      "Medium",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "64-number-of-ways-to-split-a-string",
+      "Number of Ways to Split a String",
+      "Medium",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "65-ways-to-split-array-into-three-subarrays",
+      "Ways to Split Array Into Three Subarrays",
+      "Medium",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "66-three-equal-parts",
+      "Three Equal Parts",
+      "Hard",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "67-magical-string-ones-count",
+      "Magical String",
+      "Medium",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "68-partition-array-into-disjoint-intervals",
+      "Partition Array into Disjoint Intervals",
+      "Medium",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "69-shortest-subarray-to-be-removed-to-make-sorted",
+      "Shortest Subarray to be Removed to Make Array Sorted",
+      "Medium",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "70-largest-merge-of-two-strings",
+      "Largest Merge Of Two Strings",
+      "Medium",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "71-number-of-subarrays-with-bounded-maximum",
+      "Number of Subarrays with Bounded Maximum",
+      "Medium",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "72-max-chunks-to-make-sorted-ii",
+      "Max Chunks To Make Sorted II",
+      "Hard",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "73-minimum-deletions-to-make-string-balanced",
+      "Minimum Deletions to Make String Balanced",
+      "Medium",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "74-flip-string-to-monotone-increasing",
+      "Flip String to Monotone Increasing",
+      "Medium",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "75-minimum-operations-to-reduce-x-to-zero",
+      "Minimum Operations to Reduce X to Zero",
+      "Medium",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "76-count-hills-and-valleys-in-an-array",
+      "Count Hills and Valleys in an Array",
+      "Easy",
+      "Partition Pointers",
+      null
+    ],
+    [
+      "77-happy-number-cycle",
+      "Happy Number",
+      "Easy",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "78-circular-array-loop",
+      "Circular Array Loop",
+      "Medium",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "79-array-nesting-longest-cycle",
+      "Array Nesting",
+      "Medium",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "80-find-cycle-length-in-functional-array",
+      "Cycle Length in Functional Array",
+      "Easy",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "81-find-cycle-entry-in-functional-array",
+      "Cycle Entry in Functional Array",
+      "Medium",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "82-distance-to-cycle-in-functional-array",
+      "Tail Length Before Cycle",
+      "Medium",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "83-pseudo-random-lcg-cycle-length",
+      "Linear Congruential Sequence Cycle Length",
+      "Medium",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "84-sum-of-cubes-happy-cycle",
+      "Digit Cube Sum Cycle Length",
+      "Easy",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "85-first-repeated-value-in-modular-squaring",
+      "Modular Squaring Cycle Length",
+      "Medium",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "86-brent-cycle-entry-steps",
+      "Steps Until First Repeated State",
+      "Medium",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "87-remove-consecutive-duplicates-at-most-k",
+      "Keep At Most K Duplicates in Sorted Array",
+      "Medium",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "88-compact-non-target-elements-preserve-order",
+      "Compact Array Removing Range Values",
+      "Easy",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "89-filter-prefix-max-elements",
+      "Filter Non-Decreasing Prefix Maxima",
+      "Easy",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "90-string-compression-in-place",
+      "String Compression Length",
+      "Medium",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "91-deduplicate-consecutive-chars",
+      "Deduplicate Consecutive Identical Characters",
+      "Easy",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "92-clean-extra-spaces-in-sentence",
+      "Normalize Whitespace in Sentence",
+      "Easy",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "93-count-distinct-elements-in-sorted-array",
+      "Count Unique Values in Sorted Array",
+      "Easy",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "94-longer-contiguous-segments-of-ones-than-zeros",
+      "Longer Contiguous Segments of Ones than Zeros",
+      "Easy",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "95-consecutive-characters-max-power",
+      "Consecutive Characters",
+      "Easy",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "96-summary-ranges-compact",
+      "Summary Ranges",
+      "Easy",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "97-number-of-zero-filled-subarrays",
+      "Number of Zero-Filled Subarrays",
+      "Medium",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "98-longest-even-odd-subarray-with-threshold",
+      "Longest Even Odd Subarray With Threshold",
+      "Easy",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "99-longest-alternating-subarray",
+      "Longest Alternating Subarray",
+      "Easy",
+      "Fast & Slow",
+      null
+    ],
+    [
+      "100-detect-two-speed-runner-meeting-time",
+      "Minimum Steps for Two-Speed Runners to Meet",
+      "Hard",
+      "Fast & Slow",
+      null
     ]
   ],
   "sliding-window": [
@@ -2324,6 +2912,601 @@
       "Medium",
       "Substring Frequency",
       1234
+    ],
+    [
+      "16-maximum-average-subarray-i",
+      "Maximum Average Subarray I",
+      "Easy",
+      "Fixed Window",
+      null
+    ],
+    [
+      "17-number-of-subarrays-of-size-k-avg-gte-threshold",
+      "Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold",
+      "Medium",
+      "Fixed Window",
+      null
+    ],
+    [
+      "18-maximum-consonants-in-k-substring",
+      "Maximum Consonants in a K-Length Substring",
+      "Easy",
+      "Fixed Window",
+      null
+    ],
+    [
+      "19-minimum-recolors-to-get-k-consecutive-black-blocks",
+      "Minimum Recolors to Get K Consecutive Black Blocks",
+      "Easy",
+      "Fixed Window",
+      null
+    ],
+    [
+      "20-k-radius-subarray-averages",
+      "K Radius Subarray Averages",
+      "Medium",
+      "Fixed Window",
+      null
+    ],
+    [
+      "21-maximum-sum-of-distinct-subarrays-with-length-k",
+      "Maximum Sum of Distinct Subarrays With Length K",
+      "Medium",
+      "Fixed Window",
+      null
+    ],
+    [
+      "22-minimum-difference-between-highest-and-lowest-of-k-scores",
+      "Minimum Difference Between Highest and Lowest of K Scores",
+      "Easy",
+      "Fixed Window",
+      null
+    ],
+    [
+      "23-find-the-k-beauty-of-a-number",
+      "Find the K-Beauty of a Number",
+      "Easy",
+      "Fixed Window",
+      null
+    ],
+    [
+      "24-defuse-the-bomb",
+      "Defuse the Bomb",
+      "Easy",
+      "Fixed Window",
+      null
+    ],
+    [
+      "25-minimum-swaps-to-group-all-ones-together-ii",
+      "Minimum Swaps to Group All 1s Together II",
+      "Medium",
+      "Fixed Window",
+      null
+    ],
+    [
+      "26-sliding-subarray-beauty",
+      "Sliding Subarray Beauty",
+      "Medium",
+      "Fixed Window",
+      null
+    ],
+    [
+      "27-maximum-sum-of-almost-unique-subarray",
+      "Maximum Sum of Almost Unique Subarray",
+      "Medium",
+      "Fixed Window",
+      null
+    ],
+    [
+      "28-find-subarray-with-minimum-sum-of-size-k",
+      "Minimum Sum Subarray of Size K",
+      "Easy",
+      "Fixed Window",
+      null
+    ],
+    [
+      "29-count-alternating-groups-of-size-k",
+      "Alternating Groups II",
+      "Medium",
+      "Fixed Window",
+      null
+    ],
+    [
+      "30-find-x-sum-of-all-k-long-subarrays",
+      "Find X-Sum of All K-Long Subarrays I",
+      "Easy",
+      "Fixed Window",
+      null
+    ],
+    [
+      "31-maximum-sum-of-two-non-overlapping-subarrays",
+      "Maximum Sum of Two Non-Overlapping Subarrays",
+      "Medium",
+      "Fixed Window",
+      null
+    ],
+    [
+      "32-maximum-sum-of-three-non-overlapping-subarrays",
+      "Maximum Sum of 3 Non-Overlapping Subarrays",
+      "Hard",
+      "Fixed Window",
+      null
+    ],
+    [
+      "33-find-the-power-of-k-size-subarrays-i",
+      "Find the Power of K-Size Subarrays I",
+      "Medium",
+      "Fixed Window",
+      null
+    ],
+    [
+      "34-maximum-fruits-harvested-after-at-most-k-steps",
+      "Maximum Fruits Harvested After at Most K Steps",
+      "Hard",
+      "Fixed Window",
+      null
+    ],
+    [
+      "35-minimum-number-of-flips-to-make-binary-string-alternating",
+      "Minimum Number of Flips to Make the Binary String Alternating",
+      "Medium",
+      "Fixed Window",
+      null
+    ],
+    [
+      "36-diet-plan-performance",
+      "Diet Plan Performance",
+      "Easy",
+      "Fixed Window",
+      null
+    ],
+    [
+      "37-maximum-number-of-occurrences-of-a-substring",
+      "Maximum Number of Occurrences of a Substring",
+      "Medium",
+      "Fixed Window",
+      null
+    ],
+    [
+      "38-longest-subarray-of-ones-after-deleting-one-element",
+      "Longest Subarray of 1s After Deleting One Element",
+      "Medium",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "39-maximize-the-confusion-of-an-exam",
+      "Maximize the Confusion of an Exam",
+      "Medium",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "40-longest-window-with-max-at-most-twice-min",
+      "Longest Subarray Where Max Is At Most Twice Min",
+      "Medium",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "41-shortest-subarray-containing-all-unique-elements",
+      "Shortest Subarray Containing All Distinct Elements",
+      "Medium",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "42-frequency-of-the-most-frequent-element",
+      "Frequency of the Most Frequent Element",
+      "Medium",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "43-longest-nice-subarray",
+      "Longest Nice Subarray",
+      "Medium",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "44-minimum-consecutive-cards-to-pick-up",
+      "Minimum Consecutive Cards to Pick Up",
+      "Medium",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "45-max-consecutive-ones-ii",
+      "Max Consecutive Ones II",
+      "Medium",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "46-longest-continuous-subarray-abs-diff-limit",
+      "Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit",
+      "Medium",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "47-continuous-subarrays-within-two",
+      "Continuous Subarrays",
+      "Medium",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "48-count-subarrays-where-max-element-appears-at-least-k-times",
+      "Count Subarrays Where Max Element Appears at Least K Times",
+      "Medium",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "49-count-subarrays-with-score-less-than-k",
+      "Count Subarrays With Score Less Than K",
+      "Hard",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "50-shortest-subarray-with-and-at-most-k",
+      "Shortest Subarray With Bitwise AND At Most K",
+      "Medium",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "51-maximum-white-tiles-covered-by-a-carpet",
+      "Maximum White Tiles Covered by a Carpet",
+      "Medium",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "52-minimum-number-of-operations-to-make-array-continuous",
+      "Minimum Number of Operations to Make Array Continuous",
+      "Hard",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "53-longest-semi-repetitive-substring",
+      "Find the Longest Semi-Repetitive Substring",
+      "Medium",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "54-find-the-longest-equal-subarray",
+      "Find the Longest Equal Subarray",
+      "Medium",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "55-maximum-beauty-of-an-array-after-applying-operation",
+      "Maximum Beauty of an Array After Applying Operation",
+      "Medium",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "56-count-complete-subarrays-in-an-array",
+      "Count Complete Subarrays in an Array",
+      "Medium",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "57-minimum-window-sum-exceeding-target-sorted",
+      "Shortest Subarray With Sum Strictly Greater Than Target",
+      "Easy",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "58-longest-subarray-with-product-at-most-k",
+      "Longest Subarray With Product At Most K",
+      "Medium",
+      "Dynamic Window",
+      null
+    ],
+    [
+      "59-longest-subarray-with-at-most-two-distinct-values",
+      "Longest Subarray With At Most Two Distinct Values",
+      "Medium",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "60-length-of-longest-subarray-with-at-most-k-frequency",
+      "Length of Longest Subarray With At Most K Frequency",
+      "Medium",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "61-binary-subarrays-with-sum",
+      "Binary Subarrays With Sum",
+      "Medium",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "62-count-subarrays-containing-all-k-values",
+      "Count Subarrays Containing Values 1 Through K",
+      "Medium",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "63-count-subarrays-with-at-most-k-distinct",
+      "Count Subarrays With At Most K Distinct Integers",
+      "Medium",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "64-count-subarrays-with-at-most-k-odds",
+      "Count Subarrays With At Most K Odd Numbers",
+      "Easy",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "65-longest-subarray-with-at-most-k-negatives",
+      "Longest Subarray With At Most K Negatives",
+      "Easy",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "66-substrings-with-exact-k-distinct-chars",
+      "Count Substrings With Exactly K Distinct Characters",
+      "Medium",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "67-longest-substring-with-at-least-k-repeating-characters",
+      "Longest Substring with At Least K Repeating Characters",
+      "Medium",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "68-longest-subarray-with-at-most-k-even-numbers",
+      "Longest Subarray With At Most K Even Numbers",
+      "Easy",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "69-vowels-and-k-consonants-substrings",
+      "Count Substrings Containing Every Vowel and K Consonants",
+      "Medium",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "70-count-the-number-of-good-subarrays",
+      "Count the Number of Good Subarrays",
+      "Medium",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "71-count-subarrays-with-at-most-k-elements-exceeding-x",
+      "Count Subarrays With At Most K Elements Exceeding Threshold",
+      "Easy",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "72-subarray-sum-in-range-non-negative",
+      "Count Non-Negative Subarrays With Sum in Range",
+      "Medium",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "73-max-consecutive-trues-with-budget",
+      "Longest Subarray Within Cost Budget",
+      "Easy",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "74-count-subarrays-with-at-least-k-distinct",
+      "Count Subarrays With At Least K Distinct Integers",
+      "Medium",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "75-shortest-subarray-with-k-distinct-elements",
+      "Shortest Subarray With At Least K Distinct Elements",
+      "Medium",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "76-longest-substring-at-most-k-vowels",
+      "Longest Substring With At Most K Vowels",
+      "Easy",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "77-count-substrings-that-satisfy-k-constraint",
+      "Count Substrings That Satisfy K-Constraint",
+      "Easy",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "78-maximum-number-of-robots-within-budget",
+      "Maximum Number of Robots Within Budget",
+      "Hard",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "79-take-k-of-each-character-from-left-and-right",
+      "Take K of Each Character From Left and Right",
+      "Medium",
+      "At Most K Elements",
+      null
+    ],
+    [
+      "80-substrings-of-size-three-with-distinct-characters",
+      "Substrings of Size Three with Distinct Characters",
+      "Easy",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "81-find-k-length-substrings-with-no-repeated-characters",
+      "Find K-Length Substrings With No Repeated Characters",
+      "Medium",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "82-count-substrings-where-every-char-appears-k-times",
+      "Count Substrings Where Every Character Appears Exactly K Times",
+      "Hard",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "83-smallest-window-containing-required-char-set",
+      "Smallest Window Containing Required Character Set",
+      "Medium",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "84-count-substrings-with-k-frequency-characters",
+      "Count Substrings With K-Frequency Characters",
+      "Medium",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "85-shortest-substring-containing-all-unique-chars",
+      "Smallest Window Containing All Distinct Characters",
+      "Medium",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "86-count-anagram-windows-in-string",
+      "Count Anagram Substrings of Pattern",
+      "Easy",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "87-contains-near-anagram-window-within-k-mismatches",
+      "Contains Near-Anagram Window Within K Mismatches",
+      "Medium",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "88-count-substrings-with-unique-characters",
+      "Count Substrings With All Distinct Characters",
+      "Medium",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "89-maximum-length-substring-with-two-occurrences",
+      "Maximum Length Substring With Two Occurrences",
+      "Easy",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "90-find-longest-special-substring-that-occurs-thrice",
+      "Find Longest Special Substring That Occurs Thrice",
+      "Medium",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "91-count-near-anagram-substrings-within-one-mismatch",
+      "Count Near-Anagram Substrings Within One Mismatch",
+      "Medium",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "92-shortest-substring-with-target-frequency",
+      "Minimum Window With Target Character Frequencies",
+      "Medium",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "93-count-substrings-containing-target-multiset",
+      "Count Substrings Containing Target Multiset",
+      "Medium",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "94-longest-substring-without-forbidden-chars",
+      "Longest Substring Without Any Forbidden Character",
+      "Easy",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "95-longest-substring-max-char-freq-at-most-k",
+      "Longest Substring Where Max Character Frequency Is At Most K",
+      "Easy",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "96-count-k-windows-covering-required-chars",
+      "Count K-Length Substrings Covering Required Characters",
+      "Medium",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "97-minimum-window-containing-k-occurrences-of-char",
+      "Shortest Substring With K Occurrences of Target Character",
+      "Easy",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "98-max-distinct-chars-in-k-window",
+      "Maximum Distinct Characters in Any K-Length Window",
+      "Easy",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "99-count-k-windows-with-unique-char-count-at-least-m",
+      "Count K-Length Substrings With At Least M Distinct Characters",
+      "Medium",
+      "Substring Frequency",
+      null
+    ],
+    [
+      "100-min-replacements-for-anagram-substring",
+      "Minimum Replacements to Make Substring an Anagram of Pattern",
+      "Medium",
+      "Substring Frequency",
+      null
     ]
   ],
   "prefix-sums": [
@@ -2424,6 +3607,608 @@
       "Medium",
       "Hash + Prefix",
       1371
+    ],
+    [
+      "15-find-the-highest-altitude",
+      "Find the Highest Altitude",
+      "Easy",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "16-minimum-value-to-get-positive-step-by-step-sum",
+      "Minimum Value to Get Positive Step by Step Sum",
+      "Easy",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "17-number-of-ways-to-split-array",
+      "Number of Ways to Split Array",
+      "Medium",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "18-left-and-right-sum-differences",
+      "Left and Right Sum Differences",
+      "Easy",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "19-minimum-operations-to-make-all-array-elements-equal",
+      "Minimum Operations to Make All Array Elements Equal",
+      "Medium",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "20-minimum-average-difference",
+      "Minimum Average Difference",
+      "Medium",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "21-minimum-penalty-for-a-shop",
+      "Minimum Penalty for a Shop",
+      "Medium",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "22-plates-between-candles",
+      "Plates Between Candles",
+      "Medium",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "23-vowels-in-ranges-queries",
+      "Count Vowel Strings in Ranges",
+      "Medium",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "24-special-array-ii",
+      "Special Array II",
+      "Medium",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "25-batch-1d-range-sum-queries",
+      "Batch 1D Range Sum Queries",
+      "Easy",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "26-count-prefix-equals-suffix-splits",
+      "Count Balanced Prefix-Suffix Splits",
+      "Easy",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "27-ways-to-make-a-fair-array",
+      "Ways to Make a Fair Array",
+      "Medium",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "28-sum-of-all-odd-length-subarrays",
+      "Sum of All Odd Length Subarrays",
+      "Easy",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "29-minimum-amount-of-time-to-collect-garbage",
+      "Minimum Amount of Time to Collect Garbage",
+      "Medium",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "30-find-the-score-of-all-prefixes-of-an-array",
+      "Find the Score of All Prefixes of an Array",
+      "Medium",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "31-minimum-number-of-operations-to-move-all-balls-to-each-box",
+      "Minimum Number of Operations to Move All Balls to Each Box",
+      "Medium",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "32-longest-subsequence-with-limited-sum",
+      "Longest Subsequence With Limited Sum",
+      "Easy",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "33-find-good-days-to-rob-the-bank",
+      "Find Good Days to Rob the Bank",
+      "Medium",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "34-maximum-absolute-sum-of-any-subarray",
+      "Maximum Absolute Sum of Any Subarray",
+      "Medium",
+      "1D Prefix Sum",
+      null
+    ],
+    [
+      "35-build-2d-prefix-sum-matrix",
+      "Build 2D Prefix Sum Matrix",
+      "Easy",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "36-maximum-side-length-of-square-with-sum-lte-threshold",
+      "Maximum Side Length of a Square with Sum Less than or Equal to Threshold",
+      "Medium",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "37-count-squares-with-sum-equal-to-k",
+      "Count Square Submatrices With Sum Equal to K",
+      "Medium",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "38-max-sum-square-no-larger-than-k",
+      "Maximum Sum Square Submatrix No Larger Than K",
+      "Medium",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "39-count-submatrices-with-top-left-element-and-sum-lte-k",
+      "Count Submatrices with Top-Left Element and Sum Less Than k",
+      "Medium",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "40-count-submatrices-with-equal-frequency-of-x-and-y",
+      "Count Submatrices With Equal Frequency of X and Y",
+      "Medium",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "41-maximum-row-plus-column-sum",
+      "Maximum Sum of Row Plus Column Intersection",
+      "Easy",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "42-maximum-average-k-by-k-submatrix",
+      "Maximum Average of a K by K Submatrix",
+      "Easy",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "43-count-k-by-k-submatrices-with-all-ones",
+      "Count K-by-K Submatrices With All Ones",
+      "Easy",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "44-maximum-k-by-k-submatrix-sum",
+      "Maximum Sum of a K by K Submatrix",
+      "Easy",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "45-minimum-k-by-k-submatrix-sum",
+      "Minimum Sum of a K by K Submatrix",
+      "Easy",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "46-batch-2d-submatrix-sum-queries",
+      "Batch 2D Submatrix Sum Queries",
+      "Easy",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "47-maximum-submatrix-sum-fixed-dimensions",
+      "Maximum Sum Submatrix of Fixed Dimensions R by C",
+      "Easy",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "48-count-submatrices-with-sum-at-most-k",
+      "Count All Submatrices With Sum At Most K",
+      "Medium",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "49-count-zero-sum-submatrices",
+      "Count Submatrices With Zero Sum",
+      "Hard",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "50-maximum-sum-submatrix-in-grid",
+      "Maximum Sum Rectangle in 2D Grid",
+      "Medium",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "51-count-submatrices-with-sum-divisible-by-k",
+      "Count Submatrices With Sum Divisible by K",
+      "Hard",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "52-count-submatrices-with-sum-in-range",
+      "Count Submatrices With Sum in Given Range",
+      "Medium",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "53-largest-plus-sign-grid",
+      "Largest Plus Sign",
+      "Medium",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "54-count-submatrices-with-strictly-positive-sum",
+      "Count Submatrices With Strictly Positive Sum",
+      "Medium",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "55-maximum-difference-score-in-a-grid",
+      "Maximum Difference Score in a Grid",
+      "Medium",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "56-submatrix-average-threshold-count",
+      "Count K-by-K Submatrices With Average At Least Threshold",
+      "Easy",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "57-border-sum-of-k-by-k-submatrix-max",
+      "Maximum Perimeter Sum of a K by K Submatrix",
+      "Medium",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "58-count-submatrices-with-even-sum",
+      "Count Submatrices With Even Sum",
+      "Medium",
+      "2D Submatrix Sum",
+      null
+    ],
+    [
+      "59-range-addition-updates",
+      "Range Addition",
+      "Medium",
+      "Difference Array",
+      null
+    ],
+    [
+      "60-maximum-population-year",
+      "Maximum Population Year",
+      "Easy",
+      "Difference Array",
+      null
+    ],
+    [
+      "61-points-that-intersect-with-cars",
+      "Points That Intersect With Cars",
+      "Easy",
+      "Difference Array",
+      null
+    ],
+    [
+      "62-check-if-all-integers-in-a-range-are-covered",
+      "Check if All the Integers in a Range Are Covered",
+      "Easy",
+      "Difference Array",
+      null
+    ],
+    [
+      "63-shifting-letters-ii",
+      "Shifting Letters II",
+      "Medium",
+      "Difference Array",
+      null
+    ],
+    [
+      "64-maximum-sum-obtained-of-any-permutation",
+      "Maximum Sum Obtained of Any Permutation",
+      "Medium",
+      "Difference Array",
+      null
+    ],
+    [
+      "65-brightest-position-on-street",
+      "Brightest Position on Street",
+      "Medium",
+      "Difference Array",
+      null
+    ],
+    [
+      "66-zero-array-transformation-i",
+      "Zero Array Transformation I",
+      "Medium",
+      "Difference Array",
+      null
+    ],
+    [
+      "67-zero-array-transformation-ii",
+      "Zero Array Transformation II",
+      "Medium",
+      "Difference Array",
+      null
+    ],
+    [
+      "68-maximum-concurrent-intervals",
+      "Maximum Concurrent Intervals",
+      "Easy",
+      "Difference Array",
+      null
+    ],
+    [
+      "69-apply-2d-range-additions-to-grid",
+      "Apply 2D Range Additions to Grid",
+      "Medium",
+      "Difference Array",
+      null
+    ],
+    [
+      "70-minimum-number-of-k-consecutive-bit-flips",
+      "Minimum Number of K Consecutive Bit Flips",
+      "Hard",
+      "Difference Array",
+      null
+    ],
+    [
+      "71-number-of-flowers-in-full-bloom",
+      "Number of Flowers in Full Bloom",
+      "Hard",
+      "Difference Array",
+      null
+    ],
+    [
+      "72-count-positions-on-street-with-required-brightness",
+      "Count Positions on Street With Required Brightness",
+      "Medium",
+      "Difference Array",
+      null
+    ],
+    [
+      "73-count-days-without-meetings",
+      "Count Days Without Meetings",
+      "Medium",
+      "Difference Array",
+      null
+    ],
+    [
+      "74-check-if-grid-can-be-cut-into-sections",
+      "Check if Grid can be Cut into Sections",
+      "Medium",
+      "Difference Array",
+      null
+    ],
+    [
+      "75-smallest-rotation-with-highest-score",
+      "Smallest Rotation with Highest Score",
+      "Hard",
+      "Difference Array",
+      null
+    ],
+    [
+      "76-range-xor-updates-final-array",
+      "Range XOR Updates on Array",
+      "Easy",
+      "Difference Array",
+      null
+    ],
+    [
+      "77-range-add-then-max-element",
+      "Maximum Value After Range Additions",
+      "Easy",
+      "Difference Array",
+      null
+    ],
+    [
+      "78-max-cell-after-2d-range-additions",
+      "Maximum Cell After 2D Submatrix Additions",
+      "Medium",
+      "Difference Array",
+      null
+    ],
+    [
+      "79-count-cells-covered-at-least-k-times-2d",
+      "Count Grid Cells Covered At Least K Times",
+      "Medium",
+      "Difference Array",
+      null
+    ],
+    [
+      "80-minimum-number-of-increments-on-subarrays-to-form-target",
+      "Minimum Number of Increments on Subarrays to Form a Target Array",
+      "Hard",
+      "Difference Array",
+      null
+    ],
+    [
+      "81-second-order-difference-arithmetic-updates",
+      "Second-Order Difference Array Arithmetic Updates",
+      "Hard",
+      "Difference Array",
+      null
+    ],
+    [
+      "82-make-sum-divisible-by-p",
+      "Make Sum Divisible by P",
+      "Medium",
+      "Hash + Prefix",
+      null
+    ],
+    [
+      "83-number-of-subarrays-with-odd-sum",
+      "Number of Sub-arrays With Odd Sum",
+      "Medium",
+      "Hash + Prefix",
+      null
+    ],
+    [
+      "84-count-subarrays-with-median-k",
+      "Count Subarrays With Median K",
+      "Hard",
+      "Hash + Prefix",
+      null
+    ],
+    [
+      "85-longest-well-performing-interval",
+      "Longest Well-Performing Interval",
+      "Medium",
+      "Hash + Prefix",
+      null
+    ],
+    [
+      "86-maximum-good-subarray-sum",
+      "Maximum Good Subarray Sum",
+      "Medium",
+      "Hash + Prefix",
+      null
+    ],
+    [
+      "87-count-substrings-with-all-even-frequencies",
+      "Count Substrings With All Even Character Frequencies",
+      "Medium",
+      "Hash + Prefix",
+      null
+    ],
+    [
+      "88-longest-substring-with-all-even-frequencies",
+      "Longest Substring With All Even Character Frequencies",
+      "Medium",
+      "Hash + Prefix",
+      null
+    ],
+    [
+      "89-count-subarrays-with-equal-zeros-and-ones",
+      "Count Subarrays With Equal Zeros and Ones",
+      "Medium",
+      "Hash + Prefix",
+      null
+    ],
+    [
+      "90-longest-subarray-with-xor-zero",
+      "Longest Subarray With Zero Bitwise XOR",
+      "Easy",
+      "Hash + Prefix",
+      null
+    ],
+    [
+      "91-longest-subarray-with-zero-sum",
+      "Longest Subarray With Zero Sum",
+      "Easy",
+      "Hash + Prefix",
+      null
+    ],
+    [
+      "92-count-zero-sum-subarrays",
+      "Count Subarrays With Zero Sum",
+      "Easy",
+      "Hash + Prefix",
+      null
+    ],
+    [
+      "93-shortest-subarray-with-exact-sum-k",
+      "Shortest Subarray With Exact Sum K",
+      "Medium",
+      "Hash + Prefix",
+      null
+    ],
+    [
+      "94-count-subarrays-with-average-equal-to-k",
+      "Count Subarrays With Average Equal to K",
+      "Medium",
+      "Hash + Prefix",
+      null
+    ],
+    [
+      "95-longest-subarray-with-sum-divisible-by-k",
+      "Longest Subarray With Sum Divisible by K",
+      "Medium",
+      "Hash + Prefix",
+      null
+    ],
+    [
+      "96-longest-subarray-equal-letters-and-digits",
+      "Longest Substring With Equal Letters and Digits",
+      "Medium",
+      "Hash + Prefix",
+      null
+    ],
+    [
+      "97-count-subarrays-with-equal-evens-and-odds",
+      "Count Subarrays With Equal Evens and Odds",
+      "Easy",
+      "Hash + Prefix",
+      null
+    ],
+    [
+      "98-count-substrings-with-equal-a-b-c",
+      "Count Substrings With Equal A, B, and C Counts",
+      "Medium",
+      "Hash + Prefix",
+      null
+    ],
+    [
+      "99-find-two-non-overlapping-subarrays-each-with-target-sum",
+      "Find Two Non-overlapping Sub-arrays Each With Target Sum",
+      "Medium",
+      "Hash + Prefix",
+      null
+    ],
+    [
+      "100-maximum-number-of-non-overlapping-subarrays-with-sum-k",
+      "Maximum Number of Non-Overlapping Subarrays With Sum Equals Target",
+      "Medium",
+      "Hash + Prefix",
+      null
     ]
   ],
   "binary-search": [
@@ -2538,6 +4323,594 @@
       "Hard",
       "Standard Bisect",
       1095
+    ],
+    [
+      "17-find-smallest-letter-greater-than-target",
+      "Find Smallest Letter Greater Than Target",
+      "Easy",
+      "Standard Bisect",
+      null
+    ],
+    [
+      "18-single-element-in-a-sorted-array",
+      "Single Element in a Sorted Array",
+      "Medium",
+      "Standard Bisect",
+      null
+    ],
+    [
+      "19-valid-perfect-square",
+      "Valid Perfect Square",
+      "Easy",
+      "Standard Bisect",
+      null
+    ],
+    [
+      "20-arranging-coins",
+      "Arranging Coins",
+      "Easy",
+      "Standard Bisect",
+      null
+    ],
+    [
+      "21-kth-missing-positive-number",
+      "Kth Missing Positive Number",
+      "Easy",
+      "Standard Bisect",
+      null
+    ],
+    [
+      "22-peak-index-in-a-mountain-array",
+      "Peak Index in a Mountain Array",
+      "Medium",
+      "Standard Bisect",
+      null
+    ],
+    [
+      "23-missing-element-in-sorted-array",
+      "Missing Element in Sorted Array",
+      "Medium",
+      "Standard Bisect",
+      null
+    ],
+    [
+      "24-h-index-ii",
+      "H-Index II",
+      "Medium",
+      "Standard Bisect",
+      null
+    ],
+    [
+      "25-find-right-interval",
+      "Find Right Interval",
+      "Medium",
+      "Standard Bisect",
+      null
+    ],
+    [
+      "26-successful-pairs-of-spells-and-potions",
+      "Successful Pairs of Spells and Potions",
+      "Medium",
+      "Standard Bisect",
+      null
+    ],
+    [
+      "27-special-array-with-x-elements-gte-x",
+      "Special Array With X Elements Greater Than or Equal X",
+      "Easy",
+      "Standard Bisect",
+      null
+    ],
+    [
+      "28-maximum-count-of-positive-and-negative-integer",
+      "Maximum Count of Positive Integer and Negative Integer",
+      "Easy",
+      "Standard Bisect",
+      null
+    ],
+    [
+      "29-fixed-point-in-sorted-array",
+      "Fixed Point in Sorted Array",
+      "Easy",
+      "Standard Bisect",
+      null
+    ],
+    [
+      "30-check-if-majority-element-in-sorted-array",
+      "Check If a Number Is Majority Element in a Sorted Array",
+      "Easy",
+      "Standard Bisect",
+      null
+    ],
+    [
+      "31-batch-snapshot-array-queries",
+      "Batch Snapshot Array Queries",
+      "Medium",
+      "Standard Bisect",
+      null
+    ],
+    [
+      "32-count-the-number-of-fair-pairs",
+      "Count the Number of Fair Pairs",
+      "Medium",
+      "Standard Bisect",
+      null
+    ],
+    [
+      "33-find-kth-element-of-two-sorted-arrays",
+      "Kth Element of Two Sorted Arrays",
+      "Hard",
+      "Standard Bisect",
+      null
+    ],
+    [
+      "34-search-in-rotated-sorted-array-ii",
+      "Search in Rotated Sorted Array II",
+      "Medium",
+      "Rotated Array",
+      null
+    ],
+    [
+      "35-find-minimum-in-rotated-sorted-array-ii",
+      "Find Minimum in Rotated Sorted Array II",
+      "Hard",
+      "Rotated Array",
+      null
+    ],
+    [
+      "36-find-rotation-count-in-sorted-array",
+      "Find Rotation Count in Rotated Sorted Array",
+      "Easy",
+      "Rotated Array",
+      null
+    ],
+    [
+      "37-find-maximum-in-rotated-sorted-array",
+      "Find Maximum in Rotated Sorted Array",
+      "Easy",
+      "Rotated Array",
+      null
+    ],
+    [
+      "38-ceil-in-rotated-sorted-array",
+      "Ceiling Value in Rotated Sorted Array",
+      "Medium",
+      "Rotated Array",
+      null
+    ],
+    [
+      "39-floor-in-rotated-sorted-array",
+      "Floor Value in Rotated Sorted Array",
+      "Medium",
+      "Rotated Array",
+      null
+    ],
+    [
+      "40-count-elements-less-than-x-in-rotated-array",
+      "Count Elements Less Than Target in Rotated Array",
+      "Medium",
+      "Rotated Array",
+      null
+    ],
+    [
+      "41-count-elements-in-range-rotated-array",
+      "Count Elements in Range in Rotated Sorted Array",
+      "Medium",
+      "Rotated Array",
+      null
+    ],
+    [
+      "42-kth-smallest-in-rotated-sorted-array",
+      "Kth Smallest Element in Rotated Sorted Array",
+      "Easy",
+      "Rotated Array",
+      null
+    ],
+    [
+      "43-search-in-rotated-descending-array",
+      "Search in Rotated Descending Array",
+      "Medium",
+      "Rotated Array",
+      null
+    ],
+    [
+      "44-index-of-maximum-in-rotated-sorted-array",
+      "Index of Maximum in Rotated Sorted Array",
+      "Easy",
+      "Rotated Array",
+      null
+    ],
+    [
+      "45-closest-element-in-rotated-sorted-array",
+      "Closest Element in Rotated Sorted Array",
+      "Medium",
+      "Rotated Array",
+      null
+    ],
+    [
+      "46-pair-sum-existence-in-rotated-sorted-array",
+      "Pair Sum Existence in Rotated Sorted Array",
+      "Medium",
+      "Rotated Array",
+      null
+    ],
+    [
+      "47-count-pairs-less-than-target-rotated",
+      "Count Pairs With Sum Less Than Target in Rotated Array",
+      "Medium",
+      "Rotated Array",
+      null
+    ],
+    [
+      "48-search-in-nearly-sorted-array",
+      "Search in Nearly Sorted Array",
+      "Medium",
+      "Rotated Array",
+      null
+    ],
+    [
+      "49-search-in-bitonic-array",
+      "Search in Bitonic Array",
+      "Medium",
+      "Rotated Array",
+      null
+    ],
+    [
+      "50-range-count-of-target-in-rotated-array",
+      "Range Count of Target in Rotated Sorted Array",
+      "Medium",
+      "Rotated Array",
+      null
+    ],
+    [
+      "51-minimum-right-shifts-to-sort-array",
+      "Minimum Right Shifts to Sort Array",
+      "Easy",
+      "Rotated Array",
+      null
+    ],
+    [
+      "52-search-in-rotated-sorted-strings",
+      "Search in Rotated Sorted Strings",
+      "Medium",
+      "Rotated Array",
+      null
+    ],
+    [
+      "53-find-minimum-in-rotated-descending-array",
+      "Find Minimum in Rotated Descending Array",
+      "Easy",
+      "Rotated Array",
+      null
+    ],
+    [
+      "54-find-missing-in-rotated-consecutive-array",
+      "Find Missing Number in Rotated Consecutive Array",
+      "Medium",
+      "Rotated Array",
+      null
+    ],
+    [
+      "55-kth-largest-in-rotated-sorted-array",
+      "Kth Largest Element in Rotated Sorted Array",
+      "Easy",
+      "Rotated Array",
+      null
+    ],
+    [
+      "56-median-of-rotated-sorted-array",
+      "Median of Rotated Sorted Array",
+      "Easy",
+      "Rotated Array",
+      null
+    ],
+    [
+      "57-minimum-number-of-days-to-make-m-bouquets",
+      "Minimum Number of Days to Make m Bouquets",
+      "Medium",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "58-find-the-smallest-divisor-given-a-threshold",
+      "Find the Smallest Divisor Given a Threshold",
+      "Medium",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "59-magnetic-force-between-two-balls",
+      "Magnetic Force Between Two Balls",
+      "Medium",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "60-minimized-maximum-of-products-distributed-to-any-store",
+      "Minimized Maximum of Products Distributed to Any Store",
+      "Medium",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "61-minimum-time-to-complete-trips",
+      "Minimum Time to Complete Trips",
+      "Medium",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "62-minimum-speed-to-arrive-on-time",
+      "Minimum Speed to Arrive on Time",
+      "Medium",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "63-maximum-candies-allocated-to-k-children",
+      "Maximum Candies Allocated to K Children",
+      "Medium",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "64-cutting-ribbons-max-length",
+      "Cutting Ribbons",
+      "Medium",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "65-minimize-the-maximum-difference-of-pairs",
+      "Minimize the Maximum Difference of Pairs",
+      "Medium",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "66-maximum-running-time-of-n-computers",
+      "Maximum Running Time of N Computers",
+      "Hard",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "67-minimize-max-distance-to-gas-station",
+      "Minimize Max Distance to Gas Station",
+      "Hard",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "68-maximum-tastiness-of-candy-basket",
+      "Maximum Tastiness of Candy Basket",
+      "Medium",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "69-house-robber-iv-min-capability",
+      "House Robber IV",
+      "Medium",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "70-maximum-number-of-removable-characters",
+      "Maximum Number of Removable Characters",
+      "Medium",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "71-nth-magical-number",
+      "Nth Magical Number",
+      "Hard",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "72-ugly-number-iii",
+      "Ugly Number III",
+      "Medium",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "73-find-kth-smallest-pair-distance",
+      "Find K-th Smallest Pair Distance",
+      "Hard",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "74-minimum-time-to-repair-cars",
+      "Minimum Time to Repair Cars",
+      "Medium",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "75-minimize-maximum-of-array",
+      "Minimize Maximum of Array",
+      "Medium",
+      "Search on Answer Space",
+      null
+    ],
+    [
+      "76-row-with-maximum-ones-sorted-matrix",
+      "Row With Maximum Ones in Sorted Binary Matrix",
+      "Easy",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "77-rightmost-column-with-at-least-a-zero",
+      "Rightmost Column With At Least One Zero",
+      "Easy",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "78-count-positives-in-sorted-matrix",
+      "Count Strictly Positive Numbers in Sorted Matrix",
+      "Easy",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "79-first-and-last-in-strictly-sorted-matrix",
+      "First and Last Cell of Target in Sorted Matrix",
+      "Medium",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "80-kth-smallest-square-sum-table",
+      "Kth Smallest Sum of Squares in Grid",
+      "Medium",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "81-median-in-a-row-wise-sorted-matrix",
+      "Median in a Row-Wise Sorted Matrix",
+      "Medium",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "82-count-rows-with-at-least-k-ones",
+      "Count Sorted Binary Matrix Rows With At Least K Ones",
+      "Easy",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "83-count-elements-lte-x-in-sorted-matrix",
+      "Count Elements Less Than or Equal to Target in Sorted Matrix",
+      "Easy",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "84-count-elements-in-range-sorted-matrix",
+      "Count Elements Within Value Range in Sorted Matrix",
+      "Medium",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "85-kth-largest-element-in-sorted-matrix",
+      "Kth Largest Element in a Sorted Matrix",
+      "Medium",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "86-maximum-minimum-of-k-by-k-submatrix",
+      "Maximum Minimum Element of Any K by K Submatrix",
+      "Medium",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "87-kth-smallest-sum-of-sorted-matrix-rows",
+      "Find the Kth Smallest Sum of a Matrix With Sorted Rows",
+      "Hard",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "88-smallest-common-element-in-all-rows",
+      "Find Smallest Common Element in All Rows",
+      "Medium",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "89-first-row-containing-target-sorted-matrix",
+      "First Row Containing Target in Row-Sorted Matrix",
+      "Easy",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "90-count-occurrences-in-row-sorted-matrix",
+      "Count Occurrences of Target in Row-Sorted Matrix",
+      "Easy",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "91-find-floor-in-sorted-2d-matrix",
+      "Floor of Target in Strictly Sorted 2D Matrix",
+      "Easy",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "92-find-ceil-in-sorted-2d-matrix",
+      "Ceiling of Target in Strictly Sorted 2D Matrix",
+      "Easy",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "93-count-strictly-greater-in-sorted-matrix",
+      "Count Elements Strictly Greater Than Target in Sorted Matrix",
+      "Easy",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "94-kth-smallest-in-addition-table",
+      "Kth Smallest Sum in Grid Addition Table",
+      "Medium",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "95-kth-smallest-product-of-two-sorted-arrays",
+      "Kth Smallest Product of Two Sorted Arrays",
+      "Hard",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "96-minimum-threshold-path-in-elevation-grid",
+      "Minimum Threshold Path in Elevation Grid",
+      "Hard",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "97-maximum-minimum-value-path-in-grid",
+      "Path With Maximum Minimum Value",
+      "Medium",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "98-last-day-where-you-can-still-cross",
+      "Last Day Where You Can Still Cross",
+      "Hard",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "99-largest-square-submatrix-all-gte-k",
+      "Largest Square Submatrix With All Elements At Least K",
+      "Medium",
+      "Matrix Binary Search",
+      null
+    ],
+    [
+      "100-minimum-largest-cell-left-to-right-path",
+      "Minimum Largest Cell on Left-to-Right Grid Path",
+      "Medium",
+      "Matrix Binary Search",
+      null
     ]
   ],
   "sorting": [
@@ -2617,6 +4990,629 @@
       "Medium",
       "Custom Comparators",
       274
+    ],
+    [
+      "12-count-inversions",
+      "Count Inversions",
+      "Medium",
+      "Merge Sort",
+      null
+    ],
+    [
+      "13-count-k-factor-reverse-pairs",
+      "Count K-Factor Reverse Pairs",
+      "Hard",
+      "Merge Sort",
+      null
+    ],
+    [
+      "14-count-smaller-elements-on-left",
+      "Count Smaller Elements on Left",
+      "Medium",
+      "Merge Sort",
+      null
+    ],
+    [
+      "15-count-greater-elements-on-right",
+      "Count Greater Elements on Right",
+      "Medium",
+      "Merge Sort",
+      null
+    ],
+    [
+      "16-sum-of-smaller-elements-after-self",
+      "Sum of Smaller Elements After Self",
+      "Hard",
+      "Merge Sort",
+      null
+    ],
+    [
+      "17-number-of-pairs-satisfying-inequality",
+      "Number of Pairs Satisfying Inequality",
+      "Hard",
+      "Merge Sort",
+      null
+    ],
+    [
+      "18-merge-k-sorted-arrays",
+      "Merge K Sorted Arrays",
+      "Medium",
+      "Merge Sort",
+      null
+    ],
+    [
+      "19-global-and-local-inversions",
+      "Global and Local Inversions",
+      "Medium",
+      "Merge Sort",
+      null
+    ],
+    [
+      "20-minimum-adjacent-swaps-to-sort-array",
+      "Minimum Adjacent Swaps to Sort Array",
+      "Medium",
+      "Merge Sort",
+      null
+    ],
+    [
+      "21-union-of-two-sorted-arrays",
+      "Union of Two Sorted Arrays",
+      "Easy",
+      "Merge Sort",
+      null
+    ],
+    [
+      "22-intersection-of-two-sorted-arrays-unique",
+      "Intersection of Two Sorted Arrays",
+      "Easy",
+      "Merge Sort",
+      null
+    ],
+    [
+      "23-symmetric-difference-of-sorted-arrays",
+      "Symmetric Difference of Two Sorted Arrays",
+      "Easy",
+      "Merge Sort",
+      null
+    ],
+    [
+      "24-count-merge-sort-comparisons",
+      "Count Merge Sort Comparisons",
+      "Easy",
+      "Merge Sort",
+      null
+    ],
+    [
+      "25-count-ordered-pairs-difference-in-range",
+      "Count Ordered Pairs With Difference in Range",
+      "Hard",
+      "Merge Sort",
+      null
+    ],
+    [
+      "26-count-good-triplets-in-an-array",
+      "Count Good Triplets in an Array",
+      "Hard",
+      "Merge Sort",
+      null
+    ],
+    [
+      "27-count-strictly-decreasing-triplets",
+      "Count Strictly Decreasing Triplets",
+      "Hard",
+      "Merge Sort",
+      null
+    ],
+    [
+      "28-merge-sorted-runs",
+      "Merge Sorted Runs",
+      "Medium",
+      "Merge Sort",
+      null
+    ],
+    [
+      "29-count-inversions-within-distance-k",
+      "Count Inversions Within Distance K",
+      "Hard",
+      "Merge Sort",
+      null
+    ],
+    [
+      "30-check-array-sorted-with-at-most-one-swap",
+      "Check If Array Can Be Sorted With One Swap",
+      "Easy",
+      "Merge Sort",
+      null
+    ],
+    [
+      "31-kth-smallest-element-in-array",
+      "Kth Smallest Element in an Array",
+      "Medium",
+      "Quick Sort",
+      null
+    ],
+    [
+      "32-k-closest-points-to-origin",
+      "K Closest Points to Origin",
+      "Medium",
+      "Quick Sort",
+      null
+    ],
+    [
+      "33-minimum-moves-to-equal-array-elements-ii",
+      "Minimum Moves to Equal Array Elements II",
+      "Medium",
+      "Quick Sort",
+      null
+    ],
+    [
+      "34-weighted-median-minimum-distance",
+      "Minimum Weighted Distance to Meeting Point",
+      "Medium",
+      "Quick Sort",
+      null
+    ],
+    [
+      "35-widest-vertical-area-between-points",
+      "Widest Vertical Area Between Two Points",
+      "Easy",
+      "Quick Sort",
+      null
+    ],
+    [
+      "36-lomuto-partition-single-pass",
+      "Lomuto Partition Single Pass",
+      "Easy",
+      "Quick Sort",
+      null
+    ],
+    [
+      "37-the-k-strongest-values-in-an-array",
+      "The K Strongest Values in an Array",
+      "Medium",
+      "Quick Sort",
+      null
+    ],
+    [
+      "38-find-the-kth-largest-integer-in-the-array",
+      "Find the Kth Largest Integer in the Array",
+      "Medium",
+      "Quick Sort",
+      null
+    ],
+    [
+      "39-smallest-k-elements-sorted",
+      "Smallest K Elements in Ascending Order",
+      "Easy",
+      "Quick Sort",
+      null
+    ],
+    [
+      "40-sum-of-k-largest-elements",
+      "Sum of K Largest Elements",
+      "Easy",
+      "Quick Sort",
+      null
+    ],
+    [
+      "41-elements-strictly-greater-than-median",
+      "Elements Strictly Greater Than Median",
+      "Easy",
+      "Quick Sort",
+      null
+    ],
+    [
+      "42-median-of-unsorted-array",
+      "Median of an Unsorted Array",
+      "Easy",
+      "Quick Sort",
+      null
+    ],
+    [
+      "43-minimum-absolute-difference-pairs",
+      "Minimum Absolute Difference Pairs",
+      "Easy",
+      "Quick Sort",
+      null
+    ],
+    [
+      "44-array-partition-max-min-sum",
+      "Array Partition",
+      "Easy",
+      "Quick Sort",
+      null
+    ],
+    [
+      "45-partition-array-max-difference-k",
+      "Partition Array Such That Maximum Difference Is K",
+      "Medium",
+      "Quick Sort",
+      null
+    ],
+    [
+      "46-minimum-number-of-moves-to-seat-everyone",
+      "Minimum Number of Moves to Seat Everyone",
+      "Easy",
+      "Quick Sort",
+      null
+    ],
+    [
+      "47-maximum-number-of-coins-you-can-get",
+      "Maximum Number of Coins You Can Get",
+      "Medium",
+      "Quick Sort",
+      null
+    ],
+    [
+      "48-maximum-element-after-decreasing-and-rearranging",
+      "Maximum Element After Decreasing and Rearranging",
+      "Medium",
+      "Quick Sort",
+      null
+    ],
+    [
+      "49-count-quicksort-pivot-candidates",
+      "Count Quicksort Pivot Candidates",
+      "Medium",
+      "Quick Sort",
+      null
+    ],
+    [
+      "50-sort-a-k-sorted-array",
+      "Sort a K-Sorted Array",
+      "Medium",
+      "Heap Sort",
+      null
+    ],
+    [
+      "51-build-max-heap-bottom-up",
+      "Build Max Heap Bottom-Up",
+      "Easy",
+      "Heap Sort",
+      null
+    ],
+    [
+      "52-validate-min-heap-array",
+      "Validate Binary Min-Heap Array",
+      "Easy",
+      "Heap Sort",
+      null
+    ],
+    [
+      "53-count-floyd-min-heapify-swaps",
+      "Count Floyd Min-Heapify Swaps",
+      "Easy",
+      "Heap Sort",
+      null
+    ],
+    [
+      "54-running-kth-smallest-element",
+      "Running Kth Smallest Element",
+      "Medium",
+      "Heap Sort",
+      null
+    ],
+    [
+      "55-k-closest-elements-in-unsorted-array",
+      "K Closest Elements in an Unsorted Array",
+      "Easy",
+      "Heap Sort",
+      null
+    ],
+    [
+      "56-reduce-array-size-to-the-half",
+      "Reduce Array Size to the Half",
+      "Medium",
+      "Heap Sort",
+      null
+    ],
+    [
+      "57-last-stone-weight",
+      "Last Stone Weight",
+      "Easy",
+      "Heap Sort",
+      null
+    ],
+    [
+      "58-final-array-state-after-k-multiplications",
+      "Final Array State After K Multiplications",
+      "Easy",
+      "Heap Sort",
+      null
+    ],
+    [
+      "59-take-gifts-from-the-richest-pile",
+      "Take Gifts From the Richest Pile",
+      "Easy",
+      "Heap Sort",
+      null
+    ],
+    [
+      "60-relative-ranks",
+      "Relative Ranks",
+      "Easy",
+      "Heap Sort",
+      null
+    ],
+    [
+      "61-lexicographically-smallest-reorganized-string",
+      "Lexicographically Smallest Reorganized String",
+      "Medium",
+      "Heap Sort",
+      null
+    ],
+    [
+      "62-minimum-number-of-refueling-stops",
+      "Minimum Number of Refueling Stops",
+      "Hard",
+      "Heap Sort",
+      null
+    ],
+    [
+      "63-maximum-performance-of-a-team",
+      "Maximum Performance of a Team",
+      "Hard",
+      "Heap Sort",
+      null
+    ],
+    [
+      "64-ipo-maximize-capital",
+      "IPO Maximize Capital",
+      "Hard",
+      "Heap Sort",
+      null
+    ],
+    [
+      "65-course-schedule-iii",
+      "Course Schedule III",
+      "Hard",
+      "Heap Sort",
+      null
+    ],
+    [
+      "66-single-threaded-cpu",
+      "Single-Threaded CPU",
+      "Medium",
+      "Heap Sort",
+      null
+    ],
+    [
+      "67-furthest-building-you-can-reach",
+      "Furthest Building You Can Reach",
+      "Medium",
+      "Heap Sort",
+      null
+    ],
+    [
+      "68-process-tasks-using-servers",
+      "Process Tasks Using Servers",
+      "Medium",
+      "Heap Sort",
+      null
+    ],
+    [
+      "69-sort-binary-array",
+      "Sort Binary Array",
+      "Easy",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "70-three-way-partition-around-range",
+      "Three-Way Partition Around a Range",
+      "Easy",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "71-sort-four-colors",
+      "Sort Four Colors",
+      "Medium",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "72-sort-array-by-parity-ii",
+      "Sort Array By Parity II",
+      "Easy",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "73-segregate-negative-zero-positive",
+      "Segregate Negative, Zero, and Positive",
+      "Easy",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "74-minimum-swaps-to-sort-three-colors",
+      "Minimum Swaps to Sort Three Colors",
+      "Medium",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "75-minimum-adjacent-swaps-group-binary",
+      "Minimum Adjacent Swaps to Group Binary Array",
+      "Easy",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "76-sorting-three-groups",
+      "Sorting Three Groups",
+      "Medium",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "77-lsd-radix-sort-after-k-passes",
+      "LSD Radix Sort After K Passes",
+      "Medium",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "78-smaller-numbers-than-current",
+      "How Many Numbers Are Smaller Than the Current Number",
+      "Easy",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "79-relative-sort-array",
+      "Relative Sort Array",
+      "Easy",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "80-sort-vowels-in-a-string",
+      "Sort Vowels in a String",
+      "Medium",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "81-minimum-swaps-to-sort-permutation",
+      "Minimum Swaps to Sort a Permutation",
+      "Medium",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "82-minimum-swaps-to-sort-distinct-array",
+      "Minimum Swaps to Sort Distinct Array",
+      "Medium",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "83-sort-by-modulo-k-swaps",
+      "Sortable by Modulo-K Index Swaps",
+      "Medium",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "84-stable-sort-strings-by-length",
+      "Stable Sort Strings by Length",
+      "Easy",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "85-count-ordered-color-triplets",
+      "Count Ordered 0-1-2 Triplets",
+      "Medium",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "86-minimum-adjacent-swaps-group-three-colors",
+      "Minimum Adjacent Swaps to Group Three Colors",
+      "Medium",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "87-counting-sort-kth-smallest-bounded",
+      "Counting Sort Kth Smallest in Bounded Range",
+      "Easy",
+      "Dutch Flag",
+      null
+    ],
+    [
+      "88-reorder-data-in-log-files",
+      "Reorder Data in Log Files",
+      "Medium",
+      "Custom Comparators",
+      null
+    ],
+    [
+      "89-sort-array-by-increasing-frequency",
+      "Sort Array by Increasing Frequency",
+      "Easy",
+      "Custom Comparators",
+      null
+    ],
+    [
+      "90-sort-the-jumbled-numbers",
+      "Sort the Jumbled Numbers",
+      "Medium",
+      "Custom Comparators",
+      null
+    ],
+    [
+      "91-sort-the-students-by-kth-score",
+      "Sort the Students by Their Kth Score",
+      "Medium",
+      "Custom Comparators",
+      null
+    ],
+    [
+      "92-sort-even-and-odd-indices-independently",
+      "Sort Even and Odd Indices Independently",
+      "Easy",
+      "Custom Comparators",
+      null
+    ],
+    [
+      "93-sort-semantic-versions",
+      "Sort Semantic Versions",
+      "Medium",
+      "Custom Comparators",
+      null
+    ],
+    [
+      "94-queue-reconstruction-by-height",
+      "Queue Reconstruction by Height",
+      "Medium",
+      "Custom Comparators",
+      null
+    ],
+    [
+      "95-maximum-number-of-events-that-can-be-attended",
+      "Maximum Number of Events That Can Be Attended",
+      "Medium",
+      "Custom Comparators",
+      null
+    ],
+    [
+      "96-remove-covered-intervals",
+      "Remove Covered Intervals",
+      "Medium",
+      "Custom Comparators",
+      null
+    ],
+    [
+      "97-two-city-scheduling",
+      "Two City Scheduling",
+      "Medium",
+      "Custom Comparators",
+      null
+    ],
+    [
+      "98-lexicographically-smallest-concatenation",
+      "Lexicographically Smallest Concatenation",
+      "Medium",
+      "Custom Comparators",
+      null
+    ],
+    [
+      "99-rank-teams-by-votes",
+      "Rank Teams by Votes",
+      "Medium",
+      "Custom Comparators",
+      null
+    ],
+    [
+      "100-russian-doll-envelopes",
+      "Russian Doll Envelopes",
+      "Hard",
+      "Custom Comparators",
+      null
     ]
   ],
   "recursion-backtracking": [
@@ -2731,6 +5727,594 @@
       "Medium",
       "Constraint Pruning",
       698
+    ],
+    [
+      "17-all-subset-sums-sorted",
+      "All Subset Sums Sorted",
+      "Easy",
+      "Subsets",
+      null
+    ],
+    [
+      "18-count-size-k-subsets-with-target-sum",
+      "Count Size-K Subsets With Target Sum",
+      "Easy",
+      "Subsets",
+      null
+    ],
+    [
+      "19-maximum-length-concatenated-string-unique-chars",
+      "Maximum Length of a Concatenated String with Unique Characters",
+      "Medium",
+      "Subsets",
+      1239
+    ],
+    [
+      "20-non-decreasing-subsequences",
+      "Non-decreasing Subsequences",
+      "Medium",
+      "Subsets",
+      491
+    ],
+    [
+      "21-the-number-of-beautiful-subsets",
+      "The Number of Beautiful Subsets",
+      "Medium",
+      "Subsets",
+      2597
+    ],
+    [
+      "22-maximum-score-words-formed-by-letters",
+      "Maximum Score Words Formed by Letters",
+      "Hard",
+      "Subsets",
+      1255
+    ],
+    [
+      "23-split-string-into-max-unique-substrings",
+      "Split a String Into the Max Number of Unique Substrings",
+      "Medium",
+      "Subsets",
+      1593
+    ],
+    [
+      "24-count-number-of-maximum-bitwise-or-subsets",
+      "Count Number of Maximum Bitwise-OR Subsets",
+      "Medium",
+      "Subsets",
+      2044
+    ],
+    [
+      "25-subset-sum-exists-backtracking",
+      "Subset Sum Decision",
+      "Easy",
+      "Subsets",
+      null
+    ],
+    [
+      "26-count-subsets-with-sum-at-most-k",
+      "Count Subsets With Sum at Most K",
+      "Easy",
+      "Subsets",
+      null
+    ],
+    [
+      "27-binary-strings-without-consecutive-ones",
+      "Binary Strings Without Consecutive Ones",
+      "Easy",
+      "Subsets",
+      null
+    ],
+    [
+      "28-generate-all-binary-strings",
+      "Generate All Binary Strings",
+      "Easy",
+      "Subsets",
+      null
+    ],
+    [
+      "29-generate-all-string-subsequences",
+      "Generate All Non-Empty Subsequences",
+      "Easy",
+      "Subsets",
+      null
+    ],
+    [
+      "30-maximum-rows-covered-by-columns",
+      "Maximum Rows Covered by Columns",
+      "Medium",
+      "Subsets",
+      2397
+    ],
+    [
+      "31-maximum-points-in-an-archery-competition",
+      "Maximum Points in an Archery Competition",
+      "Medium",
+      "Subsets",
+      2212
+    ],
+    [
+      "32-count-subsets-with-product-at-most-k",
+      "Count Subsets With Product at Most K",
+      "Medium",
+      "Subsets",
+      null
+    ],
+    [
+      "33-count-palindrome-partitionings",
+      "Count Palindrome Partitionings",
+      "Easy",
+      "Subsets",
+      null
+    ],
+    [
+      "34-letter-case-permutation",
+      "Letter Case Permutation",
+      "Easy",
+      "Permutations",
+      784
+    ],
+    [
+      "35-beautiful-arrangement",
+      "Beautiful Arrangement",
+      "Medium",
+      "Permutations",
+      526
+    ],
+    [
+      "36-letter-tile-possibilities",
+      "Letter Tile Possibilities",
+      "Medium",
+      "Permutations",
+      1079
+    ],
+    [
+      "37-permutation-sequence",
+      "Permutation Sequence",
+      "Hard",
+      "Permutations",
+      60
+    ],
+    [
+      "38-maximum-compatibility-score-sum",
+      "Maximum Compatibility Score Sum",
+      "Medium",
+      "Permutations",
+      1947
+    ],
+    [
+      "39-construct-lexicographically-largest-valid-sequence",
+      "Construct the Lexicographically Largest Valid Sequence",
+      "Medium",
+      "Permutations",
+      1718
+    ],
+    [
+      "40-number-of-squareful-arrays",
+      "Number of Squareful Arrays",
+      "Hard",
+      "Permutations",
+      996
+    ],
+    [
+      "41-count-derangements",
+      "Count Derangements",
+      "Easy",
+      "Permutations",
+      null
+    ],
+    [
+      "42-kth-lexicographical-happy-string",
+      "The k-th Lexicographical String of All Happy Strings of Length n",
+      "Medium",
+      "Permutations",
+      1415
+    ],
+    [
+      "43-construct-smallest-number-from-di-string",
+      "Construct Smallest Number From DI String",
+      "Medium",
+      "Permutations",
+      2375
+    ],
+    [
+      "44-special-permutations",
+      "Special Permutations",
+      "Hard",
+      "Permutations",
+      2741
+    ],
+    [
+      "45-distinct-string-permutations",
+      "All Distinct Permutations of a String",
+      "Easy",
+      "Permutations",
+      null
+    ],
+    [
+      "46-count-permutations-bounded-adjacent-diff",
+      "Count Permutations With Bounded Adjacent Difference",
+      "Medium",
+      "Permutations",
+      null
+    ],
+    [
+      "47-largest-number-in-k-swaps",
+      "Largest Number in K Swaps",
+      "Medium",
+      "Permutations",
+      null
+    ],
+    [
+      "48-palindrome-permutation-ii",
+      "Palindrome Permutation II",
+      "Medium",
+      "Permutations",
+      null
+    ],
+    [
+      "49-generalized-abbreviation",
+      "Generalized Abbreviation",
+      "Medium",
+      "Permutations",
+      null
+    ],
+    [
+      "50-advance-k-permutations",
+      "Advance K Lexicographical Permutations",
+      "Easy",
+      "Permutations",
+      null
+    ],
+    [
+      "51-count-valid-rook-permutations",
+      "Count Permutations With Allowed Positions",
+      "Medium",
+      "Permutations",
+      null
+    ],
+    [
+      "52-combinations",
+      "Combinations",
+      "Medium",
+      "Combinations",
+      null
+    ],
+    [
+      "53-factor-combinations",
+      "Factor Combinations",
+      "Medium",
+      "Combinations",
+      null
+    ],
+    [
+      "54-count-combinations-at-most-k-elements",
+      "Count Combinations With at Most K Elements",
+      "Easy",
+      "Combinations",
+      null
+    ],
+    [
+      "55-brace-expansion",
+      "Brace Expansion",
+      "Medium",
+      "Combinations",
+      null
+    ],
+    [
+      "56-binary-watch",
+      "Binary Watch",
+      "Easy",
+      "Combinations",
+      null
+    ],
+    [
+      "57-count-sorted-vowel-strings",
+      "Count Sorted Vowel Strings",
+      "Easy",
+      "Combinations",
+      null
+    ],
+    [
+      "58-sequential-digits",
+      "Sequential Digits",
+      "Medium",
+      "Combinations",
+      null
+    ],
+    [
+      "59-numbers-with-same-consecutive-differences",
+      "Numbers With Same Consecutive Differences",
+      "Medium",
+      "Combinations",
+      null
+    ],
+    [
+      "60-kth-lexicographical-combination",
+      "Kth Lexicographical Combination",
+      "Easy",
+      "Combinations",
+      null
+    ],
+    [
+      "61-k-length-strings-with-repetition",
+      "Generate K-Length Strings With Repetition",
+      "Easy",
+      "Combinations",
+      null
+    ],
+    [
+      "62-additive-number",
+      "Additive Number",
+      "Medium",
+      "Combinations",
+      null
+    ],
+    [
+      "63-split-array-into-fibonacci-sequence",
+      "Split Array into Fibonacci Sequence",
+      "Medium",
+      "Combinations",
+      null
+    ],
+    [
+      "64-different-ways-to-add-parentheses",
+      "Different Ways to Add Parentheses",
+      "Medium",
+      "Combinations",
+      null
+    ],
+    [
+      "65-expression-add-operators",
+      "Expression Add Operators",
+      "Hard",
+      "Combinations",
+      null
+    ],
+    [
+      "66-count-integer-partitions-into-k-parts",
+      "Count Integer Partitions Into K Parts",
+      "Easy",
+      "Combinations",
+      null
+    ],
+    [
+      "67-gray-code",
+      "Gray Code",
+      "Medium",
+      "Combinations",
+      null
+    ],
+    [
+      "68-campus-bikes-assignment",
+      "Minimum Manhattan Distance Bike Assignment",
+      "Medium",
+      "Constraint Pruning",
+      null
+    ],
+    [
+      "69-fair-distribution-of-cookies",
+      "Fair Distribution of Cookies",
+      "Medium",
+      "Constraint Pruning",
+      null
+    ],
+    [
+      "70-find-minimum-time-to-finish-all-jobs",
+      "Find Minimum Time to Finish All Jobs",
+      "Hard",
+      "Constraint Pruning",
+      null
+    ],
+    [
+      "71-splitting-string-into-descending-consecutive-values",
+      "Splitting a String Into Descending Consecutive Values",
+      "Medium",
+      "Constraint Pruning",
+      null
+    ],
+    [
+      "72-find-the-punishment-number-of-an-integer",
+      "Find the Punishment Number of an Integer",
+      "Medium",
+      "Constraint Pruning",
+      null
+    ],
+    [
+      "73-remove-invalid-parentheses",
+      "Remove Invalid Parentheses",
+      "Hard",
+      "Constraint Pruning",
+      301
+    ],
+    [
+      "74-word-pattern-ii",
+      "Word Pattern II",
+      "Medium",
+      "Constraint Pruning",
+      291
+    ],
+    [
+      "75-strobogrammatic-number-ii",
+      "Strobogrammatic Number II",
+      "Medium",
+      "Constraint Pruning",
+      247
+    ],
+    [
+      "76-smallest-missing-binary-string",
+      "Smallest Missing Binary String",
+      "Easy",
+      "Constraint Pruning",
+      null
+    ],
+    [
+      "77-maximum-good-people-based-on-statements",
+      "Maximum Good People Based on Statements",
+      "Hard",
+      "Constraint Pruning",
+      2151
+    ],
+    [
+      "78-maximum-achievable-transfer-requests",
+      "Maximum Number of Achievable Transfer Requests",
+      "Hard",
+      "Constraint Pruning",
+      1601
+    ],
+    [
+      "79-distribute-repeating-integers",
+      "Distribute Repeating Integers",
+      "Hard",
+      "Constraint Pruning",
+      1655
+    ],
+    [
+      "80-check-sum-of-distinct-powers-of-k",
+      "Check Sum of Distinct Powers of K",
+      "Easy",
+      "Constraint Pruning",
+      null
+    ],
+    [
+      "81-stepping-numbers",
+      "Stepping Numbers",
+      "Easy",
+      "Constraint Pruning",
+      1215
+    ],
+    [
+      "82-count-valid-parentheses-bounded-depth",
+      "Count Valid Parentheses With Bounded Depth",
+      "Easy",
+      "Constraint Pruning",
+      null
+    ],
+    [
+      "83-graph-m-coloring",
+      "Graph M-Coloring Decision",
+      "Medium",
+      "Constraint Pruning",
+      null
+    ],
+    [
+      "84-n-queens-ii",
+      "N-Queens II",
+      "Hard",
+      "Board Puzzles",
+      52
+    ],
+    [
+      "85-path-with-maximum-gold",
+      "Path with Maximum Gold",
+      "Medium",
+      "Board Puzzles",
+      1219
+    ],
+    [
+      "86-unique-paths-iii",
+      "Unique Paths III",
+      "Hard",
+      "Board Puzzles",
+      980
+    ],
+    [
+      "87-rat-in-a-maze-all-paths",
+      "Rat in a Maze All Paths",
+      "Medium",
+      "Board Puzzles",
+      null
+    ],
+    [
+      "88-count-rat-in-a-maze-paths",
+      "Count Rat in a Maze Paths",
+      "Easy",
+      "Board Puzzles",
+      null
+    ],
+    [
+      "89-count-word-search-paths",
+      "Count Word Search Paths in Grid",
+      "Medium",
+      "Board Puzzles",
+      null
+    ],
+    [
+      "90-open-knights-tour-exists",
+      "Open Knight Tour Existence",
+      "Medium",
+      "Board Puzzles",
+      null
+    ],
+    [
+      "91-count-simple-knight-paths",
+      "Count Simple Knight Paths of Length K",
+      "Easy",
+      "Board Puzzles",
+      null
+    ],
+    [
+      "92-count-n-rooks-with-obstacles",
+      "Count N-Rooks With Obstacles",
+      "Medium",
+      "Board Puzzles",
+      null
+    ],
+    [
+      "93-count-k-non-attacking-bishops",
+      "Count K Non-Attacking Bishops",
+      "Medium",
+      "Board Puzzles",
+      null
+    ],
+    [
+      "94-count-valid-sudoku-completions",
+      "Count Sudoku Completions",
+      "Hard",
+      "Board Puzzles",
+      null
+    ],
+    [
+      "95-longest-consecutive-increasing-grid-path",
+      "Longest Consecutive Increasing Grid Path",
+      "Easy",
+      "Board Puzzles",
+      null
+    ],
+    [
+      "96-check-word-placed-in-crossword",
+      "Check if Word Can Be Placed In Crossword",
+      "Medium",
+      "Board Puzzles",
+      2018
+    ],
+    [
+      "97-grid-hamiltonian-path-exists",
+      "Grid Hamiltonian Path Existence",
+      "Easy",
+      "Board Puzzles",
+      null
+    ],
+    [
+      "98-count-domino-tilings-with-obstacles",
+      "Count Domino Tilings With Obstacles",
+      "Medium",
+      "Board Puzzles",
+      null
+    ],
+    [
+      "99-minimum-moves-to-spread-stones-over-grid",
+      "Minimum Moves to Spread Stones Over Grid",
+      "Medium",
+      "Board Puzzles",
+      2850
+    ],
+    [
+      "100-count-latin-square-completions",
+      "Count Latin Square Completions",
+      "Hard",
+      "Board Puzzles",
+      null
     ]
   ],
   "linked-lists": [

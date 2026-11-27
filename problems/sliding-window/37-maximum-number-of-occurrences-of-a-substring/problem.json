@@ -1,0 +1,59 @@
+{
+  "title": "Maximum Number of Occurrences of a Substring",
+  "difficulty": "Medium",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Goldman Sachs"
+  ],
+  "description": "Given a string `s` of lowercase English letters, return the maximum number of occurrences of any contiguous substring under the following rules: the number of unique characters in the substring must be less than or equal to `maxLetters`, and the substring length must be between `minSize` and `maxSize` inclusive. If no substring satisfies the rules, return `0`.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "1 <= maxLetters <= 26",
+    "1 <= minSize <= maxSize <= min(26, s.length)",
+    "s consists of only lowercase English letters."
+  ],
+  "hints": [
+    "Any valid substring of length greater than `minSize` contains a prefix of length `minSize` that has at most as many distinct letters and occurs at least as many times.",
+    "Therefore you only need to slide a fixed window of size `minSize`, track the count of distinct letters in O(1) per step, and count occurrences of valid length-`minSize` substrings in a hash map."
+  ],
+  "examples": [
+    {
+      "explanation": "Substring 'aab' has 2 unique letters (<= 2) and length 3, occurring twice in 'aababcaab'."
+    },
+    {
+      "explanation": "Substring 'aaa' has 1 unique letter and length 3, appearing twice (at indices 0 and 1)."
+    },
+    {
+      "explanation": "Every length-3 substring of 'abcde' has 3 distinct letters > 2, so return 0."
+    }
+  ],
+  "timeComplexity": "O(n * minSize)",
+  "spaceComplexity": "O(n * minSize)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxFreq",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "maxLetters",
+        "type": "int"
+      },
+      {
+        "name": "minSize",
+        "type": "int"
+      },
+      {
+        "name": "maxSize",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

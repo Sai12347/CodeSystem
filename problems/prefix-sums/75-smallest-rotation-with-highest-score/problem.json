@@ -1,0 +1,45 @@
+{
+  "title": "Smallest Rotation with Highest Score",
+  "difficulty": "Hard",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Google",
+    "Meta",
+    "Goldman Sachs",
+    "Amazon"
+  ],
+  "description": "You are given an integer array `nums` of length `n` with `0 <= nums[i] < n`. You may rotate `nums` to the left by a non-negative integer `k` (`0 <= k < n`), producing `rotated` where `rotated[(i - k + n) % n] = nums[i]`. After rotating, each index `j` (`0 <= j < n`) awards `1` point if `rotated[j] <= j`, and `0` points otherwise. Return the smallest rotation index `k` that achieves the highest possible score.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "0 <= nums[i] < nums.length"
+  ],
+  "hints": [
+    "For each element `nums[i]`, determine the cyclic interval of rotation values `k` where its rotated index is at least `nums[i]`.",
+    "Equivalently, track the score delta `change[k] = score(k) - score(k - 1)`: every step `k` wraps index `0` to `n - 1` (`+1`), while element `i` loses its point when rotating from index `nums[i]` to `nums[i] - 1` at `k = (i - nums[i] + 1 + n) % n` (`-1`)."
+  ],
+  "examples": [
+    {
+      "explanation": "Scores for k = 0..4 are [2, 3, 3, 4, 3]; k = 3 gives the maximum score of 4."
+    },
+    {
+      "explanation": "Scores for k = 0..4 are [3, 3, 3, 3, 3]; the smallest k achieving the maximum score of 3 is 0."
+    },
+    {
+      "explanation": "All zeros always satisfy rotated[j] <= j for every rotation, so k = 0 is the smallest optimal rotation."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "bestRotation",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

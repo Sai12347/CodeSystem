@@ -1,0 +1,45 @@
+{
+  "title": "Find the Punishment Number of an Integer",
+  "difficulty": "Medium",
+  "subtopic": "Constraint Pruning",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Goldman Sachs"
+  ],
+  "description": "Given a positive integer `n`, return the punishment number of `n`, defined as the sum of `i * i` over all integers `1 <= i <= n` such that the decimal string representation of `i * i` can be partitioned into one or more contiguous substrings whose integer values sum to `i` (leading zeros in substrings are allowed, e.g. `'100'` -> `'10' + '0' = 10`).",
+  "constraints": [
+    "1 <= n <= 1000"
+  ],
+  "hints": [
+    "For each `i` from `1` to `n`, check recursively whether `str(i * i)` can be partitioned into pieces summing to `i`, pruning any branch once the running sum exceeds `i`.",
+    "As a fast number-theoretic filter, any decimal partition preserves the value modulo `9`, so `i * i \u2261 i (mod 9)`, meaning only `i % 9 == 0` or `i % 9 == 1` need to be tested."
+  ],
+  "examples": [
+    {
+      "explanation": "In 1..10, valid integers are 1 (1), 9 (81 -> 8+1=9), and 10 (100 -> 10+0=10); sum = 1 + 81 + 100 = 182."
+    },
+    {
+      "explanation": "In 1..37, valid integers are 1, 9, 10, and 36 (1296 -> 1+29+6=36); sum = 1 + 81 + 100 + 1296 = 1478."
+    },
+    {
+      "explanation": "For n = 1, only i = 1 is valid, giving 1 * 1 = 1."
+    }
+  ],
+  "timeComplexity": "O(n * 2^(log10(n^2)))",
+  "spaceComplexity": "O(log10(n))",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "punishmentNumber",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

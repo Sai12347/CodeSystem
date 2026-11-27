@@ -1,0 +1,50 @@
+{
+  "title": "Expressive Words",
+  "difficulty": "Medium",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon"
+  ],
+  "description": "Sometimes people repeat letters to express extra feeling, such as `\"hello\" -> \"heeellooo\"`. In these strings, groups of adjacent identical characters can be extended by adding more of the same character so that the final group has length `3` or more. Given a target string `s` and an array of query strings `words`, return the number of query strings that are stretchy to `s` (can be made equal to `s` by any number of such extensions).",
+  "constraints": [
+    "1 <= s.length <= 100",
+    "1 <= words.length <= 100",
+    "1 <= words[i].length <= 100",
+    "s and words[i] consist of lowercase English letters."
+  ],
+  "hints": [
+    "Compare `s` and each candidate word group-by-group using two trailing pointers `i` and `j`.",
+    "For each corresponding run of identical characters with lengths `c1` in `s` and `c2` in `word`, the run is valid if and only if `c1 == c2` or (`c1 > c2` and `c1 >= 3`)."
+  ],
+  "examples": [
+    {
+      "explanation": "Only 'hello' stretches to 'heeellooo' ('e'->'eee', 'o'->'ooo'); 'helo' fails because 'll' in 's' has length 2 < 3."
+    },
+    {
+      "explanation": "All 3 words ('zzyy', 'zy', 'zyy') can extend their 'z' group to 5 and 'y' group to 5."
+    },
+    {
+      "explanation": "'abc' is missing the trailing 'd' group, so 0 words are stretchy."
+    }
+  ],
+  "timeComplexity": "O(W * (|s| + L))",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "expressiveWords",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "words",
+        "type": "String[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

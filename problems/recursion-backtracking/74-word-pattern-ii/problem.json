@@ -1,0 +1,52 @@
+{
+  "title": "Word Pattern II",
+  "difficulty": "Medium",
+  "subtopic": "Constraint Pruning",
+  "companies": [
+    "Google",
+    "Meta",
+    "Uber",
+    "Amazon",
+    "Bloomberg"
+  ],
+  "leetcode": 291,
+  "description": "Given a `pattern` string and a string `s`, return `true` if `s` matches `pattern`, and `false` otherwise. A string `s` matches `pattern` if there exists a bijection (one-to-one and onto mapping) from every distinct character in `pattern` to a distinct non-empty substring such that replacing each character in `pattern` with its mapped substring yields `s`.",
+  "constraints": [
+    "1 <= pattern.length <= 12",
+    "1 <= s.length <= 24",
+    "pattern and s consist only of lowercase English letters."
+  ],
+  "hints": [
+    "Use backtracking with a map `p2s` (pattern char -> substring) and a set `used` of already-assigned substrings to enforce a bijection.",
+    "Prune the maximum candidate length of an unmapped character `ch` using how many times `ch` appears in the remaining suffix of `pattern` and the minimum length required by all other remaining pattern characters."
+  ],
+  "examples": [
+    {
+      "explanation": "Mapping 'a' -> \"red\" and 'b' -> \"blue\" produces \"redblueredblue\"."
+    },
+    {
+      "explanation": "Mapping 'a' -> \"asd\" reproduces \"asdasdasdasd\"."
+    },
+    {
+      "explanation": "Bijection forbids mapping both 'a' and 'b' to the same substring, and no distinct non-empty mapping works for \"xyzabcxzyabc\"."
+    }
+  ],
+  "timeComplexity": "O(n^m)",
+  "spaceComplexity": "O(m + n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "wordPatternMatch",
+    "params": [
+      {
+        "name": "pattern",
+        "type": "String"
+      },
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

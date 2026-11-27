@@ -1,0 +1,50 @@
+{
+  "title": "Kth Smallest Element in an Array",
+  "difficulty": "Medium",
+  "subtopic": "Quick Sort",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "Given an integer array `nums` of length `n` and an integer `k` (`1 <= k <= n`), return the `k`-th smallest element in `nums` (1-indexed, counting duplicates; i.e., the element at index `k - 1` if `nums` were sorted in non-decreasing order). Aim for `O(n)` average time complexity using Quickselect.",
+  "constraints": [
+    "1 <= k <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Use Quickselect: choose a random pivot, partition `nums[lo..hi]` around it, and discard the half that cannot contain index `k - 1`.",
+    "Using 3-way (Dutch National Flag) partitioning `< pivot`, `== pivot`, `> pivot` avoids `O(n^2)` degradation when the array has many duplicate elements."
+  ],
+  "examples": [
+    {
+      "explanation": "Sorted array is [3, 4, 7, 10, 15, 20]; the 3rd smallest element is 7."
+    },
+    {
+      "explanation": "Sorted array is [1, 2, 2, 3, 3]; the 4th smallest element (counting duplicates) is 3."
+    },
+    {
+      "explanation": "For a single-element array with k = 1, the answer is that element (-5)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "kthSmallest",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

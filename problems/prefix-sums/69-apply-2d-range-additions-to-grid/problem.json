@@ -1,0 +1,55 @@
+{
+  "title": "Apply 2D Range Additions to Grid",
+  "difficulty": "Medium",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Oracle"
+  ],
+  "description": "You are given positive integers `m` and `n` defining an initially all-zero `m x n` matrix, and a 2D array `updates` where each entry is `[r1, c1, r2, c2, delta]` (0-indexed, inclusive).\n\nFor each update, add `delta` to every cell `(r, c)` satisfying `r1 <= r <= r2` and `c1 <= c <= c2`. Return the final `m x n` matrix after applying all updates.",
+  "constraints": [
+    "1 <= m, n <= 300",
+    "0 <= updates.length <= 10^5",
+    "0 <= r1 <= r2 < m and 0 <= c1 <= c2 < n",
+    "-1000 <= delta <= 1000"
+  ],
+  "hints": [
+    "Use a 2D difference array `diff` of size `(m + 1) x (n + 1)`. Each submatrix update touches only four corners: `+delta` at `(r1, c1)` and `(r2 + 1, c2 + 1)`, and `-delta` at `(r1, c2 + 1)` and `(r2 + 1, c1)`.",
+    "Reconstruct the final `m x n` grid in `O(m * n)` time by computing the 2D prefix sum of `diff`."
+  ],
+  "examples": [
+    {
+      "explanation": "Adding 1 to [1..2][1..2] and 2 to [0..1][0..1] overlaps at cell (1, 1) with value 3, producing [[2, 2, 0], [2, 3, 1], [0, 1, 1]]."
+    },
+    {
+      "explanation": "Adding 5 to the full 2x2 grid and then -3 to row 0 yields [[2, 2], [5, 5]]."
+    },
+    {
+      "explanation": "With no updates, the 2x3 grid stays all zeros."
+    }
+  ],
+  "timeComplexity": "O(m * n + q)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "apply2DRangeAdditions",
+    "params": [
+      {
+        "name": "m",
+        "type": "int"
+      },
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "updates",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int[][]"
+  }
+}

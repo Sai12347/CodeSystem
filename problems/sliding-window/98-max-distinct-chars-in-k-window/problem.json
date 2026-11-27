@@ -1,0 +1,48 @@
+{
+  "title": "Maximum Distinct Characters in Any K-Length Window",
+  "difficulty": "Easy",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft"
+  ],
+  "description": "You are given a string `s` consisting of lowercase English letters and an integer `k` (`1 <= k <= s.length`). Return the maximum number of distinct characters found in any contiguous substring of `s` of length `k`.",
+  "constraints": [
+    "1 <= k <= s.length <= 10^5",
+    "s consists of lowercase English letters."
+  ],
+  "hints": [
+    "Slide a fixed window of size `k` across `s` using a 26-element frequency array.",
+    "Increment `distinct` when a character's count goes from `0` to `1`, decrement it when a leaving character's count drops to `0`, and track the maximum."
+  ],
+  "examples": [
+    {
+      "explanation": "Length-4 windows such as \"abac\", \"bacc\", and \"ccde\" contain 3 distinct characters, which is the maximum."
+    },
+    {
+      "explanation": "Every length-3 window of \"aaaaa\" contains only 'a', so the maximum is 1."
+    },
+    {
+      "explanation": "Every length-5 window of \"abcdefg\" consists of 5 distinct letters."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxDistinctInKWindow",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

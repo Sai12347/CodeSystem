@@ -1,0 +1,45 @@
+{
+  "title": "Next Greater Element III",
+  "difficulty": "Medium",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Amazon",
+    "Meta",
+    "Google",
+    "Bloomberg",
+    "Microsoft"
+  ],
+  "description": "Given a positive 32-bit integer `n`, find the smallest integer that has the exact same decimal digits as `n` and is strictly greater in value than `n`. If no such integer exists, or if the resulting integer does not fit in a 32-bit signed integer (`<= 2^31 - 1`), return `-1`.",
+  "constraints": [
+    "1 <= n <= 2^31 - 1"
+  ],
+  "hints": [
+    "Treat the decimal digits of `n` as an array and compute its next lexicographical permutation.",
+    "Scan from right to left to find the first dip `digits[i] < digits[i + 1]`, swap `digits[i]` with the rightmost digit `digits[j] > digits[i]`, reverse the suffix `digits[i + 1:]`, and verify the parsed result does not exceed `2^31 - 1`."
+  ],
+  "examples": [
+    {
+      "explanation": "Swapping the digits of 12 yields 21, the next greater integer."
+    },
+    {
+      "explanation": "The digits of 21 are already in non-increasing order, so no greater permutation exists."
+    },
+    {
+      "explanation": "The next permutation of digits in 230241 is 230412."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(log n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "nextGreaterElement",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

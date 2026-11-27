@@ -1,0 +1,47 @@
+{
+  "title": "Remove Covered Intervals",
+  "difficulty": "Medium",
+  "subtopic": "Custom Comparators",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "Given an array `intervals` where `intervals[i] = [l_i, r_i]` represents the interval `[l_i, r_i)`, remove all intervals that are covered by another interval in the list. An interval `[a, b)` is covered by `[c, d)` if and only if `c <= a` and `b <= d`. Return the number of remaining intervals.",
+  "constraints": [
+    "1 <= intervals.length <= 10^5",
+    "intervals[i].length == 2",
+    "0 <= l_i < r_i <= 10^9",
+    "All the given intervals are unique."
+  ],
+  "hints": [
+    "Sort the intervals by left endpoint ascending, and break ties by right endpoint descending so a wider interval starting at the same `l` always comes first.",
+    "Sweep once tracking `maxRight`: an interval is NOT covered by any previous interval if and only if its right endpoint is strictly greater than `maxRight`."
+  ],
+  "examples": [
+    {
+      "explanation": "Interval [3, 6] is covered by [2, 8], leaving 2 intervals: [1, 4] and [2, 8]."
+    },
+    {
+      "explanation": "[2, 3] is covered by [1, 4], leaving 1 interval."
+    },
+    {
+      "explanation": "Both [1, 2] and [3, 4] are covered by [1, 4], leaving only 1 interval."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "removeCoveredIntervals",
+    "params": [
+      {
+        "name": "intervals",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

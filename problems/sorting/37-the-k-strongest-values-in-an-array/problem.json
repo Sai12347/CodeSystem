@@ -1,0 +1,49 @@
+{
+  "title": "The K Strongest Values in an Array",
+  "difficulty": "Medium",
+  "subtopic": "Quick Sort",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Adobe"
+  ],
+  "description": "Given an integer array `arr` of length `n` and an integer `k` (`1 <= k <= n`), let `m` be the lower median of `arr`, defined as `sorted(arr)[(n - 1) // 2]`. A value `a` is said to be stronger than a value `b` if `|a - m| > |b - m|`, or if `|a - m| == |b - m|` and `a > b`. Return an integer array containing the `k` strongest values in `arr`, ordered from strongest to weakest.",
+  "constraints": [
+    "1 <= k <= arr.length <= 10^5",
+    "-10^5 <= arr[i] <= 10^5"
+  ],
+  "hints": [
+    "First sort `arr` in non-decreasing order so the lower median is `m = arr[(n - 1) // 2]`.",
+    "In a sorted array, the strongest remaining element is always at either the left end `l` or the right end `r`; compare `m - arr[l]` vs `arr[r] - m` (breaking ties in favor of `arr[r]`, which is larger) and emit `k` elements."
+  ],
+  "examples": [
+    {
+      "explanation": "Sorted arr is [1, 2, 3, 4, 5], lower median m = 3; 5 and 1 both have distance 2 from 3, and 5 > 1, so return [5, 1]."
+    },
+    {
+      "explanation": "Sorted arr is [6, 6, 7, 7, 8, 11], lower median m = 7; the 5 strongest in order are [11, 8, 6, 6, 7]."
+    },
+    {
+      "explanation": "All elements equal 1 so every element has distance 0 from m = 1; returning k = 2 elements gives [1, 1]."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "getStrongest",
+    "params": [
+      {
+        "name": "arr",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

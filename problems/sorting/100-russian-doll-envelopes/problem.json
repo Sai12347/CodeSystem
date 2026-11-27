@@ -1,0 +1,48 @@
+{
+  "title": "Russian Doll Envelopes",
+  "difficulty": "Hard",
+  "subtopic": "Custom Comparators",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Apple",
+    "Netflix"
+  ],
+  "description": "You are given a 2D integer array `envelopes` where `envelopes[i] = [w_i, h_i]` represents the width and height of an envelope. One envelope can fit inside another if and only if both the width and height of the outer envelope are strictly greater than the width and height of the inner envelope (`w_1 < w_2` and `h_1 < h_2`). Envelopes cannot be rotated. Return the maximum number of envelopes you can Russian doll (put one inside the other).",
+  "constraints": [
+    "1 <= envelopes.length <= 10^5",
+    "envelopes[i].length == 2",
+    "1 <= w_i, h_i <= 10^5"
+  ],
+  "hints": [
+    "Sort envelopes by width ascending and break ties by height DESCENDING: sorting equal widths by descending height guarantees that no two envelopes with the same width can ever both appear in a strictly increasing subsequence of heights.",
+    "Once sorted, the answer is simply the length of the Longest Strictly Increasing Subsequence (LIS) of the heights, solvable in `O(n log n)` via patience sorting with binary search."
+  ],
+  "examples": [
+    {
+      "explanation": "The maximum chain has length 3: [2,3] -> [5,4] -> [6,7]."
+    },
+    {
+      "explanation": "All envelopes have identical dimensions [1,1], so none can nest inside another; maximum is 1."
+    },
+    {
+      "explanation": "Envelopes with the same width cannot nest; longest valid chain is [1,1] -> [2,2] -> [3,3] of length 3."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxEnvelopes",
+    "params": [
+      {
+        "name": "envelopes",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

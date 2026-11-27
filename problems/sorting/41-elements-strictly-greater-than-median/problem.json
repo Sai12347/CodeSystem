@@ -1,0 +1,45 @@
+{
+  "title": "Elements Strictly Greater Than Median",
+  "difficulty": "Easy",
+  "subtopic": "Quick Sort",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Atlassian",
+    "LinkedIn"
+  ],
+  "description": "Given an integer array `nums` of length `n`, let `m` be the lower median of `nums`, defined as `sorted(nums)[(n - 1) // 2]`. Return an integer array containing all elements in `nums` that are strictly greater than `m` (preserving duplicates), sorted in non-decreasing order.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Find the lower median `m` at index `(n - 1) // 2` using 3-way Quickselect (or sorting).",
+    "Collect all elements strictly greater than `m` and return them sorted in non-decreasing order; note that when all elements equal `m`, the result is empty."
+  ],
+  "examples": [
+    {
+      "explanation": "Sorted array is [1, 2, 3, 4, 5], lower median m = 3; elements strictly greater than 3 are [4, 5]."
+    },
+    {
+      "explanation": "Sorted array is [1, 2, 2, 2, 5], lower median m = 2; only 5 is strictly greater than 2."
+    },
+    {
+      "explanation": "Sorted array is [1, 2, 3, 4], lower median at index (4-1)//2 = 1 is 2; elements strictly greater are [3, 4]."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "greaterThanMedian",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

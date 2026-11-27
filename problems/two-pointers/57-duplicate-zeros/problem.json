@@ -1,0 +1,44 @@
+{
+  "title": "Duplicate Zeros",
+  "difficulty": "Easy",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "Given a fixed-length integer array `arr`, duplicate each occurrence of zero, shifting the remaining elements to the right. Elements beyond the original length of the array are discarded.\n\nModify the array accordingly (ideally in-place in `O(1)` extra space) and return the resulting `int[]` of the same length.",
+  "constraints": [
+    "1 <= arr.length <= 10^4",
+    "0 <= arr[i] <= 9"
+  ],
+  "hints": [
+    "First count how many zeros will be duplicated before the shifted array overflows its original length, watching carefully for a zero that lands on the very last slot and cannot be duplicated.",
+    "Then iterate backward from the last surviving element, writing each value to `i + dups` (and writing zeros twice while decrementing `dups`)."
+  ],
+  "examples": [
+    {
+      "explanation": "Duplicating the zeros at indices 1 and 4 shifts elements right and truncates past length 8 to [1, 0, 0, 2, 3, 0, 0, 4]."
+    },
+    {
+      "explanation": "There are no zeros in [1, 2, 3], so the array is unchanged."
+    },
+    {
+      "explanation": "The third zero lands on the last index and is not duplicated, yielding [8, 4, 5, 0, 0, 0, 0, 0]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "duplicateZeros",
+    "params": [
+      {
+        "name": "arr",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

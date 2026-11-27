@@ -1,0 +1,50 @@
+{
+  "title": "Max Number of K-Sum Pairs",
+  "difficulty": "Medium",
+  "subtopic": "Converging Pointers",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "You are given an integer array `nums` and an integer `k`. In one operation, you can pick two numbers from the array whose sum equals `k` and remove both of them from the array. Return the maximum number of operations you can perform on the array.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^9",
+    "1 <= k <= 10^9"
+  ],
+  "hints": [
+    "Sort `nums` and maintain converging pointers `left = 0` and `right = n - 1`.",
+    "If `nums[left] + nums[right] == k`, record one pair and move both pointers inward; if the sum is smaller than `k`, advance `left`; otherwise decrement `right`."
+  ],
+  "examples": [
+    {
+      "explanation": "Remove (1, 4) and then (2, 3) for a total of 2 operations."
+    },
+    {
+      "explanation": "Remove one pair of (3, 3); the remaining [1, 4, 3] has no pair summing to 6, giving 1 operation."
+    },
+    {
+      "explanation": "Two disjoint pairs of (2, 2) can be removed, yielding 2 operations."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxOperations",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

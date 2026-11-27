@@ -1,0 +1,44 @@
+{
+  "title": "Binary Strings Without Consecutive Ones",
+  "difficulty": "Easy",
+  "subtopic": "Subsets",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Adobe",
+    "Oracle"
+  ],
+  "description": "Given a positive integer `n`, return a list of all binary strings of length `n` (consisting only of `'0'` and `'1'`) that do not contain two consecutive `'1'` characters (`\"11\"`), sorted in lexicographical order.",
+  "constraints": [
+    "1 <= n <= 14"
+  ],
+  "hints": [
+    "Build the string one character at a time using backtracking: always try appending `'0'` first, and append `'1'` only if the previous character was not `'1'`.",
+    "Exploring `'0'` before `'1'` at every position automatically produces all valid strings in lexicographical order without needing a final sort."
+  ],
+  "examples": [
+    {
+      "explanation": "For n = 1, both \"0\" and \"1\" have no consecutive ones."
+    },
+    {
+      "explanation": "For n = 2, \"11\" is excluded, leaving [\"00\", \"01\", \"10\"]."
+    },
+    {
+      "explanation": "For n = 3, the 5 valid strings in lexicographical order are [\"000\", \"001\", \"010\", \"100\", \"101\"]."
+    }
+  ],
+  "timeComplexity": "O(n * F(n + 2))",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "validBinaryStrings",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "List<String>"
+  }
+}

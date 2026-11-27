@@ -1,0 +1,49 @@
+{
+  "title": "Merge K Sorted Arrays",
+  "difficulty": "Medium",
+  "subtopic": "Merge Sort",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft",
+    "Uber"
+  ],
+  "description": "You are given an array `arrays` of `k` integer arrays, where each array is already sorted in non-decreasing order (some arrays may be empty, and `arrays` itself may be empty). Merge all `k` arrays into a single array sorted in non-decreasing order and return it. Use divide-and-conquer pairwise merging for `O(N log k)` time complexity, where `N` is the total number of elements.",
+  "constraints": [
+    "0 <= arrays.length <= 10^4",
+    "0 <= arrays[i].length <= 10^4",
+    "Total number of elements across all arrays <= 10^5",
+    "-10^9 <= arrays[i][j] <= 10^9",
+    "Each arrays[i] is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "Merging arrays one by one sequentially takes `O(N * k)` time in the worst case.",
+    "Instead, split `arrays` into two halves `[l..mid]` and `[mid+1..r]`, recursively merge each half, and combine the two sorted results with a linear two-pointer merge."
+  ],
+  "examples": [
+    {
+      "explanation": "Merging [1, 4, 5], [1, 3, 4], and [2, 6] produces [1, 1, 2, 3, 4, 4, 5, 6]."
+    },
+    {
+      "explanation": "Empty subarrays contribute no elements, leaving [-5, 0, 2, 7]."
+    },
+    {
+      "explanation": "When arrays is empty, the merged result is an empty array []."
+    }
+  ],
+  "timeComplexity": "O(N log k)",
+  "spaceComplexity": "O(N)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "mergeKSortedArrays",
+    "params": [
+      {
+        "name": "arrays",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Numbers With Same Consecutive Differences",
+  "difficulty": "Medium",
+  "subtopic": "Combinations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "Given two integers `n` and `k`, return an array of all `n`-digit non-negative integers such that the absolute difference between every two consecutive digits is equal to `k`. Numbers must not have leading zeros (so the first digit is between `1` and `9`). You may return the answer in any order.",
+  "constraints": [
+    "2 <= n <= 9",
+    "0 <= k <= 9"
+  ],
+  "hints": [
+    "Build each number digit by digit using DFS or BFS starting from digits `1..9`.",
+    "From current last digit `d`, try `d + k` (if `<= 9`) and `d - k` (if `k > 0` and `d - k >= 0`); guard `k > 0` to avoid generating duplicates when `k == 0`."
+  ],
+  "examples": [
+    {
+      "explanation": "The 3-digit numbers with adjacent digit difference 7 are 181, 292, 707, 818, and 929."
+    },
+    {
+      "explanation": "The 2-digit numbers with adjacent digit difference 1 are 10, 12, 21, 23, ..., 89, 98."
+    },
+    {
+      "explanation": "When k = 0, all digits must be equal: 11, 22, 33, 44, 55, 66, 77, 88, 99."
+    }
+  ],
+  "timeComplexity": "O(2^n)",
+  "spaceComplexity": "O(2^n)",
+  "compare": "sorted",
+  "signature": {
+    "kind": "function",
+    "method": "numsSameConsecDiff",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

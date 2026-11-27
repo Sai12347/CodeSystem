@@ -1,0 +1,46 @@
+{
+  "title": "Longest Subarray of 1s After Deleting One Element",
+  "difficulty": "Medium",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Uber"
+  ],
+  "description": "Given a binary array `nums`, you must delete exactly one element from it. Return the length of the longest non-empty contiguous subarray containing only `1`s in the resulting array. Return `0` if there is no such subarray.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "nums[i] is either 0 or 1."
+  ],
+  "hints": [
+    "Maintain a dynamic sliding window `[l, r]` that contains at most one `0`.",
+    "Because exactly one element must always be deleted (either the single `0` inside the window, or one `1` if there are no zeros), the resulting all-ones length for window `[l, r]` is always `r - l`."
+  ],
+  "examples": [
+    {
+      "explanation": "Deleting the 0 at index 2 leaves [1, 1, 1], giving length 3."
+    },
+    {
+      "explanation": "Deleting the 0 at index 4 merges the two groups of ones into 5 consecutive 1s."
+    },
+    {
+      "explanation": "You must delete one element even though all elements are 1, leaving length 2."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestSubarray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

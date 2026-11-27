@@ -1,0 +1,46 @@
+{
+  "title": "Stable Sort Strings by Length",
+  "difficulty": "Easy",
+  "subtopic": "Dutch Flag",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Salesforce",
+    "Adobe"
+  ],
+  "description": "Given an array of strings `words` where each string has length between `1` and `100`, return a new array containing the same strings sorted in non-decreasing order of string length. Strings with the same length must retain their original relative order from `words`.",
+  "constraints": [
+    "1 <= words.length <= 10^4",
+    "1 <= words[i].length <= 100",
+    "words[i] consists of lowercase English letters."
+  ],
+  "hints": [
+    "Since string lengths are bounded in `[1, 100]`, create 101 buckets (one per length) instead of using a comparison sort.",
+    "Append each word to `buckets[len(word)]` in order, then concatenate the buckets from length `1` to `100` to preserve stability in linear time."
+  ],
+  "examples": [
+    {
+      "explanation": "Lengths are [5, 3, 3, 2, 4]; grouping stably by length gives ['to', 'bat', 'cat', 'pear', 'apple']."
+    },
+    {
+      "explanation": "All words have length 3, so their original order ['dog', 'ant', 'bee'] is preserved."
+    },
+    {
+      "explanation": "Words are ordered from length 1 up to length 4."
+    }
+  ],
+  "timeComplexity": "O(n + L)",
+  "spaceComplexity": "O(n + L)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "sortStringsByLength",
+    "params": [
+      {
+        "name": "words",
+        "type": "String[]"
+      }
+    ],
+    "returns": "String[]"
+  }
+}

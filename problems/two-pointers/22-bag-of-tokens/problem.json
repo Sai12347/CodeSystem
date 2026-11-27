@@ -1,0 +1,49 @@
+{
+  "title": "Bag of Tokens",
+  "difficulty": "Medium",
+  "subtopic": "Converging Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Uber"
+  ],
+  "description": "You start with an initial `power`, an initial score of `0`, and a bag of tokens given as an integer array `tokens`, where each `tokens[i]` denotes the value of token `i`. Each token may be played at most once in any order: play it face-up if your current power is at least `tokens[i]` (lose `tokens[i]` power and gain `1` score), or play it face-down if your current score is at least `1` (gain `tokens[i]` power and lose `1` score). Return the maximum possible score you can achieve after playing any number of tokens.",
+  "constraints": [
+    "0 <= tokens.length <= 1000",
+    "0 <= tokens[i], power <= 10^4"
+  ],
+  "hints": [
+    "Always spend power on the cheapest available token to gain score, and whenever you trade 1 score for power, always pick the most expensive remaining token.",
+    "Sort `tokens` and maintain converging pointers `left` and `right`, tracking the maximum score observed at any point so a final unproductive face-down trade never lowers the answer."
+  ],
+  "examples": [
+    {
+      "explanation": "Power 50 is less than 100 and score is 0, so no token can be played; maximum score is 0."
+    },
+    {
+      "explanation": "Play token 100 face-up (power becomes 50, score becomes 1). Playing 200 face-down would not allow further score gains, so maximum score is 1."
+    },
+    {
+      "explanation": "Play 100 face-up (power 100, score 1), play 400 face-down (power 500, score 0), then play 200 and 300 face-up to reach score 2."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "bagOfTokensScore",
+    "params": [
+      {
+        "name": "tokens",
+        "type": "int[]"
+      },
+      {
+        "name": "power",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

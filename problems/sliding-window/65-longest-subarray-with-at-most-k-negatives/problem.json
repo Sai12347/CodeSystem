@@ -1,0 +1,49 @@
+{
+  "title": "Longest Subarray With At Most K Negatives",
+  "difficulty": "Easy",
+  "subtopic": "At Most K Elements",
+  "companies": [
+    "Microsoft",
+    "Amazon",
+    "Salesforce"
+  ],
+  "description": "Given an integer array `nums` and a non-negative integer `k`, return the length of the **longest** contiguous subarray containing **at most** `k` strictly negative integers (`nums[i] < 0`).\n\nNote that `0` is not negative.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "0 <= k <= nums.length"
+  ],
+  "hints": [
+    "Track the number of strictly negative values (`nums[i] < 0`) inside a sliding window `[left..right]`.",
+    "Whenever the count of negatives exceeds `k`, increment `left` (decrementing the count whenever `nums[left] < 0`) and record the maximum window length."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarray [3, -4, 5, 0] contains only 1 negative number (-4) and has maximum length 4."
+    },
+    {
+      "explanation": "All elements are negative and k = 0, so no non-empty valid subarray exists; return 0."
+    },
+    {
+      "explanation": "Since 0 is non-negative, the entire array contains only 2 negative numbers (<= 2), giving length 5."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestSubarrayAtMostKNegatives",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

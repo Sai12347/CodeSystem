@@ -1,0 +1,52 @@
+{
+  "title": "Shifting Letters II",
+  "difficulty": "Medium",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Adobe"
+  ],
+  "description": "You are given a string `s` of lowercase English letters and a 2D integer array `shifts` where `shifts[i] = [start_i, end_i, direction_i]`.\n\nFor each shift, shift every character in `s[start_i..end_i]` (inclusive) forward by 1 letter in the alphabet if `direction_i == 1` (`'z'` wraps to `'a'`), or backward by 1 letter if `direction_i == 0` (`'a'` wraps to `'z'`).\n\nReturn the final string after applying all shifts.",
+  "constraints": [
+    "1 <= s.length <= 5 * 10^4",
+    "0 <= shifts.length <= 5 * 10^4",
+    "0 <= start_i <= end_i < s.length",
+    "direction_i is either 0 or 1",
+    "s consists only of lowercase English letters."
+  ],
+  "hints": [
+    "Convert each shift into a `+1` (forward) or `-1` (backward) range addition on a difference array of length `n + 1`.",
+    "Compute the net shift at each index via prefix sum, then reduce modulo `26` safely (handling negative net shifts with `((val % 26) + 26) % 26`)."
+  ],
+  "examples": [
+    {
+      "explanation": "Net shifts per index are [0, +1, +2], transforming 'a'->'a', 'b'->'c', and 'c'->'e' to produce \"ace\"."
+    },
+    {
+      "explanation": "Index 0 shifts backward ('d'->'c') and index 1 shifts forward ('z'->'a'), leaving \"catz\"."
+    },
+    {
+      "explanation": "Index 0 wraps backward from 'a' to 'z' and index 1 wraps forward from 'z' to 'a', producing \"za\"."
+    }
+  ],
+  "timeComplexity": "O(n + q)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "shiftingLetters",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "shifts",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "String"
+  }
+}

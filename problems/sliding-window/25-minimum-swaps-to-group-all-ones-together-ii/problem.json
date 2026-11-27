@@ -1,0 +1,46 @@
+{
+  "title": "Minimum Swaps to Group All 1s Together II",
+  "difficulty": "Medium",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft",
+    "Uber"
+  ],
+  "description": "A swap is defined as taking two distinct positions in an array and swapping the values in them. A circular array is defined as an array where the first element and the last element are considered adjacent. Given a binary circular array `nums` (containing only `0`s and `1`s), return the minimum number of swaps required to group all `1`s present in the array together at any location.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "nums[i] is either 0 or 1."
+  ],
+  "hints": [
+    "Let `k` be the total number of `1`s in `nums`. In the final state, all `1`s must occupy some circular contiguous window of length `k`.",
+    "The minimum swaps for a given length-`k` window equals the number of `0`s in it (`k - onesInWindow`). Slide a circular window of size `k` over `nums` using `i % n` to maximize `onesInWindow`."
+  ],
+  "examples": [
+    {
+      "explanation": "There are 3 ones; the window [0, 1, 1] already has 2 ones, so only 1 swap is needed."
+    },
+    {
+      "explanation": "There are 5 ones; the best circular window of length 5 contains 3 ones, requiring 5 - 3 = 2 swaps."
+    },
+    {
+      "explanation": "The 3 ones at indices 4, 0, and 1 are already contiguous circularly, so 0 swaps are needed."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minSwaps",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

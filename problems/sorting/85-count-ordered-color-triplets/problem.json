@@ -1,0 +1,45 @@
+{
+  "title": "Count Ordered 0-1-2 Triplets",
+  "difficulty": "Medium",
+  "subtopic": "Dutch Flag",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Goldman Sachs"
+  ],
+  "description": "Given an integer array `nums` containing only `0`, `1`, and `2`, return the number of index triplets `(i, j, k)` satisfying `0 <= i < j < k < nums.length` such that `nums[i] == 0`, `nums[j] == 1`, and `nums[k] == 2`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "nums[i] is 0, 1, or 2."
+  ],
+  "hints": [
+    "Track three running 64-bit counters as you scan left to right: `c0` (number of `0`s seen), `c01` (number of ordered `0-1` pairs seen), and `c012` (number of ordered `0-1-2` triplets seen).",
+    "Each `0` increments `c0`; each `1` adds `c0` to `c01`; each `2` adds `c01` to `c012`."
+  ],
+  "examples": [
+    {
+      "explanation": "Triplets (i, j, k) are (0,1,2), (0,1,5), (0,4,5), and (3,4,5), totaling 4."
+    },
+    {
+      "explanation": "Every combination of two 0s, two 1s, and two 2s forms a valid triplet: 2 * 2 * 2 = 8."
+    },
+    {
+      "explanation": "No 0 appears before a 1 before a 2, so the count is 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countColorTriplets",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

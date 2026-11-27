@@ -1,0 +1,51 @@
+{
+  "title": "Permutation Sequence",
+  "difficulty": "Hard",
+  "subtopic": "Permutations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "leetcode": 60,
+  "description": "The set `[1, 2, 3, ..., n]` contains a total of `n!` unique permutations. Listing all permutations in lexicographical order from `1` to `n!`, return the `k`-th permutation sequence (1-indexed) as a string of digits.",
+  "constraints": [
+    "1 <= n <= 9",
+    "1 <= k <= n!"
+  ],
+  "hints": [
+    "There are `(n - 1)!` permutations starting with each candidate first digit, so dividing `k - 1` by `(n - 1)!` directly identifies which remaining digit goes first.",
+    "Maintain a sorted list of unused digits `['1', ..., str(n)]`, pop the digit at index `k // fact`, update `k %= fact`, and repeat for each position in `O(n^2)` total time."
+  ],
+  "examples": [
+    {
+      "explanation": "The 6 permutations of 1..3 are \"123\", \"132\", \"213\", \"231\", \"312\", \"321\"; the 3rd is \"213\"."
+    },
+    {
+      "explanation": "For n = 4, k = 9, the 9th permutation in lexicographical order is \"2314\"."
+    },
+    {
+      "explanation": "For n = 3, k = 1, the 1st permutation is \"123\"."
+    }
+  ],
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "getPermutation",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "String"
+  }
+}

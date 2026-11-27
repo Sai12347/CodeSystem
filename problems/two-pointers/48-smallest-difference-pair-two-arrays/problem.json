@@ -1,0 +1,48 @@
+{
+  "title": "Smallest Absolute Difference Between Two Arrays",
+  "difficulty": "Easy",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "Given two non-empty integer arrays `a` and `b`, compute the pair of values (one value from `a` and one from `b`) with the smallest non-negative absolute difference `|a[i] - b[j]|`.\n\nReturn that minimum absolute difference.",
+  "constraints": [
+    "1 <= a.length, b.length <= 5 * 10^4",
+    "-5 * 10^8 <= a[i], b[j] <= 5 * 10^8"
+  ],
+  "hints": [
+    "Sort both arrays in ascending order and place a pointer at the start of each array.",
+    "At each step, update the minimum difference and advance the pointer pointing to the smaller value to try narrowing the gap."
+  ],
+  "examples": [
+    {
+      "explanation": "Choosing 11 from `a` and 8 from `b` gives |11 - 8| = 3, which is the minimum possible difference."
+    },
+    {
+      "explanation": "Both arrays contain -5, so the minimum absolute difference is |-5 - (-5)| = 0."
+    },
+    {
+      "explanation": "With single-element arrays, the only pair is (-10, 15) with difference 25."
+    }
+  ],
+  "timeComplexity": "O(n log n + m log m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "smallestDifference",
+    "params": [
+      {
+        "name": "a",
+        "type": "int[]"
+      },
+      {
+        "name": "b",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

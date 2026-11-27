@@ -1,0 +1,5 @@
+def visible():
+    return [{'in': {'board': [['A', 'B'], ['B', 'C']], 'word': 'AB'}}, {'in': {'board': [['A', 'B'], ['B', 'A']], 'word': 'ABA'}}, {'in': {'board': [['A', 'B'], ['C', 'D']], 'word': 'XYZ'}}]
+
+def hidden():
+    return [{'in': {'board': [['a']], 'word': 'a'}}, {'in': {'board': [['a']], 'word': 'A'}}, {'in': {'board': [['A', 'A', 'A']], 'word': 'A'}}, {'in': {'board': [['A', 'B', 'A'], ['B', 'A', 'B'], ['A', 'B', 'A']], 'word': 'ABABA'}}, {'in': {'board': [['C', 'A', 'T'], ['A', 'T', 'A'], ['T', 'A', 'C']], 'word': 'CAT'}}, {'in': {'board': [['A', 'B', 'C', 'E'], ['S', 'F', 'C', 'S'], ['A', 'D', 'E', 'E']], 'word': 'SEE'}}, {'in': {'board': [['a', 'b', 'c'], ['b', 'c', 'd'], ['c', 'd', 'e']], 'word': 'abcde'}}, {'in': {'board': [['A', 'B', 'C', 'D'], ['B', 'C', 'D', 'E'], ['C', 'D', 'E', 'F'], ['D', 'E', 'F', 'G']], 'word': 'ABCDEFG'}}, {'in': {'board': [['P', 'Q', 'P', 'Q', 'P'], ['Q', 'P', 'Q', 'P', 'Q'], ['P', 'Q', 'R', 'Q', 'P'], ['Q', 'P', 'Q', 'P', 'Q'], ['P', 'Q', 'P', 'Q', 'P']], 'word': 'PQRQP'}}]

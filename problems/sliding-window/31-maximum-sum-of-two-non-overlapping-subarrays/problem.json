@@ -1,0 +1,54 @@
+{
+  "title": "Maximum Sum of Two Non-Overlapping Subarrays",
+  "difficulty": "Medium",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "Given an integer array `nums` of non-negative integers and two integers `firstLen` and `secondLen`, return the maximum sum of elements in two non-overlapping contiguous subarrays with lengths `firstLen` and `secondLen`. The subarray of length `firstLen` can occur either before or after the subarray of length `secondLen`, as long as they share no indices.",
+  "constraints": [
+    "1 <= firstLen, secondLen",
+    "firstLen + secondLen <= nums.length <= 10^4",
+    "0 <= nums[i] <= 10^4"
+  ],
+  "hints": [
+    "Solve two symmetric cases: length `firstLen` strictly before length `secondLen`, and length `secondLen` strictly before length `firstLen`.",
+    "For a helper `best(L, M)`, slide two adjacent windows of lengths `L` and `M` simultaneously while maintaining `maxL`, the maximum sum of any length-`L` window seen before the current length-`M` window."
+  ],
+  "examples": [
+    {
+      "explanation": "Choosing [6, 5] (length 2) and [9] (length 1) gives 11 + 9 = 20."
+    },
+    {
+      "explanation": "Choosing [3, 8, 1] (length 3) and [8, 9] (length 2) gives 12 + 17 = 29."
+    },
+    {
+      "explanation": "Choosing [5, 6, 0, 9] (length 4) and [0, 3, 8] (length 3) gives 20 + 11 = 31."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxSumTwoNoOverlap",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "firstLen",
+        "type": "int"
+      },
+      {
+        "name": "secondLen",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

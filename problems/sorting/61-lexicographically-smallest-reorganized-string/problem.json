@@ -1,0 +1,46 @@
+{
+  "title": "Lexicographically Smallest Reorganized String",
+  "difficulty": "Medium",
+  "subtopic": "Heap Sort",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Uber",
+    "Microsoft"
+  ],
+  "description": "Given a string `s` consisting only of lowercase English letters, rearrange its characters so that no two adjacent characters are identical. Among all valid rearrangements, return the lexicographically smallest string. If no valid rearrangement exists, return the empty string `\"\"`.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s consists only of lowercase English letters ('a' through 'z')."
+  ],
+  "hints": [
+    "A valid rearrangement exists if and only if the maximum character frequency does not exceed `ceil(n / 2)`.",
+    "Build the answer left to right with `rem` characters left: if `rem` is odd and some character has frequency `(rem + 1) / 2`, you MUST place that character next; otherwise, place the lexicographically smallest available character different from the previous character."
+  ],
+  "examples": [
+    {
+      "explanation": "Only valid rearrangement of 'aab' is 'aba'."
+    },
+    {
+      "explanation": "'a' appears 3 times in length 4 (> ceil(4/2) = 2), so no valid rearrangement exists; return ''."
+    },
+    {
+      "explanation": "Among valid rearrangements of 'aabbcc', 'ababcc' has adjacent 'c's (invalid), while 'abacbc' is valid and lexicographically smallest."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "lexSmallestReorganize",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "String"
+  }
+}

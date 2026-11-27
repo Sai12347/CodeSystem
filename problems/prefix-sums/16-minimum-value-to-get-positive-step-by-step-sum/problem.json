@@ -1,0 +1,45 @@
+{
+  "title": "Minimum Value to Get Positive Step by Step Sum",
+  "difficulty": "Easy",
+  "subtopic": "1D Prefix Sum",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "Given an array of integers `nums`, you start with an initial positive integer `startValue`. In each iteration, you calculate the step-by-step sum of `startValue` plus elements in `nums` from left to right. Return the minimum positive integer `startValue` such that the running step-by-step sum is never less than `1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-100 <= nums[i] <= 100"
+  ],
+  "hints": [
+    "If the running prefix sum of `nums` reaches a minimum value `minPref` (including `0` before the first element), then `startValue + minPref` must be at least `1`.",
+    "Track the running prefix sum and its minimum in a single pass, then return `1 - minPref`."
+  ],
+  "examples": [
+    {
+      "explanation": "Prefix sums are [-3, -1, -4, 0, 2] with minimum -4, so startValue = 1 - (-4) = 5 keeps every step >= 1."
+    },
+    {
+      "explanation": "All prefix sums [1, 3] are positive, so the minimum positive startValue is 1."
+    },
+    {
+      "explanation": "Prefix sums are [1, -1, -4] with minimum -4, requiring startValue = 5."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minStartValue",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

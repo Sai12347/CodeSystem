@@ -1,0 +1,45 @@
+{
+  "title": "Largest Positive Integer That Exists With Its Negative",
+  "difficulty": "Easy",
+  "subtopic": "Converging Pointers",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Google"
+  ],
+  "description": "Given an integer array `nums` that does not contain any zeros, find the largest positive integer `k` such that `-k` also exists in the array. Return the positive integer `k`, or `-1` if there is no such integer.",
+  "constraints": [
+    "1 <= nums.length <= 1000",
+    "-1000 <= nums[i] <= 1000",
+    "nums[i] != 0"
+  ],
+  "hints": [
+    "Sort `nums` so negative numbers sit at the left end and positive numbers sit at the right end.",
+    "Use converging pointers `left` and `right`: if `nums[left] + nums[right] == 0`, the first match encountered is guaranteed to have the largest possible positive value `nums[right]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Both 3 and -3 exist in [-1, 2, -3, 3], and no larger positive integer has its negative present."
+    },
+    {
+      "explanation": "Both 1/-1 and 7/-7 exist; the largest is 7."
+    },
+    {
+      "explanation": "No positive integer has its matching negative in the array, so return -1."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findMaxK",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

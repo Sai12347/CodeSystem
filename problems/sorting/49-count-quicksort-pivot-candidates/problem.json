@@ -1,0 +1,45 @@
+{
+  "title": "Count Quicksort Pivot Candidates",
+  "difficulty": "Medium",
+  "subtopic": "Quick Sort",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "Given an integer array `nums` of length `n`, return the number of indices `i` (`0 <= i < n`) that could be a final Quicksort pivot position: every element strictly to the left of `i` (`0 <= j < i`) must satisfy `nums[j] < nums[i]`, and every element strictly to the right of `i` (`i < j < n`) must satisfy `nums[j] > nums[i]`. For `i = 0` the left condition holds vacuously, and for `i = n - 1` the right condition holds vacuously.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Index `i` satisfies the left condition if and only if `nums[i]` is strictly greater than `max(nums[0..i-1])`.",
+    "Precompute suffix minimums from right to left and scan left to right tracking the running prefix maximum in `O(n)` time."
+  ],
+  "examples": [
+    {
+      "explanation": "Only index 0 (1), index 3 (4), and index 4 (5) have all smaller elements to the left and all larger to the right, so 3 candidates."
+    },
+    {
+      "explanation": "In a strictly decreasing array, no element has all smaller elements on its left and all larger on its right (except none here), giving 0."
+    },
+    {
+      "explanation": "Duplicates cannot be strictly smaller/greater than each other: only index 0 (1) and index 3 (3) qualify, giving 2."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countPivotCandidates",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

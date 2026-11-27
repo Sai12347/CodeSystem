@@ -1,0 +1,50 @@
+{
+  "title": "Shortest Subarray With Exact Sum K",
+  "difficulty": "Medium",
+  "subtopic": "Hash + Prefix",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Uber"
+  ],
+  "description": "You are given an integer array `nums` (which may contain negative numbers, zeros, and positive numbers) and an integer `k`. Return the length of the shortest non-empty contiguous subarray of `nums` whose sum equals `k`. If no such subarray exists, return `-1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "-10^9 <= k <= 10^9"
+  ],
+  "hints": [
+    "Because `nums` can contain negative numbers, a sliding window cannot be used; instead, rely on prefix sums where `pref[r + 1] - pref[l] == k`.",
+    "To minimize subarray length `i - l`, store the LATEST index of each prefix sum in a hash map (`last[0] = -1`), and always check `pref - k` before updating `last[pref] = i` (crucial when `k == 0`)."
+  ],
+  "examples": [
+    {
+      "explanation": "The single-element subarray [3] at index 5 sums to 3 with minimum length 1."
+    },
+    {
+      "explanation": "Both [1, 2, 3] and [3, -2, 5] sum to 6 with minimum length 3."
+    },
+    {
+      "explanation": "No contiguous subarray of [1, 2, 3] sums to 7, so return -1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "shortestSubarraySumK",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

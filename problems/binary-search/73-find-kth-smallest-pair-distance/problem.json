@@ -1,0 +1,50 @@
+{
+  "title": "Find K-th Smallest Pair Distance",
+  "difficulty": "Hard",
+  "subtopic": "Search on Answer Space",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "The distance of a pair of integers `a` and `b` is defined as the absolute difference `|a - b|`. Given an integer array `nums` and a 1-indexed integer `k`, return the `k`-th smallest distance among all pairs `(nums[i], nums[j])` with `0 <= i < j < nums.length`.",
+  "constraints": [
+    "2 <= nums.length <= 10^4",
+    "0 <= nums[i] <= 10^6",
+    "1 <= k <= nums.length * (nums.length - 1) / 2"
+  ],
+  "hints": [
+    "Sort `nums` first so pair distances are non-negative differences `nums[j] - nums[i]` for `j > i`.",
+    "Binary search the answer distance `d` in `[0, nums[-1] - nums[0]]`, and count pairs with difference `<= d` in `O(n)` using a two-pointer sliding window."
+  ],
+  "examples": [
+    {
+      "explanation": "The pair distances are |1 - 3| = 2, |1 - 1| = 0, and |3 - 1| = 2; sorted they are [0, 2, 2], so the 1st smallest is 0."
+    },
+    {
+      "explanation": "All three pairs have distance 0, so the 2nd smallest distance is 0."
+    },
+    {
+      "explanation": "The pair distances are 0, 5, and 5; the 3rd smallest distance is 5."
+    }
+  ],
+  "timeComplexity": "O(n log n + n log M)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "smallestDistancePair",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

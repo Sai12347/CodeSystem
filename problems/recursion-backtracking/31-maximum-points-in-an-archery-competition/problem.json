@@ -1,0 +1,52 @@
+{
+  "title": "Maximum Points in an Archery Competition",
+  "difficulty": "Medium",
+  "subtopic": "Subsets",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Uber",
+    "Meta"
+  ],
+  "leetcode": 2212,
+  "description": "Alice and Bob compete in an archery match with 12 scoring sections indexed `0` through `11`. You are given an integer `numArrows` and an integer array `aliceArrows` of length 12 where `aliceArrows[k]` is the number of arrows Alice shot in section `k` (with `sum(aliceArrows) == numArrows`). Bob also has `numArrows` arrows to distribute across the 12 sections. For each section `k`, Bob scores `k` points if and only if he shoots strictly more arrows in section `k` than Alice (`bobArrows[k] > aliceArrows[k]`). Return the maximum total points Bob can score.",
+  "constraints": [
+    "1 <= numArrows <= 10^5",
+    "aliceArrows.length == 12",
+    "0 <= aliceArrows[k] <= numArrows",
+    "sum(aliceArrows) == numArrows"
+  ],
+  "hints": [
+    "Section 0 yields 0 points, so Bob only needs to decide for each of the 11 sections `1..11` whether to win it (spending `aliceArrows[k] + 1` arrows for `+k` points) or skip it.",
+    "Backtrack from section `11` down to `1` and prune whenever `curPoints + k * (k + 1) / 2 <= best`."
+  ],
+  "examples": [
+    {
+      "explanation": "Bob can win sections 3, 4, 5, 7, 8, 9, 11 (costing 1+1+1+1+2+2+1 = 9 arrows) for 3+4+5+7+8+9+11 = 47 points."
+    },
+    {
+      "explanation": "With 3 arrows, Bob can win sections 11, 10, and 6 (or 11, 9, 7) for 27 points."
+    },
+    {
+      "explanation": "With 1 arrow and Alice placing her arrow in section 11, Bob wins section 10 for 10 points."
+    }
+  ],
+  "timeComplexity": "O(2^11)",
+  "spaceComplexity": "O(12)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumBobPoints",
+    "params": [
+      {
+        "name": "numArrows",
+        "type": "int"
+      },
+      {
+        "name": "aliceArrows",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

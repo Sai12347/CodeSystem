@@ -1,0 +1,50 @@
+{
+  "title": "Maximum Number of Non-Overlapping Subarrays With Sum Equals Target",
+  "difficulty": "Medium",
+  "subtopic": "Hash + Prefix",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given an integer array `nums` (which may contain negative numbers, zeros, and positive numbers) and an integer `target`. Return the maximum number of non-empty non-overlapping contiguous subarrays such that the sum of values in each subarray equals `target`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^4 <= nums[i] <= 10^4",
+    "-10^6 <= target <= 10^6"
+  ],
+  "hints": [
+    "Greedily picking the valid subarray with the earliest right endpoint is always optimal, because finishing earlier leaves the largest remaining suffix for subsequent subarrays.",
+    "Track the latest index of each prefix sum in a hash map (`last[0] = -1`) along with `lastCut = -1`. Whenever `pref - target` was seen at an index `>= lastCut`, increment the answer and set `lastCut = i`."
+  ],
+  "examples": [
+    {
+      "explanation": "Two non-overlapping subarrays [1, 1] at (0..1) and [1, 1] at (2..3) each sum to 2."
+    },
+    {
+      "explanation": "The non-overlapping subarrays [5, 1] and [4, 2] each sum to 6, giving 2."
+    },
+    {
+      "explanation": "Three non-overlapping subarrays [-2, 6, 6], [5, 4, 1], and [2, 8] each sum to 10."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxNonOverlapping",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

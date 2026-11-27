@@ -1,0 +1,46 @@
+{
+  "title": "Non-decreasing Subsequences",
+  "difficulty": "Medium",
+  "subtopic": "Subsets",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Adobe"
+  ],
+  "leetcode": 491,
+  "description": "Given an integer array `nums`, return all the distinct non-decreasing subsequences of `nums` that have at least two elements. A subsequence is non-decreasing if every element is greater than or equal to the preceding element. You may return the subsequences in any order, but the elements inside each subsequence must remain in their original relative order and no duplicate subsequences may appear.",
+  "constraints": [
+    "1 <= nums.length <= 15",
+    "-100 <= nums[i] <= 100"
+  ],
+  "hints": [
+    "Unlike standard subset deduplication, you cannot sort `nums` because subsequences must preserve the original index order.",
+    "At each recursion depth, maintain a local hash set `used` of values already chosen for that position so identical branches are never explored twice."
+  ],
+  "examples": [
+    {
+      "explanation": "All 8 distinct non-decreasing subsequences of length >= 2 are [4,6], [4,6,7], [4,6,7,7], [4,7], [4,7,7], [6,7], [6,7,7], and [7,7]."
+    },
+    {
+      "explanation": "Only [4, 4] has length >= 2 and is non-decreasing."
+    },
+    {
+      "explanation": "The array is strictly decreasing, so no non-decreasing subsequence of length >= 2 exists."
+    }
+  ],
+  "timeComplexity": "O(n * 2^n)",
+  "spaceComplexity": "O(n)",
+  "compare": "sorted",
+  "signature": {
+    "kind": "function",
+    "method": "findSubsequences",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "List<List<Integer>>"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Minimum Time to Repair Cars",
+  "difficulty": "Medium",
+  "subtopic": "Search on Answer Space",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Uber",
+    "Meta"
+  ],
+  "description": "You are given an integer array `ranks` representing the ranks of some mechanics and an integer `cars` representing the total number of cars waiting in the garage to be repaired. A mechanic with rank `r` can repair `n` cars in `r * n * n` minutes, and all mechanics can work simultaneously. Return the minimum time (as a 64-bit integer `long`) required to repair all `cars`.",
+  "constraints": [
+    "1 <= ranks.length <= 10^5",
+    "1 <= ranks[i] <= 100",
+    "1 <= cars <= 10^6"
+  ],
+  "hints": [
+    "If all cars can be repaired in `T` minutes, they can also be repaired in any time `> T`, making feasibility monotonic in `T`.",
+    "In `T` minutes, a mechanic of rank `r` can repair `floor(sqrt(T / r))` cars. Binary search `T` in `[1, min(ranks) * cars^2]` using 64-bit arithmetic."
+  ],
+  "examples": [
+    {
+      "explanation": "In 16 minutes, mechanics with ranks 4, 2, 3, and 1 repair 2, 2, 2, and 4 cars respectively (total 10 cars); 15 minutes only repairs 9 cars."
+    },
+    {
+      "explanation": "In 16 minutes, ranks 5, 1, and 8 repair 1, 4, and 1 cars respectively (total 6 cars)."
+    },
+    {
+      "explanation": "A single mechanic of rank 10 needs 10 * 3 * 3 = 90 minutes to repair 3 cars."
+    }
+  ],
+  "timeComplexity": "O(n log(minRank * cars^2))",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "repairCars",
+    "params": [
+      {
+        "name": "ranks",
+        "type": "int[]"
+      },
+      {
+        "name": "cars",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

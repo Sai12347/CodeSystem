@@ -1,0 +1,51 @@
+{
+  "title": "First and Last Cell of Target in Sorted Matrix",
+  "difficulty": "Medium",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given an `m x n` integer matrix `matrix` whose flattened row-major sequence is sorted in non-decreasing order (each row is non-decreasing and the first element of each row is greater than or equal to the last element of the previous row), along with an integer `target`. Return an integer array `[firstRow, firstCol, lastRow, lastCol]` giving the first and last row-major coordinates where `target` appears, or `[-1, -1, -1, -1]` if `target` is not present. Your solution must run in `O(log(m * n))` time.",
+  "constraints": [
+    "1 <= matrix.length <= 500",
+    "1 <= matrix[i].length <= 500",
+    "-10^9 <= matrix[i][j], target <= 10^9",
+    "Flattening matrix in row-major order yields a non-decreasing array."
+  ],
+  "hints": [
+    "Map any 1D index `idx` in `[0, m * n - 1]` to 2D coordinates `(idx / n, idx % n)` so the matrix behaves like a single sorted array.",
+    "Run one binary search for the leftmost occurrence (lower bound) and a second binary search for the rightmost occurrence (upper bound minus 1)."
+  ],
+  "examples": [
+    {
+      "explanation": "Target 2 first appears at (0, 1) and last appears at (1, 0) across the row wrap, so return [0, 1, 1, 0]."
+    },
+    {
+      "explanation": "Target 6 does not appear anywhere in the matrix, so return [-1, -1, -1, -1]."
+    },
+    {
+      "explanation": "Every cell equals 4, so the first cell is (0, 0) and the last cell is (1, 1)."
+    }
+  ],
+  "timeComplexity": "O(log(m * n))",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "searchRangeMatrix",
+    "params": [
+      {
+        "name": "matrix",
+        "type": "int[][]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

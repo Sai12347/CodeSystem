@@ -1,0 +1,49 @@
+{
+  "title": "Longest Substring With At Most K Vowels",
+  "difficulty": "Easy",
+  "subtopic": "At Most K Elements",
+  "companies": [
+    "Amazon",
+    "Apple",
+    "Salesforce"
+  ],
+  "description": "You are given a string `s` consisting of lowercase English letters and a non-negative integer `k`. Return the length of the longest contiguous substring of `s` that contains at most `k` vowels (`'a'`, `'e'`, `'i'`, `'o'`, `'u'`). If no non-empty substring satisfies the condition, return `0`.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "0 <= k <= s.length",
+    "s consists of lowercase English letters."
+  ],
+  "hints": [
+    "Maintain a sliding window `[left..right]` along with the count of vowels currently inside it.",
+    "Whenever the vowel count exceeds `k`, increment `left` and decrement the count if `s[left]` was a vowel."
+  ],
+  "examples": [
+    {
+      "explanation": "Substrings like \"abci\", \"bcii\", and \"idef\" each have 2 vowels and length 4, which is the longest possible."
+    },
+    {
+      "explanation": "Every character in \"aeiou\" is a vowel, so no non-empty substring has at most 0 vowels."
+    },
+    {
+      "explanation": "\"rhythm\" has 0 vowels, so the entire string of length 6 is valid."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestAtMostKVowels",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

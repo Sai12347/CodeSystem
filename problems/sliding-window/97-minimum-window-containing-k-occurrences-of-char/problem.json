@@ -1,0 +1,54 @@
+{
+  "title": "Shortest Substring With K Occurrences of Target Character",
+  "difficulty": "Easy",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Amazon",
+    "Apple",
+    "Adobe"
+  ],
+  "description": "You are given a string `s` consisting of lowercase English letters, a lowercase English letter `target`, and a positive integer `k`. Return the length of the shortest contiguous substring of `s` that contains at least `k` occurrences of `target`. If `s` contains fewer than `k` occurrences of `target`, return `-1`.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "1 <= k <= s.length",
+    "s consists of lowercase English letters.",
+    "target is a lowercase English letter."
+  ],
+  "hints": [
+    "Maintain a sliding window `[left..right]` tracking how many times `target` appears inside it.",
+    "Whenever the count reaches `k`, update the minimum window length and advance `left` until the count drops below `k`."
+  ],
+  "examples": [
+    {
+      "explanation": "\"abaca\" (indices 0..4) and \"acaba\" (indices 2..6) each contain 3 'a' characters with minimum length 5."
+    },
+    {
+      "explanation": "The prefix \"aaa\" already has 3 occurrences of 'a', giving length 3."
+    },
+    {
+      "explanation": "The character 'a' does not appear in \"bcdef\", so return -1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "shortestWithKTargetChars",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "target",
+        "type": "char"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

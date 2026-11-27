@@ -1,0 +1,50 @@
+{
+  "title": "Count Subsets With Sum at Most K",
+  "difficulty": "Easy",
+  "subtopic": "Subsets",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Bloomberg",
+    "Salesforce"
+  ],
+  "description": "Given an array of positive integers `nums` and a non-negative integer `k`, return the total number of non-empty index-subsets of `nums` whose element sum is less than or equal to `k`. Two subsets choosing different sets of indices are counted separately even if their element values are identical.",
+  "constraints": [
+    "1 <= nums.length <= 20",
+    "1 <= nums[i] <= 10^4",
+    "0 <= k <= 2 * 10^5"
+  ],
+  "hints": [
+    "Split `nums` into two halves of size at most `n / 2` and recursively enumerate all subset sums not exceeding `k` in each half.",
+    "Sort both half-sum lists and use two pointers (or binary search) to count all pairs `(a, b)` with `a + b <= k`, then subtract 1 to exclude the empty subset."
+  ],
+  "examples": [
+    {
+      "explanation": "Valid non-empty subsets of [1, 2, 3] with sum <= 3 are [1], [2], [3], and [1, 2], giving 4."
+    },
+    {
+      "explanation": "Every element exceeds k = 4, so no non-empty subset has sum <= 4; return 0."
+    },
+    {
+      "explanation": "All 2^3 - 1 = 7 non-empty subsets of [2, 2, 2] have sum <= 6."
+    }
+  ],
+  "timeComplexity": "O(n * 2^(n/2))",
+  "spaceComplexity": "O(2^(n/2))",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSubsetsAtMostK",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Zero Array Transformation II",
+  "difficulty": "Medium",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Microsoft"
+  ],
+  "description": "You are given an integer array `nums` of non-negative integers and a 2D array `queries` where `queries[i] = [l_i, r_i, val_i]`.\n\nEach query lets you decrement each element at index `j` in `[l_i, r_i]` (inclusive) independently by **at most** `val_i` (i.e., by any integer in `[0, val_i]`).\n\nReturn the **minimum** non-negative integer `k` such that after processing the first `k` queries in order, `nums` can be transformed into an array of all zeros. If no such `k` exists, return `-1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "0 <= nums[i] <= 5 * 10^5",
+    "0 <= queries.length <= 10^5",
+    "0 <= l_i <= r_i < nums.length",
+    "1 <= val_i <= 5 * 10^5"
+  ],
+  "hints": [
+    "You can binary search on `k` (`0..queries.length`) and verify feasibility in `O(n + k)` with a difference array, or achieve linear `O(n + q)` time with a single-pass line sweep.",
+    "In the linear sweep, scan `i` from `0` to `n - 1` and lazily apply the next query `k` whenever `cur + diff[i] < nums[i]`, clamping its left endpoint to `max(l, i)` when `r >= i`."
+  ],
+  "examples": [
+    {
+      "explanation": "The first 2 queries provide total decrement capacity [2, 2, 2], which is enough to zero out [2, 0, 2], so k = 2."
+    },
+    {
+      "explanation": "Even after both queries, index 0 can be decremented by at most 1 < 4, so return -1."
+    },
+    {
+      "explanation": "The array is already all zeros before any queries are applied, so the minimum k is 0."
+    }
+  ],
+  "timeComplexity": "O(n + q)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minZeroArray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "queries",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

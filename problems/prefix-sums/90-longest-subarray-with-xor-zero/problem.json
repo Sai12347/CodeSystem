@@ -1,0 +1,45 @@
+{
+  "title": "Longest Subarray With Zero Bitwise XOR",
+  "difficulty": "Easy",
+  "subtopic": "Hash + Prefix",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Oracle"
+  ],
+  "description": "You are given an array of non-negative integers `nums`. Return the length of the longest non-empty contiguous subarray whose elements have a bitwise XOR equal to `0`. If no such subarray exists, return `0`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "0 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "The bitwise XOR of subarray `nums[l..r]` equals `prefixXor[r + 1] ^ prefixXor[l]`, which is `0` iff `prefixXor[r + 1] == prefixXor[l]`.",
+    "Store the earliest index where each prefix XOR occurs (initializing `0 -> -1`) and maximize `i - first[px]` whenever `px` repeats."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarray [1, 2, 3] has 1 ^ 2 ^ 3 = 0 and maximum length 3."
+    },
+    {
+      "explanation": "The subarray [2, 6, 4] has 2 ^ 6 ^ 4 = 0 and maximum length 3."
+    },
+    {
+      "explanation": "No non-empty subarray of [1, 2, 4] has bitwise XOR equal to 0, so return 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestZeroXorSubarray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

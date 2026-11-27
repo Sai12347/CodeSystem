@@ -1,0 +1,52 @@
+{
+  "title": "Generate K-Length Strings With Repetition",
+  "difficulty": "Easy",
+  "subtopic": "Combinations",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Google",
+    "Adobe",
+    "Oracle"
+  ],
+  "description": "Given a string `chars` of distinct lowercase English letters sorted in strictly ascending order and a non-negative integer `k`, return a list of all `chars.length ^ k` strings of length `k` that can be formed using characters from `chars` (characters may be repeated), sorted in strictly ascending lexicographical order. When `k == 0`, return `[\"\"]`.",
+  "constraints": [
+    "1 <= chars.length <= 16",
+    "chars consists of distinct lowercase English letters in strictly ascending order.",
+    "0 <= k <= 8",
+    "chars.length ^ k <= 256"
+  ],
+  "hints": [
+    "At each recursion depth from `0` to `k - 1`, iterate over `chars` from left to right and append each character to the current buffer.",
+    "Because `chars` is already sorted ascending, standard depth-first backtracking emits all strings in exact lexicographical order."
+  ],
+  "examples": [
+    {
+      "explanation": "All 2^2 = 4 length-2 strings from 'ab' in sorted order are 'aa', 'ab', 'ba', 'bb'."
+    },
+    {
+      "explanation": "For k = 0, there is 1 empty string: ['']."
+    },
+    {
+      "explanation": "With a single letter 'z' and k = 3, only ['zzz'] can be formed."
+    }
+  ],
+  "timeComplexity": "O(k * |chars|^k)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "kLengthStrings",
+    "params": [
+      {
+        "name": "chars",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "List<String>"
+  }
+}

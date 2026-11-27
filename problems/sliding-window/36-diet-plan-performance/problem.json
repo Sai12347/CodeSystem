@@ -1,0 +1,57 @@
+{
+  "title": "Diet Plan Performance",
+  "difficulty": "Easy",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Apple"
+  ],
+  "description": "A dieter consumes `calories[i]` calories on the `i`-th day. Given an integer `k`, for every contiguous sequence of `k` consecutive days (`calories[i..i + k - 1]` for `0 <= i <= n - k`), let `T` be the total calories consumed during those `k` days: if `T < lower`, the dieter loses `1` point; if `T > upper`, the dieter gains `1` point; otherwise there is no change. Starting from `0` points, return the total number of points after evaluating all length-`k` windows.",
+  "constraints": [
+    "1 <= k <= calories.length <= 10^5",
+    "0 <= calories[i] <= 20000",
+    "0 <= lower <= upper"
+  ],
+  "hints": [
+    "Maintain the running sum of a fixed-size sliding window of length `k` using a 64-bit integer (`long` in Java).",
+    "For each completed window, decrement `points` if `windowSum < lower` and increment `points` if `windowSum > upper`."
+  ],
+  "examples": [
+    {
+      "explanation": "Length-1 windows are 1 (-1), 2 (-1), 3 (0), 4 (+1), and 5 (+1), summing to 0 points."
+    },
+    {
+      "explanation": "The single window [3, 2] has sum 5 > 1, earning +1 point."
+    },
+    {
+      "explanation": "Length-2 window sums are 11 (+1), 5 (0), and 0 (-1), giving 0 total points."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "dietPlanPerformance",
+    "params": [
+      {
+        "name": "calories",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      },
+      {
+        "name": "lower",
+        "type": "int"
+      },
+      {
+        "name": "upper",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

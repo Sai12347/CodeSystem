@@ -1,0 +1,49 @@
+{
+  "title": "Rank Teams by Votes",
+  "difficulty": "Medium",
+  "subtopic": "Custom Comparators",
+  "companies": [
+    "Atlassian",
+    "Google",
+    "Amazon",
+    "Meta",
+    "Uber"
+  ],
+  "description": "In a special ranking system, each voter gives a rank from highest to lowest to all teams participating in the competition. You are given an array of strings `votes` where each string is a permutation of the same set of distinct uppercase English letters representing one voter's ranking. Teams are ordered by the most first-place votes; if tied, by the most second-place votes, and so on until all positions are compared. If two or more teams remain tied across every position, rank them alphabetically (`'A'` before `'B'`, etc.). Return a string of all teams sorted by this ranking system.",
+  "constraints": [
+    "1 <= votes.length <= 1000",
+    "1 <= votes[i].length <= 26",
+    "votes[i].length == votes[0].length",
+    "votes[i] consists of distinct uppercase English letters.",
+    "Every votes[i] is a permutation of votes[0]."
+  ],
+  "hints": [
+    "Build a `26 x m` frequency table `counts[team][pos]` recording how many times each team finished in position `pos`.",
+    "Sort the participating teams by the key `(-counts[team][0], -counts[team][1], ..., -counts[team][m - 1], team)`."
+  ],
+  "examples": [
+    {
+      "explanation": "Team A receives 5 first-place votes; for second place, C gets 3 votes to B's 2 votes, giving 'ACB'."
+    },
+    {
+      "explanation": "X and W tie with 1 first-place vote each, then X wins the tiebreaker with 1 second-place vote to W's 0; Y and Z follow to give 'XWYZ'."
+    },
+    {
+      "explanation": "Only one voter voted 'ZMNAGUEDSJYLBOPHRQICWFXTVK', so that exact order is returned."
+    }
+  ],
+  "timeComplexity": "O(V * m + m^2 log m)",
+  "spaceComplexity": "O(m^2)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "rankTeams",
+    "params": [
+      {
+        "name": "votes",
+        "type": "String[]"
+      }
+    ],
+    "returns": "String"
+  }
+}

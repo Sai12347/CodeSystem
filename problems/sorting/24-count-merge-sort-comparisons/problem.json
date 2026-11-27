@@ -1,0 +1,45 @@
+{
+  "title": "Count Merge Sort Comparisons",
+  "difficulty": "Easy",
+  "subtopic": "Merge Sort",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Adobe",
+    "Bloomberg"
+  ],
+  "description": "Simulate standard top-down merge sort on `nums` and return the exact total number of element-to-element comparisons performed across all merge steps. Specifically, on subarray `[l..r]`: if `l >= r`, return immediately; otherwise let `mid = (l + r) // 2`, recursively sort `[l..mid]` and `[mid + 1..r]`, and merge them by comparing `left[i] <= right[j]` while both halves are non-empty (taking `left[i]` when `left[i] <= right[j]` and `right[j]` otherwise). Each evaluation of `left[i] <= right[j]` counts as 1 comparison; copying remaining elements after one half is exhausted performs 0 comparisons.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Implement exact top-down merge sort with `mid = (l + r) // 2` splitting into `[l..mid]` and `[mid + 1..r]`.",
+    "Increment a 64-bit counter once per iteration of the `while (i <= mid && j <= r)` merge loop; do not count the tail copy loops."
+  ],
+  "examples": [
+    {
+      "explanation": "Sorting [1, 2, 3, 4]: merging [1],[2] takes 1 comparison, [3],[4] takes 1, and [1,2],[3,4] takes 2 comparisons before left runs out; total = 4."
+    },
+    {
+      "explanation": "Sorting [3, 1, 2]: [3],[1] takes 1 comparison to produce [1,3]; merging [1,3] with [2] compares 1<=2 then 3<=2 (2 comparisons); total = 3."
+    },
+    {
+      "explanation": "A single-element array requires 0 comparisons."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countMergeComparisons",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

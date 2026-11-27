@@ -1,0 +1,50 @@
+{
+  "title": "Count Subarrays With At Most K Distinct Integers",
+  "difficulty": "Medium",
+  "subtopic": "At Most K Elements",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "Given an integer array `nums` and a non-negative integer `k`, return the total number of non-empty contiguous subarrays that contain **at most** `k` distinct integers.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "0 <= k <= nums.length"
+  ],
+  "hints": [
+    "If `k == 0`, no non-empty subarray can have at most 0 distinct elements, so return `0`.",
+    "Maintain a sliding window `[left..right]` with a frequency map; shrink `left` while the map has more than `k` keys, then add `right - left + 1` (all valid subarrays ending at `right`)."
+  ],
+  "examples": [
+    {
+      "explanation": "Out of 15 total subarrays, only 3 contain all three distinct values {1, 2, 3}, leaving 12 valid subarrays."
+    },
+    {
+      "explanation": "With k = 1 and all elements distinct, only the 3 single-element subarrays qualify."
+    },
+    {
+      "explanation": "No non-empty subarray can contain 0 distinct integers, so return 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(min(n, k))",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSubarraysAtMostKDistinct",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

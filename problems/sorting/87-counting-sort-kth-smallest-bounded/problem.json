@@ -1,0 +1,50 @@
+{
+  "title": "Counting Sort Kth Smallest in Bounded Range",
+  "difficulty": "Easy",
+  "subtopic": "Dutch Flag",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Apple",
+    "Oracle"
+  ],
+  "description": "Given an integer array `nums` where every element satisfies `-1000 <= nums[i] <= 1000` and a 1-indexed integer `k` (`1 <= k <= nums.length`), return the `k`-th smallest element in `nums` (counting duplicate occurrences). Achieve `O(n + R)` time complexity where `R = 2001` is the value range.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-1000 <= nums[i] <= 1000",
+    "1 <= k <= nums.length"
+  ],
+  "hints": [
+    "Shift every value by `OFFSET = 1000` so `-1000..1000` maps to indices `0..2000` in a frequency array.",
+    "Scan the frequency array from `0` to `2000`, adding counts to a running total until it reaches or exceeds `k`, then return `index - OFFSET`."
+  ],
+  "examples": [
+    {
+      "explanation": "Sorted order is [-5, -1, 0, 3, 7]; the 3rd smallest element is 0."
+    },
+    {
+      "explanation": "Sorted order is [2, 2, 2, 5, 5]; the 4th smallest element is 5."
+    },
+    {
+      "explanation": "The 1st smallest element is the minimum value -1000."
+    }
+  ],
+  "timeComplexity": "O(n + R)",
+  "spaceComplexity": "O(R)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "kthSmallestBounded",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

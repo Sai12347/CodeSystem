@@ -1,0 +1,45 @@
+{
+  "title": "Find the Score of All Prefixes of an Array",
+  "difficulty": "Medium",
+  "subtopic": "1D Prefix Sum",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Bloomberg",
+    "Microsoft"
+  ],
+  "description": "We define the conversion array `conver` of an integer array `nums` as `conver[i] = nums[i] + max(nums[0..i])`, where `max(nums[0..i])` is the maximum value among the first `i + 1` elements. The score of the prefix `nums[0..i]` is the sum of all elements in `conver[0..i]`. Return a 64-bit integer array `ans` of length `n` where `ans[i]` is the score of the prefix `nums[0..i]`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Track the running maximum `maxSoFar` and the running prefix score `running` in a single pass.",
+    "At each index `i`, update `maxSoFar = max(maxSoFar, nums[i])`, add `nums[i] + maxSoFar` to `running`, and store `running` in `ans[i]` using 64-bit integers."
+  ],
+  "examples": [
+    {
+      "explanation": "Conversion array is [4, 6, 14, 12, 20], whose prefix sums are [4, 10, 24, 36, 56]."
+    },
+    {
+      "explanation": "Conversion array is [2, 2, 4, 8, 16, 32], yielding prefix scores [2, 4, 8, 16, 32, 64]."
+    },
+    {
+      "explanation": "With a single element [5], conver[0] = 5 + 5 = 10, so the answer is [10]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findPrefixScore",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long[]"
+  }
+}

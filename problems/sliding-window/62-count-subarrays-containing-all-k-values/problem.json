@@ -1,0 +1,49 @@
+{
+  "title": "Count Subarrays Containing Values 1 Through K",
+  "difficulty": "Medium",
+  "subtopic": "At Most K Elements",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Uber"
+  ],
+  "description": "You are given an integer array `nums` and a positive integer `k`.\n\nReturn the number of contiguous subarrays of `nums` that contain **every** integer from `1` to `k` inclusive at least once. Subarrays may also contain values outside `[1, k]`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^5 <= nums[i] <= 10^5",
+    "1 <= k <= 10^5"
+  ],
+  "hints": [
+    "Ignore any array values outside `[1, k]` when tracking coverage, and return `0` immediately if `k > nums.length`.",
+    "Maintain a frequency array for values `1..k` and a `covered` counter; whenever `covered == k`, every extension ending at `right..n-1` is valid, so add `n - right` and shrink `left`."
+  ],
+  "examples": [
+    {
+      "explanation": "The 3 subarrays containing {1, 2, 3} are [1, 2, 3], [1, 2, 3, 1], and [2, 3, 1]."
+    },
+    {
+      "explanation": "The 7 subarrays containing both 1 and 2 are [4,1,2], [4,1,2,5], [4,1,2,5,1], [1,2], [1,2,5], [1,2,5,1], and [2,5,1]."
+    },
+    {
+      "explanation": "Value 3 never appears in the array, so 0 subarrays contain every integer from 1 to 3."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(min(n, k))",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSubarraysContainingAllK",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

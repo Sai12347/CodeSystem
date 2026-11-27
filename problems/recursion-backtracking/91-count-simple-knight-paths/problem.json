@@ -1,0 +1,64 @@
+{
+  "title": "Count Simple Knight Paths of Length K",
+  "difficulty": "Easy",
+  "subtopic": "Board Puzzles",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "Given a `rows x cols` chessboard, a starting cell `(startRow, startCol)`, and a non-negative integer `k`, return the number of distinct simple knight paths consisting of exactly `k` standard chess knight moves starting at `(startRow, startCol)`. A path is simple if it visits `k + 1` distinct cells (no cell is visited more than once). If `k == 0`, return `1`.",
+  "constraints": [
+    "1 <= rows <= 8",
+    "1 <= cols <= 8",
+    "0 <= startRow < rows",
+    "0 <= startCol < cols",
+    "0 <= k <= 5"
+  ],
+  "hints": [
+    "Use DFS backtracking from `(startRow, startCol)` with remaining move count `k`, marking each visited square in a boolean matrix and unmarking on backtrack.",
+    "When `rem == 0`, return `1` (this handles `k == 0` automatically as well)."
+  ],
+  "examples": [
+    {
+      "explanation": "From corner (0, 0) on a 3x3 board, the knight can jump to (1, 2) or (2, 1), giving 2 paths of length 1."
+    },
+    {
+      "explanation": "From (0, 0) on a 3x3 board, each of the 2 first moves has 1 onward unvisited knight move (since jumping back to (0, 0) is forbidden), giving 2 simple paths of length 2."
+    },
+    {
+      "explanation": "With k = 0 moves, the single 1-cell path [(2, 2)] gives 1."
+    }
+  ],
+  "timeComplexity": "O(8^k)",
+  "spaceComplexity": "O(rows * cols + k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countKnightPaths",
+    "params": [
+      {
+        "name": "rows",
+        "type": "int"
+      },
+      {
+        "name": "cols",
+        "type": "int"
+      },
+      {
+        "name": "startRow",
+        "type": "int"
+      },
+      {
+        "name": "startCol",
+        "type": "int"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

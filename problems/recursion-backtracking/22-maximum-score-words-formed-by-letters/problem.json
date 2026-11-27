@@ -1,0 +1,58 @@
+{
+  "title": "Maximum Score Words Formed by Letters",
+  "difficulty": "Hard",
+  "subtopic": "Subsets",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "leetcode": 1255,
+  "description": "Given a list of `words`, an array of single lowercase characters `letters` (which may contain duplicates), and an integer array `score` of length 26 (where `score[0]` is the score of `'a'` through `score[25]` for `'z'`), return the maximum score of any valid subset of `words` formed using the given `letters`. Each word in `words` may be used at most once, each letter in `letters` may be used at most once, and unused letters do not affect the score.",
+  "constraints": [
+    "1 <= words.length <= 14",
+    "1 <= words[i].length <= 15",
+    "1 <= letters.length <= 100",
+    "score.length == 26",
+    "0 <= score[i] <= 10",
+    "words[i] and letters[j] contain only lowercase English letters."
+  ],
+  "hints": [
+    "Precompute each word's 26-letter frequency vector and total score, along with the remaining available count of each letter.",
+    "Backtrack over the words trying to include or skip each word, pruning branches where `currentScore + suffixMaxScore <= bestScore`."
+  ],
+  "examples": [
+    {
+      "explanation": "Forming \"dad\" (score 13) and \"good\" (score 10) uses available letters for a maximum score of 23."
+    },
+    {
+      "explanation": "Forming \"xxxz\", \"ax\", and \"bx\" yields 14 + 5 + 8 = 27, whereas \"baa\" gives less."
+    },
+    {
+      "explanation": "None of the words can be formed from the available letters, so return 0."
+    }
+  ],
+  "timeComplexity": "O(2^n * 26)",
+  "spaceComplexity": "O(n * 26)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxScoreWords",
+    "params": [
+      {
+        "name": "words",
+        "type": "String[]"
+      },
+      {
+        "name": "letters",
+        "type": "char[]"
+      },
+      {
+        "name": "score",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

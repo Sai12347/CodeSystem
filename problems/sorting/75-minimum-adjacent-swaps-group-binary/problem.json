@@ -1,0 +1,45 @@
+{
+  "title": "Minimum Adjacent Swaps to Group Binary Array",
+  "difficulty": "Easy",
+  "subtopic": "Dutch Flag",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Meta",
+    "Goldman Sachs"
+  ],
+  "description": "Given a binary array `nums` containing only `0`s and `1`s, you may swap two adjacent elements in one move. Return the minimum number of adjacent swaps required so that either all `0`s appear before all `1`s OR all `1`s appear before all `0`s (whichever requires fewer swaps).",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "nums[i] is 0 or 1."
+  ],
+  "hints": [
+    "Moving all `0`s to the left requires exactly one swap for every pair `(i, j)` with `i < j`, `nums[i] == 1`, and `nums[j] == 0`.",
+    "In a single pass, count both `(1, 0)` inversions (for `0`s-first) and `(0, 1)` inversions (for `1`s-first) using 64-bit integers, and return the minimum."
+  ],
+  "examples": [
+    {
+      "explanation": "Moving the single 0 to the end takes 1 swap ([1, 1, 0]), whereas moving it to the front takes 2 swaps ([0, 1, 1])."
+    },
+    {
+      "explanation": "All 0s are already before all 1s, so 0 swaps are needed."
+    },
+    {
+      "explanation": "Moving all 1s to the left takes 3 swaps; moving all 0s to the left also takes 3 swaps."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minAdjacentSwapsBinary",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

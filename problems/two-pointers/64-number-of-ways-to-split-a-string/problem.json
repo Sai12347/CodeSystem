@@ -1,0 +1,44 @@
+{
+  "title": "Number of Ways to Split a String",
+  "difficulty": "Medium",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "Given a binary string `s`, you can split `s` into 3 **non-empty** contiguous substrings `s1`, `s2`, `s3` such that `s1 + s2 + s3 == s`.\n\nReturn the number of ways `s` can be split so that the number of `'1'` characters is the same in `s1`, `s2`, and `s3`. Since the answer may be large, return it modulo `10^9 + 7`.",
+  "constraints": [
+    "3 <= s.length <= 10^5",
+    "`s[i]` is either `'0'` or `'1'`."
+  ],
+  "hints": [
+    "If the total count of `'1'`s is not divisible by 3, no valid split exists; if it is `0`, any 2 of the `n - 1` gaps can be chosen: `(n - 1) * (n - 2) / 2`.",
+    "Otherwise let `target = ones / 3`: count how many positions have prefix `'1'`-count equal to `target` (`ways1`) and equal to `2 * target` (`ways2`), then multiply `ways1 * ways2` modulo `10^9 + 7`."
+  ],
+  "examples": [
+    {
+      "explanation": "There are 4 valid splits with one `'1'` each: \"1|010|1\", \"1|01|01\", \"10|10|1\", and \"10|1|01\"."
+    },
+    {
+      "explanation": "There are two `'1'`s, which is not divisible by 3, so 0 valid splits exist."
+    },
+    {
+      "explanation": "With all zeros, choosing any 2 of the 3 gaps yields 3 valid splits: \"0|0|00\", \"0|00|0\", and \"00|0|0\"."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "numWays",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Friends Of Appropriate Ages",
+  "difficulty": "Medium",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon"
+  ],
+  "description": "There are `n` persons on a social media website, and you are given an integer array `ages` where `ages[i]` is the age of the `i`-th person.\n\nPerson `x` will **not** send a friend request to person `y` (`x != y`) if any of the following conditions hold:\n- `ages[y] <= 0.5 * ages[x] + 7`\n- `ages[y] > ages[x]`\n- `ages[y] > 100 && ages[x] < 100`\n\nOtherwise, person `x` **will** send a friend request to person `y`. Note that if `x` sends a request to `y`, `y` does not necessarily send a request to `x`, and a person never sends a request to themselves.\n\nReturn the total number of friend requests sent.",
+  "constraints": [
+    "1 <= ages.length <= 2 * 10^4",
+    "1 <= ages[i] <= 120"
+  ],
+  "hints": [
+    "Sort `ages` in non-decreasing order; notice that the third condition is already implied by the second (`ages[y] > ages[x]`).",
+    "For any `ages[x] >= 15`, valid recipients `y` lie in the contiguous range `(ages[x] // 2 + 7, ages[x]]`, whose left and right bounds both move monotonically forward with trailing pointers."
+  ],
+  "examples": [
+    {
+      "explanation": "Both 16-year-olds satisfy the rules for each other (16 > 0.5*16 + 7 = 15), producing 2 mutual friend requests."
+    },
+    {
+      "explanation": "17 sends a request to 16 and 18 sends a request to 17, giving 2 requests total."
+    },
+    {
+      "explanation": "110 requests 100, and 120 requests both 100 and 110, giving 3 requests total."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "numFriendRequests",
+    "params": [
+      {
+        "name": "ages",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

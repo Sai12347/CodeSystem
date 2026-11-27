@@ -1,0 +1,45 @@
+{
+  "title": "Segregate Negative, Zero, and Positive",
+  "difficulty": "Easy",
+  "subtopic": "Dutch Flag",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Adobe",
+    "Bloomberg"
+  ],
+  "description": "Given an integer array `nums`, return a new array containing the same elements rearranged so that all strictly negative integers (`< 0`) appear first, followed by all zeros (`== 0`), followed by all strictly positive integers (`> 0`). The relative order of elements within each of the three groups must be preserved.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Count how many elements are strictly negative and how many are zero in a first linear pass.",
+    "That gives the exact starting index of each of the three buckets (`0`, `negCount`, and `negCount + zeroCount`), allowing a second linear pass to place every element stably."
+  ],
+  "examples": [
+    {
+      "explanation": "Negatives [-2, -5] come first, then zeros [0, 0], then positives [3, 1] in original order."
+    },
+    {
+      "explanation": "All elements are already grouped as negative, zero, positive."
+    },
+    {
+      "explanation": "There are no zeros; negatives [-4, -1] precede positives [5, 2]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "segregateThreeWay",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

@@ -1,0 +1,5 @@
+def visible():
+    return [{'in': {'s': 'aabb'}}, {'in': {'s': 'aba'}}, {'in': {'s': 'abba'}}]
+
+def hidden():
+    return [{'in': {'s': 'a'}}, {'in': {'s': 'aa'}}, {'in': {'s': 'aaaaaa'}}, {'in': {'s': 'abcdefghij'}}, {'in': {'s': 'abcdeedcba'}}, {'in': {'s': 'abababab'}}, {'in': {'s': 'aabbccddeeffgghhiijj'}}, {'in': {'s': 'aabbaabb'}}, {'in': {'s': 'fbcccdaaefdeedbacffecdfddabdcebabebeedfbacbedbbdeafaadefcaeacddadafacfffcfffceedaebafdbeccfdddcacacdecdeebdbbdfceeedaeccbbfeeaccaaafaddfdecbaebdaeddefddeafbafccfdfcfcffebefdfdbfddccbfcaaeedffdcfcfbeeabfffaecaadbbefceafbfafbfbfdbcfcbbefabcecdedbaafcfbeaffdedccefbcddedbfbfbfcafbdeccebefacbbbcddbeadaccaacdebfebebefcbdffeffdcdbdcdeebaddbfebaffeacbfbbccfadeafeacdbabaecabadcfcebefbedfabccaccdacccafafbcbaffdfabcdcfdabbbfaaeefddafbcebdcfdcdaeccffebcaadedcebfefffadfebaeacaccfdfaccbdcaadebcffbcacabfbacabcaeeacebcdadfdccffdafaafcbbfffbfffceddceaafcdafdcbdeddbececbcfaecbadfdabaaaabfcbbbdcfaeafadfdbaecddfbbacabafbabeafabadbcafbbadaeecfaccfbfdcedaeaabbcdeffecdceccbebbbfdedbcbfcdaaacdefcffeccfdedebbbfbabaf'}}]

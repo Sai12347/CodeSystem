@@ -1,0 +1,50 @@
+{
+  "title": "Maximum Score of a Good Subarray",
+  "difficulty": "Hard",
+  "subtopic": "Converging Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Uber"
+  ],
+  "description": "You are given an array of positive integers `nums` (0-indexed) and an integer `k`. The score of a subarray `(i, j)` (`i <= j`) is defined as `min(nums[i], nums[i + 1], ..., nums[j]) * (j - i + 1)`. A good subarray is a subarray that contains index `k`, meaning `i <= k <= j`. Return the maximum possible score of a good subarray.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 2 * 10^4",
+    "0 <= k < nums.length"
+  ],
+  "hints": [
+    "Start with the single-element window `[k, k]` and expand outward one step at a time until covering the whole array.",
+    "At each step, greedily expand toward whichever neighbor (`nums[left - 1]` or `nums[right + 1]`) is larger so that the window minimum stays as high as possible for every window length."
+  ],
+  "examples": [
+    {
+      "explanation": "The optimal good subarray is indices [1..5] = [4, 3, 7, 4, 5], with score min(4, 3, 7, 4, 5) * 5 = 3 * 5 = 15."
+    },
+    {
+      "explanation": "The optimal good subarray is indices [0..4] = [5, 5, 4, 5, 4], with score 4 * 5 = 20."
+    },
+    {
+      "explanation": "With a single element at index 0, the only good subarray is [10] with score 10."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumScore",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Longest Substring With All Even Character Frequencies",
+  "difficulty": "Medium",
+  "subtopic": "Hash + Prefix",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Meta"
+  ],
+  "description": "You are given a string `s` consisting only of lowercase English letters from `'a'` to `'j'`. Return the length of the longest contiguous substring of `s` in which every character appears an even number of times (possibly zero times). If no non-empty such substring exists, return `0`.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s consists only of lowercase letters 'a' through 'j'."
+  ],
+  "hints": [
+    "Represent the prefix character parities for `'a'..'j'` as a 10-bit bitmask.",
+    "Store the earliest index where each bitmask appears (initializing mask `0` at index `-1`). Whenever the current mask has been seen before at `first[mask]`, update the answer with `i - first[mask]`."
+  ],
+  "examples": [
+    {
+      "explanation": "The entire string \"abccba\" contains two 'a's, two 'b's, and two 'c's, so the maximum length is 6."
+    },
+    {
+      "explanation": "The substring \"abba\" has two 'a's and two 'b's, giving maximum length 4."
+    },
+    {
+      "explanation": "All characters in \"abcde\" appear once, so no non-empty substring has all even frequencies (0)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestEvenFreqSubstring",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

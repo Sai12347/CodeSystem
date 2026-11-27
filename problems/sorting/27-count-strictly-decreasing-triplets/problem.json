@@ -1,0 +1,45 @@
+{
+  "title": "Count Strictly Decreasing Triplets",
+  "difficulty": "Hard",
+  "subtopic": "Merge Sort",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Goldman Sachs"
+  ],
+  "description": "Given an integer array `nums` of length `n` (which may contain duplicates or negative numbers), return the total number of index triplets `(i, j, k)` such that `0 <= i < j < k < n` and `nums[i] > nums[j] > nums[k]`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Pivot on the middle index `j`: the number of strictly decreasing triplets centered at `j` is `leftGreater[j] * rightSmaller[j]`.",
+    "Both `leftGreater[j]` and `rightSmaller[j]` can be accumulated in a single merge sort pass over indices using two linear scans before merging the sorted halves."
+  ],
+  "examples": [
+    {
+      "explanation": "In [5, 4, 3, 2], every combination of 3 indices forms a strictly decreasing triplet: C(4, 3) = 4."
+    },
+    {
+      "explanation": "In [5, 2, 4, 1, 3], the strictly decreasing triplets are (5,2,1), (5,4,1), and (5,4,3), giving 3."
+    },
+    {
+      "explanation": "Equal values are not strictly decreasing, so [3, 3, 2, 2, 1] has 2 * 2 * 1 = 4 triplets."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countDecreasingTriplets",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

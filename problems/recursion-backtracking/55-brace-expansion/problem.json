@@ -1,0 +1,49 @@
+{
+  "title": "Brace Expansion",
+  "difficulty": "Medium",
+  "subtopic": "Combinations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "You are given a string `s` representing a list of words in brace-expansion notation. Each position is either a single lowercase letter or a brace group `{c1,c2,...}` containing distinct comma-separated lowercase letters (with no nested braces). Expanding `s` chooses one character from each position/group in left-to-right order. Return all words that can be formed in this manner as a string array sorted in strictly ascending lexicographical order.",
+  "constraints": [
+    "1 <= s.length <= 50",
+    "s consists of '{', '}', ',', and lowercase English letters.",
+    "All curly braces are properly matched and never nested.",
+    "Every option inside a brace group is a single distinct lowercase letter.",
+    "The total number of expanded words is at most 1000."
+  ],
+  "hints": [
+    "Parse `s` into a sequence of character groups, sorting the characters inside each group in ascending order.",
+    "Run backtracking over the parsed groups from left to right; because every group is sorted, the generated words are automatically in lexicographical order."
+  ],
+  "examples": [
+    {
+      "explanation": "Choosing from {a,b}, 'c', {d,e}, 'f' yields 'acdf', 'acef', 'bcdf', 'bcef' in sorted order."
+    },
+    {
+      "explanation": "With no braces, 'abcd' expands to the single word ['abcd']."
+    },
+    {
+      "explanation": "Sorting options inside '{z,a}' gives 'a' before 'z', producing ['ax', 'ay', 'zx', 'zy']."
+    }
+  ],
+  "timeComplexity": "O(m * L)",
+  "spaceComplexity": "O(L)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "expand",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "String[]"
+  }
+}

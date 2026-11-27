@@ -1,0 +1,46 @@
+{
+  "title": "Maximum Count of Positive Integer and Negative Integer",
+  "difficulty": "Easy",
+  "subtopic": "Standard Bisect",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "Given an array `nums` sorted in non-decreasing order, return the maximum between the number of positive integers and the number of negative integers. Note that `0` is neither positive nor negative. Solve this in `O(log n)` time.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^6 <= nums[i] <= 10^6",
+    "nums is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "Because `nums` is sorted, all negative numbers appear as a prefix and all positive numbers appear as a suffix, separated by any zeros.",
+    "Use lower bound for `0` to get the count of negative integers (`bisect_left(nums, 0)`) and upper bound for `0` to get the count of positive integers (`n - bisect_right(nums, 0)`)."
+  ],
+  "examples": [
+    {
+      "explanation": "There are 3 negative integers (-2, -1, -1) and 3 positive integers (1, 2, 3), so max(3, 3) = 3."
+    },
+    {
+      "explanation": "There are 3 negative integers and 2 positive integers (zeros are excluded), so max(3, 2) = 3."
+    },
+    {
+      "explanation": "All 4 integers are positive and 0 are negative, so max(4, 0) = 4."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumCount",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

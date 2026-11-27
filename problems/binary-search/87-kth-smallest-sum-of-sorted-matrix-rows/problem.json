@@ -1,0 +1,51 @@
+{
+  "title": "Find the Kth Smallest Sum of a Matrix With Sorted Rows",
+  "difficulty": "Hard",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given an `m x n` integer matrix `mat` where every row is sorted in non-decreasing order, and a positive integer `k`. You are allowed to pick exactly one element from each row to form an array of length `m`. Return the `k`-th smallest array sum among all `n^m` possible arrays (1-indexed, counting multiplicity).",
+  "constraints": [
+    "1 <= mat.length, mat[i].length <= 40",
+    "1 <= mat[i][j] <= 5000",
+    "1 <= k <= min(200, n^m)",
+    "Every row of mat is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "Binary search the target sum `S` between `sum(row[0])` and `sum(row[-1])`.",
+    "To check whether at least `k` combinations have sum `<= S`, run a bounded DFS starting from `base = sum(row[0])`, replacing `mat[r][0]` with `mat[r][c]` while `curSum <= S` and stopping as soon as the count reaches `k`. Every valid branch reaches at least one leaf (via `c = 0`), so at most `m * k` calls occur."
+  ],
+  "examples": [
+    {
+      "explanation": "All 9 row-choice sums sorted are [3, 5, 5, 7, 7, 9, 13, 15, 17], so the 5th smallest sum is 7."
+    },
+    {
+      "explanation": "The 9th (largest) sum is 11 + 6 = 17."
+    },
+    {
+      "explanation": "The smallest 7 sums are [4, 5, 7, 8, 8, 8, 9], so the 7th smallest sum is 9."
+    }
+  ],
+  "timeComplexity": "O(m * k * log(maxSum - minSum))",
+  "spaceComplexity": "O(m)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "kthSmallest",
+    "params": [
+      {
+        "name": "mat",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

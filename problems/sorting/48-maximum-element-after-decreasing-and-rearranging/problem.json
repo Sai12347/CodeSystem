@@ -1,0 +1,45 @@
+{
+  "title": "Maximum Element After Decreasing and Rearranging",
+  "difficulty": "Medium",
+  "subtopic": "Quick Sort",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "You are given an array of positive integers `arr`. You may rearrange the elements of `arr` in any order and decrease the value of any element to a smaller positive integer any number of times. The resulting array must satisfy `arr[0] == 1` and `abs(arr[i] - arr[i - 1]) <= 1` for every `1 <= i < arr.length`. Return the maximum possible value of an element in `arr` after satisfying these conditions.",
+  "constraints": [
+    "1 <= arr.length <= 10^5",
+    "1 <= arr[i] <= 10^9"
+  ],
+  "hints": [
+    "To maximize the largest value, build a non-decreasing sequence starting from `1` that rises by at most `1` at each step.",
+    "Sort `arr` ascending, initialize `ans = 0`, and for each element `x` increment `ans` by `1` whenever `x > ans`."
+  ],
+  "examples": [
+    {
+      "explanation": "Rearrange to [1, 1, 2, 2, 2]; the maximum element is 2."
+    },
+    {
+      "explanation": "Rearrange and decrease [1, 100, 1000] to [1, 2, 3]; the maximum element is 3."
+    },
+    {
+      "explanation": "Already satisfies all conditions with maximum element 5."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumElementAfterDecrementingAndRearranging",
+    "params": [
+      {
+        "name": "arr",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

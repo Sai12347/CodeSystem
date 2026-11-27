@@ -1,0 +1,51 @@
+{
+  "title": "Smallest Window Containing Required Character Set",
+  "difficulty": "Medium",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon",
+    "LinkedIn"
+  ],
+  "description": "You are given a string `s` of lowercase English letters and a string `req` of distinct lowercase English letters. Return the shortest contiguous substring of `s` that contains every character of `req` at least once. If multiple shortest substrings exist, return the one with the earliest starting index. If no such substring exists, return the empty string `\"\"`.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "1 <= req.length <= 26",
+    "s and req consist of lowercase English letters.",
+    "All characters in req are pairwise distinct."
+  ],
+  "hints": [
+    "Track which required characters are present in the window `[left..right]` and maintain a counter `missing` initialized to `req.length`.",
+    "Whenever `missing == 0`, update the best window strictly when `right - left + 1 < bestLen` (to preserve the earliest tie-break), then shrink from `left`."
+  ],
+  "examples": [
+    {
+      "explanation": "\"banc\" is the shortest substring of \"adobecodebanc\" containing 'a', 'b', and 'c'."
+    },
+    {
+      "explanation": "Both \"cab\" (index 0) and \"abc\" (index 3) have minimum length 3; tie-breaking by earliest start returns \"cab\"."
+    },
+    {
+      "explanation": "The character 'z' never appears in \"abcdef\", so no valid window exists and we return \"\"."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "smallestWindowCharSet",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "req",
+        "type": "String"
+      }
+    ],
+    "returns": "String"
+  }
+}

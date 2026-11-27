@@ -1,0 +1,52 @@
+{
+  "title": "Count Word Search Paths in Grid",
+  "difficulty": "Medium",
+  "subtopic": "Board Puzzles",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "Given an `m x n` grid of characters `board` and a non-empty string `word`, return the total number of distinct simple 4-directional cell sequences `((r_0, c_0), (r_1, c_1), ..., (r_{L-1}, c_{L-1}))` such that `board[r_k][c_k] == word[k]` for every `0 <= k < word.length`, each consecutive pair of cells is horizontally or vertically adjacent, and no cell appears more than once in the sequence. Two paths are distinct if they differ in any cell coordinate `(r_k, c_k)`. Character matching is case-sensitive.",
+  "constraints": [
+    "1 <= board.length <= 6",
+    "1 <= board[i].length <= 6",
+    "1 <= word.length <= 10",
+    "board and word consist only of English letters."
+  ],
+  "hints": [
+    "First check whether `board` contains at least as many occurrences of every character as `word`; if not, immediately return `0`.",
+    "From every cell matching `word[0]`, run DFS backtracking marking the current cell visited in-place (e.g. with `'#'`) and summing the counts returned from all matching 4-directional neighbors."
+  ],
+  "examples": [
+    {
+      "explanation": "\"AB\" can be spelled by (0,0)->(0,1) and (0,0)->(1,0), giving 2 distinct paths."
+    },
+    {
+      "explanation": "Starting from either 'A', the word \"ABA\" can be traced along 4 distinct cell sequences without reusing any cell."
+    },
+    {
+      "explanation": "\"XYZ\" cannot be formed on the board, so return 0."
+    }
+  ],
+  "timeComplexity": "O(m * n * 3^L)",
+  "spaceComplexity": "O(L)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countWordPaths",
+    "params": [
+      {
+        "name": "board",
+        "type": "char[][]"
+      },
+      {
+        "name": "word",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

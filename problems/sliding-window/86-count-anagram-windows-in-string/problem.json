@@ -1,0 +1,50 @@
+{
+  "title": "Count Anagram Substrings of Pattern",
+  "difficulty": "Easy",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Oracle"
+  ],
+  "description": "You are given two strings `s` and `p` consisting of lowercase English letters. Return the number of contiguous substrings of `s` that are anagrams of `p`. Two matching substrings starting at different indices are counted separately.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "1 <= p.length <= 10^5",
+    "s and p consist of lowercase English letters."
+  ],
+  "hints": [
+    "An anagram of `p` has the exact same length `m = p.length` and the exact same 26-letter frequency vector as `p`.",
+    "Maintain a fixed sliding window of size `m` along with a difference array `diff[26]` and the count of non-zero entries so each window is checked in O(1)."
+  ],
+  "examples": [
+    {
+      "explanation": "The anagrams of \"abc\" in \"cbaebabacd\" are \"cba\" at index 0 and \"bac\" at index 6, giving 2."
+    },
+    {
+      "explanation": "Substrings \"ab\" (0), \"ba\" (1), and \"ab\" (2) are all anagrams of \"ab\", giving 3."
+    },
+    {
+      "explanation": "\"abcd\" is longer than \"abc\", so no anagram substring exists."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countAnagramSubstrings",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "p",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

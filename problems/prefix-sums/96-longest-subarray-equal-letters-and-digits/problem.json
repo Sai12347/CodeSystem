@@ -1,0 +1,45 @@
+{
+  "title": "Longest Substring With Equal Letters and Digits",
+  "difficulty": "Medium",
+  "subtopic": "Hash + Prefix",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "LinkedIn"
+  ],
+  "description": "You are given an alphanumeric string `s` consisting exclusively of English letters (`'a'-'z'`, `'A'-'Z'`) and digits (`'0'-'9'`). Return the length of the longest contiguous substring of `s` that contains an equal number of letters and digits. If no non-empty such substring exists, return `0`.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "Every character in s is an ASCII letter or digit."
+  ],
+  "hints": [
+    "Assign `+1` to each letter and `-1` to each digit; a substring has equal letters and digits iff its sum is `0`.",
+    "Record the earliest index of each prefix balance (starting with `0 -> -1`) in a hash map and maximize `i - first[bal]` whenever a balance repeats."
+  ],
+  "examples": [
+    {
+      "explanation": "Both \"a1b2\" and \"1b2c\" have 2 letters and 2 digits, giving maximum length 4."
+    },
+    {
+      "explanation": "Substrings \"A12b3C\" and \"b3C45d\" each contain 3 letters and 3 digits, giving maximum length 6."
+    },
+    {
+      "explanation": "The string \"abcde\" has no digits, so no valid non-empty substring exists (0)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestEqualLettersDigits",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

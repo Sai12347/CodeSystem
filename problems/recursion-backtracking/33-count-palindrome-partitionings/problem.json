@@ -1,0 +1,45 @@
+{
+  "title": "Count Palindrome Partitionings",
+  "difficulty": "Easy",
+  "subtopic": "Subsets",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Adobe"
+  ],
+  "description": "Given a string `s` of lowercase English letters, return the total number of distinct ways to partition `s` into one or more non-empty substrings such that every substring in the partition is a palindrome. Two partitions are considered distinct if they make cuts at different positions.",
+  "constraints": [
+    "1 <= s.length <= 20",
+    "s consists only of lowercase English letters."
+  ],
+  "hints": [
+    "Precompute an `n x n` boolean table `isPal[i][j]` indicating whether `s[i..j]` is a palindrome in `O(n^2)` time.",
+    "Use memoized recursion `dfs(start)` that sums `dfs(end + 1)` over all `end >= start` where `isPal[start][end]` is true, with base case `dfs(n) = 1`."
+  ],
+  "examples": [
+    {
+      "explanation": "\"aab\" has 2 palindrome partitions: [\"a\", \"a\", \"b\"] and [\"aa\", \"b\"]."
+    },
+    {
+      "explanation": "\"aaa\" has 4 palindrome partitions: [\"a\",\"a\",\"a\"], [\"a\",\"aa\"], [\"aa\",\"a\"], and [\"aaa\"]."
+    },
+    {
+      "explanation": "All characters of \"abcd\" are distinct, so only [\"a\", \"b\", \"c\", \"d\"] is valid (1 way)."
+    }
+  ],
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(n^2)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countPalindromePartitions",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Maximum Sum Submatrix of Fixed Dimensions R by C",
+  "difficulty": "Easy",
+  "subtopic": "2D Submatrix Sum",
+  "companies": [
+    "Microsoft",
+    "Amazon",
+    "Salesforce"
+  ],
+  "description": "You are given an `m x n` integer matrix `grid` and two positive integers `r` and `c` satisfying `1 <= r <= m` and `1 <= c <= n`.\n\nReturn the **maximum** possible sum of any contiguous rectangular submatrix of `grid` having exactly `r` rows and `c` columns.",
+  "constraints": [
+    "1 <= m, n <= 300",
+    "1 <= r <= m",
+    "1 <= c <= n",
+    "-10^5 <= grid[i][j] <= 10^5"
+  ],
+  "hints": [
+    "Precompute the 2D prefix sum table `pref` of size `(m + 1) x (n + 1)`.",
+    "For every valid bottom-right corner `(i, j)` with `r <= i <= m` and `c <= j <= n`, compute the `r x c` sum in `O(1)` time."
+  ],
+  "examples": [
+    {
+      "explanation": "The 2x3 submatrix at rows 0..1, cols 1..3 ([[2, -1, 4], [3, 5, -1]]) and rows 1..2, cols 1..3 both have the maximum sum of 12."
+    },
+    {
+      "explanation": "Among all 1x2 submatrices, [-1, -2] achieves the highest sum of -3."
+    },
+    {
+      "explanation": "The 2x1 vertical submatrix [[4], [8]] in column 1 has the maximum sum of 12."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxFixedSubmatrixSum",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      },
+      {
+        "name": "r",
+        "type": "int"
+      },
+      {
+        "name": "c",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

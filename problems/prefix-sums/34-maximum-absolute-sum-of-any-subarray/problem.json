@@ -1,0 +1,45 @@
+{
+  "title": "Maximum Absolute Sum of Any Subarray",
+  "difficulty": "Medium",
+  "subtopic": "1D Prefix Sum",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "You are given an integer array `nums`. The absolute sum of a contiguous subarray `[nums[l], ..., nums[r]]` is `|nums[l] + nums[l + 1] + ... + nums[r]|`. Return the maximum absolute sum of any (possibly empty) subarray of `nums`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^4 <= nums[i] <= 10^4"
+  ],
+  "hints": [
+    "Every subarray sum equals the difference `pref[r] - pref[l]` between two prefix sums (including `pref[0] = 0`).",
+    "Therefore, the maximum absolute difference between any two prefix sums is simply `max(pref) - min(pref)`."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarray [2, 3] has sum 5, matching maxPrefix(3) - minPrefix(-2) = 5."
+    },
+    {
+      "explanation": "The subarray [-5, 1, -4] has sum -8, giving maximum absolute sum |-8| = 8."
+    },
+    {
+      "explanation": "With a single element -7, the maximum absolute sum is |-7| = 7."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxAbsoluteSum",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

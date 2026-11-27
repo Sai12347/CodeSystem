@@ -1,0 +1,45 @@
+{
+  "title": "Count Unique Values in Sorted Array",
+  "difficulty": "Easy",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Oracle"
+  ],
+  "description": "You are given an integer array `nums` sorted in non-decreasing order (which may be empty). Return the number of distinct values present in `nums` in O(n) time and O(1) extra space.",
+  "constraints": [
+    "0 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "nums is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "In a sorted array, identical values are always contiguous, so a new distinct value appears only when `nums[fast] != nums[slow]`.",
+    "Handle the empty array separately; otherwise start `count = 1` and increment whenever adjacent elements differ."
+  ],
+  "examples": [
+    {
+      "explanation": "The distinct values are 1, 2, 3, and 4, so the count is 4."
+    },
+    {
+      "explanation": "All elements equal 5, so there is only 1 distinct value."
+    },
+    {
+      "explanation": "An empty array contains 0 distinct values."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countUniqueSorted",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

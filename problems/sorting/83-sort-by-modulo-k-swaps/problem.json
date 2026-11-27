@@ -1,0 +1,50 @@
+{
+  "title": "Sortable by Modulo-K Index Swaps",
+  "difficulty": "Medium",
+  "subtopic": "Dutch Flag",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Atlassian",
+    "Uber"
+  ],
+  "description": "Given an integer array `nums` of length `n` and a positive integer `k`, you may swap the elements at any two indices `i` and `j` as many times as you like if and only if `i % k == j % k`. Return `true` if `nums` can be sorted in non-decreasing order using such swaps, and `false` otherwise.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= k <= nums.length"
+  ],
+  "hints": [
+    "Indices with the same remainder `r = i % k` can be rearranged into any order among themselves, but no element can ever move to a different remainder class.",
+    "Sort each residue group `r, r + k, r + 2k, ...` independently and place the sorted values back; `nums` is sortable if and only if the resulting array is non-decreasing."
+  ],
+  "examples": [
+    {
+      "explanation": "For k = 2, even indices [3, 1] sort to [1, 3] and odd indices [4, 2] sort to [2, 4], giving [1, 2, 3, 4], which is sorted."
+    },
+    {
+      "explanation": "For k = 2, even indices [2, 3] stay [2, 3] and odd index [1] stays [1], giving [2, 1, 3], which is not sorted."
+    },
+    {
+      "explanation": "For k = 1, any two indices share remainder 0, so every array can be sorted."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "canSortByModKSwaps",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Longest Subarray Within Cost Budget",
+  "difficulty": "Easy",
+  "subtopic": "At Most K Elements",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Bloomberg"
+  ],
+  "description": "You are given an integer array `cost` of non-negative integers and a non-negative integer `maxCost`. Return the maximum length of a contiguous subarray of `cost` whose sum of elements is less than or equal to `maxCost`. If no non-empty subarray has sum at most `maxCost`, return `0`.",
+  "constraints": [
+    "1 <= cost.length <= 10^5",
+    "0 <= cost[i] <= 10^4",
+    "0 <= maxCost <= 10^9"
+  ],
+  "hints": [
+    "Because every element in `cost` is non-negative, expanding the right end of a window never decreases its sum and shrinking the left end never increases it.",
+    "Maintain a sliding window `[left..right]` with its running sum; whenever the sum exceeds `maxCost`, advance `left` until the sum is back within budget."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarray [1, 0, 1, 1, 0] (indices 2..6) has sum 3 <= 4 and length 5, which is maximum."
+    },
+    {
+      "explanation": "Every single element exceeds maxCost = 4, so no valid non-empty subarray exists and the answer is 0."
+    },
+    {
+      "explanation": "The subarray [1, 2, 1] has sum 4 <= 4 and length 3."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestWithinBudget",
+    "params": [
+      {
+        "name": "cost",
+        "type": "int[]"
+      },
+      {
+        "name": "maxCost",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

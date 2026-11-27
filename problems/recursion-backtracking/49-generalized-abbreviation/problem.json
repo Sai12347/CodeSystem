@@ -1,0 +1,46 @@
+{
+  "title": "Generalized Abbreviation",
+  "difficulty": "Medium",
+  "subtopic": "Permutations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "LinkedIn"
+  ],
+  "description": "A word's generalized abbreviation is constructed by replacing any number of non-overlapping and non-adjacent substrings of `word` with their respective lengths (written in decimal). Because replaced substrings cannot be adjacent, two numbers may never appear next to each other (for example, `'11'` is not a valid abbreviation of `'ab'`; `'2'` is). Given a string `word` of lowercase English letters, return all valid generalized abbreviations of `word` in any order.",
+  "constraints": [
+    "1 <= word.length <= 10",
+    "word consists of lowercase English letters."
+  ],
+  "hints": [
+    "Each character position independently has two choices: either keep the character as-is or abbreviate it.",
+    "During backtracking, carry an integer `count` of consecutive abbreviated characters; flush `count` as digits right before appending a kept character or at the end of the word."
+  ],
+  "examples": [
+    {
+      "explanation": "Every subset of positions in 'word' yields one of 2^4 = 16 abbreviations such as 'word', '1ord', 'w1rd', ..., '4'."
+    },
+    {
+      "explanation": "For a single letter 'a', we either keep it ('a') or abbreviate it ('1')."
+    },
+    {
+      "explanation": "For 'ab', the four subsets of abbreviated positions give 'ab', 'a1', '1b', and '2'."
+    }
+  ],
+  "timeComplexity": "O(n * 2^n)",
+  "spaceComplexity": "O(n)",
+  "compare": "sorted",
+  "signature": {
+    "kind": "function",
+    "method": "generateAbbreviations",
+    "params": [
+      {
+        "name": "word",
+        "type": "String"
+      }
+    ],
+    "returns": "List<String>"
+  }
+}

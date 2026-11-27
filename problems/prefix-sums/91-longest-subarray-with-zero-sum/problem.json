@@ -1,0 +1,45 @@
+{
+  "title": "Longest Subarray With Zero Sum",
+  "difficulty": "Easy",
+  "subtopic": "Hash + Prefix",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Goldman Sachs"
+  ],
+  "description": "You are given an integer array `nums` which may contain positive, negative, and zero values. Return the length of the longest non-empty contiguous subarray whose sum of elements equals `0`. If no such subarray exists, return `0`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "A subarray `nums[l..r]` sums to `0` iff `prefixSum[r + 1] == prefixSum[l]`.",
+    "Keep a 64-bit running prefix sum and map each distinct sum to its earliest index (`0 -> -1`); update the maximum length whenever a sum repeats."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarray [-2, 2, -8, 1, 7] sums to 0 and has maximum length 5."
+    },
+    {
+      "explanation": "All elements are positive, so no non-empty subarray sums to 0."
+    },
+    {
+      "explanation": "The entire array [1, 0, -1] sums to 0, giving length 3."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestZeroSumSubarray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

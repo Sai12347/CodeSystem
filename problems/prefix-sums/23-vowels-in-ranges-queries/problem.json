@@ -1,0 +1,52 @@
+{
+  "title": "Count Vowel Strings in Ranges",
+  "difficulty": "Medium",
+  "subtopic": "1D Prefix Sum",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Bloomberg",
+    "Adobe"
+  ],
+  "description": "You are given a 0-indexed array of lowercase strings `words` and a 2D array of integers `queries`, where `queries[i] = [l, r]`. For each query, count how many strings `words[j]` with `l <= j <= r` both start and end with a vowel (`'a'`, `'e'`, `'i'`, `'o'`, or `'u'`). Return an integer array containing the answer to each query.",
+  "constraints": [
+    "1 <= words.length <= 10^5",
+    "1 <= words[i].length <= 40",
+    "words[i] consists only of lowercase English letters.",
+    "1 <= queries.length <= 10^5",
+    "0 <= queries[i][0] <= queries[i][1] < words.length"
+  ],
+  "hints": [
+    "Map each word to `1` if its first and last characters are both vowels, and `0` otherwise.",
+    "Build a prefix sum array over these `0`/`1` indicators so each query `[l, r]` is answered in O(1) via `pref[r + 1] - pref[l]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Vowel strings are 'aba' (0), 'ece' (2), 'aa' (3), and 'e' (4). Ranges [0, 2], [1, 4], and [1, 1] contain 2, 3, and 0 of them."
+    },
+    {
+      "explanation": "All three words are single vowels, so ranges [0, 2], [0, 1], and [2, 2] have counts 3, 2, and 1."
+    },
+    {
+      "explanation": "None of 'bc', 'ab', or 'ba' both starts and ends with a vowel, so all queries return 0."
+    }
+  ],
+  "timeComplexity": "O(n + q)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "vowelStrings",
+    "params": [
+      {
+        "name": "words",
+        "type": "String[]"
+      },
+      {
+        "name": "queries",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

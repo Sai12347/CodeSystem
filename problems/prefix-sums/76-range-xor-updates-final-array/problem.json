@@ -1,0 +1,51 @@
+{
+  "title": "Range XOR Updates on Array",
+  "difficulty": "Easy",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Bloomberg"
+  ],
+  "description": "You are given a positive integer `n` and a 2D integer array `updates` where each entry `updates[i] = [l, r, val]` describes a range bitwise-XOR operation. Starting from an all-zero integer array `arr` of length `n`, for each update replace `arr[j]` with `arr[j] ^ val` for every index `j` satisfying `l <= j <= r`. Return the resulting array after applying all updates.",
+  "constraints": [
+    "1 <= n <= 10^5",
+    "0 <= updates.length <= 10^5",
+    "updates[i].length == 3",
+    "0 <= l <= r < n",
+    "0 <= val <= 10^9"
+  ],
+  "hints": [
+    "Bitwise XOR is its own inverse (`x ^ val ^ val == x`), so a range XOR can be represented with a difference array just like range addition.",
+    "For each `[l, r, val]`, XOR `diff[l]` with `val` and `diff[r + 1]` with `val`, then take the running prefix XOR of `diff`."
+  ],
+  "examples": [
+    {
+      "explanation": "Applying [1,3,2] gives [0,2,2,2,0], [2,4,3] gives [0,2,1,1,3], and [0,2,1] gives [1,3,0,1,3]."
+    },
+    {
+      "explanation": "XORing the entire range [0, 3] by 5 twice cancels out completely, returning [0, 0, 0, 0]."
+    },
+    {
+      "explanation": "With no updates, the array remains [0, 0, 0]."
+    }
+  ],
+  "timeComplexity": "O(n + q)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "rangeXorUpdates",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "updates",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

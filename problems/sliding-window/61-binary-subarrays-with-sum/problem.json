@@ -1,0 +1,50 @@
+{
+  "title": "Binary Subarrays With Sum",
+  "difficulty": "Medium",
+  "subtopic": "At Most K Elements",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Bloomberg"
+  ],
+  "description": "Given a binary array `nums` and an integer `goal`, return the number of non-empty contiguous subarrays whose sum equals `goal`.",
+  "constraints": [
+    "1 <= nums.length <= 3 * 10^4",
+    "`nums[i]` is either `0` or `1`.",
+    "0 <= goal <= nums.length"
+  ],
+  "hints": [
+    "Use the identity: `count(sum == goal) = count(sum <= goal) - count(sum <= goal - 1)`.",
+    "Because all elements are non-negative (`0` or `1`), `count(sum <= target)` can be computed in `O(n)` time and `O(1)` space using a standard sliding window."
+  ],
+  "examples": [
+    {
+      "explanation": "The 4 subarrays summing to 2 are nums[0..2], nums[0..3], nums[1..4], and nums[2..4]."
+    },
+    {
+      "explanation": "Every non-empty subarray of five zeros sums to 0, giving 5 * 6 / 2 = 15 subarrays."
+    },
+    {
+      "explanation": "The total sum of the array is 3, so no subarray can sum to 4."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "numSubarraysWithSum",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "goal",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

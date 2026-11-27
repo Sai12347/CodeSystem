@@ -1,0 +1,50 @@
+{
+  "title": "Count Subarrays With Median K",
+  "difficulty": "Hard",
+  "subtopic": "Hash + Prefix",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Goldman Sachs"
+  ],
+  "description": "You are given an array `nums` of length `n` consisting of a permutation of the distinct integers from `1` to `n`, and an integer `k` (`1 <= k <= n`). Return the number of non-empty contiguous subarrays of `nums` whose median equals `k`. For an array of even length `2m`, the median is defined as the lower (left) middle element \u2014 the `m`-th smallest element in sorted order.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= k <= nums.length",
+    "nums is a permutation of 1..nums.length."
+  ],
+  "hints": [
+    "Replace elements less than `k` with `-1`, `k` itself with `0`, and elements greater than `k` with `+1`. Because `k` is unique, a subarray has median `k` iff it contains `k` and its transformed sum is `0` (odd length) or `1` (even length).",
+    "Count the prefix balance frequencies from `k`'s position going left, then sweep right from `k`'s position adding `left_count[-bal] + left_count[1 - bal]`."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarrays with median 4 are [4], [4, 5], and [1, 4, 5], totaling 3."
+    },
+    {
+      "explanation": "Only [3] has median 3 (since [2, 3] has lower median 2 and [2, 3, 1] has median 2)."
+    },
+    {
+      "explanation": "The valid subarrays are [2], [2, 3], [1, 2, 3], and [1, 2, 3, 4], giving 4."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSubarrays",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

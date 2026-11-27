@@ -1,0 +1,44 @@
+{
+  "title": "Ways to Split Array Into Three Subarrays",
+  "difficulty": "Medium",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "A split of an integer array `nums` is **good** if:\n- The array is split into three **non-empty** contiguous subarrays named `left`, `mid`, and `right` from left to right.\n- `sum(left) <= sum(mid) <= sum(right)`.\n\nGiven a non-negative integer array `nums`, return the number of **good** ways to split `nums`, modulo `10^9 + 7`.",
+  "constraints": [
+    "3 <= nums.length <= 10^5",
+    "0 <= nums[i] <= 10^4"
+  ],
+  "hints": [
+    "Compute prefix sums `pref` so that for cut positions `1 <= i < j <= n - 1`, the conditions become `pref[j] >= 2 * pref[i]` and `2 * pref[j] <= total + pref[i]`.",
+    "Because all elements are non-negative, both bounds on `pref[j]` are non-decreasing as `i` moves right, so two pointers `j_min` and `j_max` track the valid range of `j` in `O(n)` total time."
+  ],
+  "examples": [
+    {
+      "explanation": "The only good split is [1] | [1] | [1]."
+    },
+    {
+      "explanation": "There are 3 good splits: [1] | [2] | [2,2,5,0], [1] | [2,2] | [2,5,0], and [1,2] | [2,2] | [5,0]."
+    },
+    {
+      "explanation": "No split satisfies sum(left) <= sum(mid) <= sum(right), so return 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "waysToSplit",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

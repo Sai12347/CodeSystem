@@ -1,0 +1,44 @@
+{
+  "title": "Happy Number",
+  "difficulty": "Easy",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Apple",
+    "Uber"
+  ],
+  "description": "Starting with any positive integer `n`, repeatedly replace the number by the sum of the squares of its base-10 digits. A number is called happy if this process eventually reaches `1`; otherwise, it loops endlessly in a cycle that does not include `1`. Return `true` if `n` is a happy number, and `false` otherwise.",
+  "constraints": [
+    "1 <= n <= 2^31 - 1"
+  ],
+  "hints": [
+    "The transition function maps every positive integer into a bounded range, so the sequence must eventually enter a cycle.",
+    "Use Floyd's tortoise-and-hare pointers advancing 1 step and 2 steps per iteration to detect whether the cycle reaches 1 in O(1) space."
+  ],
+  "examples": [
+    {
+      "explanation": "19 -> 82 -> 68 -> 100 -> 1, so 19 is happy."
+    },
+    {
+      "explanation": "2 -> 4 -> 16 -> 37 -> 58 -> 89 -> 145 -> 42 -> 20 -> 4, entering a cycle without 1."
+    },
+    {
+      "explanation": "1 is already equal to 1, so it is immediately happy."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "isHappy",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

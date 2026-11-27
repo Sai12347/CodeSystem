@@ -1,0 +1,61 @@
+{
+  "title": "Maximum Performance of a Team",
+  "difficulty": "Hard",
+  "subtopic": "Heap Sort",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "You are given two integer arrays `speed` and `efficiency` of length `n`, and an integer `k`. Choose at most `k` distinct engineers out of the `n` engineers to form a team with maximum performance. The performance of a team is defined as `(sum of chosen engineers' speeds) * (minimum efficiency among chosen engineers)`. Return the maximum performance modulo `10^9 + 7`.",
+  "constraints": [
+    "1 <= k <= n <= 10^5",
+    "speed.length == n",
+    "efficiency.length == n",
+    "1 <= speed[i] <= 10^5",
+    "1 <= efficiency[i] <= 10^8"
+  ],
+  "hints": [
+    "Sort engineers by `efficiency` in descending order so each engineer considered becomes the minimum efficiency of the current candidate team.",
+    "Maintain a min-heap of at most `k` speeds seen so far and their running sum; evict the smallest speed whenever the heap exceeds size `k`."
+  ],
+  "examples": [
+    {
+      "explanation": "Choose engineers with (speed=10, efficiency=4) and (speed=5, efficiency=7): (10 + 5) * 4 = 60."
+    },
+    {
+      "explanation": "Choose engineers with speeds 2, 10, and 5 (efficiencies 5, 4, 7): (2 + 10 + 5) * 4 = 68."
+    },
+    {
+      "explanation": "Choose the 4 engineers with efficiencies 9, 7, 5, and 4 (speeds 1, 5, 2, 10): (1 + 5 + 2 + 10) * 4 = 72."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxPerformance",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "speed",
+        "type": "int[]"
+      },
+      {
+        "name": "efficiency",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

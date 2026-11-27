@@ -1,0 +1,49 @@
+{
+  "title": "Steps Until First Repeated State",
+  "difficulty": "Medium",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given an integer array `nextIdx` of length `n` (`0 <= nextIdx[i] < n`) and a starting index `start`. Define the walk `x_0 = start` and `x_{k+1} = nextIdx[x_k]`. Return the smallest integer `k >= 1` such that `x_k` equals some earlier state `x_j` (`0 <= j < k`) using O(1) extra space.",
+  "constraints": [
+    "1 <= nextIdx.length <= 10^5",
+    "0 <= nextIdx[i] < nextIdx.length",
+    "0 <= start < nextIdx.length"
+  ],
+  "hints": [
+    "If the walk has tail length `mu` and cycle length `lambda`, the first `mu + lambda` states `x_0 .. x_{mu + lambda - 1}` are all distinct and `x_{mu + lambda} == x_{mu}` is the first repeat.",
+    "Use Floyd's algorithm to compute both `mu` (distance to cycle entry) and `lambda` (cycle length) in O(1) extra space, then return `mu + lambda`."
+  ],
+  "examples": [
+    {
+      "explanation": "Walk from 0: 0 -> 1 -> 2 -> 1. The first repeat occurs at step k = 3 (x_3 = 1 = x_1)."
+    },
+    {
+      "explanation": "Walk from 0: 0 -> 1 -> 2 -> 0. The first repeat occurs at step k = 3 (x_3 = 0 = x_0)."
+    },
+    {
+      "explanation": "Walk from 0: 0 -> 0 immediately repeats at step k = 1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "stepsUntilFirstRepeat",
+    "params": [
+      {
+        "name": "nextIdx",
+        "type": "int[]"
+      },
+      {
+        "name": "start",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Longest Well-Performing Interval",
+  "difficulty": "Medium",
+  "subtopic": "Hash + Prefix",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given an integer array `hours` representing the number of hours worked per day by an employee. A day is considered tiring if `hours[i] > 8`, and non-tiring if `hours[i] <= 8`. A well-performing interval is a contiguous subarray where the number of tiring days is strictly greater than the number of non-tiring days. Return the length of the longest well-performing interval, or `0` if none exists.",
+  "constraints": [
+    "1 <= hours.length <= 10^4",
+    "0 <= hours[i] <= 16"
+  ],
+  "hints": [
+    "Map each day to `+1` if `hours[i] > 8` and `-1` otherwise; we want the longest subarray with a strictly positive sum.",
+    "Maintain the running prefix sum `pref` and the first index where each `pref` value appears. If `pref > 0`, the entire prefix `[0..i]` works; otherwise, because `pref` changes by `\u00b11` at each step, the earliest index with prefix sum `< pref` must have prefix sum exactly `pref - 1`."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarray [9, 9, 6] has 2 tiring days and 1 non-tiring day, giving maximum length 3."
+    },
+    {
+      "explanation": "No day exceeds 8 hours, so no well-performing interval exists (0)."
+    },
+    {
+      "explanation": "The full array [6, 9, 9] has 2 tiring days vs. 1 non-tiring day, giving length 3."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestWPI",
+    "params": [
+      {
+        "name": "hours",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

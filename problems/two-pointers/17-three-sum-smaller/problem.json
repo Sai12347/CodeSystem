@@ -1,0 +1,49 @@
+{
+  "title": "3Sum Smaller",
+  "difficulty": "Medium",
+  "subtopic": "Converging Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Bloomberg"
+  ],
+  "description": "Given an integer array `nums` of length `n` and an integer `target`, return the number of index triplets `(i, j, k)` with `0 <= i < j < k < n` that satisfy the condition `nums[i] + nums[j] + nums[k] < target`.",
+  "constraints": [
+    "0 <= nums.length <= 1500",
+    "-10^4 <= nums[i] <= 10^4",
+    "-10^4 <= target <= 10^4"
+  ],
+  "hints": [
+    "Sorting `nums` does not change the count of unordered index triplets `(i, j, k)` because every sorted triplet maps uniquely back to an original index triplet.",
+    "Fix the first element `nums[i]` and use two converging pointers `left = i + 1` and `right = n - 1`: whenever `nums[i] + nums[left] + nums[right] < target`, every index `k` in `[left + 1, right]` also forms a valid triplet with `(i, left)`, adding `right - left` in O(1) time."
+  ],
+  "examples": [
+    {
+      "explanation": "The two valid triplets with sum < 2 are [-2, 0, 1] (sum -1) and [-2, 0, 3] (sum 1)."
+    },
+    {
+      "explanation": "An empty array cannot form any triplet, so the count is 0."
+    },
+    {
+      "explanation": "A single-element array cannot form a triplet, so the count is 0."
+    }
+  ],
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "threeSumSmaller",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

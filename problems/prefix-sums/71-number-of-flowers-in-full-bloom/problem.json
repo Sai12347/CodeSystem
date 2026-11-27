@@ -1,0 +1,51 @@
+{
+  "title": "Number of Flowers in Full Bloom",
+  "difficulty": "Hard",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Apple"
+  ],
+  "description": "You are given a 0-indexed 2D integer array `flowers` where `flowers[i] = [start_i, end_i]` means the `i`-th flower is in full bloom during the inclusive time interval `[start_i, end_i]`. You are also given a 0-indexed integer array `people` where `people[j]` is the time that the `j`-th person arrives to view the flowers.\n\nReturn an integer array `answer` of the same length as `people`, where `answer[j]` is the number of flowers that are in full bloom at time `people[j]`.",
+  "constraints": [
+    "1 <= flowers.length <= 5 * 10^4",
+    "1 <= people.length <= 5 * 10^4",
+    "1 <= start_i <= end_i <= 10^9",
+    "1 <= people[j] <= 10^9"
+  ],
+  "hints": [
+    "A flower `[start, end]` is blooming at time `t` iff it started at or before `t` (`start <= t`) and has not finished before `t` (`end >= t`).",
+    "Equivalently, the count at time `t` is `(# flowers with start <= t) - (# flowers with end < t)`, which you can answer in `O(log n)` per person after sorting `starts` and `ends` (or via a difference-array event sweep)."
+  ],
+  "examples": [
+    {
+      "explanation": "At t=2 only [1,6] blooms (1); at t=3 [1,6] and [3,7] bloom (2); at t=7 [3,7] and [4,13] bloom (2); at t=11 [9,12] and [4,13] bloom (2)."
+    },
+    {
+      "explanation": "At t=3 both [1,10] and [3,3] bloom (2); at t=2 only [1,10] blooms (1)."
+    },
+    {
+      "explanation": "Only t=5 (covered by [5,8]) and t=12 (covered by [10,12]) have 1 blooming flower; all other arrival times see 0."
+    }
+  ],
+  "timeComplexity": "O((n + m) log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "fullBloomFlowers",
+    "params": [
+      {
+        "name": "flowers",
+        "type": "int[][]"
+      },
+      {
+        "name": "people",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Lomuto Partition Single Pass",
+  "difficulty": "Easy",
+  "subtopic": "Quick Sort",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Oracle",
+    "Salesforce"
+  ],
+  "description": "Perform one standard Lomuto partition pass on `nums` using the last element `pivot = nums[n - 1]` as the pivot: initialize `store = 0`, iterate `j` from `0` to `n - 2`, and whenever `nums[j] <= pivot`, swap `nums[store]` with `nums[j]` and increment `store`. After the loop finishes, swap `nums[store]` with `nums[n - 1]`. Return the resulting array.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Maintain the invariant that `nums[0..store-1]` holds elements `<= pivot` and `nums[store..j-1]` holds elements `> pivot`.",
+    "Remember to use `<=` (not `<`) when comparing `nums[j]` against `pivot`, and perform the final swap between `store` and `n - 1`."
+  ],
+  "examples": [
+    {
+      "explanation": "With pivot = 4: elements <= 4 (2 and 1) move to indices 0 and 1, then 4 swaps with 7 at store = 2, giving [2, 1, 4, 8, 5, 7]."
+    },
+    {
+      "explanation": "Every element is <= 5, so each element swaps with itself and the array remains [1, 2, 3, 4, 5]."
+    },
+    {
+      "explanation": "Every element before the last is > 1, so store stays 0 and 1 swaps with 5, yielding [1, 4, 3, 2, 5]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "lomutoPartition",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

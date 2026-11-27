@@ -1,0 +1,54 @@
+{
+  "title": "K Closest Elements in an Unsorted Array",
+  "difficulty": "Easy",
+  "subtopic": "Heap Sort",
+  "companies": [
+    "Amazon",
+    "Meta",
+    "Google",
+    "Uber",
+    "LinkedIn"
+  ],
+  "description": "Given an unsorted integer array `nums`, a positive integer `k`, and an integer `target`, return the `k` elements from `nums` that are closest to `target`, sorted in non-decreasing order. Distance is measured by `abs(x - target)`; if two elements have equal distance to `target`, the smaller value is considered closer.",
+  "constraints": [
+    "1 <= k <= nums.length <= 10^5",
+    "-10^9 <= nums[i], target <= 10^9"
+  ],
+  "hints": [
+    "Use a max-heap of size `k` ordered by `(abs(x - target), x)` largest-first so the worst candidate is always at the top.",
+    "Be careful to compute `abs(x - target)` using 64-bit integers in Java to avoid signed 32-bit overflow."
+  ],
+  "examples": [
+    {
+      "explanation": "Distances to 5 are: 10->5, 2->3, 14->9, 4->1, 7->2, 6->1. The 3 closest are 4, 6, 7."
+    },
+    {
+      "explanation": "Distances to 3 are 1 for both 2 and 4; tie-breaking prefers the smaller value 2, giving [2, 3]."
+    },
+    {
+      "explanation": "Distances to 0 are [1, 1, 2, 2]; the 2 closest are -1 and 1."
+    }
+  ],
+  "timeComplexity": "O(n log k)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "kClosestElements",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

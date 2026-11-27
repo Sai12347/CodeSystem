@@ -1,0 +1,54 @@
+{
+  "title": "Three-Way Partition Around a Range",
+  "difficulty": "Easy",
+  "subtopic": "Dutch Flag",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Meta"
+  ],
+  "description": "Given an integer array `nums` and two integers `low` and `high` (`low <= high`), partition `nums` into three contiguous sections: first all elements strictly less than `low`, then all elements in the closed range `[low, high]`, and finally all elements strictly greater than `high`. The relative order of elements within each of the three sections MUST be preserved. Return the partitioned array.",
+  "constraints": [
+    "0 <= nums.length <= 10^5",
+    "-10^9 <= nums[i], low, high <= 10^9",
+    "low <= high"
+  ],
+  "hints": [
+    "Unlike standard in-place Dutch National Flag swapping, stability requires preserving the original relative order within each bucket.",
+    "Classify each element into `< low`, `[low, high]`, or `> high` in one linear pass (or count bucket sizes and fill directly into the output array)."
+  ],
+  "examples": [
+    {
+      "explanation": "Elements < 3 are [1, 2]; elements in [3, 5] are [4, 3, 5]; elements > 5 are [9, 6]."
+    },
+    {
+      "explanation": "When low == high == 0, negatives come first, then zeros, then positives, each preserving order."
+    },
+    {
+      "explanation": "All elements fall inside [1, 10], so the array remains unchanged."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "threeWayPartition",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "low",
+        "type": "int"
+      },
+      {
+        "name": "high",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

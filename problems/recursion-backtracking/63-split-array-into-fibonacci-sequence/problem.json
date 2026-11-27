@@ -1,0 +1,46 @@
+{
+  "title": "Split Array into Fibonacci Sequence",
+  "difficulty": "Medium",
+  "subtopic": "Combinations",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "Given a string `num` consisting only of digits `'0'`-`'9'`, split `num` into a Fibonacci-like sequence of at least `3` non-negative 32-bit signed integers (`0 <= f[i] <= 2^31 - 1`) such that `f[i] + f[i + 1] == f[i + 2]` for every `0 <= i < f.length - 2`. Leading zeros are disallowed except for the single digit `'0'`. If multiple valid splits exist, return the lexicographically smallest sequence (comparing the first element, then the second element, and so on). If no valid split exists, return an empty list.",
+  "constraints": [
+    "1 <= num.length <= 200",
+    "num consists only of digits '0'-'9'."
+  ],
+  "hints": [
+    "Because each integer is bounded by `2^31 - 1` (at most 10 digits) and has no leading zeros, trying first-element length `i` ascending and second-element length `j` ascending naturally explores candidate `(f[0], f[1])` pairs in strictly increasing lexicographical order.",
+    "Once `(f[0], f[1])` are chosen, deterministically match `str(a + b)` across the remainder of `num`, rejecting any sum exceeding `2^31 - 1`; the first full match is guaranteed to be lexicographically smallest."
+  ],
+  "examples": [
+    {
+      "explanation": "'1101111' has two valid splits ([11, 0, 11, 11] and [110, 1, 111]); the lexicographically smallest is [11, 0, 11, 11]."
+    },
+    {
+      "explanation": "'112358130' cannot be split into a valid Fibonacci sequence ending in 0, so return []."
+    },
+    {
+      "explanation": "'0123' cannot start with '01' due to the leading-zero rule, and 0 + 1 != 23, so return []."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "splitIntoFibonacci",
+    "params": [
+      {
+        "name": "num",
+        "type": "String"
+      }
+    ],
+    "returns": "List<Integer>"
+  }
+}

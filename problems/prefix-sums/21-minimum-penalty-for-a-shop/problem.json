@@ -1,0 +1,45 @@
+{
+  "title": "Minimum Penalty for a Shop",
+  "difficulty": "Medium",
+  "subtopic": "1D Prefix Sum",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Salesforce"
+  ],
+  "description": "You are given the customer visit log of a shop represented by a 0-indexed string `customers` of length `n` consisting only of characters `'Y'` and `'N'`, where `'Y'` means customers arrive at hour `i` and `'N'` means no customers arrive. If the shop closes at hour `j` (`0 <= j <= n`), it incurs a penalty of `1` for every open hour `i < j` with `'N'` and `1` for every closed hour `i >= j` with `'Y'`. Return the earliest closing hour `j` that achieves the minimum penalty.",
+  "constraints": [
+    "1 <= customers.length <= 10^5",
+    "customers[i] is either 'Y' or 'N'."
+  ],
+  "hints": [
+    "Moving the closing time from `j` to `j + 1` decreases the penalty by `1` if `customers[j] == 'Y'` and increases it by `1` if `customers[j] == 'N'`.",
+    "Track the relative change in penalty in a single pass from left to right and update the answer only when you find a strictly smaller penalty."
+  ],
+  "examples": [
+    {
+      "explanation": "Closing at hour 2 incurs penalty 1 (only the 'Y' at index 3); hour 4 also has penalty 1, so the earliest is 2."
+    },
+    {
+      "explanation": "No customers ever arrive, so closing immediately at hour 0 yields penalty 0."
+    },
+    {
+      "explanation": "Customers arrive every hour, so staying open through all 4 hours and closing at hour 4 yields penalty 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "bestClosingTime",
+    "params": [
+      {
+        "name": "customers",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

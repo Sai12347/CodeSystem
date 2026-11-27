@@ -1,0 +1,50 @@
+{
+  "title": "Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit",
+  "difficulty": "Medium",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Google",
+    "Uber",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "Given an array of integers `nums` and an integer `limit`, return the size of the **longest** non-empty contiguous subarray such that the absolute difference between any two elements of this subarray is less than or equal to `limit`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^9",
+    "0 <= limit <= 10^9"
+  ],
+  "hints": [
+    "The maximum absolute difference between any two elements in a subarray is simply `max(subarray) - min(subarray)`.",
+    "Maintain two monotonic deques storing indices for the sliding window maximum and minimum; whenever `nums[max_dq[0]] - nums[min_dq[0]] > limit`, advance `left` and pop expired indices."
+  ],
+  "examples": [
+    {
+      "explanation": "Subarrays [2, 4] (diff 2) and [4, 7] (diff 3) are the longest valid subarrays, each of length 2."
+    },
+    {
+      "explanation": "The subarray [2, 4, 7, 2] has max 7 and min 2 (diff 5 <= 5), giving length 4."
+    },
+    {
+      "explanation": "With limit 0, all elements in the subarray must be identical; [2, 2, 2] has length 3."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestSubarray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "limit",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

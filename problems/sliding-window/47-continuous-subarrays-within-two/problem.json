@@ -1,0 +1,44 @@
+{
+  "title": "Continuous Subarrays",
+  "difficulty": "Medium",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Bloomberg"
+  ],
+  "description": "You are given a 0-indexed integer array `nums`. A contiguous subarray `nums[i..j]` is called **continuous** if for every pair of indices `i <= i1, i2 <= j`, the condition `|nums[i1] - nums[i2]| <= 2` holds.\n\nReturn the total number of continuous subarrays.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "A subarray is continuous if and only if its maximum minus its minimum is at most `2`.",
+    "Use two monotonic deques to maintain the window maximum and minimum as `right` advances; shrink `left` until `max - min <= 2`, then add `right - left + 1` to the 64-bit total."
+  ],
+  "examples": [
+    {
+      "explanation": "There are 4 single-element subarrays, 3 subarrays of size 2 ([5,4], [4,2], [2,4]), and 1 of size 3 ([4,2,4]), totaling 8."
+    },
+    {
+      "explanation": "Every subarray of [1, 2, 3] has max - min <= 2, giving 3 * 4 / 2 = 6 continuous subarrays."
+    },
+    {
+      "explanation": "Adjacent elements differ by 4, so only the 3 single-element subarrays are continuous."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "continuousSubarrays",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

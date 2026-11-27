@@ -1,0 +1,51 @@
+{
+  "title": "Relative Sort Array",
+  "difficulty": "Easy",
+  "subtopic": "Dutch Flag",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "Given two integer arrays `arr1` and `arr2`, the elements of `arr2` are distinct and every element in `arr2` also appears in `arr1`. Sort the elements of `arr1` such that the relative ordering of items that appear in `arr2` matches their order in `arr2`. Elements that do not appear in `arr2` must be placed at the end of the result in ascending order.",
+  "constraints": [
+    "1 <= arr1.length, arr2.length <= 10^4",
+    "0 <= arr1[i], arr2[i] <= 1000",
+    "All the elements of arr2 are distinct.",
+    "Each arr2[i] is in arr1."
+  ],
+  "hints": [
+    "Because all values lie in `[0, 1000]`, tally the frequency of every element of `arr1` in a counting array `cnt[1001]`.",
+    "First emit each value `v` of `arr2` `cnt[v]` times and zero out `cnt[v]`, then sweep `v = 0..1000` to append all remaining elements in ascending order."
+  ],
+  "examples": [
+    {
+      "explanation": "Elements in arr2 appear in order 2, 1, 4, 3, 9, 6 with their multiplicities, followed by leftover 7 and 19 in ascending order."
+    },
+    {
+      "explanation": "Elements 22, 28, 8, 6 come first, followed by 17 and 44 in ascending order."
+    },
+    {
+      "explanation": "Only 5 is in arr2; remaining elements [0, 1, 9] follow in ascending order."
+    }
+  ],
+  "timeComplexity": "O(n + m + R)",
+  "spaceComplexity": "O(n + R)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "relativeSortArray",
+    "params": [
+      {
+        "name": "arr1",
+        "type": "int[]"
+      },
+      {
+        "name": "arr2",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

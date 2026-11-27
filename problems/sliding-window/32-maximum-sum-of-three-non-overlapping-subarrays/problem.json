@@ -1,0 +1,51 @@
+{
+  "title": "Maximum Sum of 3 Non-Overlapping Subarrays",
+  "difficulty": "Hard",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon",
+    "Apple",
+    "Uber"
+  ],
+  "description": "Given an integer array `nums` of positive integers and an integer `k`, find three non-overlapping contiguous subarrays of length `k` with the maximum total sum, and return an array of their three starting indices `[i, j, l]` (`i + k <= j` and `j + k <= l`). If multiple answers yield the same maximum sum, return the lexicographically smallest one.",
+  "constraints": [
+    "1 <= nums.length <= 2 * 10^4",
+    "1 <= nums[i] <= 65535",
+    "1 <= k <= floor(nums.length / 3)"
+  ],
+  "hints": [
+    "First compute the array `w` of all length-`k` window sums (`w[i] = sum(nums[i..i+k-1])`).",
+    "Precompute `left[i]` (best index in `0..i` maximizing `w`, keeping the earliest on ties) and `right[i]` (best index in `i..m-1` maximizing `w`, keeping the earliest on ties), then try every valid middle starting index `j` from `k` to `m - 1 - k`."
+  ],
+  "examples": [
+    {
+      "explanation": "Subarrays starting at [0, 3, 5] are [1, 2], [2, 6], and [7, 5], giving the maximum sum 3 + 8 + 12 = 23."
+    },
+    {
+      "explanation": "Every length-2 subarray sums to 3, so the lexicographically smallest valid triple is [0, 2, 4]."
+    },
+    {
+      "explanation": "With k = 1, the three largest elements are at indices 4 (11), 5 (17), and 7 (11), giving sum 39."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxSumOfThreeSubarrays",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

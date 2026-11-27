@@ -1,0 +1,51 @@
+{
+  "title": "Special Array II",
+  "difficulty": "Medium",
+  "subtopic": "1D Prefix Sum",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "An array is considered special if every pair of adjacent elements has different parity (one is even and the other is odd). You are given an integer array `nums` and a 2D integer array `queries`, where `queries[i] = [from, to]`. For each query, determine whether the contiguous subarray `nums[from..to]` is special. Return a boolean array `answer` of the same length as `queries`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^5",
+    "1 <= queries.length <= 10^5",
+    "0 <= queries[i][0] <= queries[i][1] < nums.length"
+  ],
+  "hints": [
+    "Mark each adjacent transition `(i, i + 1)` with `1` if `nums[i]` and `nums[i + 1]` share the same parity (a violation), and `0` otherwise.",
+    "Build a prefix sum of violation counts. A subarray `[from, to]` is special if and only if there are zero violations between `from` and `to` (`pref[to] - pref[from] == 0`)."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarray [3, 4, 1, 2, 6] has adjacent even numbers 2 and 6, so it is not special (false)."
+    },
+    {
+      "explanation": "Subarray [4, 3, 1] has adjacent odds 3 and 1 (false), whereas [1, 6] alternates parity (true)."
+    },
+    {
+      "explanation": "A single-element subarray [7] has no adjacent pairs, so it is trivially special (true)."
+    }
+  ],
+  "timeComplexity": "O(n + q)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "isArraySpecial",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "queries",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "boolean[]"
+  }
+}

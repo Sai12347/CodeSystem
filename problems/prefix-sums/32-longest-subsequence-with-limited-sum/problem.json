@@ -1,0 +1,50 @@
+{
+  "title": "Longest Subsequence With Limited Sum",
+  "difficulty": "Easy",
+  "subtopic": "1D Prefix Sum",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Apple",
+    "Bloomberg"
+  ],
+  "description": "You are given a positive integer array `nums` of length `n` and an integer array `queries` of length `m`. Return an integer array `answer` of length `m` where `answer[i]` is the maximum size of a subsequence of `nums` whose sum of elements is less than or equal to `queries[i]`. A subsequence is formed by deleting some or no elements without changing the relative order of the remaining elements.",
+  "constraints": [
+    "1 <= nums.length, queries.length <= 10^4",
+    "1 <= nums[i] <= 10^6",
+    "1 <= queries[i] <= 10^9"
+  ],
+  "hints": [
+    "To maximize the number of elements chosen without exceeding a sum limit, greedily pick the smallest elements first.",
+    "Sort `nums`, build its prefix sum array, and use binary search (`upper_bound`) to find how many smallest elements sum to at most `queries[i]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Sorted nums is [1, 2, 4, 5] with prefix sums [1, 3, 7, 12], so queries [3, 10, 21] allow lengths [2, 3, 4]."
+    },
+    {
+      "explanation": "The smallest element is 2 > 1, so no non-empty subsequence has sum <= 1, giving [0]."
+    },
+    {
+      "explanation": "Sorted prefix sums are [1, 2, 3], allowing lengths [1, 2, 3, 3] for queries [1, 2, 3, 4]."
+    }
+  ],
+  "timeComplexity": "O((n + m) log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "answerQueries",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "queries",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

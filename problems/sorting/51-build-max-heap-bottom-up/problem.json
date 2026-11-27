@@ -1,0 +1,45 @@
+{
+  "title": "Build Max Heap Bottom-Up",
+  "difficulty": "Easy",
+  "subtopic": "Heap Sort",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Google",
+    "Oracle"
+  ],
+  "description": "Given an integer array `nums`, transform it into a 0-indexed binary max-heap using Floyd's bottom-up heap construction algorithm. Iterate `i` from `floor(n / 2) - 1` down to `0` and sift down index `i`: while a child has a strictly greater value than the current node, swap the current node with its larger child and continue sifting down. If both children (`2*idx + 1` and `2*idx + 2`) exist and have equal values strictly greater than the parent, choose the left child. Return the resulting array.",
+  "constraints": [
+    "0 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "All indices `>= floor(n / 2)` are leaves and already satisfy the max-heap property trivially.",
+    "Sift down from `n // 2 - 1` down to `0` in `O(n)` total time; check `right < n and a[right] > a[left]` strictly so ties favor the left child."
+  ],
+  "examples": [
+    {
+      "explanation": "Sifting down i=2 (3->7), i=1 (2->5), i=0 (1->7->6) produces [7, 5, 6, 4, 2, 1, 3]."
+    },
+    {
+      "explanation": "Already a valid max-heap, so no swaps occur."
+    },
+    {
+      "explanation": "Both children of index 0 equal 5 (> 1), so tie-breaking picks left child (index 1), giving [5, 1, 5]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "buildMaxHeap",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Gray Code",
+  "difficulty": "Medium",
+  "subtopic": "Combinations",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "An `n`-bit Gray code sequence is a permutation of `0..2^n - 1` starting at `0` where every pair of adjacent integers (as well as the first and last integers) differs in exactly one bit. Given a positive integer `n`, return the standard binary-reflected `n`-bit Gray code `G(n)`, defined recursively by `G(1) = [0, 1]` and, for `n >= 2`, `G(n)` consists of `G(n - 1)` followed by `[x | (1 << (n - 1)) for x in reversed(G(n - 1))]`.",
+  "constraints": [
+    "1 <= n <= 12"
+  ],
+  "hints": [
+    "Notice that reflecting `G(n - 1)` and setting bit `n - 1` preserves the single-bit difference at the seam and between the first and last entries.",
+    "Equivalently, the `i`-th entry of the standard binary-reflected Gray code has the closed-form bitwise formula `i ^ (i >> 1)` for `0 <= i < 2^n`."
+  ],
+  "examples": [
+    {
+      "explanation": "For n = 1, G(1) = [0, 1]."
+    },
+    {
+      "explanation": "For n = 2, G(1) = [0, 1] followed by reversed [1, 0] with bit 1 set ([3, 2]) gives [0, 1, 3, 2]."
+    },
+    {
+      "explanation": "For n = 3, reflecting G(2) = [0, 1, 3, 2] with bit 2 set gives [0, 1, 3, 2, 6, 7, 5, 4]."
+    }
+  ],
+  "timeComplexity": "O(2^n)",
+  "spaceComplexity": "O(2^n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "grayCode",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "List<Integer>"
+  }
+}

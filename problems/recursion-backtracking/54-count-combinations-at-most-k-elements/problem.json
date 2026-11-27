@@ -1,0 +1,57 @@
+{
+  "title": "Count Combinations With at Most K Elements",
+  "difficulty": "Easy",
+  "subtopic": "Combinations",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Meta",
+    "Adobe"
+  ],
+  "description": "Given an array `candidates` of distinct positive integers, a non-negative integer `target`, and a non-negative integer `k`, return the number of unique combinations of elements from `candidates` that sum to `target` while using at most `k` elements in total. Each element in `candidates` may be reused an unlimited number of times. Two combinations are considered distinct if the frequency of at least one chosen number differs. When `target == 0`, the empty combination of `0` elements counts as `1` valid combination.",
+  "constraints": [
+    "1 <= candidates.length <= 20",
+    "1 <= candidates[i] <= 50",
+    "All elements of candidates are distinct.",
+    "0 <= target <= 100",
+    "0 <= k <= 15"
+  ],
+  "hints": [
+    "To count unordered combinations rather than permutations, iterate over `candidates` in the outer loop (or advance candidate index monotonically in recursion).",
+    "Maintain `dp[c][s]`, the number of ways to reach sum `s` using exactly `c` elements from the candidates processed so far, and sum `dp[c][target]` for `0 <= c <= k`."
+  ],
+  "examples": [
+    {
+      "explanation": "Combinations summing to 7 with <= 3 elements from [2, 3, 6, 7] are [7] (1 elem) and [2, 2, 3] (3 elems), giving 2."
+    },
+    {
+      "explanation": "With k = 2, only [7] uses <= 2 elements ([2, 2, 3] uses 3), giving 1."
+    },
+    {
+      "explanation": "When target = 0, only the empty combination (0 elements <= k) sums to 0, giving 1."
+    }
+  ],
+  "timeComplexity": "O(n * k * target)",
+  "spaceComplexity": "O(k * target)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countCombinationsAtMostK",
+    "params": [
+      {
+        "name": "candidates",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

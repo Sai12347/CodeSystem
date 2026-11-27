@@ -1,0 +1,51 @@
+{
+  "title": "Maximum Rows Covered by Columns",
+  "difficulty": "Medium",
+  "subtopic": "Subsets",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Oracle"
+  ],
+  "leetcode": 2397,
+  "description": "You are given an `m x n` binary matrix `matrix` (containing only `0` and `1`) and an integer `numSelect`. Select exactly `numSelect` distinct columns from `matrix`. A row is considered covered if every cell with value `1` in that row lies in one of the selected columns (a row consisting entirely of `0`s is always covered). Return the maximum number of rows that can be covered.",
+  "constraints": [
+    "1 <= matrix.length, matrix[0].length <= 12",
+    "matrix[i][j] is either 0 or 1.",
+    "1 <= numSelect <= matrix[0].length"
+  ],
+  "hints": [
+    "Because `n <= 12`, encode each row as an `n`-bit integer mask where bit `j` is set iff `matrix[i][j] == 1`.",
+    "Backtrack to choose every combination of `numSelect` column bits into `colMask`; a row with `rowMask` is covered iff `(rowMask & colMask) == rowMask`."
+  ],
+  "examples": [
+    {
+      "explanation": "Selecting columns 0 and 2 covers rows 0, 2, and 3 (3 rows total)."
+    },
+    {
+      "explanation": "Selecting column 0 covers the single row [1], returning 1."
+    },
+    {
+      "explanation": "Selecting column 1 covers rows 0 (all zeros) and 2, giving 2 covered rows."
+    }
+  ],
+  "timeComplexity": "O(C(n, numSelect) * m)",
+  "spaceComplexity": "O(m + n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumRows",
+    "params": [
+      {
+        "name": "matrix",
+        "type": "int[][]"
+      },
+      {
+        "name": "numSelect",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

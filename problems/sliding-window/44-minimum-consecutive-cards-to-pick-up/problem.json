@@ -1,0 +1,44 @@
+{
+  "title": "Minimum Consecutive Cards to Pick Up",
+  "difficulty": "Medium",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "You are given an integer array `cards` where `cards[i]` represents the value of the `i`-th card. A pair of cards is **matching** if both cards have the same value.\n\nReturn the **minimum** number of consecutive cards you must pick up to obtain at least one pair of matching cards. If it is impossible to pick up a matching pair, return `-1`.",
+  "constraints": [
+    "1 <= cards.length <= 10^5",
+    "0 <= cards[i] <= 10^6"
+  ],
+  "hints": [
+    "Any shortest valid subarray containing a duplicate value must start and end with two consecutive occurrences of that same value.",
+    "Track the most recent index of each card value in a hash map; whenever a value repeats at index `i`, update the answer with `i - last_seen[val] + 1`."
+  ],
+  "examples": [
+    {
+      "explanation": "Picking up [3, 4, 2, 3] or [4, 2, 3, 4] gives a matching pair with 4 consecutive cards, which is minimal."
+    },
+    {
+      "explanation": "All card values are distinct, so no matching pair exists; return -1."
+    },
+    {
+      "explanation": "The adjacent cards [9, 9] at indices 0 and 1 form a matching pair of length 2."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimumCardPickup",
+    "params": [
+      {
+        "name": "cards",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

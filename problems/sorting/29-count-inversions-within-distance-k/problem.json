@@ -1,0 +1,50 @@
+{
+  "title": "Count Inversions Within Distance K",
+  "difficulty": "Hard",
+  "subtopic": "Merge Sort",
+  "companies": [
+    "Google",
+    "Meta",
+    "Goldman Sachs",
+    "Uber"
+  ],
+  "description": "Given an integer array `nums` of length `n` and a positive integer `k`, return the total number of index pairs `(i, j)` such that `0 <= i < j < n`, `j - i <= k`, and `nums[i] > nums[j]`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= k <= 10^5"
+  ],
+  "hints": [
+    "Coordinate-compress the values of `nums` into ranks `1..m` by sorting the unique values.",
+    "Sweep `j` from `0` to `n - 1` while maintaining the frequencies of the sliding window `[max(0, j - k) .. j - 1]` in a Fenwick tree (Binary Indexed Tree); the number of window elements strictly greater than `nums[j]` is `windowSize - prefixSum(rank[nums[j]])`."
+  ],
+  "examples": [
+    {
+      "explanation": "For [5, 3, 2, 4, 1] with k = 2, valid pairs within distance 2 are (5,3), (5,2), (3,2), (2,1), and (4,1) \u2014 5 pairs; (5,4), (5,1), and (3,1) are farther than k = 2 apart."
+    },
+    {
+      "explanation": "With k = 1, only adjacent inversions count: (4,2) and (3,1), giving 2."
+    },
+    {
+      "explanation": "When k >= n - 1, all inversions count; [3, 2, 1] has 3 inversions."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countBoundedInversions",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

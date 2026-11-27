@@ -1,0 +1,50 @@
+{
+  "title": "Find Minimum Time to Finish All Jobs",
+  "difficulty": "Hard",
+  "subtopic": "Constraint Pruning",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "You are given an integer array `jobs`, where `jobs[i]` is the amount of time required to complete the `i`-th job, and an integer `k` representing the number of workers. Each job must be assigned to exactly one worker, and a worker's working time is the sum of the durations of all jobs assigned to them. Return the minimum possible maximum working time of any worker across all valid assignments.",
+  "constraints": [
+    "1 <= k <= jobs.length <= 12",
+    "1 <= jobs[i] <= 10^7"
+  ],
+  "hints": [
+    "Binary search the answer `limit` in `[max(jobs), sum(jobs)]` and test whether all jobs can be packed into `k` workers with each worker's load `<= limit`.",
+    "In the feasibility check, sort `jobs` descending and break symmetry: skip duplicate worker loads, and stop trying additional empty workers after placing the current job in one empty worker."
+  ],
+  "examples": [
+    {
+      "explanation": "Assign [3] to worker 1, [2] to worker 2, and [3] to worker 3 -> maximum working time is 3."
+    },
+    {
+      "explanation": "Assign [1, 2, 8] (11) to worker 1 and [4, 7] (11) to worker 2 -> minimum max working time is 11."
+    },
+    {
+      "explanation": "With 1 worker, all jobs go to that worker for total time 15."
+    }
+  ],
+  "timeComplexity": "O(log(sum) * k^n)",
+  "spaceComplexity": "O(n + k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimumTimeRequired",
+    "params": [
+      {
+        "name": "jobs",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

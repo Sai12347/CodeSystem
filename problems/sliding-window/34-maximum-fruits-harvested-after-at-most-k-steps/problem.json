@@ -1,0 +1,57 @@
+{
+  "title": "Maximum Fruits Harvested After at Most K Steps",
+  "difficulty": "Hard",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Uber"
+  ],
+  "description": "Fruits are available at some positions on an infinite x-axis. You are given a 2D integer array `fruits` where `fruits[i] = [position_i, amount_i]` denotes `amount_i` fruits at `position_i`. `fruits` is already sorted by `position_i` in strictly ascending order. You are also given an initial position `startPos` and an integer `k`. You can walk left or right along the x-axis by 1 unit per step, taking at most `k` steps in total, and you harvest all fruits at every position you reach. Return the maximum total number of fruits you can harvest.",
+  "constraints": [
+    "1 <= fruits.length <= 10^5",
+    "fruits[i].length == 2",
+    "0 <= startPos, fruits[i][0] <= 2 * 10^5",
+    "fruits[i][0] is strictly increasing.",
+    "1 <= fruits[i][1] <= 10^4",
+    "0 <= k <= 2 * 10^5"
+  ],
+  "hints": [
+    "Any optimal walk visits a contiguous range of fruit positions `[pos_l, pos_r]`, changing direction at most once.",
+    "The minimum steps needed from `startPos` to cover `[pos_l, pos_r]` is `(pos_r - pos_l) + min(|startPos - pos_l|, |startPos - pos_r|)`. Maintain a sliding window `[l, r]` over `fruits` shrinking `l` whenever the minimum steps exceed `k`."
+  ],
+  "examples": [
+    {
+      "explanation": "Moving right from 5 to 6 and 8 takes 3 <= 4 steps and harvests 3 + 6 = 9 fruits."
+    },
+    {
+      "explanation": "Harvest at 5 (+7), walk left to 4 (+1), then right to 6 (+2) and 7 (+4): 1 + 3 = 4 steps for 14 fruits."
+    },
+    {
+      "explanation": "The nearest fruit positions (0 and 6) are 3 steps away from 3, exceeding k = 2, so return 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxTotalFruits",
+    "params": [
+      {
+        "name": "fruits",
+        "type": "int[][]"
+      },
+      {
+        "name": "startPos",
+        "type": "int"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

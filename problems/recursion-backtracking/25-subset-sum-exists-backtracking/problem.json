@@ -1,0 +1,50 @@
+{
+  "title": "Subset Sum Decision",
+  "difficulty": "Easy",
+  "subtopic": "Subsets",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Google",
+    "Goldman Sachs"
+  ],
+  "description": "Given an array of positive integers `nums` and a non-negative integer `target`, return `true` if there exists any subset of `nums` whose elements sum to `target`, and `false` otherwise. Note that the empty subset is valid and has sum `0`.",
+  "constraints": [
+    "1 <= nums.length <= 20",
+    "1 <= nums[i] <= 10^4",
+    "0 <= target <= 2 * 10^5"
+  ],
+  "hints": [
+    "Sort `nums` in descending order and precompute suffix sums so you can immediately prune whenever `rem > suffixSum[idx]`.",
+    "Memoize `(idx, rem)` states during recursive backtracking so overlapping subproblems are never recomputed."
+  ],
+  "examples": [
+    {
+      "explanation": "The subset [3, 4, 2] sums to 9, so return true."
+    },
+    {
+      "explanation": "No subset of [3, 34, 4, 12, 5, 2] sums to 30, so return false."
+    },
+    {
+      "explanation": "The empty subset always sums to 0, so target = 0 returns true."
+    }
+  ],
+  "timeComplexity": "O(n * min(target, 2^n))",
+  "spaceComplexity": "O(n * min(target, 2^n))",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "subsetSumExists",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

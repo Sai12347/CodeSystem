@@ -1,0 +1,49 @@
+{
+  "title": "Maximum Running Time of N Computers",
+  "difficulty": "Hard",
+  "subtopic": "Search on Answer Space",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Apple"
+  ],
+  "description": "You have `n` computers and an integer array `batteries` where the `i`-th battery can power a computer for `batteries[i]` minutes.\n\nYou want to run **all `n` computers simultaneously** for as many integer minutes as possible. Initially, you may insert at most one battery into each computer, and at any integer moment you may instantaneously swap any battery out for another battery (even partially used ones) with zero downtime. Batteries cannot be recharged.\n\nReturn the **maximum** number of minutes all `n` computers can run simultaneously.",
+  "constraints": [
+    "1 <= n <= batteries.length <= 10^5",
+    "1 <= batteries[i] <= 10^9"
+  ],
+  "hints": [
+    "A single battery can contribute at most `T` minutes during a `T`-minute run, because it can only power one computer at a time.",
+    "All `n` computers can run simultaneously for `T` minutes if and only if `sum(min(b, T) for b in batteries) >= n * T`. Binary search `T` over `[1, sum(batteries) // n]`."
+  ],
+  "examples": [
+    {
+      "explanation": "With 3 batteries of 3 minutes each across 2 computers, total energy is 9, allowing 4 simultaneous minutes."
+    },
+    {
+      "explanation": "Each of the 2 computers uses two 1-minute batteries sequentially for 2 simultaneous minutes."
+    },
+    {
+      "explanation": "Two 10-minute batteries power two computers continuously while 3 + 5 = 8 powers the third computer for 8 minutes."
+    }
+  ],
+  "timeComplexity": "O(m log(S / n))",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxRunTime",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "batteries",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

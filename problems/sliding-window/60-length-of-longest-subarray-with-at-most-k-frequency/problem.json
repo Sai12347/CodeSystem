@@ -1,0 +1,49 @@
+{
+  "title": "Length of Longest Subarray With At Most K Frequency",
+  "difficulty": "Medium",
+  "subtopic": "At Most K Elements",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta"
+  ],
+  "description": "You are given an integer array `nums` and a positive integer `k`.\n\nThe **frequency** of an element `x` is the number of times it occurs in an array. An array is called **good** if the frequency of every element in the array is **less than or equal** to `k`.\n\nReturn the length of the **longest good** contiguous subarray of `nums`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^9",
+    "1 <= k <= nums.length"
+  ],
+  "hints": [
+    "When extending the window with `nums[right]`, only the frequency of `nums[right]` increases and could possibly exceed `k`.",
+    "Advance `left` and decrement `freq[nums[left]]` until `freq[nums[right]] <= k`, then update the maximum window length."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarray [1, 2, 3, 1, 2, 3] has each value appearing twice (<= 2), giving maximum length 6."
+    },
+    {
+      "explanation": "With k = 1 all elements in the subarray must be unique, so [1, 2] of length 2 is optimal."
+    },
+    {
+      "explanation": "All elements equal 5, so at most k = 4 consecutive elements can be taken."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxSubarrayLength",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

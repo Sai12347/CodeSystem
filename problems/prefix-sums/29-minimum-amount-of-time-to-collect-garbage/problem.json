@@ -1,0 +1,52 @@
+{
+  "title": "Minimum Amount of Time to Collect Garbage",
+  "difficulty": "Medium",
+  "subtopic": "1D Prefix Sum",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Atlassian"
+  ],
+  "description": "You are given a 0-indexed array of strings `garbage` where `garbage[i]` represents the assortment of garbage at house `i` consisting only of `'M'` (metal), `'P'` (paper), and `'G'` (glass). Picking up one unit of any garbage takes `1` minute. You are also given an integer array `travel` of length `garbage.length - 1` where `travel[i]` is the minutes needed to drive from house `i` to house `i + 1`. Three dedicated trucks (`'M'`, `'P'`, `'G'`) start at house `0` and operate one at a time, visiting only up to the last house containing their garbage type. Return the minimum total minutes needed to collect all garbage.",
+  "constraints": [
+    "2 <= garbage.length <= 10^5",
+    "garbage[i] consists only of 'M', 'P', and 'G'.",
+    "1 <= garbage[i].length <= 10",
+    "travel.length == garbage.length - 1",
+    "1 <= travel[i] <= 100"
+  ],
+  "hints": [
+    "Every character across all strings in `garbage` must be picked up once, contributing `sum(len(g))` pickup minutes.",
+    "Each truck only needs to drive up to the last house containing its garbage type; use prefix sums of `travel` to look up each truck's travel time in O(1)."
+  ],
+  "examples": [
+    {
+      "explanation": "Pickup takes 6 minutes. Glass goes to house 3 (travel 2+4+3=9), Paper to house 2 (2+4=6), and Metal stays at house 0 (0), totaling 21."
+    },
+    {
+      "explanation": "Pickup takes 8 minutes. Metal goes to house 1 (3), while Paper and Glass both go to house 2 (13 each), totaling 8 + 3 + 13 + 13 = 37."
+    },
+    {
+      "explanation": "Only Metal garbage exists up to house 1: 2 minutes pickup + 5 minutes travel = 7."
+    }
+  ],
+  "timeComplexity": "O(n + L)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "garbageCollection",
+    "params": [
+      {
+        "name": "garbage",
+        "type": "String[]"
+      },
+      {
+        "name": "travel",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

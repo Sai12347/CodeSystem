@@ -1,0 +1,49 @@
+{
+  "title": "Sentence Similarity III",
+  "difficulty": "Medium",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Google",
+    "Meta",
+    "Atlassian"
+  ],
+  "description": "A sentence is a sequence of words separated by a single space with no leading or trailing spaces. Each word consists solely of uppercase and lowercase English letters.\n\nTwo sentences `sentence1` and `sentence2` are considered **similar** if it is possible to insert an arbitrary sentence (possibly empty) inside one of these sentences such that the two sentences become identical. Note that the inserted sentence must be separated from existing words by spaces.\n\nReturn `true` if `sentence1` and `sentence2` are similar, and `false` otherwise.",
+  "constraints": [
+    "1 <= sentence1.length, sentence2.length <= 100",
+    "`sentence1` and `sentence2` consist of lowercase and uppercase English letters and spaces.",
+    "Words in `sentence1` and `sentence2` are separated by a single space with no leading or trailing spaces."
+  ],
+  "hints": [
+    "Split both sentences into word arrays and ensure `w1` is the shorter (or equal-length) array.",
+    "Match as many identical words as possible from the left (`i`) and then from the right (`j`); the sentences are similar if and only if `i + j == len(w1)`."
+  ],
+  "examples": [
+    {
+      "explanation": "Inserting \"name is\" between \"My\" and \"Haley\" turns \"My Haley\" into \"My name is Haley\"."
+    },
+    {
+      "explanation": "No single contiguous insertion can transform \"of\" into \"A lot of words\" because words are missing on both sides."
+    },
+    {
+      "explanation": "Inserting \"right now\" at the end of \"Eating\" matches \"Eating right now\"."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(n + m)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "areSentencesSimilar",
+    "params": [
+      {
+        "name": "sentence1",
+        "type": "String"
+      },
+      {
+        "name": "sentence2",
+        "type": "String"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

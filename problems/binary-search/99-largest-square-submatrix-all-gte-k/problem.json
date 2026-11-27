@@ -1,0 +1,50 @@
+{
+  "title": "Largest Square Submatrix With All Elements At Least K",
+  "difficulty": "Medium",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Meta"
+  ],
+  "description": "You are given an `m x n` integer matrix `grid` and an integer `k`. Return the maximum side length of a contiguous square submatrix of `grid` such that every element inside the square is greater than or equal to `k`. If no cell is at least `k`, return `0`.",
+  "constraints": [
+    "1 <= grid.length <= 300",
+    "1 <= grid[i].length <= 300",
+    "-10^9 <= grid[i][j], k <= 10^9"
+  ],
+  "hints": [
+    "Precompute a 2D prefix sum `pref` counting how many cells in `(0..r-1, 0..c-1)` are strictly less than `k`.",
+    "Binary search the square side length `s` in `[0, min(m, n)]`: a valid `s x s` square exists iff some `s x s` window has `0` elements `< k`."
+  ],
+  "examples": [
+    {
+      "explanation": "The 2x2 submatrix [[5, 6], [7, 8]] has all elements >= 4, while the 3x3 grid contains 3 and 2 (< 4), so the answer is 2."
+    },
+    {
+      "explanation": "No element in the grid is >= 5, so return 0."
+    },
+    {
+      "explanation": "All 9 elements equal 5 >= 5, forming a valid 3x3 square."
+    }
+  ],
+  "timeComplexity": "O(m * n * log(min(m, n)))",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "largestSquareAtLeastK",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

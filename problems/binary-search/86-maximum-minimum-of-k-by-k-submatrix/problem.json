@@ -1,0 +1,51 @@
+{
+  "title": "Maximum Minimum Element of Any K by K Submatrix",
+  "difficulty": "Medium",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Uber",
+    "Goldman Sachs"
+  ],
+  "description": "You are given an `m x n` integer matrix `grid` and a positive integer `k` (`1 <= k <= min(m, n)`). For every contiguous `k x k` submatrix of `grid`, consider the minimum element inside that submatrix. Return the maximum possible value of this minimum element across all `k x k` submatrices.",
+  "constraints": [
+    "1 <= grid.length <= 300",
+    "1 <= grid[i].length <= 300",
+    "1 <= k <= min(grid.length, grid[0].length)",
+    "-10^9 <= grid[i][j] <= 10^9"
+  ],
+  "hints": [
+    "If there exists a `k x k` submatrix whose minimum is `>= T`, then any smaller threshold `T' < T` is also feasible, enabling binary search on `T`.",
+    "To test a candidate `T` in `O(m * n)`, build a 2D prefix sum of 'bad' cells (`grid[r][c] < T`) and check if any `k x k` square has sum `0`."
+  ],
+  "examples": [
+    {
+      "explanation": "The four 2x2 submatrices have minimums 3, 2, 1, and 6 (bottom-right [[6, 7], [8, 9]]), so the maximum is 6."
+    },
+    {
+      "explanation": "For k = 1, the largest 1x1 submatrix minimum is simply the maximum element 40."
+    },
+    {
+      "explanation": "Only one 3x3 submatrix exists (the whole grid), and its minimum element is -5."
+    }
+  ],
+  "timeComplexity": "O(m * n * log(max - min))",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxMinSubmatrix",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

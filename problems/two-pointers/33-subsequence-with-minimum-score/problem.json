@@ -1,0 +1,48 @@
+{
+  "title": "Subsequence With the Minimum Score",
+  "difficulty": "Hard",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon"
+  ],
+  "description": "You are given two strings `s` and `t`. You may remove any number of characters from `t`. The score is `0` if no characters are removed; otherwise, let `left` be the minimum index and `right` be the maximum index among the removed characters in `t`, and the score is `right - left + 1`. Return the minimum possible score to make the remaining string `t` a subsequence of `s`.",
+  "constraints": [
+    "1 <= s.length, t.length <= 10^5",
+    "s and t consist of lowercase English letters."
+  ],
+  "hints": [
+    "Because the score depends only on the span `[left, right]` of removed indices, removing every character in `[left, right]` is optimal and leaves a prefix `t[:left]` plus a suffix `t[right + 1:]`.",
+    "Precompute for every position `i` in `s` the longest suffix `t[suf[i]:]` that is a subsequence of `s[i:]`, then sweep `i` from left to right matching the longest prefix `t[:j]` of `s[:i + 1]` and minimize `max(0, suf[i + 1] - j)`."
+  ],
+  "examples": [
+    {
+      "explanation": "Removing index 1 ('z') from 'bzaa' leaves 'baa', which is a subsequence of 'abacaba', giving score 1 - 1 + 1 = 1."
+    },
+    {
+      "explanation": "No character of 'xyz' appears in 'cde', so all 3 characters must be removed for score 3."
+    },
+    {
+      "explanation": "'ace' is already a subsequence of 'abcde', so 0 characters need to be removed."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimumScore",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "t",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

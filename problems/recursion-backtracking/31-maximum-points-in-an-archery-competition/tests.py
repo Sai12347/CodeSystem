@@ -1,0 +1,5 @@
+def visible():
+    return [{'in': {'numArrows': 9, 'aliceArrows': [1, 1, 0, 1, 0, 0, 2, 1, 0, 1, 2, 0]}}, {'in': {'numArrows': 3, 'aliceArrows': [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2]}}, {'in': {'numArrows': 1, 'aliceArrows': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]}}]
+
+def hidden():
+    return [{'in': {'numArrows': 1, 'aliceArrows': [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, {'in': {'numArrows': 11, 'aliceArrows': [11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, {'in': {'numArrows': 12, 'aliceArrows': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}}, {'in': {'numArrows': 20, 'aliceArrows': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 10]}}, {'in': {'numArrows': 100, 'aliceArrows': [0, 10, 10, 10, 10, 10, 10, 10, 10, 10, 5, 5]}}, {'in': {'numArrows': 55, 'aliceArrows': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0]}}, {'in': {'numArrows': 100000, 'aliceArrows': [100000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}}, {'in': {'numArrows': 50, 'aliceArrows': [6, 0, 7, 5, 2, 4, 5, 4, 10, 2, 5, 0]}}, {'in': {'numArrows': 100000, 'aliceArrows': [13333, 17142, 9524, 4762, 0, 2857, 10476, 956, 4762, 14285, 4761, 17142]}}]

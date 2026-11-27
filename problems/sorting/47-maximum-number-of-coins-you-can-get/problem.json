@@ -1,0 +1,46 @@
+{
+  "title": "Maximum Number of Coins You Can Get",
+  "difficulty": "Medium",
+  "subtopic": "Quick Sort",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Uber"
+  ],
+  "description": "There are `3n` piles of coins of varying size, represented by an integer array `piles`. In each round, you choose any 3 remaining piles: Alice takes the pile with the maximum number of coins, you take the pile with the next maximum number of coins, and Bob takes the remaining pile. Repeat until no piles are left, and return the maximum total number of coins you can collect.",
+  "constraints": [
+    "3 <= piles.length <= 10^5",
+    "piles.length % 3 == 0",
+    "1 <= piles[i] <= 10^9"
+  ],
+  "hints": [
+    "Always give Bob the smallest remaining piles, and pair the two largest remaining piles together for Alice and yourself.",
+    "Sort `piles` ascending: Bob gets the first `n` piles, and you collect every second pile from index `n` through `3n - 2`."
+  ],
+  "examples": [
+    {
+      "explanation": "Choose (2, 7, 8) -> you get 7, then (1, 2, 4) -> you get 2. Total = 9."
+    },
+    {
+      "explanation": "Only one triplet (2, 4, 5): Alice gets 5, you get 4, Bob gets 2."
+    },
+    {
+      "explanation": "Sorted [1, 2, 3, 4, 5, 6, 7, 8, 9]: Bob gets 1, 2, 3; you get 4, 6, 8 -> total 18."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxCoins",
+    "params": [
+      {
+        "name": "piles",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

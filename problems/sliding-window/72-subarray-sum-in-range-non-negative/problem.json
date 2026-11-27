@@ -1,0 +1,54 @@
+{
+  "title": "Count Non-Negative Subarrays With Sum in Range",
+  "difficulty": "Medium",
+  "subtopic": "At Most K Elements",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "You are given an array `nums` of **non-negative** integers and two integers `low` and `high` satisfying `0 <= low <= high`.\n\nReturn the total number of non-empty contiguous subarrays whose sum lies in the inclusive range `[low, high]`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "0 <= nums[i] <= 10^4",
+    "0 <= low <= high <= 10^9"
+  ],
+  "hints": [
+    "Reduce the range query to two upper-bound counts: `count(low <= sum <= high) = at_most(high) - at_most(low - 1)`.",
+    "Because all elements are non-negative, `at_most(limit)` can be computed in `O(n)` time with a sliding window (returning `0` when `limit < 0`)."
+  ],
+  "examples": [
+    {
+      "explanation": "The 3 subarrays with sum in [3, 5] are [1, 2] (sum 3), [3] (sum 3), and [2, 3] (sum 5)."
+    },
+    {
+      "explanation": "Every non-empty subarray of [0, 0, 0] has sum 0, which lies in [0, 0], giving 6 subarrays."
+    },
+    {
+      "explanation": "The 4 valid subarrays with sum in [4, 6] are [2, 1, 3] (6), [1, 3] (4), [1, 3, 2] (6), and [3, 2] (5)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSubarraysSumInRange",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "low",
+        "type": "int"
+      },
+      {
+        "name": "high",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "title": "K Closest Points to Origin",
+  "difficulty": "Medium",
+  "subtopic": "Quick Sort",
+  "companies": [
+    "Meta",
+    "Amazon",
+    "Google",
+    "Uber",
+    "Apple"
+  ],
+  "description": "Given an array of `points` where `points[i] = [xi, yi]` represents a point on the XY-plane and an integer `k`, return the `k` closest points to the origin `(0, 0)` measured by Euclidean distance `sqrt(xi^2 + yi^2)`. You may return the `k` points in any order. Every test case guarantees that the set of `k` closest points is unique (no tie at the `k`-th distance boundary).",
+  "constraints": [
+    "1 <= k <= points.length <= 10^4",
+    "points[i].length == 2",
+    "-10^4 <= xi, yi <= 10^4",
+    "The set of k closest points is unique."
+  ],
+  "hints": [
+    "You do not need to compute square roots: comparing squared Euclidean distances `x*x + y*y` preserves exact distance order.",
+    "Use Quickselect on squared distances to partition the `k` smallest-distance points into the prefix `points[0..k-1]` in `O(n)` average time."
+  ],
+  "examples": [
+    {
+      "explanation": "Squared distances are 10 for [1,3] and 8 for [-2,2], so the single closest point is [-2,2]."
+    },
+    {
+      "explanation": "Squared distances are 18 for [3,3], 26 for [5,-1], and 20 for [-2,4]; the 2 closest are [3,3] and [-2,4]."
+    },
+    {
+      "explanation": "When k equals the number of points, all points are returned."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "sorted",
+  "signature": {
+    "kind": "function",
+    "method": "kClosest",
+    "params": [
+      {
+        "name": "points",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[][]"
+  }
+}

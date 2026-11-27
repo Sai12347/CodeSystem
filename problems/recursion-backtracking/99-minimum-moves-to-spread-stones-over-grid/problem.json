@@ -1,0 +1,49 @@
+{
+  "title": "Minimum Moves to Spread Stones Over Grid",
+  "difficulty": "Medium",
+  "subtopic": "Board Puzzles",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Uber"
+  ],
+  "leetcode": 2850,
+  "description": "You are given a `3 x 3` integer matrix `grid` representing the number of stones in each cell, where the sum of all 9 cells is exactly `9`. In a single move, you can move one stone from its current cell to any of its 4 horizontally or vertically adjacent cells. Return the minimum number of moves required so that every cell contains exactly `1` stone.",
+  "constraints": [
+    "grid.length == 3",
+    "grid[i].length == 3",
+    "0 <= grid[i][j] <= 9",
+    "The sum of all elements in grid equals 9."
+  ],
+  "hints": [
+    "Collect all cells with `0` stones (`zeros`) and all cells with `grid[r][c] > 1` (`extras` with surplus `grid[r][c] - 1`).",
+    "Backtrack over `zeros`, assigning each zero cell a surplus stone from some `extras` entry at cost `|r1 - r2| + |c1 - c2|`, pruning any partial assignment whose cost already meets or exceeds the best answer found so far."
+  ],
+  "examples": [
+    {
+      "explanation": "Move the extra stone from (2,1) to the empty cell (0,2) in |2 - 0| + |1 - 2| = 3 adjacent moves."
+    },
+    {
+      "explanation": "Send 2 extra stones from (0,1) to (0,2) and (1,1) (2 moves) and 2 extra stones from (2,2) to (1,2) and (2,1) (2 moves) for 4 moves total."
+    },
+    {
+      "explanation": "Every cell already contains exactly 1 stone, requiring 0 moves."
+    }
+  ],
+  "timeComplexity": "O(k!)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimumMoves",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

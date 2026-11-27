@@ -1,0 +1,45 @@
+{
+  "title": "Longest Nice Subarray",
+  "difficulty": "Medium",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given an array `nums` consisting of positive integers. A contiguous subarray of `nums` is called nice if the bitwise AND of every pair of elements at different positions in the subarray is equal to `0`. Return the length of the longest nice subarray. Note that subarrays of length `1` are always considered nice.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Every pair of elements in a window has bitwise AND equal to 0 if and only if no two elements in the window share a set bit.",
+    "Maintain `usedBits`, the bitwise OR of all elements currently in `[l, r]`. While `(usedBits & nums[r]) != 0`, remove `nums[l]` with `usedBits ^= nums[l]` and advance `l`, then include `nums[r]` with `usedBits |= nums[r]`."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarray [3, 8, 48] has binary representations 000011, 001000, and 110000 with no overlapping set bits, giving length 3."
+    },
+    {
+      "explanation": "Every adjacent pair shares at least bit 0 (all are odd), so the longest nice subarray has length 1."
+    },
+    {
+      "explanation": "All 5 elements are distinct powers of two with completely disjoint bits, giving length 5."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestNiceSubarray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

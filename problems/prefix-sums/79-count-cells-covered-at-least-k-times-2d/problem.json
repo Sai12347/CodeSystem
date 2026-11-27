@@ -1,0 +1,61 @@
+{
+  "title": "Count Grid Cells Covered At Least K Times",
+  "difficulty": "Medium",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Uber",
+    "Salesforce"
+  ],
+  "description": "You are given the dimensions `m` and `n` of an `m x n` grid, a 2D integer array `rects` where each rectangle `rects[i] = [r1, c1, r2, c2]` covers every cell `(r, c)` with `r1 <= r <= r2` and `c1 <= c <= c2`, and a positive integer `k`. Return the number of grid cells that are covered by at least `k` rectangles.",
+  "constraints": [
+    "1 <= m, n <= 500",
+    "0 <= rects.length <= 10^5",
+    "rects[i].length == 4",
+    "0 <= r1 <= r2 < m",
+    "0 <= c1 <= c2 < n",
+    "1 <= k <= 10^5"
+  ],
+  "hints": [
+    "Each rectangle adds `+1` to its submatrix; record all rectangles in O(1) each using a 2D difference array.",
+    "Compute the 2D prefix sum to recover the exact coverage count of every cell, then count how many cells have coverage `>= k`."
+  ],
+  "examples": [
+    {
+      "explanation": "Column 1 cells (0,1), (1,1), and (2,1) are covered 2, 3, and 2 times respectively; all other cells have count <= 1, giving 3 cells."
+    },
+    {
+      "explanation": "Both rectangles cover the entire 2x2 grid, so all 4 cells have coverage 2 >= 2."
+    },
+    {
+      "explanation": "The single rectangle gives coverage at most 1, so 0 cells reach k = 2."
+    }
+  ],
+  "timeComplexity": "O(m * n + q)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countCoveredCells",
+    "params": [
+      {
+        "name": "m",
+        "type": "int"
+      },
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "rects",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

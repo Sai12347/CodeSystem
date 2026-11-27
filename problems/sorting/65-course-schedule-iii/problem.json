@@ -1,0 +1,46 @@
+{
+  "title": "Course Schedule III",
+  "difficulty": "Hard",
+  "subtopic": "Heap Sort",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Salesforce"
+  ],
+  "description": "There are `n` different online courses represented by a 2D array `courses`, where `courses[i] = [duration_i, lastDay_i]` indicates that the `i`-th course takes `duration_i` continuous days and must be finished on or before day `lastDay_i`. You start on day `1` and cannot take two or more courses simultaneously. Return the maximum number of courses you can take.",
+  "constraints": [
+    "1 <= courses.length <= 10^4",
+    "1 <= duration_i, lastDay_i <= 10^4"
+  ],
+  "hints": [
+    "Sort the courses by their deadline `lastDay` in ascending order (Earliest Deadline First).",
+    "Maintain a running total time and a max-heap of durations of chosen courses: whenever adding a course exceeds its deadline, drop the single longest course currently in the heap."
+  ],
+  "examples": [
+    {
+      "explanation": "Take [100, 200], [200, 1300], and [1000, 1250] (finishing at 100, 1100, 1300) for 3 courses."
+    },
+    {
+      "explanation": "The single course takes 1 day and finishes by day 2, so 1 course."
+    },
+    {
+      "explanation": "Both courses require 3 days but must finish by day 2, so 0 courses can be taken."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "scheduleCourse",
+    "params": [
+      {
+        "name": "courses",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

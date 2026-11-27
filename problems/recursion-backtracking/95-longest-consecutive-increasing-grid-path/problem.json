@@ -1,0 +1,47 @@
+{
+  "title": "Longest Consecutive Increasing Grid Path",
+  "difficulty": "Easy",
+  "subtopic": "Board Puzzles",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "Given an `m x n` integer matrix `grid`, return the length (number of cells) of the longest 4-directional path in `grid` where every step moves to a horizontally or vertically adjacent cell whose value is strictly `prev + 1` (i.e., `grid[nr][nc] == grid[r][c] + 1`). You may start and end at any cell in the grid.",
+  "constraints": [
+    "1 <= grid.length <= 50",
+    "1 <= grid[i].length <= 50",
+    "-10^6 <= grid[i][j] <= 10^6"
+  ],
+  "hints": [
+    "Because each step strictly increases the cell value by `1`, valid paths can never revisit a cell or form a cycle.",
+    "Use top-down memoized DFS where `dp[r][c] = 1 + max(dp[nr][nc])` over all 4-directional neighbors `(nr, nc)` with `grid[nr][nc] == grid[r][c] + 1`, running in `O(m * n)` time."
+  ],
+  "examples": [
+    {
+      "explanation": "The longest consecutive path is 6 -> 7 -> 8 -> 9 (length 4)."
+    },
+    {
+      "explanation": "No two adjacent cells differ by +1, so the longest path has length 1."
+    },
+    {
+      "explanation": "The consecutive path -3 -> -2 -> -1 -> 0 has length 4."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestConsecutivePath",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "title": "Kth Smallest Product of Two Sorted Arrays",
+  "difficulty": "Hard",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Netflix"
+  ],
+  "description": "Given two sorted (non-decreasing) 0-indexed integer arrays `nums1` and `nums2` (which may contain negative, zero, and positive values) and a 1-indexed 64-bit integer `k`, return the `k`-th smallest product `nums1[i] * nums2[j]` over all `0 <= i < nums1.length` and `0 <= j < nums2.length` as a `long`.",
+  "constraints": [
+    "1 <= nums1.length, nums2.length <= 5 * 10^4",
+    "-10^5 <= nums1[i], nums2[j] <= 10^5",
+    "nums1 and nums2 are sorted in non-decreasing order.",
+    "1 <= k <= nums1.length * nums2.length"
+  ],
+  "hints": [
+    "Binary search the product value `mid` across the interval bounded by the minimum and maximum of the four corner products `nums1[0|-1] * nums2[0|-1]`.",
+    "Partition `nums1` into negative, zero, and positive slices. For each sign group (and depending on whether `mid >= 0` or `mid < 0`), the threshold in `nums2` moves monotonically, allowing an exact, division-free `O(m + n)` two-pointer count per iteration."
+  ],
+  "examples": [
+    {
+      "explanation": "All 4 products sorted are [6, 8, 15, 20], so the 2nd smallest product is 8."
+    },
+    {
+      "explanation": "All 8 products sorted are [-16, -8, -8, -4, 0, 0, 6, 12], so the 6th smallest product is 0."
+    },
+    {
+      "explanation": "The smallest 3 products are (-2)*5 = -10, (-2)*4 = -8, and 2*(-3) = -6, so the 3rd smallest is -6."
+    }
+  ],
+  "timeComplexity": "O((m + n) log(maxProd - minProd))",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "kthSmallestProduct",
+    "params": [
+      {
+        "name": "nums1",
+        "type": "int[]"
+      },
+      {
+        "name": "nums2",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

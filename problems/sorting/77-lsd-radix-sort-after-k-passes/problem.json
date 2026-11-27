@@ -1,0 +1,50 @@
+{
+  "title": "LSD Radix Sort After K Passes",
+  "difficulty": "Medium",
+  "subtopic": "Dutch Flag",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Apple",
+    "Oracle"
+  ],
+  "description": "Given an array of non-negative integers `nums` and a positive integer `k`, perform exactly `k` stable base-10 Least-Significant-Digit (LSD) radix sort passes on `nums` and return the resulting array. Pass 1 stably sorts by the `10^0` (ones) digit, pass 2 stably sorts by the `10^1` (tens) digit, ..., and pass `k` stably sorts by the `10^(k-1)` digit. Any missing leading digit of a shorter number is treated as `0`.",
+  "constraints": [
+    "1 <= nums.length <= 5 * 10^4",
+    "0 <= nums[i] <= 10^9",
+    "1 <= k <= 10"
+  ],
+  "hints": [
+    "In each pass `p` (`exp = 10^p`), use a counting sort of size 10 (`0..9`) to stably distribute elements into a temporary buffer.",
+    "Use a 64-bit integer for `exp` (`long` in Java) so multiplying by `10` up to `k = 10` does not overflow 32-bit signed integers."
+  ],
+  "examples": [
+    {
+      "explanation": "After 1 pass (ones digit): 170(0), 90(0), 802(2), 2(2), 24(4), 45(5), 75(5), 66(6)."
+    },
+    {
+      "explanation": "After 2 passes (tens digit after ones): [802, 2, 24, 45, 66, 170, 75, 90]."
+    },
+    {
+      "explanation": "After 3 passes (hundreds digit), all numbers <= 999 are fully sorted: [2, 24, 45, 66, 75, 90, 170, 802]."
+    }
+  ],
+  "timeComplexity": "O(k * n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "lsdRadixSortPasses",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

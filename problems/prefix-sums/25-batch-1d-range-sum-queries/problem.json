@@ -1,0 +1,51 @@
+{
+  "title": "Batch 1D Range Sum Queries",
+  "difficulty": "Easy",
+  "subtopic": "1D Prefix Sum",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "You are given an integer array `nums` of length `n` and a 2D integer array `queries` of length `q`, where each query `queries[i] = [l, r]` asks for the inclusive subarray sum `nums[l] + nums[l + 1] + ... + nums[r]`. Return a 64-bit integer array containing the sum for each query in `O(n + q)` time.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= queries.length <= 10^5",
+    "0 <= queries[i][0] <= queries[i][1] < nums.length"
+  ],
+  "hints": [
+    "Build a 1-indexed prefix sum array `pref` of length `n + 1` with `pref[0] = 0` and `pref[i + 1] = pref[i] + nums[i]` using 64-bit integers.",
+    "Each inclusive range sum `[l, r]` is then computed in O(1) as `pref[r + 1] - pref[l]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Sums of [-2, 0, 3], [3, -5, 2, -1], and the full array are 1, -1, and -3."
+    },
+    {
+      "explanation": "The only query [0, 0] covers the single element 5."
+    },
+    {
+      "explanation": "Summing three and two copies of 10^9 produces 3000000000 and 2000000000, requiring 64-bit integers."
+    }
+  ],
+  "timeComplexity": "O(n + q)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "rangeSumQueries",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "queries",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "long[]"
+  }
+}

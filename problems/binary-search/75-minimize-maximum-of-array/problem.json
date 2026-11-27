@@ -1,0 +1,45 @@
+{
+  "title": "Minimize Maximum of Array",
+  "difficulty": "Medium",
+  "subtopic": "Search on Answer Space",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Goldman Sachs"
+  ],
+  "description": "You are given a 0-indexed array `nums` comprising `n` non-negative integers. In one operation, you must choose an integer `i` such that `1 <= i < n` and `nums[i] > 0`, decrease `nums[i]` by `1`, and increase `nums[i - 1]` by `1`. Return the minimum possible value of the maximum integer of `nums` after performing any number of operations.",
+  "constraints": [
+    "2 <= nums.length <= 10^5",
+    "0 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Value can only flow from right to left, never from left to right. Think about whether every element can be made `<= M` for a candidate cap `M`.",
+    "Binary search `M` in `[0, max(nums)]`. Scanning right-to-left (or checking 64-bit prefix sums `prefix[i+1] <= M * (i+1)`), verify whether the excess pushed leftward leaves `nums[0] + carry <= M`."
+  ],
+  "examples": [
+    {
+      "explanation": "Moving 2 from index 1 to index 0 and 1 from index 3 to index 2 yields [5, 5, 2, 5], whose maximum is 5."
+    },
+    {
+      "explanation": "Value cannot move from index 0 to index 1, so the maximum remains 10."
+    },
+    {
+      "explanation": "Distributing 10 across the three slots yields [4, 3, 3], with minimum possible maximum 4."
+    }
+  ],
+  "timeComplexity": "O(n log(max(nums)))",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimizeArrayValue",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

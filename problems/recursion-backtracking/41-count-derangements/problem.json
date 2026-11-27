@@ -1,0 +1,44 @@
+{
+  "title": "Count Derangements",
+  "difficulty": "Easy",
+  "subtopic": "Permutations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Goldman Sachs",
+    "Bloomberg"
+  ],
+  "description": "Given a positive integer `n`, return the number of derangements of the integers `1` through `n` \u2014 that is, permutations `perm` of `1..n` (1-indexed) such that no element appears in its original position (`perm[i] != i` for every `1 <= i <= n`).",
+  "constraints": [
+    "1 <= n <= 12"
+  ],
+  "hints": [
+    "Consider where element `1` can go: there are `n - 1` choices `k != 1`. Either element `k` goes to position `1` (leaving `D(n - 2)` ways for the rest), or element `k` does not go to position `1` (leaving `D(n - 1)` ways).",
+    "This gives the recurrence `D(n) = (n - 1) * (D(n - 1) + D(n - 2))` with base cases `D(1) = 0` and `D(2) = 1`, computable in `O(n)` time and `O(1)` space."
+  ],
+  "examples": [
+    {
+      "explanation": "For n = 1, the only permutation [1] fixes position 1, so there are 0 derangements."
+    },
+    {
+      "explanation": "For n = 3, the 2 derangements are [2, 3, 1] and [3, 1, 2]."
+    },
+    {
+      "explanation": "For n = 4, there are D(4) = 3 * (2 + 1) = 9 derangements."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countDerangements",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

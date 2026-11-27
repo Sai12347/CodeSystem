@@ -1,0 +1,47 @@
+{
+  "title": "Smallest Missing Binary String",
+  "difficulty": "Easy",
+  "subtopic": "Constraint Pruning",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "Given an array of strings `nums` containing `n` unique binary strings each of length `n`, return the lexicographically smallest binary string of length `n` that does not appear in `nums`.",
+  "constraints": [
+    "1 <= nums.length <= 16",
+    "nums[i].length == nums.length",
+    "nums[i] consists only of '0' and '1'.",
+    "All strings in nums are unique."
+  ],
+  "hints": [
+    "Run a lexicographical DFS trying `'0'` before `'1'` at every position and stop as soon as you reach a length-`n` binary string not present in `nums`.",
+    "Because `nums` contains only `n` strings, at most `n` leaves can fail before the very first missing binary string is found, bounding total work to `O(n^2)`."
+  ],
+  "examples": [
+    {
+      "explanation": "Of the 4 binary strings of length 2 (\"00\", \"01\", \"10\", \"11\"), \"00\" is the lexicographically smallest missing string."
+    },
+    {
+      "explanation": "Both \"00\" and \"01\" are present, so the smallest missing length-2 binary string is \"10\"."
+    },
+    {
+      "explanation": "Strings \"000\", \"001\", and \"010\" are all present, so \"011\" is the lexicographically smallest missing string."
+    }
+  ],
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(n^2)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findSmallestMissingBinaryString",
+    "params": [
+      {
+        "name": "nums",
+        "type": "String[]"
+      }
+    ],
+    "returns": "String"
+  }
+}

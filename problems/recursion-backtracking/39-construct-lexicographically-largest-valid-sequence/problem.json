@@ -1,0 +1,45 @@
+{
+  "title": "Construct the Lexicographically Largest Valid Sequence",
+  "difficulty": "Medium",
+  "subtopic": "Permutations",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Adobe"
+  ],
+  "leetcode": 1718,
+  "description": "Given a positive integer `n`, construct an integer array of length `2 * n - 1` that satisfies all of the following conditions: the integer `1` occurs once in the sequence; each integer `i` between `2` and `n` inclusive occurs twice in the sequence; and for every integer `i` between `2` and `n`, the distance between the two occurrences of `i` (the absolute difference of their indices) is exactly `i`. Return the lexicographically largest valid sequence. A valid sequence is guaranteed to exist for every `n` within the constraints.",
+  "constraints": [
+    "1 <= n <= 20"
+  ],
+  "hints": [
+    "Fill the array strictly from left to right: skip already-filled indices and try placing the largest unused number `v` from `n` down to `1` at the current empty index `idx`.",
+    "If `v == 1`, only `res[idx]` is filled; if `v >= 2`, both `res[idx]` and `res[idx + v]` must be within bounds and empty. Because you try larger values first at every leftmost index, the first complete assignment found is guaranteed to be lexicographically largest."
+  ],
+  "examples": [
+    {
+      "explanation": "For n = 3, [3, 1, 2, 3, 2] has 3s at indices 0 and 3 (distance 3), 2s at indices 2 and 4 (distance 2), and 1 once."
+    },
+    {
+      "explanation": "For n = 5, [5, 3, 1, 4, 3, 5, 2, 4, 2] is the lexicographically largest valid sequence."
+    },
+    {
+      "explanation": "For n = 1, the only valid sequence of length 1 is [1]."
+    }
+  ],
+  "timeComplexity": "O(n!)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "constructDistancedSequence",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

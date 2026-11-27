@@ -1,0 +1,49 @@
+{
+  "title": "Find the Longest Equal Subarray",
+  "difficulty": "Medium",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "You are given a 0-indexed integer array `nums` and an integer `k`.\n\nA subarray is called **equal** if all of its elements are equal. You are allowed to delete **at most** `k` elements from `nums`.\n\nReturn the length of the **longest** possible equal subarray after deleting at most `k` elements from `nums`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^5",
+    "0 <= k <= nums.length"
+  ],
+  "hints": [
+    "An equal subarray of length `m` after at most `k` deletions corresponds to a contiguous window `[left..right]` in the original array where the most frequent element appears `m` times and `(right - left + 1) - m <= k`.",
+    "Maintain a frequency map and running `max_freq` in a sliding window; whenever `(right - left + 1) - max_freq > k`, decrement `freq[nums[left]]` and advance `left` by 1. The final `max_freq` is the exact answer."
+  ],
+  "examples": [
+    {
+      "explanation": "Deleting elements at indices 2 and 4 leaves [3, 3, 3] at indices 1, 3, 5, an equal subarray of length 3."
+    },
+    {
+      "explanation": "Deleting the two 2s in the middle merges the 1s into [1, 1, 1, 1] of length 4."
+    },
+    {
+      "explanation": "With k = 0 deletions allowed, no two adjacent elements are equal, so the longest equal subarray has length 1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestEqualSubarray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

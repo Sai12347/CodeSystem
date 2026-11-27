@@ -1,0 +1,45 @@
+{
+  "title": "String Compression Length",
+  "difficulty": "Medium",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Microsoft",
+    "Amazon",
+    "Apple",
+    "Bloomberg"
+  ],
+  "description": "Given a string `s`, compress each maximal consecutive run of identical characters as follows: if the run length is `1`, emit just the character; if the run length `k > 1`, emit the character followed by the decimal digits of `k`. Return the length of the resulting compressed string.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s consists of lowercase English letters."
+  ],
+  "hints": [
+    "Use a slow pointer `i` at the start of a run and a fast pointer `j` to scan until the character changes.",
+    "Each run of length `count = j - i` adds `1` to the compressed length, plus the number of decimal digits of `count` whenever `count > 1`."
+  ],
+  "examples": [
+    {
+      "explanation": "\"aabbccc\" compresses to \"a2b2c3\", which has length 6."
+    },
+    {
+      "explanation": "\"a\" compresses to \"a\", which has length 1."
+    },
+    {
+      "explanation": "\"abbbbbbbbbbbb\" compresses to \"ab12\", which has length 4."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "compressedLength",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

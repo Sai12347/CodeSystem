@@ -1,0 +1,45 @@
+{
+  "title": "Longest Subarray Where Max Is At Most Twice Min",
+  "difficulty": "Medium",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Goldman Sachs"
+  ],
+  "description": "Given an array of positive integers `nums`, return the length of the longest contiguous subarray such that the maximum element in the subarray is at most twice the minimum element in the subarray (`max(subarray) <= 2 * min(subarray)`).",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "As a window `[l, r]` shrinks from the left, its maximum can only decrease and its minimum can only increase, so the condition `max <= 2 * min` is monotonic and amenable to a sliding window.",
+    "Maintain two monotonic deques storing indices for the current window maximum and minimum in O(1) amortized time per step; use 64-bit arithmetic (`2L * min`) in Java to prevent overflow when `nums[i]` is near `10^9`."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarray [9, 10, 11, 12, 15] has min = 9 and max = 15 <= 2 * 9 = 18, giving length 5."
+    },
+    {
+      "explanation": "Every adjacent pair (e.g., [1, 2] or [8, 16]) satisfies max == 2 * min, but any 3 elements violate it, so return 2."
+    },
+    {
+      "explanation": "No pair of adjacent elements satisfies max <= 2 * min, so the longest valid subarray has length 1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestValidSubarray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

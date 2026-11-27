@@ -1,0 +1,56 @@
+{
+  "title": "Count Positions on Street With Required Brightness",
+  "difficulty": "Medium",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Amazon",
+    "Google",
+    "LinkedIn"
+  ],
+  "description": "You are given an integer `n` representing positions `0, 1, ..., n - 1` along a street, a 2D array `lights` where `lights[i] = [position_i, range_i]` illuminates every valid street position in `[max(0, position_i - range_i), min(n - 1, position_i + range_i)]`, and an integer array `requirement` of length `n`.\n\nThe brightness at position `p` is the number of lamps illuminating `p`. Return the number of positions `0 <= p < n` whose brightness is **at least** `requirement[p]`.",
+  "constraints": [
+    "1 <= n <= 10^5",
+    "0 <= lights.length <= 10^5",
+    "0 <= position_i < n",
+    "0 <= range_i <= n",
+    "requirement.length == n",
+    "0 <= requirement[i] <= 10^5"
+  ],
+  "hints": [
+    "Clamp each lamp's interval to `[max(0, pos - range), min(n - 1, pos + range)]` and record `+1` at `left` and `-1` at `right + 1` in a difference array of length `n + 1`.",
+    "Take a single prefix-sum pass from `0` to `n - 1` to obtain the exact brightness at each position and count how many satisfy `brightness >= requirement[i]`."
+  ],
+  "examples": [
+    {
+      "explanation": "The street brightness profile is [1, 3, 3, 2, 1]; positions 0, 1, 2, and 4 meet their requirements [0, 2, 1, 4, 1], giving 4."
+    },
+    {
+      "explanation": "Position 0 has brightness 1, which is less than requirement[0] = 2, so 0 positions meet the requirement."
+    },
+    {
+      "explanation": "The lamp at index 1 with range 4 clamps to [0, 3], illuminating all 4 positions to brightness 1 >= 1."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "meetRequirement",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "lights",
+        "type": "int[][]"
+      },
+      {
+        "name": "requirement",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Count Integer Partitions Into K Parts",
+  "difficulty": "Easy",
+  "subtopic": "Combinations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Goldman Sachs",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "Given two positive integers `n` and `k` (`1 <= k <= n`), return the number of ways to partition `n` into a sum of exactly `k` positive integers in non-decreasing order (`1 <= a_1 <= a_2 <= ... <= a_k` with `a_1 + a_2 + ... + a_k == n`).",
+  "constraints": [
+    "1 <= k <= n <= 40"
+  ],
+  "hints": [
+    "Every partition of `n` into `k` positive parts falls into one of two disjoint cases: either the smallest part is `1`, or every part is at least `2`.",
+    "Removing one `1` gives `P(n - 1, k - 1)`, and subtracting `1` from all `k` parts gives `P(n - k, k)`, yielding the recurrence `P(n, k) = P(n - 1, k - 1) + P(n - k, k)`."
+  ],
+  "examples": [
+    {
+      "explanation": "7 into 3 parts: [1, 1, 5], [1, 2, 4], [1, 3, 3], and [2, 2, 3], giving 4 partitions."
+    },
+    {
+      "explanation": "5 into 2 parts: [1, 4] and [2, 3], giving 2 partitions."
+    },
+    {
+      "explanation": "Any n partitioned into n positive parts has only one way: [1, 1, ..., 1]."
+    }
+  ],
+  "timeComplexity": "O(n * k)",
+  "spaceComplexity": "O(n * k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countPartitions",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

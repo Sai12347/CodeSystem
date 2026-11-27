@@ -1,0 +1,45 @@
+{
+  "title": "Count Subarrays With Equal Zeros and Ones",
+  "difficulty": "Medium",
+  "subtopic": "Hash + Prefix",
+  "companies": [
+    "Amazon",
+    "Meta",
+    "Google",
+    "Bloomberg"
+  ],
+  "description": "You are given a binary array `nums` containing only `0`s and `1`s. Return the total number of non-empty contiguous subarrays of `nums` that contain an equal number of `0`s and `1`s (`long`).",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "nums[i] is either 0 or 1."
+  ],
+  "hints": [
+    "Treat every `0` as `-1` and every `1` as `+1`. A subarray has equal `0`s and `1`s iff its transformed sum is `0`.",
+    "Maintain a hash map counting occurrences of each prefix balance (starting with `{0: 1}`); each time a balance repeats, add its previous frequency to the answer."
+  ],
+  "examples": [
+    {
+      "explanation": "The valid subarrays are [0, 1] and [1, 0], totaling 2."
+    },
+    {
+      "explanation": "The valid subarrays are [0, 1], [1, 0], and [0, 1, 1, 0], totaling 3."
+    },
+    {
+      "explanation": "There are no zeros, so 0 subarrays have equal zeros and ones."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countEqualZerosOnes",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

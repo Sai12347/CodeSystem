@@ -1,0 +1,45 @@
+{
+  "title": "Count Sorted Vowel Strings",
+  "difficulty": "Easy",
+  "subtopic": "Combinations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Bloomberg",
+    "Adobe"
+  ],
+  "description": "Given a positive integer `n`, return the number of strings of length `n` consisting only of lowercase vowels (`'a'`, `'e'`, `'i'`, `'o'`, `'u'`) that are lexicographically sorted \u2014 meaning for every valid index `i`, `s[i] <= s[i + 1]` in alphabetical order.",
+  "constraints": [
+    "1 <= n <= 50"
+  ],
+  "hints": [
+    "Every sorted vowel string of length `n` is uniquely determined by how many times each of the 5 vowels appears (a combination with repetition).",
+    "By stars-and-bars, the number of non-negative integer solutions to `c_a + c_e + c_i + c_o + c_u = n` is `C(n + 4, 4)`."
+  ],
+  "examples": [
+    {
+      "explanation": "For n = 1, the 5 sorted strings are 'a', 'e', 'i', 'o', 'u'."
+    },
+    {
+      "explanation": "For n = 2, there are C(6, 4) = 15 sorted strings: 'aa', 'ae', ..., 'uu'."
+    },
+    {
+      "explanation": "For n = 33, C(37, 4) = 66045."
+    }
+  ],
+  "timeComplexity": "O(1)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countVowelStrings",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

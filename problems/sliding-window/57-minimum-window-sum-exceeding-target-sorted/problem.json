@@ -1,0 +1,49 @@
+{
+  "title": "Shortest Subarray With Sum Strictly Greater Than Target",
+  "difficulty": "Easy",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Goldman Sachs"
+  ],
+  "description": "Given an array of **positive** integers `nums` and a non-negative integer `target`, return the minimal length of a contiguous subarray whose sum is **strictly greater** than `target` (`sum > target`).\n\nIf no such subarray exists, return `0`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^4",
+    "0 <= target <= 10^9"
+  ],
+  "hints": [
+    "Since all numbers in `nums` are strictly positive, expanding the right end strictly increases the window sum and advancing the left end strictly decreases it.",
+    "Maintain a running 64-bit `window_sum`; whenever `window_sum > target`, record `right - left + 1` and shrink `left` while the strict inequality still holds."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarray [4, 3] has sum 7 which is not strictly greater than 7; [2, 4, 3] has sum 9 > 7 and length 3."
+    },
+    {
+      "explanation": "The single-element subarray [4] has sum 4 > 3, giving minimum length 1."
+    },
+    {
+      "explanation": "The entire array sums to 4, which is not strictly greater than 4, so return 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minSubArrayLenStrictlyGreater",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

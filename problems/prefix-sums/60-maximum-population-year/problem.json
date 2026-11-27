@@ -1,0 +1,44 @@
+{
+  "title": "Maximum Population Year",
+  "difficulty": "Easy",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Amazon",
+    "Apple",
+    "Bloomberg"
+  ],
+  "description": "You are given a 2D integer array `logs` where `logs[i] = [birth_i, death_i]` denotes the birth and death years of the `i`-th person.\n\nThe population of a year `x` is the number of people alive during year `x`. A person is counted in year `x` if and only if `birth_i <= x < death_i` (they are **not** counted in the year they die).\n\nReturn the **earliest** year with the **maximum** population.",
+  "constraints": [
+    "1 <= logs.length <= 1000",
+    "1950 <= birth_i < death_i <= 2050"
+  ],
+  "hints": [
+    "Since all years lie within `[1950, 2050]`, use a difference array of length `101` indexed by `year - 1950`.",
+    "Increment `diff[birth - 1950]` by `1` and decrement `diff[death - 1950]` by `1`, then scan from 1950 to 2050 updating the answer only on a strict increase (`cur > maxPop`) to preserve the earliest year."
+  ],
+  "examples": [
+    {
+      "explanation": "The maximum population is 1, first achieved in 1993."
+    },
+    {
+      "explanation": "Both 1960 and 1970 have population 2; the earliest such year is 1960."
+    },
+    {
+      "explanation": "All three people are alive starting in 1985, giving the maximum population of 3 in 1985."
+    }
+  ],
+  "timeComplexity": "O(n + Y)",
+  "spaceComplexity": "O(Y)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumPopulation",
+    "params": [
+      {
+        "name": "logs",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Count Substrings Containing Target Multiset",
+  "difficulty": "Medium",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Netflix"
+  ],
+  "description": "You are given two strings `word1` and `word2` consisting of lowercase English letters. Return the total number of contiguous substrings of `word1` that contain every character of `word2` with at least its frequency in `word2` (equivalently, substrings that can be rearranged so that `word2` becomes a prefix).",
+  "constraints": [
+    "1 <= word1.length <= 10^5",
+    "1 <= word2.length <= 10^5",
+    "word1 and word2 consist of lowercase English letters."
+  ],
+  "hints": [
+    "Once a window `word1[left..right]` covers the full multiset of `word2`, every longer window `word1[left..r]` for `r >= right` also covers it.",
+    "Maintain `need[26]` and `missing = word2.length`; while `missing == 0`, add `n - right` to the answer and shrink from `left`."
+  ],
+  "examples": [
+    {
+      "explanation": "Only the entire string \"bcca\" contains at least one 'a', one 'b', and one 'c', giving 1."
+    },
+    {
+      "explanation": "Starting at indices 0, 1, 2, 3, the valid substrings count 4 + 3 + 2 + 1 = 10."
+    },
+    {
+      "explanation": "\"abcabc\" only contains two 'a' characters, while \"aaabc\" requires three, so 0 substrings qualify."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "validSubstringCount",
+    "params": [
+      {
+        "name": "word1",
+        "type": "String"
+      },
+      {
+        "name": "word2",
+        "type": "String"
+      }
+    ],
+    "returns": "long"
+  }
+}

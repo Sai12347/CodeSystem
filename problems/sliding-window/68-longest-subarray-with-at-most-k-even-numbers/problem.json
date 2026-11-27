@@ -1,0 +1,49 @@
+{
+  "title": "Longest Subarray With At Most K Even Numbers",
+  "difficulty": "Easy",
+  "subtopic": "At Most K Elements",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Atlassian"
+  ],
+  "description": "Given an integer array `nums` and a non-negative integer `k`, return the length of the **longest** contiguous subarray containing **at most** `k` even integers.\n\nNote that `0` and negative even integers (such as `-2` and `-4`) are even.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "0 <= k <= nums.length"
+  ],
+  "hints": [
+    "An integer `x` is even if and only if `(x & 1) == 0`, which works identically for positive, zero, and negative values.",
+    "Maintain a sliding window `[left..right]` tracking the count of even elements; shrink `left` whenever `evens > k`, and update the maximum window length."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarray [1, 3, 4, 5] contains only one even number (4) and has maximum length 4."
+    },
+    {
+      "explanation": "Every number is even and k = 0, so no non-empty subarray qualifies; return 0."
+    },
+    {
+      "explanation": "Both [-2, 0, 1, 3] and [0, 1, 3, -4] contain 2 even numbers and have maximum length 4."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestSubarrayAtMostKEvens",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

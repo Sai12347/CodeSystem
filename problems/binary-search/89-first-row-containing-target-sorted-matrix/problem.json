@@ -1,0 +1,51 @@
+{
+  "title": "First Row Containing Target in Row-Sorted Matrix",
+  "difficulty": "Easy",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Adobe",
+    "Oracle"
+  ],
+  "description": "You are given an `m x n` integer matrix `mat` where every row is sorted in non-decreasing order (columns are not necessarily sorted) and an integer `target`. Return the smallest 0-based row index that contains `target`, or `-1` if `target` does not appear in any row.",
+  "constraints": [
+    "1 <= mat.length <= 500",
+    "1 <= mat[i].length <= 500",
+    "-10^9 <= mat[i][j], target <= 10^9",
+    "Every row of mat is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "Scan rows from `0` to `m - 1` so the first match you find is guaranteed to have the smallest row index.",
+    "Skip rows where `target < mat[r][0]` or `target > mat[r][n - 1]`, and run standard binary search on candidate rows for `O(m log n)` time."
+  ],
+  "examples": [
+    {
+      "explanation": "Both row 1 and row 2 contain 5; the smallest row index is 1."
+    },
+    {
+      "explanation": "Target 7 is absent from every row, so return -1."
+    },
+    {
+      "explanation": "Row 0 already contains -2 at index 1, so return 0."
+    }
+  ],
+  "timeComplexity": "O(m log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "firstRowWithTarget",
+    "params": [
+      {
+        "name": "mat",
+        "type": "int[][]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

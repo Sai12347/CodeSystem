@@ -1,0 +1,47 @@
+{
+  "title": "Find Minimum in Rotated Sorted Array II",
+  "difficulty": "Hard",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "Suppose an array of length `n` sorted in non-decreasing order (which may contain duplicate elements) is rotated between `1` and `n` times. Given the rotated array `nums`, return the minimum element of this array. Minimize total operations (`O(log n)` average time, `O(n)` worst-case when all elements are equal) using `O(1)` extra space.",
+  "constraints": [
+    "1 <= nums.length <= 10^4",
+    "-10^4 <= nums[i] <= 10^4",
+    "nums is a non-decreasing array rotated some number of times."
+  ],
+  "hints": [
+    "Compare `nums[mid]` with `nums[hi]`: if `nums[mid] > nums[hi]`, the minimum lies strictly to the right (`lo = mid + 1`); if `nums[mid] < nums[hi]`, the minimum is at or to the left (`hi = mid`).",
+    "When `nums[mid] == nums[hi]`, you cannot tell which side holds the minimum, but `nums[hi]` is safely duplicated at `mid`, so decrement `hi -= 1`."
+  ],
+  "examples": [
+    {
+      "explanation": "The array [1, 3, 5] is unrotated (or rotated 3 times), so its minimum is 1."
+    },
+    {
+      "explanation": "The minimum element in [2, 2, 2, 0, 1] is 0."
+    },
+    {
+      "explanation": "Even with duplicate 3s on both sides of the pivot, the minimum element is 1."
+    }
+  ],
+  "timeComplexity": "O(log n) avg / O(n) worst",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findMin",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

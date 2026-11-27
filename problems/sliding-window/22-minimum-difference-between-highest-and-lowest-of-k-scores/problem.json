@@ -1,0 +1,48 @@
+{
+  "title": "Minimum Difference Between Highest and Lowest of K Scores",
+  "difficulty": "Easy",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft"
+  ],
+  "description": "You are given a 0-indexed integer array `nums`, where `nums[i]` represents the score of the `i`-th student, and an integer `k`. Pick the scores of any `k` students from the array so that the difference between the highest and the lowest of the `k` scores is minimized. Return the minimum possible difference.",
+  "constraints": [
+    "1 <= k <= nums.length <= 10^4",
+    "0 <= nums[i] <= 10^5"
+  ],
+  "hints": [
+    "Once `nums` is sorted, any optimal choice of `k` elements with minimum spread (`max - min`) can be taken as a contiguous window of length `k`.",
+    "Sort `nums` and slide a fixed window of size `k`, tracking the minimum value of `nums[i + k - 1] - nums[i]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Only one score [90] is picked, so max - min = 90 - 90 = 0."
+    },
+    {
+      "explanation": "Picking scores [7, 9] yields 9 - 7 = 2, the minimum difference among all pairs."
+    },
+    {
+      "explanation": "After sorting, the window [86, 87, 91] has spread 91 - 86 = 5, the minimum among all 3-element subsets."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimumDifference",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

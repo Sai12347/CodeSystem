@@ -1,0 +1,53 @@
+{
+  "title": "Number of Subarrays with Bounded Maximum",
+  "difficulty": "Medium",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Bloomberg"
+  ],
+  "description": "Given an integer array `nums` and two integers `left` and `right`, return the number of contiguous non-empty subarrays such that the value of the maximum array element in that subarray is in the closed range `[left, right]`.",
+  "constraints": [
+    "1 <= nums.length <= 10^4",
+    "0 <= nums[i] <= 10^9",
+    "0 <= left <= right <= 10^9"
+  ],
+  "hints": [
+    "Elements strictly greater than `right` act as hard partition walls that no valid subarray can cross.",
+    "Maintain two partition pointers: `last_bad` (most recent index with `nums[k] > right`) and `last_valid` (most recent index with `left <= nums[k] <= right`). At index `i`, exactly `max(0, last_valid - last_bad)` valid subarrays end at `i`."
+  ],
+  "examples": [
+    {
+      "explanation": "The 3 valid subarrays with maximum in [2, 3] are [2], [2, 1], and [3]."
+    },
+    {
+      "explanation": "The 7 valid subarrays are [2] (at index 0), and all 6 non-empty subarrays of [2, 5, 6]."
+    },
+    {
+      "explanation": "Every element exceeds right = 2, so 0 valid subarrays exist."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "numSubarrayBoundedMax",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "left",
+        "type": "int"
+      },
+      {
+        "name": "right",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

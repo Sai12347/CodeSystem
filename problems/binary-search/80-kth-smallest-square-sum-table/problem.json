@@ -1,0 +1,53 @@
+{
+  "title": "Kth Smallest Sum of Squares in Grid",
+  "difficulty": "Medium",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Bloomberg",
+    "Goldman Sachs"
+  ],
+  "description": "Consider a virtual `m x n` grid `M` (1-indexed) where `M[i][j] = i * i + j * j` for `1 <= i <= m` and `1 <= j <= n`. Given integers `m`, `n`, and a 1-indexed 64-bit integer `k`, return the `k`-th smallest value in the grid (counting duplicates with their multiplicity) as a `long`.",
+  "constraints": [
+    "1 <= m, n <= 5 * 10^4",
+    "1 <= k <= m * n"
+  ],
+  "hints": [
+    "Materializing all `m * n` entries is infeasible when `m` and `n` are large. Instead, binary search the answer value `x` in `[2, m^2 + n^2]`.",
+    "For a candidate `x`, count pairs `(i, j)` with `i^2 + j^2 <= x` in `O(m + n)` using a two-pointer staircase: as `i` increases from `1` to `m`, decrement `j` from `n` while `i^2 + j^2 > x`."
+  ],
+  "examples": [
+    {
+      "explanation": "The 2x2 table values are [2, 5, 5, 8], so the 3rd smallest value is 5."
+    },
+    {
+      "explanation": "The 3x3 table values sorted are [2, 5, 5, 8, 10, 10, 13, 13, 18], so the 5th smallest value is 10."
+    },
+    {
+      "explanation": "The 1x4 table values are [2, 5, 10, 17], so the 4th smallest value is 17."
+    }
+  ],
+  "timeComplexity": "O((m + n) log(m^2 + n^2))",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "kthSmallestSquareSum",
+    "params": [
+      {
+        "name": "m",
+        "type": "int"
+      },
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "k",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

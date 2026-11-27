@@ -1,0 +1,54 @@
+{
+  "title": "Most Profit Assigning Work",
+  "difficulty": "Medium",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Bloomberg",
+    "Uber"
+  ],
+  "description": "You have `n` jobs and `m` workers. You are given three integer arrays `difficulty`, `profit`, and `worker` where `difficulty[i]` and `profit[i]` are the difficulty and profit of the `i`-th job, and `worker[j]` is the ability of the `j`-th worker (meaning the `j`-th worker can only complete a job with difficulty at most `worker[j]`). Every worker can be assigned at most one job, but one job can be completed multiple times. Return the maximum total profit achievable after assigning the workers to the jobs.",
+  "constraints": [
+    "1 <= difficulty.length == profit.length <= 10^4",
+    "1 <= worker.length <= 10^4",
+    "1 <= difficulty[i], profit[i], worker[j] <= 10^5"
+  ],
+  "hints": [
+    "Pair each job's `(difficulty[i], profit[i])`, sort jobs by difficulty ascending, and sort `worker` ascending.",
+    "Sweep through sorted workers while advancing a trailing pointer `j` through all jobs with `difficulty <= w`, maintaining the running maximum profit seen so far."
+  ],
+  "examples": [
+    {
+      "explanation": "Workers [4, 5, 6, 7] take jobs of profit [20, 20, 30, 30], giving a total profit of 100."
+    },
+    {
+      "explanation": "All workers have ability below the minimum job difficulty (47), so total profit is 0."
+    },
+    {
+      "explanation": "Workers 92, 85, 84, and 82 each take the job with difficulty 47 and profit 81, while worker 10 earns 0; 4 * 81 = 324."
+    }
+  ],
+  "timeComplexity": "O(n log n + m log m)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxProfitAssignment",
+    "params": [
+      {
+        "name": "difficulty",
+        "type": "int[]"
+      },
+      {
+        "name": "profit",
+        "type": "int[]"
+      },
+      {
+        "name": "worker",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

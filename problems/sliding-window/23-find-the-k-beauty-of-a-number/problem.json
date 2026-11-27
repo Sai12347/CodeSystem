@@ -1,0 +1,48 @@
+{
+  "title": "Find the K-Beauty of a Number",
+  "difficulty": "Easy",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Adobe"
+  ],
+  "description": "The k-beauty of an integer `num` is defined as the number of contiguous substrings of `num` (when written as a base-10 string) of length `k` that represent a non-zero divisor of `num`. Leading zeros in substrings are allowed (for example, `\"04\"` is treated as `4`), while `0` is not a divisor of any value. Given positive integers `num` and `k`, return the k-beauty of `num`.",
+  "constraints": [
+    "1 <= num <= 10^9",
+    "1 <= k <= number of digits in num"
+  ],
+  "hints": [
+    "Convert `num` into its decimal string `s` and slide a fixed window of length `k` over its digits.",
+    "You can maintain the window's integer value in O(1) per digit via `val = (val * 10 + digit) % 10^k` (using 64-bit `long` in Java), then check `val != 0 && num % val == 0`."
+  ],
+  "examples": [
+    {
+      "explanation": "The length-2 substrings of 240 are '24' and '40', both of which divide 240, so return 2."
+    },
+    {
+      "explanation": "The length-2 substrings are '43', '30', '00', '04', '43'; only the two '43' substrings divide 430043."
+    },
+    {
+      "explanation": "Only the leading '1' divides 1000; the three '0' substrings cannot divide 1000."
+    }
+  ],
+  "timeComplexity": "O(d)",
+  "spaceComplexity": "O(d)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "divisorSubstrings",
+    "params": [
+      {
+        "name": "num",
+        "type": "int"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

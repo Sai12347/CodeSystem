@@ -1,0 +1,44 @@
+{
+  "title": "Points That Intersect With Cars",
+  "difficulty": "Easy",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Amazon",
+    "Uber",
+    "Microsoft"
+  ],
+  "description": "You are given a 2D integer array `nums` representing the coordinates of cars parked on a number line. Each car `nums[i] = [start_i, end_i]` covers all integer points `p` such that `start_i <= p <= end_i`.\n\nReturn the number of distinct integer points on the number line that are covered by **at least one** car.",
+  "constraints": [
+    "1 <= nums.length <= 1000",
+    "1 <= start_i <= end_i <= 1000"
+  ],
+  "hints": [
+    "Use a difference array `diff` of size `1002` to mark `diff[start] += 1` and `diff[end + 1] -= 1` for each car.",
+    "Take the prefix sum over `1..1000` and count how many integer points have a strictly positive coverage count."
+  ],
+  "examples": [
+    {
+      "explanation": "The intervals [3, 6], [1, 5], and [4, 7] together cover every integer from 1 through 7, giving 7 points."
+    },
+    {
+      "explanation": "The cars cover {1, 2, 3} and {5, 6, 7, 8}, for a total of 7 covered integer points."
+    },
+    {
+      "explanation": "Points 2 and 10 are covered, giving 2 distinct integer points."
+    }
+  ],
+  "timeComplexity": "O(n + M)",
+  "spaceComplexity": "O(M)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "numberOfPoints",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

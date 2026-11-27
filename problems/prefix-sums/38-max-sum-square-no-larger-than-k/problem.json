@@ -1,0 +1,51 @@
+{
+  "title": "Maximum Sum Square Submatrix No Larger Than K",
+  "difficulty": "Medium",
+  "subtopic": "2D Submatrix Sum",
+  "companies": [
+    "Google",
+    "Meta",
+    "Bloomberg",
+    "Uber"
+  ],
+  "description": "Given an `m x n` integer matrix `grid` and an integer `k`, return the maximum sum of any square submatrix (side length `>= 1`) whose sum is no larger than `k`. It is guaranteed that at least one square submatrix has a sum less than or equal to `k`.",
+  "constraints": [
+    "1 <= grid.length, grid[0].length <= 40",
+    "-10^4 <= grid[i][j] <= 10^4",
+    "-10^9 <= k <= 10^9",
+    "There is guaranteed to be at least one square submatrix with sum <= k."
+  ],
+  "hints": [
+    "Build a 2D prefix sum table `pref` so the sum of any square `[r..r+s-1] x [c..c+s-1]` is computed in O(1).",
+    "Check all squares `(r, c, s)` and maintain the maximum sum that does not exceed `k`, initializing your best value to negative infinity."
+  ],
+  "examples": [
+    {
+      "explanation": "The 2x2 square [[0, 1], [-2, 3]] sums to 2, which equals k = 2."
+    },
+    {
+      "explanation": "Only the 1x1 square [-1] has sum <= 0, so the maximum valid sum is -1."
+    },
+    {
+      "explanation": "The 1x1 square [5] achieves sum 5 <= 6, whereas larger squares have sums 4, -2, 2, 8, or 7, so 5 is optimal."
+    }
+  ],
+  "timeComplexity": "O(m * n * min(m, n))",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxSumSquareSubmatrix",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

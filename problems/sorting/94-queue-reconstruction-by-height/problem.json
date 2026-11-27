@@ -1,0 +1,48 @@
+{
+  "title": "Queue Reconstruction by Height",
+  "difficulty": "Medium",
+  "subtopic": "Custom Comparators",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "You are given an array `people` where `people[i] = [h_i, k_i]` describes the `i`-th person in a queue: they have height `h_i` and there are exactly `k_i` other people standing in front of them who have a height greater than or equal to `h_i`. Reconstruct and return the queue represented by `people`.",
+  "constraints": [
+    "1 <= people.length <= 2000",
+    "0 <= h_i <= 10^6",
+    "0 <= k_i < people.length",
+    "It is guaranteed that the queue can be reconstructed."
+  ],
+  "hints": [
+    "Sorting by `(height ascending, k descending)` lets you place shorter people into their final indices first: a person with `(h, k)` must occupy the `(k + 1)`-th currently empty slot.",
+    "Using a Fenwick tree (Binary Indexed Tree) with binary lifting finds and marks the `(k + 1)`-th empty slot in `O(log n)` time, yielding an `O(n log n)` solution."
+  ],
+  "examples": [
+    {
+      "explanation": "Each person in [[5,0],[7,0],[5,2],[6,1],[4,4],[7,1]] has the exact required count of taller-or-equal people ahead of them."
+    },
+    {
+      "explanation": "Queue [[4,0],[5,0],[2,2],[3,2],[1,4],[6,0]] satisfies every person's (h, k) constraint."
+    },
+    {
+      "explanation": "All people have height 5, so they appear in order of k = 0, 1, 2."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "reconstructQueue",
+    "params": [
+      {
+        "name": "people",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int[][]"
+  }
+}

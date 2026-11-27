@@ -1,0 +1,47 @@
+{
+  "title": "Maximum Number of Events That Can Be Attended",
+  "difficulty": "Medium",
+  "subtopic": "Custom Comparators",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft",
+    "Uber"
+  ],
+  "description": "You are given an array of `events` where `events[i] = [startDay_i, endDay_i]` means event `i` starts on `startDay_i` and ends on `endDay_i` (inclusive). You can attend event `i` on any single day `d` where `startDay_i <= d <= endDay_i`, and you can attend at most one event per day. Return the maximum number of events you can attend.",
+  "constraints": [
+    "1 <= events.length <= 10^5",
+    "events[i].length == 2",
+    "1 <= startDay_i <= endDay_i <= 10^5"
+  ],
+  "hints": [
+    "Sort events by `startDay` ascending and maintain a min-heap of `endDay` for all events that have already started.",
+    "On each active day, discard expired events (`endDay < day`), greedily attend the available event that ends soonest, and whenever the heap is empty jump `day` directly to the next event's `startDay`."
+  ],
+  "examples": [
+    {
+      "explanation": "Attend [1,2] on day 1, [2,3] on day 2, and [3,4] on day 3 for a total of 3 events."
+    },
+    {
+      "explanation": "Attend the two [1, 2] events on days 1 and 2, [2, 3] on day 3, and [3, 4] on day 4 to attend all 4 events."
+    },
+    {
+      "explanation": "Only one event can be attended on day 1, so at most 1 of the three [1,1] events can be attended."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxEvents",
+    "params": [
+      {
+        "name": "events",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

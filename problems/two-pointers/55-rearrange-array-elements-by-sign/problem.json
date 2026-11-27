@@ -1,0 +1,46 @@
+{
+  "title": "Rearrange Array Elements by Sign",
+  "difficulty": "Medium",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Bloomberg"
+  ],
+  "description": "You are given a 0-indexed integer array `nums` of **even** length consisting of an equal number of positive and negative integers.\n\nRearrange the elements of `nums` so that the resulting array satisfies:\n- Every consecutive pair of integers has opposite signs.\n- For all integers with the same sign, their relative order in `nums` is preserved.\n- The rearranged array begins with a positive integer.\n\nReturn the rearranged array.",
+  "constraints": [
+    "2 <= nums.length <= 2 * 10^5",
+    "`nums.length` is even.",
+    "1 <= |nums[i]| <= 10^5",
+    "`nums` consists of an equal number of positive and negative integers."
+  ],
+  "hints": [
+    "Positive integers must occupy even indices (`0, 2, 4, ...`) and negative integers must occupy odd indices (`1, 3, 5, ...`).",
+    "Maintain two partition write pointers `pos = 0` and `neg = 1` advancing by `2` as you scan `nums` once."
+  ],
+  "examples": [
+    {
+      "explanation": "Positives in order are [3, 1, 2] and negatives in order are [-2, -5, -4], interleaving to [3, -2, 1, -5, 2, -4]."
+    },
+    {
+      "explanation": "Starting with the positive value 1 followed by -1 gives [1, -1]."
+    },
+    {
+      "explanation": "Positives [4, 2] and negatives [-1, -3] interleave to [4, -1, 2, -3]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "rearrangeArray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

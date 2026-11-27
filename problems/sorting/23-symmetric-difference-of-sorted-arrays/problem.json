@@ -1,0 +1,50 @@
+{
+  "title": "Symmetric Difference of Two Sorted Arrays",
+  "difficulty": "Easy",
+  "subtopic": "Merge Sort",
+  "companies": [
+    "Google",
+    "Microsoft",
+    "Salesforce",
+    "Atlassian"
+  ],
+  "description": "Given two integer arrays `a` and `b` sorted in non-decreasing order (either may be empty or contain duplicates), return a new integer array containing all distinct elements that appear in `a` or `b`, but not in both, sorted in strictly increasing order.",
+  "constraints": [
+    "0 <= a.length, b.length <= 10^5",
+    "-10^9 <= a[i], b[i] <= 10^9",
+    "Both a and b are sorted in non-decreasing order."
+  ],
+  "hints": [
+    "Walk `a` and `b` together with two pointers `i` and `j` just like the merge step of merge sort.",
+    "When `a[i] == b[j]`, skip every duplicate equal to that shared value in both arrays so none of them enter the result; when one side is strictly smaller, emit it once (deduplicating against the previous output)."
+  ],
+  "examples": [
+    {
+      "explanation": "2 and 4 appear in both arrays and are excluded; 1, 3, and 5 appear in only one array."
+    },
+    {
+      "explanation": "Every distinct value appears in both arrays, so their symmetric difference is empty []."
+    },
+    {
+      "explanation": "When b is empty, all distinct elements of a belong to the symmetric difference: [-4, 0, 2]."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(n + m)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "symmetricDifference",
+    "params": [
+      {
+        "name": "a",
+        "type": "int[]"
+      },
+      {
+        "name": "b",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

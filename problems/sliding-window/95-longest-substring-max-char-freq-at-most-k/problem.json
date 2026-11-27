@@ -1,0 +1,49 @@
+{
+  "title": "Longest Substring Where Max Character Frequency Is At Most K",
+  "difficulty": "Easy",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Meta"
+  ],
+  "description": "You are given a string `s` consisting of lowercase English letters and a non-negative integer `k`. Return the maximum length of a contiguous substring of `s` in which every character occurs at most `k` times.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "0 <= k <= s.length",
+    "s consists of lowercase English letters."
+  ],
+  "hints": [
+    "Maintain a sliding window `[left..right]` and a 26-entry frequency table `cnt`.",
+    "When adding `s[right]` causes `cnt[s[right]] > k`, advance `left` until `cnt[s[right]] <= k` again."
+  ],
+  "examples": [
+    {
+      "explanation": "The substring \"aabbcc\" has length 6 with every character occurring at most 2 times."
+    },
+    {
+      "explanation": "With k = 1, characters cannot repeat; \"abc\" has maximum length 3."
+    },
+    {
+      "explanation": "With k = 0, no character can appear even once, so the maximum length is 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestMaxFreqAtMostK",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

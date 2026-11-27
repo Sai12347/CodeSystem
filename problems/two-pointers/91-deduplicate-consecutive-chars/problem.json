@@ -1,0 +1,44 @@
+{
+  "title": "Deduplicate Consecutive Identical Characters",
+  "difficulty": "Easy",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "LinkedIn"
+  ],
+  "description": "You are given a string `s` of lowercase English letters. Collapse every maximal run of consecutive identical characters into a single occurrence of that character and return the resulting string.",
+  "constraints": [
+    "0 <= s.length <= 10^5",
+    "s consists of lowercase English letters."
+  ],
+  "hints": [
+    "Scan `s` with a fast pointer while remembering the last character written by the slow pointer.",
+    "Append `s[i]` only when it is the first character or differs from `s[i - 1]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Runs \"aa\", \"bbb\", \"cc\", \"a\" collapse into \"abca\"."
+    },
+    {
+      "explanation": "All six 'z' characters collapse into a single \"z\"."
+    },
+    {
+      "explanation": "No two adjacent characters are equal, so \"abcde\" is unchanged."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "deduplicateConsecutive",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "String"
+  }
+}

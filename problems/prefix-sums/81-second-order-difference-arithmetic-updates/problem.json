@@ -1,0 +1,52 @@
+{
+  "title": "Second-Order Difference Array Arithmetic Updates",
+  "difficulty": "Hard",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Google",
+    "Meta",
+    "Goldman Sachs",
+    "Uber"
+  ],
+  "description": "You are given a positive integer `n` and a 2D integer array `updates` where each entry `updates[j] = [l, r, first, step]` defines an arithmetic progression range update. Starting from an all-zero 64-bit integer array `arr` of length `n`, for each update add `first + (i - l) * step` to `arr[i]` for every index `i` satisfying `l <= i <= r`. Return the final array `long[]` after all updates have been applied.",
+  "constraints": [
+    "1 <= n <= 10^5",
+    "0 <= updates.length <= 10^5",
+    "updates[j].length == 4",
+    "0 <= l <= r < n",
+    "-10^6 <= first, step <= 10^6"
+  ],
+  "hints": [
+    "The first-order difference of an arithmetic progression on `[l, r]` jumps by `+first` at `l`, adds constant `+step` on `[l + 1, r]`, and drops by `-last` at `r + 1`, where `last = first + (r - l) * step`.",
+    "Taking one more difference yields only 4 point updates in a 2nd-order difference array `d2` of size `n + 2`: `d2[l] += first`, `d2[l + 1] += step - first`, `d2[r + 1] -= last + step`, and `d2[r + 2] += last` (which remains valid even when `l == r`). Take two prefix sums to recover `arr`."
+  ],
+  "examples": [
+    {
+      "explanation": "Adding 2, 5, 8, 11 to indices 1..4 produces [0, 2, 5, 8, 11]."
+    },
+    {
+      "explanation": "First update gives [1, 2, 3, 4, 0]; second adds [0, 0, 5, 3, 1], summing to [1, 2, 8, 7, 1]."
+    },
+    {
+      "explanation": "Single-element update adds 7 at index 2, and constant step-0 update adds 1 everywhere, yielding [1, 1, 8, 1]."
+    }
+  ],
+  "timeComplexity": "O(n + q)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "applyArithmeticUpdates",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "updates",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "long[]"
+  }
+}

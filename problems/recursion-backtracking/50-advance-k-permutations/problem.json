@@ -1,0 +1,51 @@
+{
+  "title": "Advance K Lexicographical Permutations",
+  "difficulty": "Easy",
+  "subtopic": "Permutations",
+  "companies": [
+    "Microsoft",
+    "Amazon",
+    "Google",
+    "Meta",
+    "Adobe"
+  ],
+  "description": "Given an integer array `nums` (which may contain duplicate values) and a non-negative integer `k`, apply the standard `nextPermutation` operation `k` times and return the resulting array. Each `nextPermutation` step rearranges the array into the lexicographically next greater permutation of its elements; if the array is currently at its lexicographically largest (non-increasing) permutation, `nextPermutation` wraps around to the lexicographically smallest (non-decreasing) permutation.",
+  "constraints": [
+    "1 <= nums.length <= 9",
+    "0 <= nums[i] <= 100",
+    "0 <= k <= 100"
+  ],
+  "hints": [
+    "To compute one `nextPermutation` step in `O(n)`: find the rightmost index `i` with `a[i] < a[i + 1]`, swap `a[i]` with the rightmost `a[j] > a[i]`, and reverse the suffix `a[i + 1..]`.",
+    "If no such `i` exists, the array is already at its largest permutation, so reversing the entire array wraps cleanly back to the smallest permutation."
+  ],
+  "examples": [
+    {
+      "explanation": "Starting at [1, 2, 3], step 1 -> [1, 3, 2], step 2 -> [2, 1, 3]."
+    },
+    {
+      "explanation": "Starting at [3, 2, 1] (the largest permutation), step 1 wraps to [1, 2, 3]."
+    },
+    {
+      "explanation": "With k = 0, no steps are applied so [1, 1, 5] is returned unchanged."
+    }
+  ],
+  "timeComplexity": "O(k * n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "advancePermutations",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

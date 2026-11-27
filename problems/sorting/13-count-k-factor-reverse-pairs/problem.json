@@ -1,0 +1,50 @@
+{
+  "title": "Count K-Factor Reverse Pairs",
+  "difficulty": "Hard",
+  "subtopic": "Merge Sort",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Bloomberg"
+  ],
+  "description": "Given an integer array `nums` of length `n` and a positive integer `k`, return the number of index pairs `(i, j)` such that `0 <= i < j < n` and `nums[i] > k * nums[j]`. Perform the multiplication using 64-bit integer arithmetic so that `k * nums[j]` does not overflow.",
+  "constraints": [
+    "1 <= nums.length <= 5 * 10^4",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= k <= 10^9"
+  ],
+  "hints": [
+    "Because `k >= 1`, `k * x` is monotonically non-decreasing in `x`. Thus, once both halves of merge sort are sorted, you can count valid cross-half pairs in linear time using two pointers before merging.",
+    "In languages with fixed-width integers (such as Java), cast both `nums[i]` and `k * nums[j]` to `long` to avoid 32-bit overflow."
+  ],
+  "examples": [
+    {
+      "explanation": "With k = 2, the valid pairs are (1, 4) since 3 > 2*1 and (3, 4) since 3 > 2*1, giving 2 pairs."
+    },
+    {
+      "explanation": "With k = 3, (0, 2) has 10 > 3*3, (0, 3) has 10 > 3*1, (1, 3) has 4 > 3*1, and (2, 3) does not satisfy 3 > 3*1; total is 3."
+    },
+    {
+      "explanation": "With negative values and k = 2: (-1, -2), (-1, -3), and (-2, -3) all satisfy nums[i] > 2 * nums[j] (-1 > -4, -1 > -6, -2 > -6), giving 3 pairs."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countReversePairs",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

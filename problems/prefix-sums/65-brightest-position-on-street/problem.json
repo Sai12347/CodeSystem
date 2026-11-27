@@ -1,0 +1,46 @@
+{
+  "title": "Brightest Position on Street",
+  "difficulty": "Medium",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Uber",
+    "Netflix"
+  ],
+  "description": "A straight street is represented as an infinite number line. You are given a 2D integer array `lights` where `lights[i] = [position_i, range_i]` indicates a street lamp at `position_i` that illuminates every integer position in the inclusive interval `[position_i - range_i, position_i + range_i]`.\n\nThe **brightness** of an integer position `p` is the number of street lamps illuminating `p`. Return the **brightest** integer position on the street. If multiple positions share the maximum brightness, return the **smallest** one.",
+  "constraints": [
+    "1 <= lights.length <= 10^5",
+    "-10^8 <= position_i <= 10^8",
+    "0 <= range_i <= 10^8"
+  ],
+  "hints": [
+    "Coordinates are too large for a dense difference array, so store only the boundary events in a map: `+1` at `position - range` and `-1` at `position + range + 1`.",
+    "Sort the event positions and sweep from left to right; update the answer only when `curBrightness > maxBrightness` so ties automatically favor the smallest position."
+  ],
+  "examples": [
+    {
+      "explanation": "The lamps cover [-5, -1], [-1, 3], and [0, 6]. Maximum brightness is 2 at -1, 0, 1, 2, 3; the smallest is -1."
+    },
+    {
+      "explanation": "Lamp [1, 0] covers [1, 1] and lamp [0, 1] covers [-1, 1], giving maximum brightness 2 at position 1."
+    },
+    {
+      "explanation": "The single lamp illuminates [-1, 3] with brightness 1 everywhere; the smallest brightest position is -1."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "brightestPosition",
+    "params": [
+      {
+        "name": "lights",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

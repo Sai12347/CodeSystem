@@ -1,0 +1,45 @@
+{
+  "title": "Count Smaller Elements on Left",
+  "difficulty": "Medium",
+  "subtopic": "Merge Sort",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Uber",
+    "Microsoft"
+  ],
+  "description": "Given an integer array `nums` of length `n`, return an integer array `ans` of length `n` where `ans[i]` is the number of indices `j` such that `0 <= j < i` and `nums[j] < nums[i]`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Sort index positions with merge sort so each element remembers its original index.",
+    "When merging sorted left and right index halves, if you place a right-half element `idx[j]` whenever `nums[idx[i]] >= nums[idx[j]]`, the number of left-half elements already placed before it (`i - l`) is the exact number of elements in the left half strictly smaller than `nums[idx[j]]`."
+  ],
+  "examples": [
+    {
+      "explanation": "For [5, 2, 6, 1]: 0 smaller left of 5, 0 left of 2, 2 left of 6 (5 and 2), and 0 left of 1."
+    },
+    {
+      "explanation": "In a strictly increasing array, every element to the left is smaller, giving [0, 1, 2, 3]."
+    },
+    {
+      "explanation": "Equal elements are not strictly smaller, so [3, 3, 4, 2, 4] yields [0, 0, 2, 0, 3]."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSmallerLeft",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

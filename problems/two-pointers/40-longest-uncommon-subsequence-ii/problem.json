@@ -1,0 +1,45 @@
+{
+  "title": "Longest Uncommon Subsequence II",
+  "difficulty": "Medium",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "Given an array of strings `strs`, return the length of the longest uncommon subsequence between them. An uncommon subsequence between an array of strings is a string that is a subsequence of one string in `strs` but is not a subsequence of any other string in `strs`. If no uncommon subsequence exists, return `-1`.",
+  "constraints": [
+    "2 <= strs.length <= 50",
+    "1 <= strs[i].length <= 10",
+    "strs[i] consists of lowercase English letters."
+  ],
+  "hints": [
+    "If any subsequence of `strs[i]` is uncommon, then the entire string `strs[i]` is also uncommon and at least as long.",
+    "Sort `strs` by length descending (or check every string) and test whether `strs[i]` is a subsequence of any other `strs[j]` (`j != i`) using a two-pointer subsequence check."
+  ],
+  "examples": [
+    {
+      "explanation": "Each string of length 3 is not a subsequence of any other string, so the longest uncommon subsequence has length 3."
+    },
+    {
+      "explanation": "Both 'aaa' strings match each other and 'aa' is a subsequence of 'aaa', so no uncommon subsequence exists."
+    },
+    {
+      "explanation": "'aabbcc' appears twice, but 'cb' is not a subsequence of 'aabbcc', giving length 2."
+    }
+  ],
+  "timeComplexity": "O(n^2 * L)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findLUSlength",
+    "params": [
+      {
+        "name": "strs",
+        "type": "String[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

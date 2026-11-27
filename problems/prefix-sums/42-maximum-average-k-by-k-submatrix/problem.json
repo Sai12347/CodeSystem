@@ -1,0 +1,50 @@
+{
+  "title": "Maximum Average of a K by K Submatrix",
+  "difficulty": "Easy",
+  "subtopic": "2D Submatrix Sum",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Apple",
+    "Oracle"
+  ],
+  "description": "Given an `m x n` integer matrix `grid` and an integer `k` (`1 <= k <= min(m, n)`), find the contiguous `k x k` submatrix that has the maximum average value and return this average as a floating-point number. Answers within `10^-5` of the true value are accepted.",
+  "constraints": [
+    "1 <= grid.length, grid[0].length <= 200",
+    "1 <= k <= min(grid.length, grid[0].length)",
+    "-10^4 <= grid[i][j] <= 10^4"
+  ],
+  "hints": [
+    "Maximizing the average of a fixed-size `k x k` submatrix is equivalent to maximizing its sum.",
+    "Build a 2D prefix sum table `pref`, find the maximum `k x k` submatrix sum in O(m * n) time, and divide by `k * k`."
+  ],
+  "examples": [
+    {
+      "explanation": "The bottom-right 2x2 submatrix [[5, 6], [8, 9]] has sum 28, giving average 28 / 4 = 7.0."
+    },
+    {
+      "explanation": "With k = 1, the maximum 1x1 submatrix is [-1], yielding average -1.0."
+    },
+    {
+      "explanation": "The right 2x2 submatrix [[3, -1], [4, 5]] has sum 11, giving maximum average 11 / 4 = 2.75."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "float",
+  "signature": {
+    "kind": "function",
+    "method": "maxAverageSubmatrix",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "double"
+  }
+}

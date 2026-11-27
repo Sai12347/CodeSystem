@@ -1,0 +1,52 @@
+{
+  "title": "Count Sorted Binary Matrix Rows With At Least K Ones",
+  "difficulty": "Easy",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Salesforce",
+    "Atlassian"
+  ],
+  "description": "You are given an `m x n` binary matrix `mat` where every row is sorted in non-decreasing order (`0`s followed by `1`s) and an integer `k`. Return the number of rows in `mat` that contain at least `k` ones in `O(m log n)` time.",
+  "constraints": [
+    "1 <= mat.length <= 500",
+    "1 <= mat[i].length <= 500",
+    "0 <= k <= mat[0].length",
+    "mat[i][j] is either 0 or 1.",
+    "Every row of mat is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "In a row sorted as `0`s then `1`s, binary search the index `firstOne` of the first `1` in `O(log n)` time.",
+    "The number of `1`s in that row is `n - firstOne`; increment the answer whenever `n - firstOne >= k`."
+  ],
+  "examples": [
+    {
+      "explanation": "Row 1 has 2 ones and row 2 has 3 ones, so 2 rows have at least k = 2 ones."
+    },
+    {
+      "explanation": "Rows 0 and 2 each have at least 1 one, giving 2."
+    },
+    {
+      "explanation": "Every row has at least k = 0 ones, so all 2 rows qualify."
+    }
+  ],
+  "timeComplexity": "O(m log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countRowsWithAtLeastKOnes",
+    "params": [
+      {
+        "name": "mat",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

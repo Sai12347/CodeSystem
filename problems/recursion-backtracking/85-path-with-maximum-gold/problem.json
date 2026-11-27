@@ -1,0 +1,49 @@
+{
+  "title": "Path with Maximum Gold",
+  "difficulty": "Medium",
+  "subtopic": "Board Puzzles",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Uber"
+  ],
+  "leetcode": 1219,
+  "description": "In a gold mine represented by an `m x n` integer matrix `grid`, each cell holds a non-negative amount of gold (`0` means empty/impassable). Return the maximum total gold you can collect on a simple 4-directional walk (up, down, left, right) starting and ending at any positive cell, never revisiting a cell, and never stepping into a cell with `0` gold. If no cell contains gold, return `0`.",
+  "constraints": [
+    "1 <= grid.length <= 15",
+    "1 <= grid[i].length <= 15",
+    "0 <= grid[i][j] <= 100",
+    "There are at most 20 cells containing gold."
+  ],
+  "hints": [
+    "Launch DFS backtracking from every cell with `grid[r][c] > 0`, temporarily zeroing out visited cells in-place and restoring them when backtracking.",
+    "Precompute the total gold in each connected component of positive cells so you can skip starting in any component whose total gold cannot beat the current best, and stop early if a component's entire gold is collected."
+  ],
+  "examples": [
+    {
+      "explanation": "The optimal path 9 -> 8 -> 7 collects 24 gold."
+    },
+    {
+      "explanation": "The optimal path 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 collects 28 gold."
+    },
+    {
+      "explanation": "There are no cells with positive gold, so return 0."
+    }
+  ],
+  "timeComplexity": "O(G * 3^G)",
+  "spaceComplexity": "O(G)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "getMaximumGold",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

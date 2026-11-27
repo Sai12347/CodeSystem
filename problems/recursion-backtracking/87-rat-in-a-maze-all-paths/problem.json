@@ -1,0 +1,47 @@
+{
+  "title": "Rat in a Maze All Paths",
+  "difficulty": "Medium",
+  "subtopic": "Board Puzzles",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Meta",
+    "Adobe"
+  ],
+  "description": "Given an `n x n` binary matrix `maze` where `1` represents an open cell and `0` represents a blocked cell, a rat starts at `(0, 0)` and wants to reach `(n - 1, n - 1)`. At each step, the rat can move one cell Down (`'D'`), Left (`'L'`), Right (`'R'`), or Up (`'U'`) into an open cell, and no cell may be visited more than once. Return a list of all distinct valid paths from `(0, 0)` to `(n - 1, n - 1)` sorted in lexicographical order. If `(0, 0)` or `(n - 1, n - 1)` is `0`, or no path exists, return an empty list `[]`. If `n == 1` and `maze[0][0] == 1`, return `[\"\"]`.",
+  "constraints": [
+    "1 <= maze.length <= 5",
+    "maze[i].length == maze.length",
+    "maze[i][j] is 0 or 1."
+  ],
+  "hints": [
+    "Explore the four directions in alphabetical order `D, L, R, U` during DFS backtracking so valid paths are naturally emitted in exact lexicographical order.",
+    "Mark each visited cell as `0` before recursing and restore it to `1` on backtrack; handle `maze[0][0] == 0` and `maze[n - 1][n - 1] == 0` up front."
+  ],
+  "examples": [
+    {
+      "explanation": "On this 4x4 maze, the two simple paths in lexicographical order are \"DDRDRR\" and \"DRDDRR\"."
+    },
+    {
+      "explanation": "On an open 2x2 maze, the rat can go Down then Right (\"DR\") or Right then Down (\"RD\")."
+    },
+    {
+      "explanation": "The destination cell (1, 1) is blocked, so no valid path exists."
+    }
+  ],
+  "timeComplexity": "O(3^(n^2))",
+  "spaceComplexity": "O(n^2)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findMazePaths",
+    "params": [
+      {
+        "name": "maze",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "List<String>"
+  }
+}

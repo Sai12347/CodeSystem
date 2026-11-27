@@ -1,0 +1,50 @@
+{
+  "title": "Count Substrings Where Every Character Appears Exactly K Times",
+  "difficulty": "Hard",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Google",
+    "Meta",
+    "Goldman Sachs",
+    "Uber"
+  ],
+  "description": "You are given a string `s` consisting of lowercase English letters and a positive integer `k`. Return the total number of non-empty contiguous substrings of `s` in which every character that appears in the substring occurs **exactly** `k` times.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "1 <= k <= s.length",
+    "s consists of lowercase English letters."
+  ],
+  "hints": [
+    "There are at most 26 distinct lowercase letters, so any valid substring with `d` distinct characters must have exact length `d * k` (`1 <= d <= 26`).",
+    "For each `d` from `1` to `26` with `d * k <= s.length`, slide a fixed window of length `d * k` and count windows where exactly `d` characters have frequency `k`."
+  ],
+  "examples": [
+    {
+      "explanation": "Valid substrings where every occurring character appears twice are \"aa\", \"bb\", \"cc\", \"aabb\", \"bbcc\", and \"aabbcc\" (6 total)."
+    },
+    {
+      "explanation": "Only \"abab\" and \"baba\" have every present character appearing exactly 2 times."
+    },
+    {
+      "explanation": "With k = 1, every non-empty substring of \"abc\" has each occurring character once, giving 6 substrings."
+    }
+  ],
+  "timeComplexity": "O(26 * n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countExactKFreqSubstrings",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

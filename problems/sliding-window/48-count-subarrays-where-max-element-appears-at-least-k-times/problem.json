@@ -1,0 +1,49 @@
+{
+  "title": "Count Subarrays Where Max Element Appears at Least K Times",
+  "difficulty": "Medium",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta"
+  ],
+  "description": "You are given an integer array `nums` and a positive integer `k`.\n\nReturn the number of contiguous subarrays where the **maximum** element of the entire array `nums` appears **at least** `k` times in that subarray.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^6",
+    "1 <= k <= 10^5"
+  ],
+  "hints": [
+    "First find `mx = max(nums)` in a single pass. Now you only need to count subarrays containing at least `k` occurrences of `mx`.",
+    "Maintain a sliding window `[left..right]` containing fewer than `k` copies of `mx`; whenever `count == k`, advance `left` until `count < k`, and add `left` (the number of valid start indices `0..left-1`) to the answer."
+  ],
+  "examples": [
+    {
+      "explanation": "The maximum element is 3; the 6 subarrays containing at least two 3s are [1,3,2,3], [1,3,2,3,3], [3,2,3], [3,2,3,3], [2,3,3], and [3,3]."
+    },
+    {
+      "explanation": "The maximum element 4 appears only once in the array, so no subarray contains it 3 times."
+    },
+    {
+      "explanation": "The maximum element 5 appears at every index, so all 6 non-empty subarrays contain at least one 5."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSubarrays",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Letter Case Permutation",
+  "difficulty": "Easy",
+  "subtopic": "Permutations",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "leetcode": 784,
+  "description": "Given a string `s` consisting of lowercase English letters, uppercase English letters, and digits, you can transform every letter individually to be lowercase or uppercase to create another string. Return a list of all possible strings that can be formed. You may return the strings in any order.",
+  "constraints": [
+    "1 <= s.length <= 12",
+    "s consists of lowercase English letters, uppercase English letters, and digits."
+  ],
+  "hints": [
+    "Traverse the characters of `s` with index `idx`: if `s[idx]` is a digit, keep it fixed and move to `idx + 1`.",
+    "If `s[idx]` is a letter, branch into two recursive calls \u2014 one with the lowercase form and one with the uppercase form."
+  ],
+  "examples": [
+    {
+      "explanation": "Toggling the two letters 'a' and 'b' yields 4 strings: [\"a1b2\", \"a1B2\", \"A1b2\", \"A1B2\"]."
+    },
+    {
+      "explanation": "Only 'z' is a letter, yielding [\"3z4\", \"3Z4\"]."
+    },
+    {
+      "explanation": "With no letters, only the original string \"12345\" can be formed."
+    }
+  ],
+  "timeComplexity": "O(n * 2^L)",
+  "spaceComplexity": "O(n)",
+  "compare": "sorted",
+  "signature": {
+    "kind": "function",
+    "method": "letterCasePermutation",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "List<String>"
+  }
+}

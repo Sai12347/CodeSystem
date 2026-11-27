@@ -1,0 +1,51 @@
+{
+  "title": "Minimize Max Distance to Gas Station",
+  "difficulty": "Hard",
+  "subtopic": "Search on Answer Space",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Uber",
+    "Bloomberg"
+  ],
+  "description": "You are given a strictly increasing integer array `stations` representing the positions of existing gas stations along a highway, and an integer `k`.\n\nYou must add `k` new gas stations anywhere along the highway (new stations may be placed at non-integer real coordinates). Return the **smallest possible** value of the maximum distance between any two adjacent gas stations. Answers within `10^-5` of the exact value are accepted.",
+  "constraints": [
+    "2 <= stations.length <= 2000",
+    "0 <= stations[i] <= 10^8",
+    "stations is sorted in strictly increasing order.",
+    "1 <= k <= 10^6"
+  ],
+  "hints": [
+    "Binary search the maximum allowed gap `d` as a floating-point number over `[0, maxAdjacentGap]` for ~80-100 iterations.",
+    "To make every sub-segment of an existing gap `g` have length `<= d`, you need `ceil(g / d) - 1` (or `floor(g / d)` for continuous search) new stations inside that gap; check whether the sum across all gaps is `<= k`."
+  ],
+  "examples": [
+    {
+      "explanation": "Adding one station at the midpoint of each of the 9 unit gaps reduces the maximum adjacent distance to 0.5."
+    },
+    {
+      "explanation": "Splitting the largest gap [65, 84] (length 19) into two 9.5 segments leaves [84, 98] (length 14.0) as the maximum."
+    },
+    {
+      "explanation": "Placing 3 evenly spaced stations inside [0, 10] creates 4 equal gaps of 2.5."
+    }
+  ],
+  "timeComplexity": "O(n log(D / eps))",
+  "spaceComplexity": "O(1)",
+  "compare": "float",
+  "signature": {
+    "kind": "function",
+    "method": "minmaxGasDist",
+    "params": [
+      {
+        "name": "stations",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "double"
+  }
+}

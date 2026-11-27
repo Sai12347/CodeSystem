@@ -1,0 +1,44 @@
+{
+  "title": "Longest Alternating Subarray",
+  "difficulty": "Easy",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Amazon",
+    "Adobe",
+    "Bloomberg"
+  ],
+  "description": "You are given a 0-indexed integer array `nums`. A contiguous subarray `s` of length `m >= 2` is called alternating if `s[1] - s[0] == 1` and for every `k` from `1` to `m - 1`, `s[k] - s[k - 1] == (-1)^(k - 1)` (that is, differences alternate `+1, -1, +1, -1, ...`). Return the maximum length of all alternating subarrays in `nums`, or `-1` if no such subarray exists.",
+  "constraints": [
+    "2 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^5"
+  ],
+  "hints": [
+    "Once `nums[i + 1] - nums[i] == 1`, a valid alternating subarray repeats the two values `nums[i]` and `nums[i + 1]`, so expand `j` while `nums[j] == nums[j - 2]`.",
+    "When the expansion stops at `j`, jump the slow pointer to `i = j - 1` (not `j`) because `(nums[j - 1], nums[j])` might start a new `+1` alternating run."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarray [3, 4, 3, 4] has differences +1, -1, +1 and length 4."
+    },
+    {
+      "explanation": "Both [4, 5] and [5, 6] are valid alternating subarrays of length 2."
+    },
+    {
+      "explanation": "No adjacent pair increases by +1, so return -1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "alternatingSubarray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

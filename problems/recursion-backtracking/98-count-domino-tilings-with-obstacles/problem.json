@@ -1,0 +1,48 @@
+{
+  "title": "Count Domino Tilings With Obstacles",
+  "difficulty": "Medium",
+  "subtopic": "Board Puzzles",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Goldman Sachs"
+  ],
+  "description": "Given an `m x n` binary matrix `grid` where `0` denotes an empty square and `1` denotes a blocked obstacle, return the number of distinct ways to completely tile all empty (`0`) squares with non-overlapping `1 x 2` (horizontal) and `2 x 1` (vertical) dominoes without placing any domino on a blocked (`1`) square. If there are no empty squares, return `1`.",
+  "constraints": [
+    "1 <= grid.length <= 24",
+    "1 <= grid[i].length <= 24",
+    "1 <= m * n <= 24",
+    "grid[i][j] is 0 or 1."
+  ],
+  "hints": [
+    "Transpose the grid if needed so the width `W = min(m, n)` is at most `4` (since `m * n <= 24`), keeping the broken-profile bitmask state space to at most `2^4 = 16` states.",
+    "Process cells in row-major order maintaining a `W`-bit frontier bitmask indicating which cells on the boundary are already covered by vertical dominoes extending from the previous row."
+  ],
+  "examples": [
+    {
+      "explanation": "A 2x2 open board can be tiled in 2 ways: two horizontal dominoes or two vertical dominoes."
+    },
+    {
+      "explanation": "A 2x3 open board can be tiled in 3 distinct ways."
+    },
+    {
+      "explanation": "With 3 empty squares (odd count), no domino tiling is possible, so return 0."
+    }
+  ],
+  "timeComplexity": "O(m * n * 2^(min(m, n)))",
+  "spaceComplexity": "O(2^(min(m, n)))",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countDominoTilings",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "title": "Largest Number in K Swaps",
+  "difficulty": "Medium",
+  "subtopic": "Permutations",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Goldman Sachs",
+    "Oracle"
+  ],
+  "description": "Given a string `s` of decimal digits (`'0'`-`'9'`) and a non-negative integer `k`, return the lexicographically largest string that can be obtained by performing at most `k` swaps of any two character positions in `s`. Leading zeros are treated as ordinary digit characters and preserved.",
+  "constraints": [
+    "1 <= s.length <= 12",
+    "s consists only of digits '0'-'9'.",
+    "0 <= k <= 6"
+  ],
+  "hints": [
+    "Process positions `idx` from left to right; if `s[idx]` is already the maximum digit in `s[idx..]`, advance without spending a swap.",
+    "When a strictly larger maximum digit `maxDigit` exists in `s[idx + 1..]`, try swapping `s[idx]` with EVERY occurrence of `maxDigit` in `s[idx + 1..]` because tie-breaking among duplicate max digits matters for subsequent swaps."
+  ],
+  "examples": [
+    {
+      "explanation": "Reversing '1234567' into '7654321' takes 3 swaps (1<->7, 2<->6, 3<->5), which is within k = 4."
+    },
+    {
+      "explanation": "With k = 2 on '4577', swapping index 0 ('4') with index 3 ('7') gives '7574', then swapping index 1 ('5') with index 2 ('7') yields '7754' (better than '7745')."
+    },
+    {
+      "explanation": "With k = 0 swaps allowed, the string '901' remains unchanged."
+    }
+  ],
+  "timeComplexity": "O(n^k)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "largestNumberInKSwaps",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "String"
+  }
+}

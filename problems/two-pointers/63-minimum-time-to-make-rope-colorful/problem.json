@@ -1,0 +1,49 @@
+{
+  "title": "Minimum Time to Make Rope Colorful",
+  "difficulty": "Medium",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Microsoft",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "Alice has `n` balloons arranged on a rope, represented by a 0-indexed string `colors` where `colors[i]` is the color of the `i`-th balloon. Removing the `i`-th balloon takes `neededTime[i]` seconds.\n\nAlice wants the rope to be **colorful**, meaning no two consecutive balloons have the same color.\n\nReturn the **minimum** total time needed to make the rope colorful.",
+  "constraints": [
+    "1 <= colors.length == neededTime.length <= 10^5",
+    "1 <= neededTime[i] <= 10^4",
+    "`colors` contains only lowercase English letters."
+  ],
+  "hints": [
+    "Partition the rope into maximal contiguous runs of identical colors using two pointers `i` and `j`.",
+    "In each same-color run, you must remove every balloon except one; keeping the balloon with the maximum `neededTime` minimizes removal cost (`run_sum - run_max`)."
+  ],
+  "examples": [
+    {
+      "explanation": "Only indices 2 and 3 share a color ('a') with times 3 and 4; removing index 2 costs 3."
+    },
+    {
+      "explanation": "No two adjacent balloons share a color, so 0 time is needed."
+    },
+    {
+      "explanation": "The first run \"aa\" costs min(1, 2) = 1 and the last run \"aa\" costs min(4, 1) = 1, totaling 2."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minCost",
+    "params": [
+      {
+        "name": "colors",
+        "type": "String"
+      },
+      {
+        "name": "neededTime",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

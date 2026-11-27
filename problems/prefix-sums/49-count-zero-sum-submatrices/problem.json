@@ -1,0 +1,45 @@
+{
+  "title": "Count Submatrices With Zero Sum",
+  "difficulty": "Hard",
+  "subtopic": "2D Submatrix Sum",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Goldman Sachs"
+  ],
+  "description": "You are given an `m x n` integer matrix `grid` (entries may be positive, negative, or zero).\n\nReturn the total number of non-empty rectangular submatrices of `grid` whose elements sum to `0`.",
+  "constraints": [
+    "1 <= m, n <= 40",
+    "-10^4 <= grid[i][j] <= 10^4"
+  ],
+  "hints": [
+    "Fix every pair of top and bottom rows `(r1, r2)` and maintain the compressed 1D column sums `col[c]` for `c = 0..n-1`.",
+    "For each fixed row pair, count 1D subarrays of `col` with sum `0` in `O(n)` time using a prefix-sum frequency hash map initialized with `{0: 1}`."
+  ],
+  "examples": [
+    {
+      "explanation": "The 5 zero-sum submatrices are both 1x2 rows ([1, -1] and [-1, 1]), both 2x1 columns, and the full 2x2 grid."
+    },
+    {
+      "explanation": "All 9 non-empty submatrices of the 2x2 zero matrix have sum 0."
+    },
+    {
+      "explanation": "All entries are positive, so no submatrix can sum to 0."
+    }
+  ],
+  "timeComplexity": "O(m^2 * n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countZeroSumSubmatrices",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

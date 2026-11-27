@@ -1,0 +1,45 @@
+{
+  "title": "Find the Highest Altitude",
+  "difficulty": "Easy",
+  "subtopic": "1D Prefix Sum",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "A biker goes on a road trip consisting of `n + 1` points at different altitudes. The biker starts the trip at point `0` with altitude equal to `0`. You are given an integer array `gain` of length `n` where `gain[i]` is the net gain in altitude between points `i` and `i + 1` for all `0 <= i < n`. Return the highest altitude reached at any point during the trip.",
+  "constraints": [
+    "1 <= gain.length <= 10^5",
+    "-100 <= gain[i] <= 100"
+  ],
+  "hints": [
+    "The altitude at point `i + 1` is simply the running prefix sum of `gain[0..i]`.",
+    "Remember that the biker starts at altitude `0`, so initialize your maximum altitude to `0` before scanning `gain`."
+  ],
+  "examples": [
+    {
+      "explanation": "The altitudes along the trip are [0, -5, -4, 1, 1, -6], so the highest altitude is 1."
+    },
+    {
+      "explanation": "The altitudes are [0, -4, -7, -9, -10, -6, -3, -1]; the highest point is the starting altitude 0."
+    },
+    {
+      "explanation": "The altitudes are [0, 10, 30, 25, 40], reaching a maximum of 40 at the final point."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "largestAltitude",
+    "params": [
+      {
+        "name": "gain",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

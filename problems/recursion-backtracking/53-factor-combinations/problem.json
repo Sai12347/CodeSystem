@@ -1,0 +1,45 @@
+{
+  "title": "Factor Combinations",
+  "difficulty": "Medium",
+  "subtopic": "Combinations",
+  "companies": [
+    "LinkedIn",
+    "Uber",
+    "Amazon",
+    "Google",
+    "Microsoft"
+  ],
+  "description": "Numbers can be written as a product of their factors greater than `1`. Given a positive integer `n`, return all unique combinations of factors strictly greater than `1` whose product equals `n`, excluding the trivial single-element factorization `[n]`. If `n` is `1` or prime, return an empty list. Combinations and factors within each combination may be returned in any order.",
+  "constraints": [
+    "1 <= n <= 10000"
+  ],
+  "hints": [
+    "Generate factorizations in non-decreasing order by passing a minimum factor `start` to avoid duplicate permutations of the same factors.",
+    "At any remaining product `rem`, you only need to test candidate factors `f` up to `floor(sqrt(rem))`: whenever `f` divides `rem`, emit `path + [f, rem // f]` and recurse on `(f, rem // f)`."
+  ],
+  "examples": [
+    {
+      "explanation": "12 factors into [2, 6], [3, 4], and [2, 2, 3]."
+    },
+    {
+      "explanation": "37 is prime, so it has no non-trivial factor combinations; return []."
+    },
+    {
+      "explanation": "32 = 2^5 has six factor combinations: [2, 16], [4, 8], [2, 2, 8], [2, 4, 4], [2, 2, 2, 4], [2, 2, 2, 2, 2]."
+    }
+  ],
+  "timeComplexity": "O(n^(1/2) * F(n))",
+  "spaceComplexity": "O(log n)",
+  "compare": "sortedDeep",
+  "signature": {
+    "kind": "function",
+    "method": "getFactors",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "List<List<Integer>>"
+  }
+}

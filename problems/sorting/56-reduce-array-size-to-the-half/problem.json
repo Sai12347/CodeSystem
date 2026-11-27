@@ -1,0 +1,46 @@
+{
+  "title": "Reduce Array Size to the Half",
+  "difficulty": "Medium",
+  "subtopic": "Heap Sort",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "You are given an integer array `arr`. You may choose a set of integers and remove all occurrences of those integers from `arr`. Return the minimum size of the chosen set such that at least half of the elements in `arr` (i.e. `ceil(arr.length / 2)`) are removed.",
+  "constraints": [
+    "2 <= arr.length <= 10^5",
+    "arr.length is even.",
+    "1 <= arr[i] <= 10^5"
+  ],
+  "hints": [
+    "To remove at least half the array using the fewest distinct values, always remove the most frequent values first.",
+    "Count the frequency of each value and extract frequencies from a max-heap until the removed count reaches `n / 2`."
+  ],
+  "examples": [
+    {
+      "explanation": "Frequencies are 3:4, 5:3, 2:2, 7:1. Removing {3, 5} removes 7 >= 5 elements, so minimum set size is 2."
+    },
+    {
+      "explanation": "All 6 elements are 7, so removing {7} removes all 6 >= 3 elements; answer is 1."
+    },
+    {
+      "explanation": "All 4 elements are distinct, so any 2 distinct elements remove 2 >= 2 elements; answer is 2."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minSetSize",
+    "params": [
+      {
+        "name": "arr",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

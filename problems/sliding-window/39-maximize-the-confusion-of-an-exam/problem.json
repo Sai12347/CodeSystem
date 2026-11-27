@@ -1,0 +1,50 @@
+{
+  "title": "Maximize the Confusion of an Exam",
+  "difficulty": "Medium",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "A teacher is writing a test with `n` true/false questions represented by a string `answerKey`, where `answerKey[i]` is either `'T'` or `'F'`. You are also given an integer `k`, the maximum number of times you may flip a character (`'T'` to `'F'` or `'F'` to `'T'`). Return the maximum number of consecutive `'T'`s or `'F'`s in the answer key after performing at most `k` flips.",
+  "constraints": [
+    "1 <= answerKey.length <= 10^5",
+    "answerKey[i] is either 'T' or 'F'.",
+    "1 <= k <= answerKey.length"
+  ],
+  "hints": [
+    "A window `[l, r]` can be made all `'T'` or all `'F'` in at most `k` flips if and only if `min(countT, countF) <= k`.",
+    "Expand `r` across `answerKey` and shrink `l` whenever `min(countT, countF) > k`, tracking the maximum window length `r - l + 1`."
+  ],
+  "examples": [
+    {
+      "explanation": "Flipping both 'F's to 'T' (or both 'T's to 'F') produces 4 consecutive identical answers."
+    },
+    {
+      "explanation": "Flipping one 'T' or one 'F' yields 'TTFT' or 'TFFF' with 3 consecutive identical answers."
+    },
+    {
+      "explanation": "Flipping the middle 'F' at index 5 yields 'TTFT' + 'TTTT' = 5 consecutive 'T's (or index 2 gives 'TTTTTFTT', also 5)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxConsecutiveAnswers",
+    "params": [
+      {
+        "name": "answerKey",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

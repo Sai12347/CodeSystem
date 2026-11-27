@@ -1,0 +1,49 @@
+{
+  "title": "Append Characters to String to Make Subsequence",
+  "difficulty": "Medium",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given two strings `s` and `t` consisting only of lowercase English letters. Return the minimum number of characters that need to be appended to the end of `s` so that `t` becomes a subsequence of `s`.",
+  "constraints": [
+    "1 <= s.length, t.length <= 10^5",
+    "s and t consist only of lowercase English letters."
+  ],
+  "hints": [
+    "Greedily match the longest possible prefix of `t` as a subsequence of `s` using two pointers `i` and `j`.",
+    "Every remaining unmatched character in `t[j:]` must be appended to `s`, so the answer is `len(t) - j`."
+  ],
+  "examples": [
+    {
+      "explanation": "'co' already appears as a subsequence of 'coaching'; appending 'ding' (4 characters) completes 'coding'."
+    },
+    {
+      "explanation": "'a' is already a subsequence of 'abcde', so 0 characters are needed."
+    },
+    {
+      "explanation": "None of 'abcde' matches 'z', so all 5 characters must be appended."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "appendCharacters",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "t",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

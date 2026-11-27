@@ -1,0 +1,44 @@
+{
+  "title": "Flip String to Monotone Increasing",
+  "difficulty": "Medium",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta"
+  ],
+  "description": "A binary string is monotone increasing if it consists of zero or more `'0'`s followed by zero or more `'1'`s. You are given a binary string `s`. In one operation you may flip any `'0'` to `'1'` or any `'1'` to `'0'`. Return the minimum number of flips required to make `s` monotone increasing.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s[i] is either '0' or '1'."
+  ],
+  "hints": [
+    "Every monotone increasing string has a partition index where all characters before it become '0' and all characters from it onward become '1'.",
+    "Track the count of '1's to the left of the partition and '0's to the right; their sum is the exact flip cost for that split."
+  ],
+  "examples": [
+    {
+      "explanation": "Flip the last '0' to '1' to get \"00111\", taking 1 flip."
+    },
+    {
+      "explanation": "Flip two characters to obtain \"011111\" (or \"000111\"), taking 2 flips."
+    },
+    {
+      "explanation": "Flip the two '1's to '0' to obtain \"00000000\", taking 2 flips."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minFlipsMonoIncr",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

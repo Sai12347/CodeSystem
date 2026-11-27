@@ -1,0 +1,50 @@
+{
+  "title": "Find the Smallest Divisor Given a Threshold",
+  "difficulty": "Medium",
+  "subtopic": "Search on Answer Space",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Uber"
+  ],
+  "description": "You are given an array of positive integers `nums` and an integer `threshold`.\n\nChoose a positive integer divisor `d`, divide every element in `nums` by `d`, and sum the results where each division is rounded **up** to the nearest integer (`ceil(nums[i] / d)`).\n\nReturn the **smallest** positive integer divisor `d` such that the resulting sum is less than or equal to `threshold`.",
+  "constraints": [
+    "1 <= nums.length <= 5 * 10^4",
+    "1 <= nums[i] <= 10^6",
+    "nums.length <= threshold <= 10^6"
+  ],
+  "hints": [
+    "As the divisor `d` increases, `sum(ceil(nums[i] / d))` is monotonically non-increasing.",
+    "Binary search `d` over `[1, max(nums)]`, computing `ceil(x / d)` cleanly with integer arithmetic as `(x + d - 1) // d`."
+  ],
+  "examples": [
+    {
+      "explanation": "With d = 5, ceil sums are 1 + 1 + 1 + 2 = 5 <= 6, whereas d = 4 gives 1 + 1 + 2 + 3 = 7 > 6."
+    },
+    {
+      "explanation": "Since threshold equals nums.length = 5, every quotient must be 1, requiring d = max(nums) = 44."
+    },
+    {
+      "explanation": "Even with d = 1, the sum 21212 + 10101 + 12121 = 43434 is well within threshold 1000000."
+    }
+  ],
+  "timeComplexity": "O(n log M)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "smallestDivisor",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "threshold",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

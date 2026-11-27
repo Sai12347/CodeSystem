@@ -1,0 +1,46 @@
+{
+  "title": "Relative Ranks",
+  "difficulty": "Easy",
+  "subtopic": "Heap Sort",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Apple",
+    "LinkedIn"
+  ],
+  "description": "You are given an integer array `score` of length `n`, where `score[i]` is the score of the `i`-th athlete in a competition. All scores are unique. Athletes are ranked in descending order of score: 1st place receives `\"Gold Medal\"`, 2nd place receives `\"Silver Medal\"`, 3rd place receives `\"Bronze Medal\"`, and the `r`-th place athlete (`r >= 4`) receives the string representation of `r`. Return a string array `answer` of length `n` where `answer[i]` is the rank of the `i`-th athlete.",
+  "constraints": [
+    "1 <= score.length <= 10^4",
+    "0 <= score[i] <= 10^6",
+    "All values in score are unique."
+  ],
+  "hints": [
+    "Pair each score with its original index so you can place the rank string back in the right position.",
+    "Push `(-score[i], i)` into a heap (or sort indices by descending score) and assign ranks `1..n` as you pop."
+  ],
+  "examples": [
+    {
+      "explanation": "Scores [5, 4, 3, 2, 1] are already descending, giving Gold, Silver, Bronze, '4', '5'."
+    },
+    {
+      "explanation": "Order of scores is 10(idx 0), 9(idx 3), 8(idx 2), 4(idx 4), 3(idx 1)."
+    },
+    {
+      "explanation": "Single athlete receives 'Gold Medal'."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findRelativeRanks",
+    "params": [
+      {
+        "name": "score",
+        "type": "int[]"
+      }
+    ],
+    "returns": "String[]"
+  }
+}

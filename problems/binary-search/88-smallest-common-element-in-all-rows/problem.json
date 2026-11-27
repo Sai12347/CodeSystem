@@ -1,0 +1,47 @@
+{
+  "title": "Find Smallest Common Element in All Rows",
+  "difficulty": "Medium",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Microsoft",
+    "Amazon",
+    "Meta",
+    "Google"
+  ],
+  "description": "You are given an `m x n` integer matrix `mat` where every row is sorted in strictly increasing order. Return the smallest integer that is present in every row of `mat`. If there is no common element across all rows, return `-1`.",
+  "constraints": [
+    "1 <= mat.length <= 500",
+    "1 <= mat[i].length <= 500",
+    "1 <= mat[i][j] <= 10^4",
+    "Every row of mat is sorted in strictly increasing order."
+  ],
+  "hints": [
+    "Any common element must appear in row `0`, and row `0` is already sorted in ascending order.",
+    "For each candidate `x` in row `0`, binary search for `x` in rows `1..m-1`. You can optionally maintain a per-row lower bound index so each row is searched monotonically."
+  ],
+  "examples": [
+    {
+      "explanation": "The value 5 appears in all four rows and no smaller element appears in all rows."
+    },
+    {
+      "explanation": "Both 2 and 3 appear in all rows; the smallest common element is 2."
+    },
+    {
+      "explanation": "Row 0 and row 1 share no elements, so return -1."
+    }
+  ],
+  "timeComplexity": "O(m * n * log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "smallestCommonElement",
+    "params": [
+      {
+        "name": "mat",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

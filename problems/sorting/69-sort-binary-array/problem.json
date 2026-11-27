@@ -1,0 +1,45 @@
+{
+  "title": "Sort Binary Array",
+  "difficulty": "Easy",
+  "subtopic": "Dutch Flag",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Adobe",
+    "Oracle"
+  ],
+  "description": "Given an integer array `nums` containing only `0`s and `1`s, sort the array in non-decreasing order (all `0`s followed by all `1`s) in a single pass using constant extra space, and return the sorted array.",
+  "constraints": [
+    "0 <= nums.length <= 10^5",
+    "nums[i] is either 0 or 1."
+  ],
+  "hints": [
+    "This is the two-color special case of the Dutch National Flag partitioning problem.",
+    "Maintain a pointer `lo` for the next `0` position and swap every `0` encountered into `nums[lo]` while advancing `lo`."
+  ],
+  "examples": [
+    {
+      "explanation": "Three 0s followed by two 1s give [0, 0, 0, 1, 1]."
+    },
+    {
+      "explanation": "Already sorted with all 0s before all 1s."
+    },
+    {
+      "explanation": "Reverse-sorted binary array becomes [0, 0, 1, 1, 1]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "sortBinaryArray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

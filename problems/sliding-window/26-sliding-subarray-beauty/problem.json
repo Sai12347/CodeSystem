@@ -1,0 +1,54 @@
+{
+  "title": "Sliding Subarray Beauty",
+  "difficulty": "Medium",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Bloomberg"
+  ],
+  "description": "Given an integer array `nums` containing `n` integers, find the beauty of each contiguous subarray of size `k`. The beauty of a subarray is its `x`-th smallest integer (1-indexed) if that integer is negative, or `0` if there are fewer than `x` negative integers in the subarray. Return an integer array of length `n - k + 1` containing the beauty of every length-`k` subarray in order.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= k <= nums.length",
+    "1 <= x <= k",
+    "-50 <= nums[i] <= 50"
+  ],
+  "hints": [
+    "Notice the tight value range `-50 <= nums[i] <= 50`: only 50 possible negative values exist!",
+    "Maintain a fixed-size frequency array of length 101 (offset by +50) as the window slides, and scan indices `0..49` in O(50) time per window to find the `x`-th smallest negative integer."
+  ],
+  "examples": [
+    {
+      "explanation": "Length-3 windows are [1,-1,-3] (2nd smallest -1), [-1,-3,-2] (2nd smallest -2), and [-3,-2,3] (2nd smallest -2)."
+    },
+    {
+      "explanation": "Each length-2 window has two negative numbers; the 2nd smallest values are -1, -2, -3, -4."
+    },
+    {
+      "explanation": "The 1st smallest negatives in each length-2 window are -3, 0 (window [1,2] has no negatives), -3, -3, -3."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "getSubarrayBeauty",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      },
+      {
+        "name": "x",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

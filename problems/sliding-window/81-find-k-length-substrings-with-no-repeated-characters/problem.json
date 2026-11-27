@@ -1,0 +1,49 @@
+{
+  "title": "Find K-Length Substrings With No Repeated Characters",
+  "difficulty": "Medium",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Meta"
+  ],
+  "description": "You are given a string `s` consisting of lowercase English letters and a positive integer `k`. Return the number of contiguous substrings of `s` of length `k` that contain no repeated characters. Occurrences of identical substrings at different indices are counted separately.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "1 <= k <= 10^5",
+    "s consists of lowercase English letters."
+  ],
+  "hints": [
+    "If `k > 26` or `k > s.length`, no substring of length `k` can consist of all distinct lowercase English letters.",
+    "Slide a fixed window of size `k` across `s` while maintaining a 26-element frequency array and the count of distinct characters in the window."
+  ],
+  "examples": [
+    {
+      "explanation": "The 6 valid length-5 substrings are \"havef\", \"avefu\", \"vefun\", \"efuno\", \"etcod\", and \"tcode\"."
+    },
+    {
+      "explanation": "Since k = 5 exceeds the length of \"home\" (4), no valid substring exists."
+    },
+    {
+      "explanation": "Every length-1 substring has no repeated characters, giving 5."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "numKLenSubstrNoRepeats",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

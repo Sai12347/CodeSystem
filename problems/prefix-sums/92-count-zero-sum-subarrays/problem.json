@@ -1,0 +1,45 @@
+{
+  "title": "Count Subarrays With Zero Sum",
+  "difficulty": "Easy",
+  "subtopic": "Hash + Prefix",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Meta",
+    "Oracle"
+  ],
+  "description": "You are given an integer array `nums` which may contain positive, negative, and zero values. Return the total number of non-empty contiguous subarrays whose sum equals `0` (`long`).",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Subarray `nums[l..r]` sums to `0` iff `prefixSum[r + 1] == prefixSum[l]`.",
+    "Maintain a hash map of 64-bit prefix sum frequencies initialized with `{0: 1}`; each new occurrence of `pref` forms `cnt[pref]` zero-sum subarrays ending at the current index."
+  ],
+  "examples": [
+    {
+      "explanation": "The zero-sum subarrays are [0] (idx 0), [0] (idx 1), [0,0] (0..1), [0] (idx 4), [0] (idx 5), and [0,0] (4..5), totaling 6."
+    },
+    {
+      "explanation": "The zero-sum subarrays are [-1,-3,4], [-2,2], [-1,-3,4,-2,2], and [2,4,6,-12], totaling 4."
+    },
+    {
+      "explanation": "All elements are positive, so 0 subarrays sum to 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countZeroSumSubarrays",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

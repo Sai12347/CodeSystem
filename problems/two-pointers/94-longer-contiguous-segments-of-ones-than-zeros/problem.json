@@ -1,0 +1,44 @@
+{
+  "title": "Longer Contiguous Segments of Ones than Zeros",
+  "difficulty": "Easy",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Amazon",
+    "Apple",
+    "Microsoft"
+  ],
+  "description": "Given a binary string `s`, return `true` if the longest contiguous segment of `'1'`s is strictly longer than the longest contiguous segment of `'0'`s in `s`, and return `false` otherwise.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s[i] is either '0' or '1'."
+  ],
+  "hints": [
+    "Use a slow pointer at the start of each maximal run of identical bits and a fast pointer to locate its end.",
+    "Track `maxOnes` and `maxZeros` across all runs, then return `maxOnes > maxZeros`."
+  ],
+  "examples": [
+    {
+      "explanation": "Longest '1' segment has length 2 and longest '0' segment has length 1; since 2 > 1, return true."
+    },
+    {
+      "explanation": "Both the longest '1' segment and longest '0' segment have length 3; 3 is not strictly greater than 3, so return false."
+    },
+    {
+      "explanation": "Longest '1' segment has length 2 while longest '0' segment has length 3, so return false."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "checkZeroOnes",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

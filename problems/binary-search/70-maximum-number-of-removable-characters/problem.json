@@ -1,0 +1,56 @@
+{
+  "title": "Maximum Number of Removable Characters",
+  "difficulty": "Medium",
+  "subtopic": "Search on Answer Space",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Apple"
+  ],
+  "description": "You are given two strings `s` and `p` where `p` is a **subsequence** of `s`, and a 0-indexed integer array `removable` containing **distinct** indices of `s`.\n\nReturn the **maximum** integer `k` (`0 <= k <= removable.length`) such that after removing the characters at indices `removable[0], removable[1], ..., removable[k - 1]` from `s`, `p` is **still** a subsequence of `s`.",
+  "constraints": [
+    "1 <= p.length <= s.length <= 10^5",
+    "0 <= removable.length < s.length",
+    "0 <= removable[i] < s.length",
+    "All elements in removable are distinct.",
+    "p is a subsequence of s, and both consist of lowercase English letters."
+  ],
+  "hints": [
+    "If `p` remains a subsequence after removing the first `k` indices, it also remains a subsequence for every `k' < k`.",
+    "Precompute `rank[i]` (when index `i` is removed, or `INF` if never removed) and binary search `k` over `[0, removable.length]`, checking whether `p` is a subsequence of `s` while skipping indices with `rank[i] < k`."
+  ],
+  "examples": [
+    {
+      "explanation": "Removing indices 3 and 1 turns \"abcacb\" into \"accb\", which still contains \"ab\", while also removing index 0 leaves \"ccb\"."
+    },
+    {
+      "explanation": "Removing index 3 leaves \"abcddddd\" containing \"abcd\", but also removing index 2 eliminates the only 'c'."
+    },
+    {
+      "explanation": "Removing index 0 immediately eliminates the only 'a' preceding 'b' and 'c', so k = 0."
+    }
+  ],
+  "timeComplexity": "O((|s| + |p|) log |removable|)",
+  "spaceComplexity": "O(|s|)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumRemovals",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "p",
+        "type": "String"
+      },
+      {
+        "name": "removable",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

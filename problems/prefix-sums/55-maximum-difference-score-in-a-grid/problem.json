@@ -1,0 +1,44 @@
+{
+  "title": "Maximum Difference Score in a Grid",
+  "difficulty": "Medium",
+  "subtopic": "2D Submatrix Sum",
+  "companies": [
+    "Google",
+    "Meta",
+    "Uber"
+  ],
+  "description": "You are given an `m x n` matrix `grid` of **positive** integers. You may start at any cell `(r1, c1)` and move to any cell strictly to the right `(r1, c2)` (`c2 > c1`) or strictly below `(r2, c1)` (`r2 > r1`), gaining a score equal to `grid[next] - grid[cur]` per move. You must make **at least one** move.\n\nReturn the **maximum** total score you can achieve across any sequence of one or more valid moves.",
+  "constraints": [
+    "2 <= m, n <= 300",
+    "1 <= grid[i][j] <= 10^5"
+  ],
+  "hints": [
+    "The scores along any multi-step path telescope: `(b - a) + (c - b) + ... + (end - prev) = end - start`.",
+    "Therefore, for each ending cell `(i, j)`, you only need the minimum value in the prefix rectangle `[0..i][0..j]` excluding `(i, j)` itself, which can be maintained in `O(mn)` time."
+  ],
+  "examples": [
+    {
+      "explanation": "Starting at (0, 1) with value 5 and moving to (2, 2) with value 14 gives total score 14 - 5 = 9."
+    },
+    {
+      "explanation": "Every rightward or downward move decreases the value by at least 1, so the maximum achievable score is -1."
+    },
+    {
+      "explanation": "Moving from (0, 0) = 1 to (0, 1) = 10 gives the maximum score of 10 - 1 = 9."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxScore",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

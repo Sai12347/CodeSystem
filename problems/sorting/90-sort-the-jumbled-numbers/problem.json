@@ -1,0 +1,52 @@
+{
+  "title": "Sort the Jumbled Numbers",
+  "difficulty": "Medium",
+  "subtopic": "Custom Comparators",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Apple",
+    "Microsoft"
+  ],
+  "description": "You are given a 0-indexed integer array `mapping` of length `10` where `mapping[d]` is the mapped digit for digit `d` (`0 <= d <= 9`), and an array of non-negative integers `nums`. The mapped value of a number is obtained by replacing each decimal digit `d` with `mapping[d]` (ignoring leading zeros in the resulting integer, with all-zero mapped digits evaluating to `0`). Return `nums` sorted in non-decreasing order based on their mapped values. Elements with the same mapped value must keep their original relative order, and the returned array must contain the original values from `nums`.",
+  "constraints": [
+    "mapping.length == 10",
+    "0 <= mapping[i] <= 9",
+    "All values of mapping are unique.",
+    "1 <= nums.length <= 3 * 10^4",
+    "0 <= nums[i] < 10^9"
+  ],
+  "hints": [
+    "Write a helper `mappedValue(x)` that handles `x == 0` explicitly (returning `mapping[0]`) and otherwise extracts digits from least to most significant.",
+    "Precompute `(mappedValue(nums[i]), i)` for each element and sort by that pair so ties break strictly by original index `i`."
+  ],
+  "examples": [
+    {
+      "explanation": "991 maps to 669, 338 maps to 007 (7), and 38 maps to 07 (7); 338 stays before 38, giving [338, 38, 991]."
+    },
+    {
+      "explanation": "With the identity mapping, 789, 456, and 123 map to themselves and sort to [123, 456, 789]."
+    },
+    {
+      "explanation": "0 maps to 9 and 9 maps to 0, so [0, 9, 90] maps to [9, 0, 9] -> [9, 0, 90]."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "sortJumbled",
+    "params": [
+      {
+        "name": "mapping",
+        "type": "int[]"
+      },
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

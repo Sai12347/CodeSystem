@@ -1,0 +1,51 @@
+{
+  "title": "Sort the Students by Their Kth Score",
+  "difficulty": "Medium",
+  "subtopic": "Custom Comparators",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Meta",
+    "Adobe"
+  ],
+  "description": "There is a class with `m` students and `n` exams represented by a 0-indexed `m x n` integer matrix `score`, where `score[i][j]` is the score of the `i`-th student in the `j`-th exam. All scores in column `k` are distinct. Given `score` and an integer `k`, sort the rows of `score` in descending order based on their score in the `k`-th exam and return the resulting matrix.",
+  "constraints": [
+    "1 <= m, n <= 250",
+    "1 <= score[i][j] <= 10^5",
+    "All values in column k of score are distinct.",
+    "0 <= k < n"
+  ],
+  "hints": [
+    "Each student is represented by a row reference, so sorting rows only swaps row references without copying individual cells during comparisons.",
+    "Pass a custom comparator comparing `rowB[k]` with `rowA[k]` (descending order)."
+  ],
+  "examples": [
+    {
+      "explanation": "Column 2 values are [9, 11, 3], so rows are ordered 11 -> 9 -> 3."
+    },
+    {
+      "explanation": "Column 0 values are [3, 5], so row [5, 6] comes before [3, 4]."
+    },
+    {
+      "explanation": "Only one row exists, so the matrix is unchanged."
+    }
+  ],
+  "timeComplexity": "O(m log m)",
+  "spaceComplexity": "O(m)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "sortTheStudents",
+    "params": [
+      {
+        "name": "score",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[][]"
+  }
+}

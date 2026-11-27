@@ -1,0 +1,48 @@
+{
+  "title": "Different Ways to Add Parentheses",
+  "difficulty": "Medium",
+  "subtopic": "Combinations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "Given a string `expression` of non-negative integers and binary operators (`'+'`, `'-'`, `'*'`), return all possible results from computing every valid full parenthesization of `expression` (including duplicates if multiple parenthesizations yield the same value). You may return the results in any order.",
+  "constraints": [
+    "1 <= expression.length <= 20",
+    "expression consists of digits and the operators '+', '-', and '*'.",
+    "All integer values in the input expression are in the range [0, 99].",
+    "expression contains at most 7 operators."
+  ],
+  "hints": [
+    "Splitting the expression at any operator `op` partitions it into a left sub-expression and a right sub-expression whose results combine pairwise via `op`.",
+    "Memoize the list of results for each sub-expression slice `(l, r)` so overlapping sub-expressions are evaluated only once."
+  ],
+  "examples": [
+    {
+      "explanation": "For '2-1-1', ((2-1)-1) = 0 and (2-(1-1)) = 2, so return [0, 2]."
+    },
+    {
+      "explanation": "For '2*3-4*5', the 5 parenthesizations produce [-34, -14, -10, -10, 10]."
+    },
+    {
+      "explanation": "With no operators, '42' evaluates solely to [42]."
+    }
+  ],
+  "timeComplexity": "O(n * C_m)",
+  "spaceComplexity": "O(n * C_m)",
+  "compare": "sorted",
+  "signature": {
+    "kind": "function",
+    "method": "diffWaysToCompute",
+    "params": [
+      {
+        "name": "expression",
+        "type": "String"
+      }
+    ],
+    "returns": "List<Integer>"
+  }
+}

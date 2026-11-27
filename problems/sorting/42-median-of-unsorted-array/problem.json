@@ -1,0 +1,46 @@
+{
+  "title": "Median of an Unsorted Array",
+  "difficulty": "Easy",
+  "subtopic": "Quick Sort",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "Given an unsorted integer array `nums` of length `n >= 1`, return its median as a floating-point number. If `n` is odd, the median is the middle element when `nums` is sorted in non-decreasing order. If `n` is even, the median is the arithmetic average `(a + b) / 2.0` of the two middle elements. Aim for `O(n)` average time complexity using Quickselect.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "You do not need to fully sort the array; finding the `(n - 1) / 2`-th and `n / 2`-th order statistics is sufficient.",
+    "Use Quickselect with randomized pivot selection and 3-way (Dutch National Flag) partitioning so arrays with many duplicates still run in `O(n)` expected time."
+  ],
+  "examples": [
+    {
+      "explanation": "Sorted array is [1, 2, 3, 4, 5], whose middle element is 3.0."
+    },
+    {
+      "explanation": "Sorted array is [1, 2, 3, 4], so the median is (2 + 3) / 2.0 = 2.5."
+    },
+    {
+      "explanation": "Sorted array is [-5, -1, 0, 8], so the median is (-1 + 0) / 2.0 = -0.5."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "float",
+  "signature": {
+    "kind": "function",
+    "method": "findMedian",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "double"
+  }
+}

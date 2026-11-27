@@ -1,0 +1,44 @@
+{
+  "title": "Filter Non-Decreasing Prefix Maxima",
+  "difficulty": "Easy",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Adobe",
+    "Atlassian",
+    "Amazon"
+  ],
+  "description": "You are given an integer array `nums`. Keep only those elements `nums[i]` that are greater than or equal to every preceding element `nums[0..i-1]` (the first element is always kept when `nums` is non-empty). Return the resulting array in original relative order.",
+  "constraints": [
+    "0 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Use a slow write pointer `write` so that `nums[write - 1]` always holds the running maximum seen so far.",
+    "Advance the fast read pointer across `nums` and write `nums[read]` whenever `write == 0` or `nums[read] >= nums[write - 1]`."
+  ],
+  "examples": [
+    {
+      "explanation": "3 is kept; 1 < 3 skipped; 4 >= 3 kept; 1, 5 -> 5 >= 4 kept; 9 >= 5 kept; 2, 6 < 9 skipped; 9 >= 9 kept."
+    },
+    {
+      "explanation": "Every element after 5 is strictly smaller than 5, so only [5] survives."
+    },
+    {
+      "explanation": "The array is already non-decreasing, so every element is kept."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "filterPrefixMaxima",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

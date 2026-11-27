@@ -1,0 +1,53 @@
+{
+  "title": "Check if Grid can be Cut into Sections",
+  "difficulty": "Medium",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given an integer `n` representing an `n x n` grid and a 2D integer array `rectangles` where `rectangles[i] = [startx, starty, endx, endy]` represents an axis-aligned rectangle with bottom-left corner `(startx, starty)` and top-right corner `(endx, endy)`. No two rectangles overlap (they may touch along edges or corners). Determine if it is possible to make either two horizontal cuts or two vertical cuts on the grid such that each of the resulting three sections contains at least one rectangle and every rectangle belongs entirely to one section (no cut passes through the interior of any rectangle).",
+  "constraints": [
+    "3 <= n <= 10^9",
+    "3 <= rectangles.length <= 10^5",
+    "rectangles[i].length == 4",
+    "0 <= startx < endx <= n",
+    "0 <= starty < endy <= n",
+    "No two rectangles overlap."
+  ],
+  "hints": [
+    "Horizontal and vertical cuts are independent: project the rectangles onto the x-axis as `[startx, endx]` intervals and onto the y-axis as `[starty, endy]` intervals.",
+    "On a single axis, sort the intervals by start coordinate and track the running maximum end. Each time the next interval starts at or after the running maximum end, a valid non-slicing cut exists between the two groups; check if at least 2 cuts exist on either axis."
+  ],
+  "examples": [
+    {
+      "explanation": "Two horizontal cuts at y = 2 and y = 4 split the rectangles into three non-empty sections without slicing any rectangle."
+    },
+    {
+      "explanation": "Two vertical cuts at x = 2 and x = 3 separate the rectangles into three non-empty vertical sections."
+    },
+    {
+      "explanation": "Merging intervals leaves at most 1 valid vertical cut (x = 3) and 1 valid horizontal cut (y = 2), so 2 cuts in one direction are impossible."
+    }
+  ],
+  "timeComplexity": "O(m log m)",
+  "spaceComplexity": "O(m)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "checkValidCuts",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "rectangles",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

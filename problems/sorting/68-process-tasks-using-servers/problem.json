@@ -1,0 +1,51 @@
+{
+  "title": "Process Tasks Using Servers",
+  "difficulty": "Medium",
+  "subtopic": "Heap Sort",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Uber",
+    "Netflix"
+  ],
+  "description": "You are given two 0-indexed integer arrays `servers` of length `n` and `tasks` of length `m`, where `servers[i]` is the weight of the `i`-th server and `tasks[j]` is the time needed to process the `j`-th task. Task `j` arrives at second `j` and enters a FIFO queue. Whenever free servers and queued tasks both exist, assign the earliest queued task to the free server with the smallest weight (breaking ties by smallest server index). If no servers are free, wait until the earliest busy server completes; if multiple servers become free simultaneously, assign tasks in FIFO order. A server starting task `j` at time `t` becomes free again at `t + tasks[j]`. Return an integer array `ans` of length `m` where `ans[j]` is the server index assigned to task `j`.",
+  "constraints": [
+    "1 <= servers.length <= 2 * 10^5",
+    "1 <= tasks.length <= 2 * 10^5",
+    "1 <= servers[i], tasks[j] <= 2 * 10^5"
+  ],
+  "hints": [
+    "Use two min-heaps: `free` ordered by `(weight, index)` and `busy` ordered by `(freeTime, weight, index)`.",
+    "Process tasks `j = 0..m-1` in order, advancing clock `t = max(t, j)`; if `free` is empty, advance `t` to `busy[0].freeTime`, release all servers with `freeTime <= t`, and assign the best free server."
+  ],
+  "examples": [
+    {
+      "explanation": "t=0: task 0->s2 (free 1); t=1: s2 frees, task 1->s2 (free 3); t=2: task 2->s0 (free 5); t=3: s2 frees, task 3->s2 (free 5); t=4: task 4->s1 (free 5); t=5: s0,s1,s2 free, task 5->s2."
+    },
+    {
+      "explanation": "Servers [5,1,4,3,2] assign tasks [2,1,2,4,5,2,1] to [1, 4, 1, 4, 1, 3, 2]."
+    },
+    {
+      "explanation": "With a single server, every task is assigned to server 0."
+    }
+  ],
+  "timeComplexity": "O((n + m) log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "assignTasks",
+    "params": [
+      {
+        "name": "servers",
+        "type": "int[]"
+      },
+      {
+        "name": "tasks",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "title": "Count Days Without Meetings",
+  "difficulty": "Medium",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Uber"
+  ],
+  "description": "You are given a positive integer `days` representing the total number of days an employee is available for work (numbered `1` through `days`), and a 2D integer array `meetings` where `meetings[i] = [start_i, end_i]` denotes a scheduled meeting covering all days from `start_i` to `end_i` inclusive. Meetings may overlap or touch. Return the total number of days in `1..days` during which no meeting is scheduled.",
+  "constraints": [
+    "1 <= days <= 10^9",
+    "1 <= meetings.length <= 10^5",
+    "meetings[i].length == 2",
+    "1 <= meetings[i][0] <= meetings[i][1] <= days"
+  ],
+  "hints": [
+    "Because `days` can be as large as `10^9`, allocating a dense difference array of size `days` is infeasible; instead, think in terms of sparse sweep-line events or sorted intervals.",
+    "Sort meetings by start day and merge overlapping ranges to count total busy days, then subtract from `days`."
+  ],
+  "examples": [
+    {
+      "explanation": "Meetings cover days 1-3, 5-7, and 9-10, leaving days 4 and 8 free (2 days)."
+    },
+    {
+      "explanation": "The intervals [1, 3] and [2, 4] merge into [1, 4], leaving only day 5 free (1 day)."
+    },
+    {
+      "explanation": "A single meeting spans [1, 6], covering all 6 days so 0 days are free."
+    }
+  ],
+  "timeComplexity": "O(m log m)",
+  "spaceComplexity": "O(m)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countDays",
+    "params": [
+      {
+        "name": "days",
+        "type": "int"
+      },
+      {
+        "name": "meetings",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

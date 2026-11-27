@@ -1,0 +1,49 @@
+{
+  "title": "Cycle Length in Functional Array",
+  "difficulty": "Easy",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Google",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "You are given an integer array `nextIdx` of length `n` where `0 <= nextIdx[i] < n`, and a starting index `start`. Starting at `x = start`, you repeatedly follow the pointer `x = nextIdx[x]`. Because the number of states is finite, the walk must eventually enter a cycle. Return the length of the cycle reached from `start` using O(1) extra space.",
+  "constraints": [
+    "1 <= nextIdx.length <= 10^5",
+    "0 <= nextIdx[i] < nextIdx.length",
+    "0 <= start < nextIdx.length"
+  ],
+  "hints": [
+    "Advance a slow pointer 1 step at a time and a fast pointer 2 steps at a time from `start` until they meet inside the cycle.",
+    "Keep one pointer fixed at the meeting node and walk the other pointer one step at a time until it returns to that node, counting the steps."
+  ],
+  "examples": [
+    {
+      "explanation": "Starting at 0: 0 -> 1 -> 2 -> 3 -> 1, so the cycle {1, 2, 3} has length 3."
+    },
+    {
+      "explanation": "Starting at 0: 0 -> 1 -> 2 -> 2, ending in a self-loop of length 1."
+    },
+    {
+      "explanation": "Starting at 2 enters the disjoint cycle 2 -> 3 -> 2 of length 2 (ignoring cycle 0 <-> 1)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "cycleLength",
+    "params": [
+      {
+        "name": "nextIdx",
+        "type": "int[]"
+      },
+      {
+        "name": "start",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

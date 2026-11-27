@@ -1,0 +1,45 @@
+{
+  "title": "Binary Watch",
+  "difficulty": "Easy",
+  "subtopic": "Combinations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Apple",
+    "Bloomberg"
+  ],
+  "description": "A binary watch has 4 LEDs on the top representing hours (`8, 4, 2, 1`, valid range `0` to `11`) and 6 LEDs on the bottom representing minutes (`32, 16, 8, 4, 2, 1`, valid range `0` to `59`). Given a non-negative integer `turnedOn` representing the number of LEDs currently lit, return all possible valid times the watch could represent in any order. Format each time as `'H:MM'`, where the hour has no leading zero (e.g., `'0:01'` is valid, `'00:01'` is not) and the minute always has two digits with a leading zero if less than `10` (e.g., `'10:02'`).",
+  "constraints": [
+    "0 <= turnedOn <= 12"
+  ],
+  "hints": [
+    "Treat all 10 LEDs as a single array of weights `[8, 4, 2, 1]` for hours and `[32, 16, 8, 4, 2, 1]` for minutes, and choose `turnedOn` of them via backtracking.",
+    "Prune any branch where `hours >= 12` or `minutes >= 60`, or whenever `turnedOn > 8` (at most 3 hour LEDs and 5 minute LEDs can be on in a valid time)."
+  ],
+  "examples": [
+    {
+      "explanation": "With 1 LED lit, each of the 10 individual LEDs produces a valid time: 4 hour times and 6 minute times."
+    },
+    {
+      "explanation": "With 9 LEDs lit, no valid time exists (maximum valid lit LEDs is 3 for hours + 5 for minutes = 8), so return []."
+    },
+    {
+      "explanation": "With 0 LEDs lit, the only time is ['0:00']."
+    }
+  ],
+  "timeComplexity": "O(1)",
+  "spaceComplexity": "O(1)",
+  "compare": "sorted",
+  "signature": {
+    "kind": "function",
+    "method": "readBinaryWatch",
+    "params": [
+      {
+        "name": "turnedOn",
+        "type": "int"
+      }
+    ],
+    "returns": "List<String>"
+  }
+}

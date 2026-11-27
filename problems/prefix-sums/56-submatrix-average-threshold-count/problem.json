@@ -1,0 +1,53 @@
+{
+  "title": "Count K-by-K Submatrices With Average At Least Threshold",
+  "difficulty": "Easy",
+  "subtopic": "2D Submatrix Sum",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Atlassian"
+  ],
+  "description": "You are given an `m x n` integer matrix `grid`, a positive integer `k` (`1 <= k <= min(m, n)`), and an integer `threshold`.\n\nReturn the number of contiguous `k x k` submatrices of `grid` whose arithmetic average is **greater than or equal to** `threshold`.",
+  "constraints": [
+    "1 <= m, n <= 300",
+    "1 <= k <= min(m, n)",
+    "-10^4 <= grid[i][j], threshold <= 10^4"
+  ],
+  "hints": [
+    "Avoid floating-point precision issues by checking `submatrix_sum >= k * k * threshold` using 64-bit integer arithmetic.",
+    "Precompute a 2D prefix sum table so each `k x k` submatrix sum is evaluated in `O(1)` time."
+  ],
+  "examples": [
+    {
+      "explanation": "The four 2x2 submatrices have sums 12 (avg 3), 16 (avg 4), 24 (avg 6), and 28 (avg 7); 2 of them have average >= 5."
+    },
+    {
+      "explanation": "The single 2x2 submatrix has average -2, which is >= -2, so the count is 1."
+    },
+    {
+      "explanation": "For k = 1, the 3 cells with value >= 4 are 5, 4, and 6."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSubmatricesWithAverage",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      },
+      {
+        "name": "threshold",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

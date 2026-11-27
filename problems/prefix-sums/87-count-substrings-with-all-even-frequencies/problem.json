@@ -1,0 +1,45 @@
+{
+  "title": "Count Substrings With All Even Character Frequencies",
+  "difficulty": "Medium",
+  "subtopic": "Hash + Prefix",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Adobe"
+  ],
+  "description": "You are given a string `s` consisting only of lowercase English letters from `'a'` to `'j'`. Return the number of non-empty contiguous substrings of `s` in which every character appears an even number of times (possibly zero times).",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s consists only of lowercase letters 'a' through 'j'."
+  ],
+  "hints": [
+    "Because only 10 distinct characters `'a'..'j'` can appear, encode the parity (even/odd) of each character's prefix frequency in a 10-bit integer bitmask.",
+    "A substring `s[l..r]` has all even character frequencies iff the prefix bitmasks at `r + 1` and `l` are identical; count matching masks with a `1024`-entry frequency array."
+  ],
+  "examples": [
+    {
+      "explanation": "The substrings with all even frequencies are \"aa\", \"bb\", and \"aabb\", totaling 3."
+    },
+    {
+      "explanation": "Every non-empty substring of \"aba\" has at least one character with an odd count, giving 0."
+    },
+    {
+      "explanation": "The valid substrings of \"abba\" are \"bb\" and \"abba\", giving 2."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countEvenFreqSubstrings",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "long"
+  }
+}

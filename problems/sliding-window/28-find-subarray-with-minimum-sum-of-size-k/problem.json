@@ -1,0 +1,49 @@
+{
+  "title": "Minimum Sum Subarray of Size K",
+  "difficulty": "Easy",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Goldman Sachs",
+    "Oracle"
+  ],
+  "description": "Given an integer array `nums` and a positive integer `k`, find the contiguous subarray of length `k` with the smallest possible sum and return that minimum sum.",
+  "constraints": [
+    "1 <= k <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Compute the sum of the first `k` elements using a 64-bit integer (`long` in Java) to avoid overflow.",
+    "Slide the window across the array by adding `nums[i]` and subtracting `nums[i - k]`, updating the minimum sum at each step."
+  ],
+  "examples": [
+    {
+      "explanation": "Among length-3 subarrays, [1, 3, 2] has the smallest sum 1 + 3 + 2 = 6."
+    },
+    {
+      "explanation": "The length-2 subarray [-2, -5] has the minimum sum -7."
+    },
+    {
+      "explanation": "With k = 3 and length 3, the only subarray is the whole array with sum 60."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minSumSubarray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

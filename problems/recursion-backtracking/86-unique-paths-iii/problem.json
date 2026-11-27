@@ -1,0 +1,50 @@
+{
+  "title": "Unique Paths III",
+  "difficulty": "Hard",
+  "subtopic": "Board Puzzles",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Apple"
+  ],
+  "leetcode": 980,
+  "description": "You are given an `m x n` integer matrix `grid` where `grid[i][j]` is `1` (the starting square, exactly one), `2` (the ending square, exactly one), `0` (an empty square we can walk over), or `-1` (an obstacle we cannot walk over). Return the number of 4-directional walks from the starting square to the ending square that visit every non-obstacle square (`0`, `1`, and `2`) exactly once.",
+  "constraints": [
+    "1 <= grid.length <= 20",
+    "1 <= grid[i].length <= 20",
+    "1 <= m * n <= 20",
+    "grid[i][j] is -1, 0, 1, or 2.",
+    "There is exactly one 1 and exactly one 2 in grid."
+  ],
+  "hints": [
+    "Count the total number of non-obstacle squares `need` (all `0`s plus the `1` and `2`), and launch DFS backtracking from the starting square `1`.",
+    "Only count reaching `2` when every remaining non-obstacle square has already been visited (`rem == 1`); otherwise prune immediately upon hitting `2` early."
+  ],
+  "examples": [
+    {
+      "explanation": "There are 2 Hamiltonian walks from (0,0) to (2,2) covering all 11 non-obstacle squares."
+    },
+    {
+      "explanation": "There are 4 distinct walks covering every square from (0,0) to (2,3) on this 3x4 board."
+    },
+    {
+      "explanation": "On this 2x2 board with 1 at (0,1) and 2 at (1,0), parity prevents visiting all 4 cells and ending at (1,0), so return 0."
+    }
+  ],
+  "timeComplexity": "O(3^(m*n))",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "uniquePathsIII",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

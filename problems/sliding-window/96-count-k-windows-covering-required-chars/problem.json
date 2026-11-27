@@ -1,0 +1,55 @@
+{
+  "title": "Count K-Length Substrings Covering Required Characters",
+  "difficulty": "Medium",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Google",
+    "Amazon",
+    "LinkedIn"
+  ],
+  "description": "You are given a string `s` of lowercase English letters, a string `req` of distinct lowercase English letters, and a positive integer `k`. Return the number of contiguous substrings of `s` of length `k` that contain every character in `req` at least once.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "1 <= req.length <= 26",
+    "1 <= k <= 10^5",
+    "s and req consist of lowercase English letters.",
+    "All characters in req are pairwise distinct."
+  ],
+  "hints": [
+    "If `k > s.length` or `k < req.length`, no length-`k` substring can cover all required characters.",
+    "Slide a fixed window of size `k` over `s`, maintaining `have[26]` and `missing` (the number of required characters currently with count `0`)."
+  ],
+  "examples": [
+    {
+      "explanation": "All three length-4 substrings (\"abac\", \"bacb\", \"acbc\") contain 'a', 'b', and 'c', giving 3."
+    },
+    {
+      "explanation": "None of the length-3 substrings (\"aab\", \"abb\", \"bbc\", \"bcc\") contains all three letters 'a', 'b', and 'c'."
+    },
+    {
+      "explanation": "A window of length 2 cannot contain 3 distinct required characters, so return 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countKWindowsCoveringReq",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "req",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

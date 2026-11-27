@@ -1,0 +1,49 @@
+{
+  "title": "Smallest K Elements in Ascending Order",
+  "difficulty": "Easy",
+  "subtopic": "Quick Sort",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Uber"
+  ],
+  "description": "Given an integer array `nums` of length `n` and an integer `k` (`0 <= k <= n`), return an integer array containing the `k` smallest elements of `nums` (counting duplicates), sorted in non-decreasing order. If `k == 0`, return an empty array.",
+  "constraints": [
+    "0 <= k <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Instead of sorting the entire array in `O(n log n)`, use 3-way randomized Quickselect to partition the `k` smallest elements into `nums[0..k-1]` in `O(n)` average time.",
+    "Then sort only the prefix `nums[0..k-1]`, giving `O(n + k log k)` average time."
+  ],
+  "examples": [
+    {
+      "explanation": "The 3 smallest elements of [7, 2, 9, 1, 5] in ascending order are [1, 2, 5]."
+    },
+    {
+      "explanation": "Duplicates are retained: the 4 smallest of [4, 2, 2, 1, 4, 2] are [1, 2, 2, 2]."
+    },
+    {
+      "explanation": "When k = 0, return an empty array []."
+    }
+  ],
+  "timeComplexity": "O(n + k log k)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "smallestK",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

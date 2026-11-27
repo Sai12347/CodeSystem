@@ -1,0 +1,52 @@
+{
+  "title": "Count Permutations With Bounded Adjacent Difference",
+  "difficulty": "Medium",
+  "subtopic": "Permutations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Bloomberg",
+    "Uber"
+  ],
+  "description": "Given an integer array `nums` of distinct integers and a non-negative integer `k`, return the number of permutations `p` of `nums` such that `|p[i] - p[i - 1]| <= k` for every index `1 <= i < nums.length`. A single-element array has `1` valid permutation.",
+  "constraints": [
+    "1 <= nums.length <= 10",
+    "-10^4 <= nums[i] <= 10^4",
+    "All elements of nums are distinct.",
+    "0 <= k <= 2 * 10^4"
+  ],
+  "hints": [
+    "Precompute which pairs of indices `(i, j)` satisfy `|nums[i] - nums[j]| <= k` to avoid rechecking differences during search.",
+    "Use bitmask DP (or memoized backtracking) over `(usedMask, lastIndex)` so each subset-endpoint state is computed only once in `O(n^2 * 2^n)` time."
+  ],
+  "examples": [
+    {
+      "explanation": "With k = 1, only [1, 2, 3] and [3, 2, 1] have all adjacent differences <= 1, giving 2."
+    },
+    {
+      "explanation": "With k = 2, all 3! = 6 permutations of [1, 2, 3] satisfy |p[i] - p[i-1]| <= 2."
+    },
+    {
+      "explanation": "Elements 1 and 10 differ by 9 > 2, so no valid permutation exists; return 0."
+    }
+  ],
+  "timeComplexity": "O(n^2 * 2^n)",
+  "spaceComplexity": "O(n * 2^n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countBoundedPermutations",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

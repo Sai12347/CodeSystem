@@ -1,0 +1,49 @@
+{
+  "title": "Find Good Days to Rob the Bank",
+  "difficulty": "Medium",
+  "subtopic": "1D Prefix Sum",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Salesforce"
+  ],
+  "description": "You are given a 0-indexed integer array `security`, where `security[i]` is the number of guards on duty on day `i`, and an integer `time`. Day `i` is a good day if there are at least `time` days before and after day `i`, the number of guards is non-increasing for the `time` days before day `i` (`security[i - time] >= ... >= security[i]`), and non-decreasing for the `time` days after day `i` (`security[i] <= ... <= security[i + time]`). Return a list of all good days in ascending order.",
+  "constraints": [
+    "1 <= security.length <= 10^5",
+    "0 <= security[i], time <= 10^5"
+  ],
+  "hints": [
+    "Precompute `nonInc[i]`: the number of consecutive days immediately before `i` where `security` stayed non-increasing.",
+    "Precompute `nonDec[i]`: the number of consecutive days immediately after `i` where `security` stayed non-decreasing. Day `i` is good iff both counts are `>= time`."
+  ],
+  "examples": [
+    {
+      "explanation": "Day 2 has [5, 3, 3] before and [3, 3, 5] after; day 3 has [3, 3, 3] before and [3, 5, 6] after, so [2, 3] are good."
+    },
+    {
+      "explanation": "When time is 0, every day satisfies the condition vacuously, returning [0, 1, 2, 3, 4]."
+    },
+    {
+      "explanation": "Strictly increasing security values never have 2 non-increasing days before any index, so the result is []."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "goodDaysToRobBank",
+    "params": [
+      {
+        "name": "security",
+        "type": "int[]"
+      },
+      {
+        "name": "time",
+        "type": "int"
+      }
+    ],
+    "returns": "List<Integer>"
+  }
+}

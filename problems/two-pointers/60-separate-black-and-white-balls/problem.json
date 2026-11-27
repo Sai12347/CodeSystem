@@ -1,0 +1,44 @@
+{
+  "title": "Separate Black and White Balls",
+  "difficulty": "Medium",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta"
+  ],
+  "description": "There are `n` balls on a table, each colored black (`'1'`) or white (`'0'`), represented by a 0-indexed binary string `s` of length `n`.\n\nIn one step, you can choose two **adjacent** balls and swap them.\n\nReturn the minimum number of steps required to group all white balls (`'0'`) on the left and all black balls (`'1'`) on the right.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "`s[i]` is either `'0'` or `'1'`."
+  ],
+  "hints": [
+    "Maintain a partition pointer `white_pos` marking the target slot for the next `'0'` encountered while scanning left to right.",
+    "Every `'0'` at index `i` must move left across `i - white_pos` black balls (`'1'`), contributing `i - white_pos` swaps; accumulate using a 64-bit integer."
+  ],
+  "examples": [
+    {
+      "explanation": "Swap indices (0, 1) to turn \"101\" into \"011\" in 1 step."
+    },
+    {
+      "explanation": "Move the single `'1'` at index 0 right past both `'0'`s to form \"001\" in 2 adjacent swaps."
+    },
+    {
+      "explanation": "The string \"0111\" already has all `'0'`s on the left and `'1'`s on the right, requiring 0 steps."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimumSteps",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "long"
+  }
+}

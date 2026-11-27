@@ -1,0 +1,49 @@
+{
+  "title": "Maximum Consonants in a K-Length Substring",
+  "difficulty": "Easy",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Adobe"
+  ],
+  "description": "Given a string `s` consisting of lowercase English letters and an integer `k`, return the maximum number of consonant letters in any contiguous substring of `s` with length `k`. Consonants are all lowercase English letters other than `'a'`, `'e'`, `'i'`, `'o'`, and `'u'`.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s consists of lowercase English letters.",
+    "1 <= k <= s.length"
+  ],
+  "hints": [
+    "Maintain a running count of consonants inside a fixed-size sliding window of length `k`.",
+    "As the window shifts right by one position, add 1 if the incoming character is a consonant and subtract 1 if the outgoing character is a consonant."
+  ],
+  "examples": [
+    {
+      "explanation": "Substrings 'abc' and 'def' each contain 2 consonants, which is the maximum for k = 3."
+    },
+    {
+      "explanation": "All characters in 'aeiou' are vowels, so every substring has 0 consonants."
+    },
+    {
+      "explanation": "Every character in 'rhythm' is a consonant, so any length-4 substring has 4 consonants."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxConsonants",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

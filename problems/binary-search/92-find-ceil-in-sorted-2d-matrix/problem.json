@@ -1,0 +1,52 @@
+{
+  "title": "Ceiling of Target in Strictly Sorted 2D Matrix",
+  "difficulty": "Easy",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Salesforce"
+  ],
+  "description": "You are given an `m x n` matrix `mat` of non-negative integers that is strictly increasing in row-major order (each row is strictly increasing, and the first element of each row is strictly greater than the last element of the previous row), along with an integer `target`. Return the ceiling of `target` in `mat` \u2014 the smallest element in `mat` that is greater than or equal to `target` \u2014 or `-1` if no such element exists. Your solution must run in `O(log(m * n))` time.",
+  "constraints": [
+    "1 <= mat.length <= 500",
+    "1 <= mat[i].length <= 500",
+    "0 <= mat[i][j] <= 10^9",
+    "-10^9 <= target <= 10^9",
+    "Flattening mat in row-major order yields a strictly increasing array."
+  ],
+  "hints": [
+    "Treat the strictly sorted matrix as a virtual 1D array of size `m * n` using `r = mid / n` and `c = mid % n`.",
+    "Maintain `ans = -1`; whenever `val >= target`, record `ans = val` and shrink the right boundary (`hi = mid - 1`), otherwise set `lo = mid + 1`."
+  ],
+  "examples": [
+    {
+      "explanation": "The smallest element >= 11 in the matrix is 12."
+    },
+    {
+      "explanation": "Target 6 is present in the matrix, so its ceiling is 6."
+    },
+    {
+      "explanation": "Every element in the matrix is smaller than 25, so return -1."
+    }
+  ],
+  "timeComplexity": "O(log(m * n))",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findCeilMatrix",
+    "params": [
+      {
+        "name": "mat",
+        "type": "int[][]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

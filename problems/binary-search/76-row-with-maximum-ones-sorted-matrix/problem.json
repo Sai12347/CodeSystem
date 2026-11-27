@@ -1,0 +1,47 @@
+{
+  "title": "Row With Maximum Ones in Sorted Binary Matrix",
+  "difficulty": "Easy",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Oracle",
+    "Bloomberg"
+  ],
+  "description": "You are given an `m x n` binary matrix `mat` containing only `0`s and `1`s where every row is sorted in non-decreasing order (all `0`s appear before all `1`s). Return the 0-based index of the row with the maximum number of `1`s. If multiple rows tie for the maximum count (including when the entire matrix consists of `0`s), return the smallest row index.",
+  "constraints": [
+    "1 <= mat.length <= 500",
+    "1 <= mat[i].length <= 500",
+    "mat[i][j] is either 0 or 1.",
+    "Every row of mat is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "Binary searching the first `1` in each row takes `O(m log n)` time, which already beats scanning every cell.",
+    "You can achieve `O(m + n)` time by starting at the top-right corner `(0, n - 1)`: move left whenever you see a `1` (updating the best row) and move down whenever you see a `0`."
+  ],
+  "examples": [
+    {
+      "explanation": "Rows 0, 1, and 2 contain 1, 2, and 0 ones respectively, so row 1 has the maximum."
+    },
+    {
+      "explanation": "Rows 0 and 1 both contain 2 ones; breaking ties by smallest index returns 0."
+    },
+    {
+      "explanation": "Every row contains 0 ones, so the smallest index 0 is returned."
+    }
+  ],
+  "timeComplexity": "O(m + n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "rowWithMaxOnes",
+    "params": [
+      {
+        "name": "mat",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

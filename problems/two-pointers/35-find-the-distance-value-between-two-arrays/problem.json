@@ -1,0 +1,53 @@
+{
+  "title": "Find the Distance Value Between Two Arrays",
+  "difficulty": "Easy",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Uber"
+  ],
+  "description": "Given two integer arrays `arr1` and `arr2`, and an integer `d`, return the distance value between the two arrays. The distance value is defined as the number of elements `arr1[i]` such that there is no element `arr2[j]` satisfying `|arr1[i] - arr2[j]| <= d`.",
+  "constraints": [
+    "1 <= arr1.length, arr2.length <= 10^4",
+    "-10^4 <= arr1[i], arr2[j] <= 10^4",
+    "0 <= d <= 10^4"
+  ],
+  "hints": [
+    "Sort both `arr1` and `arr2` so you can sweep `arr1` with a monotonic trailing pointer `j` over `arr2`.",
+    "For each `x` in `arr1`, advance `j` while `arr2[j] < x - d`; then `x` has no close neighbor in `arr2` if and only if `j == len(arr2)` or `arr2[j] > x + d`."
+  ],
+  "examples": [
+    {
+      "explanation": "4 and 5 have no element in [10, 9, 1, 8] within distance 2, while 8 is within distance 2 of 8, 9, and 10, so the count is 2."
+    },
+    {
+      "explanation": "Elements 1 and 2 have no element in arr2 within distance 3, while 3 and 4 are within 3 of 6, giving 2."
+    },
+    {
+      "explanation": "Only 100 is strictly more than distance 6 away from every element in arr2, giving 1."
+    }
+  ],
+  "timeComplexity": "O(n log n + m log m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findTheDistanceValue",
+    "params": [
+      {
+        "name": "arr1",
+        "type": "int[]"
+      },
+      {
+        "name": "arr2",
+        "type": "int[]"
+      },
+      {
+        "name": "d",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

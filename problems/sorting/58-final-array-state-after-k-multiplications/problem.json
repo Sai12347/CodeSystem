@@ -1,0 +1,56 @@
+{
+  "title": "Final Array State After K Multiplications",
+  "difficulty": "Easy",
+  "subtopic": "Heap Sort",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Atlassian"
+  ],
+  "description": "You are given an integer array `nums`, an integer `k`, and an integer `multiplier`. Perform the following operation exactly `k` times: find the minimum value in `nums` (if multiple indices share the minimum value, pick the one with the smallest index) and replace it with `value * multiplier`. Return the final array of 64-bit integers after all `k` operations.",
+  "constraints": [
+    "1 <= nums.length <= 10^4",
+    "1 <= nums[i] <= 10^5",
+    "1 <= k <= 10^4",
+    "1 <= multiplier <= 5",
+    "Every intermediate and final value in nums is guaranteed not to exceed 10^18."
+  ],
+  "hints": [
+    "Maintain a min-heap of `(currentValue, index)` pairs so ties automatically resolve to the smallest index.",
+    "In each of the `k` steps, pop the smallest `(val, idx)`, multiply `val` by `multiplier`, write it back, and push `(val * multiplier, idx)` back onto the heap."
+  ],
+  "examples": [
+    {
+      "explanation": "Steps: [2,1,3,5,6]->[2,2,3,5,6]->[4,2,3,5,6]->[4,4,3,5,6]->[4,4,6,5,6]->[8,4,6,5,6]."
+    },
+    {
+      "explanation": "Steps: [1,2]->[3,2]->[3,6]->[9,6]."
+    },
+    {
+      "explanation": "With multiplier = 1, the array never changes."
+    }
+  ],
+  "timeComplexity": "O(n + k log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "getFinalState",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      },
+      {
+        "name": "multiplier",
+        "type": "int"
+      }
+    ],
+    "returns": "long[]"
+  }
+}

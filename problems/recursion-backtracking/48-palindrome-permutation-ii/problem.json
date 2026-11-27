@@ -1,0 +1,46 @@
+{
+  "title": "Palindrome Permutation II",
+  "difficulty": "Medium",
+  "subtopic": "Permutations",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon",
+    "Uber",
+    "Bloomberg"
+  ],
+  "description": "Given a string `s` of lowercase English letters, return all distinct palindromic permutations of `s` sorted in strictly ascending lexicographical order. If no permutation of `s` is a palindrome, return an empty list.",
+  "constraints": [
+    "1 <= s.length <= 12",
+    "s consists of lowercase English letters."
+  ],
+  "hints": [
+    "A string can form a palindrome if and only if at most one character has an odd frequency.",
+    "Build the sorted first half of length `len(s) // 2` using half the count of each character, generate all distinct permutations of the first half in lexicographical order, and mirror each around the optional odd middle character."
+  ],
+  "examples": [
+    {
+      "explanation": "Both 'abba' and 'baab' are palindromic permutations of 'aabb', returned in sorted order."
+    },
+    {
+      "explanation": "'abc' has three characters with odd counts, so no palindromic permutation exists."
+    },
+    {
+      "explanation": "With one 'c' in the middle and half 'ab', the palindromes are 'abcba' and 'bacab'."
+    }
+  ],
+  "timeComplexity": "O(n * (n/2)!)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "generatePalindromes",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "List<String>"
+  }
+}

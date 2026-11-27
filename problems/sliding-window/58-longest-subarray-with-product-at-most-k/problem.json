@@ -1,0 +1,49 @@
+{
+  "title": "Longest Subarray With Product At Most K",
+  "difficulty": "Medium",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Bloomberg"
+  ],
+  "description": "Given an array of **positive** integers `nums` and a non-negative 64-bit integer `k`, return the length of the **longest** contiguous subarray whose product of all elements is less than or equal to `k`.\n\nIf no non-empty subarray has product `<= k`, return `0`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^4",
+    "0 <= k <= 10^12"
+  ],
+  "hints": [
+    "Because all elements are positive integers (`>= 1`), the product of a window only stays equal or grows as you extend right, and only shrinks as you advance left.",
+    "To prevent 64-bit overflow when multiplying `prod * nums[right]`, first skip/reset whenever `nums[right] > k`, and shrink while `prod > k // nums[right]` before performing `prod *= nums[right]`."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarray [5, 2, 6] has product 60 <= 100 and length 3, whereas the full array has product 600 > 100."
+    },
+    {
+      "explanation": "Every single element exceeds k = 1, so no valid non-empty subarray exists; return 0."
+    },
+    {
+      "explanation": "The entire array [1, 2, 1, 3, 1] has product 6 <= 6, giving length 5."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestSubarrayWithProductAtMostK",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "long"
+      }
+    ],
+    "returns": "int"
+  }
+}

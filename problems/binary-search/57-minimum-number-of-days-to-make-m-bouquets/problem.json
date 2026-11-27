@@ -1,0 +1,55 @@
+{
+  "title": "Minimum Number of Days to Make m Bouquets",
+  "difficulty": "Medium",
+  "subtopic": "Search on Answer Space",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "You are given an integer array `bloomDay` and two integers `m` and `k`. You want to make `m` bouquets, and each bouquet requires `k` **adjacent** flowers from the garden.\n\nThe garden consists of `n` flowers, where the `i`-th flower blooms on day `bloomDay[i]` and can be used in at most one bouquet.\n\nReturn the **minimum number of days** you must wait to be able to make `m` bouquets from the garden. If it is impossible to make `m` bouquets, return `-1`.",
+  "constraints": [
+    "1 <= bloomDay.length <= 10^5",
+    "1 <= bloomDay[i] <= 10^9",
+    "1 <= m <= 10^6",
+    "1 <= k <= 10^5"
+  ],
+  "hints": [
+    "First check if `m * k > bloomDay.length` (using 64-bit arithmetic to avoid overflow); if so, return `-1` immediately.",
+    "Feasibility is monotonic in the number of days `d`: binary search `d` over `[min(bloomDay), max(bloomDay)]`, greedily counting adjacent runs of bloomed flowers (`bloomDay[i] <= d`) of length `k`."
+  ],
+  "examples": [
+    {
+      "explanation": "By day 3, flowers at indices 0, 2, and 4 have bloomed, forming 3 bouquets of size 1."
+    },
+    {
+      "explanation": "Making 3 bouquets of 2 flowers requires 6 flowers, but the garden only has 5, so return -1."
+    },
+    {
+      "explanation": "On day 12, flowers [0, 1, 2] and [4, 5, 6] form 2 bouquets of 3 adjacent flowers."
+    }
+  ],
+  "timeComplexity": "O(n log D)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minDays",
+    "params": [
+      {
+        "name": "bloomDay",
+        "type": "int[]"
+      },
+      {
+        "name": "m",
+        "type": "int"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

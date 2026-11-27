@@ -1,0 +1,50 @@
+{
+  "title": "Partition Array Such That Maximum Difference Is K",
+  "difficulty": "Medium",
+  "subtopic": "Quick Sort",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given an integer array `nums` and a non-negative integer `k`. You may partition `nums` into one or more subsequences such that each element in `nums` appears in exactly one subsequence, and the difference between the maximum and minimum values in every subsequence is at most `k`. Return the minimum number of subsequences needed.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "0 <= nums[i] <= 10^5",
+    "0 <= k <= 10^5"
+  ],
+  "hints": [
+    "Because subsequences do not need to be contiguous, the original order of elements in `nums` does not matter.",
+    "Sort `nums` ascending and greedily pack as many elements as possible into the current group until `x - groupMin > k`."
+  ],
+  "examples": [
+    {
+      "explanation": "Sorting gives [1, 2, 3, 5, 6]. We can partition into [1, 2, 3] (diff 2 <= 2) and [5, 6] (diff 1 <= 2), needing 2 subsequences."
+    },
+    {
+      "explanation": "Sorting gives [1, 2, 3]. We can form [1, 2] and [3], needing 2 subsequences."
+    },
+    {
+      "explanation": "With k = 0, each distinct value must be in its own group: [2, 2], [4], [5] gives 3 subsequences."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "partitionArray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

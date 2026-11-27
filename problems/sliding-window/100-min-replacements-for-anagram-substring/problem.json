@@ -1,0 +1,49 @@
+{
+  "title": "Minimum Replacements to Make Substring an Anagram of Pattern",
+  "difficulty": "Medium",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Bloomberg"
+  ],
+  "description": "You are given two strings `s` and `p` consisting of lowercase English letters with `1 <= p.length <= s.length`. In one operation, you may replace any character inside a chosen substring with any lowercase English letter. Return the minimum number of replacements needed to transform some contiguous substring of `s` of length `p.length` into an anagram of `p`.",
+  "constraints": [
+    "1 <= p.length <= s.length <= 10^5",
+    "s and p consist of lowercase English letters."
+  ],
+  "hints": [
+    "For any window of length `p.length`, the minimum replacements required to make it an anagram of `p` is `deficit = sum(max(0, freq_p[c] - freq_win[c]))`.",
+    "Maintain `deficit` in O(1) per step as you slide a fixed window of size `p.length` across `s`, and return the minimum `deficit` seen."
+  ],
+  "examples": [
+    {
+      "explanation": "The substring \"bac\" is already an anagram of \"abc\", so 0 replacements are needed."
+    },
+    {
+      "explanation": "The window \"abcd\" already contains 'a' and 'b', needing only 2 replacements to supply the two 'z' characters in \"abzz\"."
+    },
+    {
+      "explanation": "Every length-4 window is \"aaaa\", so all 4 characters must be replaced to match \"bbbb\"."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minReplacementsForAnagram",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "p",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

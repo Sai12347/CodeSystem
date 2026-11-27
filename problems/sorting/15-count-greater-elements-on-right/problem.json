@@ -1,0 +1,45 @@
+{
+  "title": "Count Greater Elements on Right",
+  "difficulty": "Medium",
+  "subtopic": "Merge Sort",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Oracle",
+    "Adobe"
+  ],
+  "description": "Given an integer array `nums` of length `n`, return an integer array `ans` of length `n` where `ans[i]` is the number of indices `j` such that `i < j < n` and `nums[j] > nums[i]`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Run merge sort on the array of original indices, ordering them by non-decreasing `nums[idx]`.",
+    "Before merging the sorted left half `[l..mid]` and right half `[mid+1..r]`, use a single forward-moving pointer `j` in the right half to skip elements `<= nums[idx[i]]`; all remaining right-half elements `r - j + 1` are strictly greater than `nums[idx[i]]`."
+  ],
+  "examples": [
+    {
+      "explanation": "For [3, 4, 2, 7, 5]: elements greater on right are [4,7,5] (3), [7,5] (2), [7,5] (2), [] (0), [] (0)."
+    },
+    {
+      "explanation": "In a strictly decreasing array, no element has a greater element to its right."
+    },
+    {
+      "explanation": "Duplicates are not strictly greater: for [2, 2, 5, 2, 5], counts are [2, 2, 0, 1, 0]."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countGreaterRight",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

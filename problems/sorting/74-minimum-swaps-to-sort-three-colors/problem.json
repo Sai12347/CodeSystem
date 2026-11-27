@@ -1,0 +1,45 @@
+{
+  "title": "Minimum Swaps to Sort Three Colors",
+  "difficulty": "Medium",
+  "subtopic": "Dutch Flag",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Uber"
+  ],
+  "description": "Given an integer array `nums` containing only the values `0`, `1`, and `2`, return the minimum number of swaps needed to sort `nums` in non-decreasing order. In a single swap, you may exchange the elements at any two indices `i` and `j` (they do not need to be adjacent).",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "nums[i] is 0, 1, or 2."
+  ],
+  "hints": [
+    "Determine the three target regions `[0, c0)`, `[c0, c0 + c1)`, and `[c0 + c1, n)` from the counts of `0`, `1`, and `2`, and build a `3 x 3` mismatch matrix `m[a][b]` counting how many `b`s currently sit in region `a`.",
+    "Every direct 2-cycle `(a <-> b)` fixes two misplaced elements in 1 swap (`min(m[a][b], m[b][a])`); all remaining misplaced elements form disjoint 3-cycles, each requiring 2 swaps to fix 3 elements."
+  ],
+  "examples": [
+    {
+      "explanation": "Swap index 0 (2) with index 2 (0) to get [0, 1, 2], taking 1 swap."
+    },
+    {
+      "explanation": "The three elements form a 3-cycle [2, 0, 1] -> [0, 2, 1] -> [0, 1, 2], requiring 2 swaps."
+    },
+    {
+      "explanation": "The array [0, 0, 1, 2, 2] is already sorted, so 0 swaps are needed."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minSwapsThreeColors",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

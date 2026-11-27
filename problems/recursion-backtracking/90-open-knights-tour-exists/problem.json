@@ -1,0 +1,60 @@
+{
+  "title": "Open Knight Tour Existence",
+  "difficulty": "Medium",
+  "subtopic": "Board Puzzles",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Meta",
+    "Goldman Sachs"
+  ],
+  "description": "Given board dimensions `rows` and `cols` and a starting square `(startRow, startCol)`, determine whether there exists an open Knight's Tour starting at `(startRow, startCol)` that visits every square of the `rows x cols` chessboard exactly once using standard chess knight moves `(\u00b11, \u00b12)` and `(\u00b12, \u00b11)`. Return `true` if such a tour exists, and `false` otherwise.",
+  "constraints": [
+    "1 <= rows <= 5",
+    "1 <= cols <= 5",
+    "0 <= startRow < rows",
+    "0 <= startCol < cols"
+  ],
+  "hints": [
+    "On an odd-sized board (`rows * cols` odd), a knight alternates square colors on every move, so a tour can only start on a majority-color square where `(startRow + startCol) % 2 == 0`.",
+    "Order candidate moves by Warnsdorff's heuristic (fewest onward unvisited moves first) and prune immediately whenever `>= 2` unvisited squares remain and any unvisited square has `0` unvisited neighbors."
+  ],
+  "examples": [
+    {
+      "explanation": "A 5x5 board starting at corner (0, 0) (even parity) admits an open Knight's Tour."
+    },
+    {
+      "explanation": "On a 5x5 board, (0, 1) has odd color parity (minority color), so no Knight's Tour can visit all 25 squares."
+    },
+    {
+      "explanation": "No 4x4 board admits an open Knight's Tour from any starting square."
+    }
+  ],
+  "timeComplexity": "O(8^(rows*cols)) pruned",
+  "spaceComplexity": "O(rows * cols)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "hasOpenKnightsTour",
+    "params": [
+      {
+        "name": "rows",
+        "type": "int"
+      },
+      {
+        "name": "cols",
+        "type": "int"
+      },
+      {
+        "name": "startRow",
+        "type": "int"
+      },
+      {
+        "name": "startCol",
+        "type": "int"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

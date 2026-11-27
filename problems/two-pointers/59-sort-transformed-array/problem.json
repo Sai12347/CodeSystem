@@ -1,0 +1,57 @@
+{
+  "title": "Sort Transformed Array",
+  "difficulty": "Medium",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Google",
+    "LinkedIn",
+    "Meta"
+  ],
+  "description": "Given a sorted integer array `nums` (in non-decreasing order) and three integers `a`, `b`, and `c`, apply the quadratic function `f(x) = a * x^2 + b * x + c` to every element `x` in `nums`.\n\nReturn the resulting array sorted in **non-decreasing order** in `O(n)` time.",
+  "constraints": [
+    "1 <= nums.length <= 10^4",
+    "-100 <= nums[i], a, b, c <= 100",
+    "`nums` is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "A parabola `a*x^2 + b*x + c` has its largest values at the two ends when `a >= 0` and its smallest values at the two ends when `a < 0`.",
+    "Use converging pointers `left = 0` and `right = n - 1`: fill the output from back to front if `a >= 0`, or from front to back if `a < 0`."
+  ],
+  "examples": [
+    {
+      "explanation": "Applying f(x) = x^2 + 3x + 5 to [-4, -2, 2, 4] gives [9, 3, 15, 33], which sorts to [3, 9, 15, 33]."
+    },
+    {
+      "explanation": "Applying f(x) = -x^2 + 3x + 5 gives [-23, -5, 7, 1], which sorts to [-23, -5, 1, 7]."
+    },
+    {
+      "explanation": "With a = 0 and b = -2, f(x) = -2x + 1 reverses the sorted order of [-3, 0, 2] into [-3, 1, 7]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "sortTransformedArray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "a",
+        "type": "int"
+      },
+      {
+        "name": "b",
+        "type": "int"
+      },
+      {
+        "name": "c",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

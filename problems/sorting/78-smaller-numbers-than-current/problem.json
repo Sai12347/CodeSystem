@@ -1,0 +1,45 @@
+{
+  "title": "How Many Numbers Are Smaller Than the Current Number",
+  "difficulty": "Easy",
+  "subtopic": "Dutch Flag",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Apple",
+    "Microsoft"
+  ],
+  "description": "Given an integer array `nums` where `0 <= nums[i] <= 100`, for each index `i` find how many elements `nums[j]` in the array are strictly smaller than `nums[i]` (i.e., `j != i` and `nums[j] < nums[i]`). Return the answers as an integer array of the same length.",
+  "constraints": [
+    "2 <= nums.length <= 5 * 10^4",
+    "0 <= nums[i] <= 100"
+  ],
+  "hints": [
+    "Since every value lies in `[0, 100]`, count the frequency of each value in a fixed-size array `cnt[101]`.",
+    "Convert `cnt` into a prefix sum array so `cnt[v - 1]` gives the exact count of numbers strictly less than `v` in `O(1)` time per element."
+  ],
+  "examples": [
+    {
+      "explanation": "For 8 there are 4 smaller numbers (1,2,2,3); for 1 there are 0; for 2 there is 1; for 3 there are 3."
+    },
+    {
+      "explanation": "Values strictly smaller than 6, 5, 4, 8 are 2, 1, 0, 3 respectively."
+    },
+    {
+      "explanation": "All elements are equal to 7, so no element is strictly smaller than any other."
+    }
+  ],
+  "timeComplexity": "O(n + R)",
+  "spaceComplexity": "O(n + R)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "smallerNumbersThanCurrent",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

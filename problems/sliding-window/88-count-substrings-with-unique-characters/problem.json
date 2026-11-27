@@ -1,0 +1,44 @@
+{
+  "title": "Count Substrings With All Distinct Characters",
+  "difficulty": "Medium",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta"
+  ],
+  "description": "You are given a string `s` consisting of lowercase English letters. Return the total number of non-empty contiguous substrings of `s` in which all characters are pairwise distinct (no character repeats).",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s consists of lowercase English letters."
+  ],
+  "hints": [
+    "For each right endpoint `right`, maintain the smallest `left` such that `s[left..right]` has no duplicate characters.",
+    "Every suffix of `s[left..right]` is also unique, contributing `right - left + 1` valid substrings ending at `right`."
+  ],
+  "examples": [
+    {
+      "explanation": "Valid substrings are \"a\", \"b\", \"ab\", \"a\", \"ba\", \"c\", \"ac\", and \"bac\", for a total of 8."
+    },
+    {
+      "explanation": "Only the 4 single-character substrings have no repeated characters."
+    },
+    {
+      "explanation": "All 6 non-empty substrings of \"abc\" have pairwise distinct characters."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countUniqueCharSubstrings",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "long"
+  }
+}

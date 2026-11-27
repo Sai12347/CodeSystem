@@ -1,0 +1,47 @@
+{
+  "title": "Sort Array By Parity II",
+  "difficulty": "Easy",
+  "subtopic": "Dutch Flag",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "Given an integer array `nums` of even length `n` containing an equal number of even and odd integers, return a new array `res` of length `n` such that every even index `i` (`0, 2, 4, ...`) holds an even integer and every odd index `i` (`1, 3, 5, ...`) holds an odd integer. To ensure a unique output, preserve the original relative order of all even integers and preserve the original relative order of all odd integers.",
+  "constraints": [
+    "2 <= nums.length <= 2 * 10^4",
+    "nums.length is even.",
+    "-10^9 <= nums[i] <= 10^9",
+    "Half of the integers in nums are even and half are odd."
+  ],
+  "hints": [
+    "Maintain two write pointers into the result array: `evenIdx = 0` and `oddIdx = 1`, each advancing by `2`.",
+    "Scan `nums` from left to right and place each even number at `evenIdx` and each odd number at `oddIdx`; because you scan in order, relative order within both parities is automatically preserved."
+  ],
+  "examples": [
+    {
+      "explanation": "Evens in order are [4, 2] (placed at indices 0, 2) and odds in order are [5, 7] (placed at indices 1, 3), giving [4, 5, 2, 7]."
+    },
+    {
+      "explanation": "Evens in order are [2] and odds are [3], giving [2, 3]."
+    },
+    {
+      "explanation": "Evens are [-4, 0, 8] and odds are [-3, -1, 5], yielding [-4, -3, 0, -1, 8, 5]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "sortArrayByParityII",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

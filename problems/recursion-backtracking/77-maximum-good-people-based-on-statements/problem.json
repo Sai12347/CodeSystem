@@ -1,0 +1,48 @@
+{
+  "title": "Maximum Good People Based on Statements",
+  "difficulty": "Hard",
+  "subtopic": "Constraint Pruning",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Bloomberg"
+  ],
+  "leetcode": 2151,
+  "description": "There are two types of people: good people (who always tell the truth) and bad people (who may tell either the truth or a lie). You are given a 0-indexed `n x n` integer matrix `statements` where `statements[i][j]` is `0` if person `i` says person `j` is bad, `1` if person `i` says person `j` is good, or `2` if person `i` made no statement about person `j` (with `statements[i][i] == 2`). Return the maximum number of people who can be good simultaneously without any contradiction among the statements made by good people.",
+  "constraints": [
+    "2 <= statements.length <= 15",
+    "statements[i].length == statements.length",
+    "statements[i][j] is 0, 1, or 2.",
+    "statements[i][i] == 2"
+  ],
+  "hints": [
+    "Precompute bitmasks `mustGood[i]` and `mustBad[i]` capturing all people person `i` claims to be good or bad.",
+    "Use branch-and-bound backtracking tracking `assigned`, `goodMask`, `reqGood`, and `reqBad`: prune immediately when `reqGood & reqBad != 0`, when an assignment contradicts `reqGood`/`reqBad`, or when `curGood + (n - idx) <= best`."
+  ],
+  "examples": [
+    {
+      "explanation": "At most 2 people can be good: if person 2 is good, person 2 says 0 is good and 1 is bad, which agrees with person 0's statement that 2 is good."
+    },
+    {
+      "explanation": "Person 0 and person 1 accuse each other of being bad, so at most 1 of them can be good."
+    },
+    {
+      "explanation": "No one contradicts anyone else, so all 3 people can be good."
+    }
+  ],
+  "timeComplexity": "O(n * 2^n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumGood",
+    "params": [
+      {
+        "name": "statements",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

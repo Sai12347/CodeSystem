@@ -1,0 +1,46 @@
+{
+  "title": "Additive Number",
+  "difficulty": "Medium",
+  "subtopic": "Combinations",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Bloomberg",
+    "Adobe"
+  ],
+  "description": "An additive number is a string whose digits can be partitioned into an additive sequence of at least `3` non-negative integers where, except for the first two numbers, each subsequent number equals the sum of the two immediately preceding numbers. Numbers in the sequence cannot have leading zeros, except for the number `0` itself (so `'0'` is valid, while `'02'` is not). Given a string `num` containing only digits `'0'`-`'9'`, return `true` if it is an additive number, and `false` otherwise.",
+  "constraints": [
+    "1 <= num.length <= 35",
+    "num consists only of digits '0'-'9'."
+  ],
+  "hints": [
+    "Once the first two numbers `num[0..i-1]` and `num[i..j-1]` are chosen, the entire remainder of the sequence is uniquely determined.",
+    "Use arbitrary-precision integers (e.g., `BigInteger` in Java or native `int` in Python) so sums up to 35 digits never overflow, and stop early whenever `max(len1, len2) > remaining length`."
+  ],
+  "examples": [
+    {
+      "explanation": "'112358' splits as 1, 1, 2, 3, 5, 8 where every term after the first two is the sum of the previous two."
+    },
+    {
+      "explanation": "'199100199' splits as 1, 99, 100, 199 (1 + 99 = 100, 99 + 100 = 199), so return true."
+    },
+    {
+      "explanation": "'1023' cannot form a valid additive sequence without leading zeros (1 + 0 != 23 and 10 + 2 != 3), so return false."
+    }
+  ],
+  "timeComplexity": "O(n^3)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "isAdditiveNumber",
+    "params": [
+      {
+        "name": "num",
+        "type": "String"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

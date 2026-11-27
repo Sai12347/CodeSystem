@@ -1,0 +1,46 @@
+{
+  "title": "Path With Maximum Minimum Value",
+  "difficulty": "Medium",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given an `m x n` integer matrix `grid` of non-negative integers. The score of a 4-directional path from `(0, 0)` to `(m - 1, n - 1)` is the minimum value of all cells visited along the path (including both endpoints). Return the maximum score of any valid path from `(0, 0)` to `(m - 1, n - 1)`.",
+  "constraints": [
+    "1 <= grid.length <= 200",
+    "1 <= grid[i].length <= 200",
+    "0 <= grid[r][c] <= 10^9"
+  ],
+  "hints": [
+    "The maximum path score cannot exceed `min(grid[0][0], grid[m-1][n-1])`, and feasibility of achieving score `>= T` is monotonic in `T`.",
+    "Binary search `T` in `[0, min(grid[0][0], grid[m-1][n-1])]` (using upper mid) and check via BFS whether `(m - 1, n - 1)` is reachable using only cells `>= T`."
+  ],
+  "examples": [
+    {
+      "explanation": "The path 5 -> 4 -> 5 -> 6 -> 6 has minimum cell value 4, which is the maximum possible."
+    },
+    {
+      "explanation": "There is a path using only cells with value 2 from (0, 0) to (1, 5), giving score 2."
+    },
+    {
+      "explanation": "The path 3->4->6->3->4->7->7->8->9->4->3->8->8->3->4->4->6->5->4->3 stays >= 3 at every step."
+    }
+  ],
+  "timeComplexity": "O(m * n * log(minStartEnd))",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumMinimumPath",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

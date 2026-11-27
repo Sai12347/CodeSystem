@@ -1,0 +1,49 @@
+{
+  "title": "Partition Array According to Given Pivot",
+  "difficulty": "Medium",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta"
+  ],
+  "description": "You are given a 0-indexed integer array `nums` and an integer `pivot`. Rearrange `nums` such that the following conditions are satisfied:\n- Every element less than `pivot` appears before every element greater than `pivot`.\n- Every element equal to `pivot` appears in between the elements less than and greater than `pivot`.\n- The relative order of the elements less than `pivot` and the elements greater than `pivot` is maintained.\n\nReturn the rearranged array.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^6 <= nums[i] <= 10^6",
+    "`pivot` equals to an element of `nums`."
+  ],
+  "hints": [
+    "Allocate a result array pre-filled with `pivot`, and maintain two write pointers: `left` starting at `0` and `right` starting at `n - 1`.",
+    "Scan `nums` simultaneously from left-to-right (placing values `< pivot` at `left++`) and right-to-left (placing values `> pivot` at `right--`) to preserve relative order in a single pass."
+  ],
+  "examples": [
+    {
+      "explanation": "Elements < 10 are [9, 5, 3], elements == 10 are [10, 10], and elements > 10 are [12, 14], preserving relative order."
+    },
+    {
+      "explanation": "Elements < 2 are [-3], elements == 2 are [2], and elements > 2 are [4, 3]."
+    },
+    {
+      "explanation": "All elements equal the pivot 5, so the array remains [5, 5, 5]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "pivotArray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "pivot",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

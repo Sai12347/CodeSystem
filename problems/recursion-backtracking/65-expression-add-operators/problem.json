@@ -1,0 +1,51 @@
+{
+  "title": "Expression Add Operators",
+  "difficulty": "Hard",
+  "subtopic": "Combinations",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Uber"
+  ],
+  "description": "Given a string `num` containing only digits `'0'`-`'9'` and an integer `target`, return all possible expressions obtained by inserting the binary operators `'+'`, `'-'`, and/or `'*'` between the digits of `num` so that the expression evaluates to `target` under standard operator precedence (`'*'` binds tighter than `'+'` and `'-'`). Operands in the returned expressions must not contain leading zeros (except the single digit `'0'`). Return the list of valid expressions in any order.",
+  "constraints": [
+    "1 <= num.length <= 9",
+    "num consists only of digits '0'-'9'.",
+    "-2^31 <= target <= 2^31 - 1"
+  ],
+  "hints": [
+    "To handle multiplication precedence without re-parsing the expression, pass both the running `curVal` and the `lastTerm` (the signed product term added most recently).",
+    "When applying `* val`, update the running value to `curVal - lastTerm + lastTerm * val` and set the new `lastTerm` to `lastTerm * val`; use 64-bit integers in Java to prevent intermediate overflow."
+  ],
+  "examples": [
+    {
+      "explanation": "Both '1+2+3' and '1*2*3' evaluate to 6."
+    },
+    {
+      "explanation": "Both '2*3+2' and '2+3*2' evaluate to 8."
+    },
+    {
+      "explanation": "No insertion of +, -, * into '345623749' produces 9191, so return []."
+    }
+  ],
+  "timeComplexity": "O(n * 4^n)",
+  "spaceComplexity": "O(n)",
+  "compare": "sorted",
+  "signature": {
+    "kind": "function",
+    "method": "addOperators",
+    "params": [
+      {
+        "name": "num",
+        "type": "String"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "List<String>"
+  }
+}

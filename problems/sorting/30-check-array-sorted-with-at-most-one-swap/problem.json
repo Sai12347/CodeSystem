@@ -1,0 +1,45 @@
+{
+  "title": "Check If Array Can Be Sorted With One Swap",
+  "difficulty": "Easy",
+  "subtopic": "Merge Sort",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Meta",
+    "Adobe"
+  ],
+  "description": "Given an integer array `nums` of length `n` (which may contain duplicates), return `true` if `nums` can be sorted in non-decreasing order by performing at most one swap of two elements at any two indices `i` and `j`, and `false` otherwise.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Let `s` be the sorted copy of `nums`. If swapping two indices `i` and `j` turns `nums` into `s`, then `nums` and `s` can differ in at most 2 positions.",
+    "Conversely, because `nums` and `s` contain the exact same multiset of values, if they differ at 0 positions the array is already sorted, and if they differ at exactly 2 positions `i` and `j`, swapping `nums[i]` and `nums[j]` is guaranteed to make `nums == s` \u2014 even when duplicates exist."
+  ],
+  "examples": [
+    {
+      "explanation": "Swapping index 1 (5) and index 3 (2) turns [1, 5, 3, 2, 6] into [1, 2, 3, 5, 6]."
+    },
+    {
+      "explanation": "Swapping index 0 (3) and index 3 (1) turns [3, 2, 2, 1] into [1, 2, 2, 3]."
+    },
+    {
+      "explanation": "[2, 3, 1] differs from [1, 2, 3] in all 3 positions, so one swap cannot sort it."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "canSortWithOneSwap",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

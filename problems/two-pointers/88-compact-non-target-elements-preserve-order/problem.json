@@ -1,0 +1,53 @@
+{
+  "title": "Compact Array Removing Range Values",
+  "difficulty": "Easy",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Amazon",
+    "Apple",
+    "Salesforce"
+  ],
+  "description": "You are given an integer array `nums` and two integers `low` and `high` (`low <= high`). Remove every element `x` from `nums` that satisfies `low <= x <= high`, preserving the relative order of all remaining elements, and return the resulting array.",
+  "constraints": [
+    "0 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "-10^9 <= low <= high <= 10^9"
+  ],
+  "hints": [
+    "Use a fast read pointer to inspect every element and a slow write pointer to overwrite the front of `nums` with elements strictly outside `[low, high]`.",
+    "Remember that the endpoints `low` and `high` are inclusive and must be removed."
+  ],
+  "examples": [
+    {
+      "explanation": "Values 3, 4, and 5 fall in [3, 5] and are removed, leaving [1, 7, 2, 8]."
+    },
+    {
+      "explanation": "Every element falls in [0, 10], so the compacted array is empty."
+    },
+    {
+      "explanation": "No element falls in [10, 20], so all elements remain in original order."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "removeRangeValues",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "low",
+        "type": "int"
+      },
+      {
+        "name": "high",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

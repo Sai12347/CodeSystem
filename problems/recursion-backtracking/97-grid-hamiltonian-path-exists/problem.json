@@ -1,0 +1,48 @@
+{
+  "title": "Grid Hamiltonian Path Existence",
+  "difficulty": "Easy",
+  "subtopic": "Board Puzzles",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Meta"
+  ],
+  "description": "Given an `m x n` binary matrix `grid` where `0` denotes an empty square and `1` denotes a blocked obstacle, with `grid[0][0] == 0`, return `true` if there exists a simple 4-directional path starting at `(0, 0)` that visits every empty (`0`) cell in `grid` exactly once, and `false` otherwise.",
+  "constraints": [
+    "1 <= grid.length <= 20",
+    "1 <= grid[i].length <= 20",
+    "1 <= m * n <= 20",
+    "grid[i][j] is 0 or 1.",
+    "grid[0][0] == 0"
+  ],
+  "hints": [
+    "Check chessboard color parity first: starting at even cell `(0, 0)`, a Hamiltonian path of length `T` must visit `(T + 1) // 2` even-parity empty cells and `T // 2` odd-parity empty cells.",
+    "Verify connectivity from `(0, 0)` via BFS, then run DFS backtracking with dead-end pruning (whenever at least 2 unvisited empty cells remain, any unvisited cell with 0 unvisited neighbors makes completion impossible)."
+  ],
+  "examples": [
+    {
+      "explanation": "A 2x2 open grid is easily traversed from (0,0) -> (0,1) -> (1,1) -> (1,0)."
+    },
+    {
+      "explanation": "Blocking (0,1) and (1,0) traps (0,0) from reaching (1,1), so no Hamiltonian path exists."
+    },
+    {
+      "explanation": "A 1x1 open grid already visits all 1 empty cells starting at (0,0), so return true."
+    }
+  ],
+  "timeComplexity": "O(3^(m*n)) pruned",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "hasGridHamiltonianPath",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Maximum Sum of a K by K Submatrix",
+  "difficulty": "Easy",
+  "subtopic": "2D Submatrix Sum",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft"
+  ],
+  "description": "You are given an `m x n` integer matrix `grid` and a positive integer `k` (`1 <= k <= min(m, n)`).\n\nReturn the **maximum** possible sum of elements inside any contiguous `k x k` square submatrix of `grid`.",
+  "constraints": [
+    "1 <= m, n <= 300",
+    "1 <= k <= min(m, n)",
+    "-10^5 <= grid[i][j] <= 10^5"
+  ],
+  "hints": [
+    "Precompute a 2D prefix sum matrix `pref` of size `(m + 1) x (n + 1)` where `pref[i][j]` is the sum of `grid[0..i-1][0..j-1]`.",
+    "Using inclusion-exclusion, the sum of the `k x k` submatrix ending at `(i - 1, j - 1)` is `pref[i][j] - pref[i - k][j] - pref[i][j - k] + pref[i - k][j - k]` in `O(1)` time."
+  ],
+  "examples": [
+    {
+      "explanation": "The bottom-right 2x2 submatrix [[5, 6], [8, 9]] has sum 5 + 6 + 8 + 9 = 28, which is the maximum."
+    },
+    {
+      "explanation": "The two 2x2 submatrices have sums -12 and -16, so the maximum is -12."
+    },
+    {
+      "explanation": "With k = 1, the answer is simply the largest single cell in the grid, which is 8."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxKByKSubmatrixSum",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

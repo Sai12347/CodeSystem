@@ -1,0 +1,50 @@
+{
+  "title": "Take Gifts From the Richest Pile",
+  "difficulty": "Easy",
+  "subtopic": "Heap Sort",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Adobe"
+  ],
+  "description": "You are given an integer array `gifts` denoting the number of gifts in each pile, and a positive integer `k`. Every second for `k` seconds, pick a pile with the maximum number of gifts `x` and replace it with `floor(sqrt(x))`. Return the total number of gifts remaining across all piles after `k` seconds.",
+  "constraints": [
+    "1 <= gifts.length <= 10^5",
+    "1 <= gifts[i] <= 10^9",
+    "1 <= k <= 10^5"
+  ],
+  "hints": [
+    "Maintain a max-heap of pile sizes so you can always extract the richest pile in `O(log n)` time.",
+    "In each of the `k` seconds, pop `x`, push `floor(sqrt(x))` back, and sum all remaining values using a 64-bit integer."
+  ],
+  "examples": [
+    {
+      "explanation": "After 4 seconds: 100->10, 64->8, 25->5, 10->3. Remaining piles [5, 8, 9, 4, 3] sum to 29."
+    },
+    {
+      "explanation": "Every pile is already 1, and floor(sqrt(1)) == 1, so sum stays 4."
+    },
+    {
+      "explanation": "16 -> 4 -> 2 after 2 seconds, leaving 2."
+    }
+  ],
+  "timeComplexity": "O(n + k log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "pickGifts",
+    "params": [
+      {
+        "name": "gifts",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

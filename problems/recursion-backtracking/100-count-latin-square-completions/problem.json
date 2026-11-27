@@ -1,0 +1,47 @@
+{
+  "title": "Count Latin Square Completions",
+  "difficulty": "Hard",
+  "subtopic": "Board Puzzles",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Goldman Sachs"
+  ],
+  "description": "A Latin square of order `n` is an `n x n` grid filled with integers `1` through `n` such that every row and every column contains each integer from `1` to `n` exactly once. Given an `n x n` integer matrix `grid` where `0` denotes an empty cell and `1..n` denote fixed clues, return the total number of distinct valid Latin squares that complete `grid`. If the initial fixed clues already violate the Latin square condition, return `0`.",
+  "constraints": [
+    "1 <= grid.length <= 5",
+    "grid[i].length == grid.length",
+    "0 <= grid[i][j] <= grid.length"
+  ],
+  "hints": [
+    "First validate that no non-zero digit appears twice in any row or column, while recording bitmasks `rowMask[r]` and `colMask[c]` of used digits.",
+    "Run bitmask backtracking with the Minimum Remaining Values (MRV) heuristic, always filling the empty cell with the fewest available digits `fullMask & ~(rowMask[r] | colMask[c])` first."
+  ],
+  "examples": [
+    {
+      "explanation": "Fixing (0,0) = 1 on a 2x2 grid uniquely forces [[1, 2], [2, 1]] (1 completion)."
+    },
+    {
+      "explanation": "An empty 3x3 grid has 12 distinct Latin squares of order 3."
+    },
+    {
+      "explanation": "Row 0 contains two 1s, violating the Latin square rule, so return 0."
+    }
+  ],
+  "timeComplexity": "O(n!^n) heavily pruned",
+  "spaceComplexity": "O(n^2)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countLatinSquares",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

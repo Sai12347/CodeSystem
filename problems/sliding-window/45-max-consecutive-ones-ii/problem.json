@@ -1,0 +1,45 @@
+{
+  "title": "Max Consecutive Ones II",
+  "difficulty": "Medium",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Microsoft"
+  ],
+  "description": "Given a binary array `nums`, return the **maximum** number of consecutive `1`s in the array if you can flip at most one `0` to a `1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "`nums[i]` is either `0` or `1`."
+  ],
+  "hints": [
+    "Reframe the goal as finding the longest contiguous subarray that contains at most one `0`.",
+    "Expand the right pointer while counting zeros in the window; whenever the zero count exceeds `1`, advance the left pointer until at most one `0` remains."
+  ],
+  "examples": [
+    {
+      "explanation": "Flipping the zero at index 1 yields [1, 1, 1, 1, 0], which has 4 consecutive 1s."
+    },
+    {
+      "explanation": "Flipping either the zero at index 1 or the zero at index 4 produces 4 consecutive 1s."
+    },
+    {
+      "explanation": "Flipping any single zero gives a run of 1 consecutive one."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findMaxConsecutiveOnes",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

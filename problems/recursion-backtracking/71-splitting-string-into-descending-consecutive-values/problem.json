@@ -1,0 +1,46 @@
+{
+  "title": "Splitting a String Into Descending Consecutive Values",
+  "difficulty": "Medium",
+  "subtopic": "Constraint Pruning",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "Given a string `s` consisting only of digits `'0'`-`'9'`, determine whether `s` can be split into two or more non-empty contiguous substrings such that the numerical values of the substrings are strictly descending and every consecutive pair differs by exactly `1` (`val[i] - val[i + 1] == 1`). Leading zeros are allowed in substrings when computing their numerical values (for example, `'004'` has numerical value `4` and `'00'` has value `0`). Return `true` if such a split exists, and `false` otherwise.",
+  "constraints": [
+    "1 <= s.length <= 20",
+    "s consists only of digits '0'-'9'."
+  ],
+  "hints": [
+    "Try every non-empty proper prefix `s[0..i-1]` as the first number, then recursively match `target = prev - 1` starting at index `i`.",
+    "Because `s` can have up to 20 digits, use arbitrary-precision integers (such as `BigInteger` in Java) and break out of the inner loop as soon as the parsed substring value exceeds `target`."
+  ],
+  "examples": [
+    {
+      "explanation": "'1234' cannot be split into descending consecutive numbers, so return false."
+    },
+    {
+      "explanation": "'050043' splits into '05' (5), '004' (4), '3' (3), which descend by 1 each step, so return true."
+    },
+    {
+      "explanation": "'9080701' cannot be partitioned into consecutive descending numbers, so return false."
+    }
+  ],
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "splitString",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

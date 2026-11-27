@@ -1,0 +1,50 @@
+{
+  "title": "Minimum Recolors to Get K Consecutive Black Blocks",
+  "difficulty": "Easy",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Uber"
+  ],
+  "description": "You are given a 0-indexed string `blocks` of length `n`, where `blocks[i]` is either `'W'` (white) or `'B'` (black). You are also given an integer `k`, the desired number of consecutive black blocks. In one operation, you can recolor a white block so that it becomes a black block. Return the minimum number of operations needed so that there is at least one occurrence of `k` consecutive black blocks.",
+  "constraints": [
+    "1 <= blocks.length <= 10^5",
+    "blocks[i] is either 'W' or 'B'.",
+    "1 <= k <= blocks.length"
+  ],
+  "hints": [
+    "To make a length-`k` contiguous substring all `'B'`, you must recolor every `'W'` inside that window.",
+    "Slide a fixed window of length `k` across `blocks` and return the minimum count of `'W'` characters in any window."
+  ],
+  "examples": [
+    {
+      "explanation": "Recoloring the 3 white blocks in the first 7 characters 'WBBWWBB' yields 'BBBBBBB' in 3 operations."
+    },
+    {
+      "explanation": "The substring 'BB' already contains 2 consecutive black blocks, so 0 operations are needed."
+    },
+    {
+      "explanation": "All 4 blocks are white, so all 4 must be recolored."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimumRecolors",
+    "params": [
+      {
+        "name": "blocks",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

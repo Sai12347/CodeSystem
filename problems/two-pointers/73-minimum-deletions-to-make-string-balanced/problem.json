@@ -1,0 +1,44 @@
+{
+  "title": "Minimum Deletions to Make String Balanced",
+  "difficulty": "Medium",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Microsoft",
+    "Amazon",
+    "Google"
+  ],
+  "description": "You are given a string `s` consisting only of the characters `'a'` and `'b'`. A string is considered balanced if there is no pair of indices `(i, j)` such that `0 <= i < j < s.length`, `s[i] == 'b'`, and `s[j] == 'a'`. Return the minimum number of character deletions needed to make `s` balanced.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s[i] is either 'a' or 'b'."
+  ],
+  "hints": [
+    "A balanced string consists of some number of 'a's followed by some number of 'b's, separated by a partition boundary.",
+    "Sweep the partition boundary from left to right while maintaining `leftB` (count of 'b' on the left) and `rightA` (count of 'a' on the right); the cost at each split is `leftB + rightA`."
+  ],
+  "examples": [
+    {
+      "explanation": "Delete the 'b' at index 2 and the 'a' at index 6 to obtain \"aabbbb\", which requires 2 deletions."
+    },
+    {
+      "explanation": "Delete the first two 'b' characters to obtain \"aaaaabb\", which requires 2 deletions."
+    },
+    {
+      "explanation": "The string \"aaabbb\" already has all 'a's before all 'b's, so 0 deletions are needed."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimumDeletions",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

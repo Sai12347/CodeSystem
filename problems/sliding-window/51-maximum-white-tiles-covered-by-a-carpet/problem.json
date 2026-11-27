@@ -1,0 +1,51 @@
+{
+  "title": "Maximum White Tiles Covered by a Carpet",
+  "difficulty": "Medium",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon"
+  ],
+  "description": "You are given a 2D integer array `tiles` where `tiles[i] = [l_i, r_i]` indicates that every tile from `l_i` to `r_i` inclusive is painted white. You are also given an integer `carpetLen`, the length of a single carpet that can be placed anywhere along the number line.\n\nThe intervals in `tiles` are guaranteed to be **non-overlapping**, though they may be given in any order.\n\nReturn the **maximum** number of white tiles that can be covered by the carpet.",
+  "constraints": [
+    "1 <= tiles.length <= 5 * 10^4",
+    "tiles[i].length == 2",
+    "1 <= l_i <= r_i <= 10^9",
+    "1 <= carpetLen <= 10^9",
+    "The intervals in `tiles` are pairwise non-overlapping."
+  ],
+  "hints": [
+    "Sort the intervals by start coordinate; there always exists an optimal carpet placement whose left end aligns with the start `l_i` of some white tile interval.",
+    "Slide a window `[left..right)` over the sorted intervals tracking the count of white tiles in fully covered intervals, plus any partial overlap with `tiles[right]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Placing the carpet from position 10 to 19 covers [10, 11] (2 tiles) and [12, 18] (7 tiles) for a maximum of 9 white tiles."
+    },
+    {
+      "explanation": "Placing the carpet over [10, 11] covers both white tiles in that interval, giving 2."
+    },
+    {
+      "explanation": "The single interval [1, 10] has 10 tiles, so a carpet of length 4 covers 4 white tiles."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumWhiteTiles",
+    "params": [
+      {
+        "name": "tiles",
+        "type": "int[][]"
+      },
+      {
+        "name": "carpetLen",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

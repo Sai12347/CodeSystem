@@ -1,0 +1,45 @@
+{
+  "title": "Maximum Sum Rectangle in 2D Grid",
+  "difficulty": "Medium",
+  "subtopic": "2D Submatrix Sum",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "You are given an `m x n` integer matrix `grid` whose elements may be positive, negative, or zero.\n\nReturn the **maximum** possible sum of any non-empty contiguous rectangular submatrix of `grid`.",
+  "constraints": [
+    "1 <= m, n <= 40",
+    "-10^4 <= grid[i][j] <= 10^4"
+  ],
+  "hints": [
+    "Fix top and bottom row indices `(r1, r2)` and accumulate column sums `col[c]` across rows `r1..r2`.",
+    "Run Kadane's 1D maximum subarray sum algorithm on `col` for each row pair to get an `O(m^2 * n)` solution."
+  ],
+  "examples": [
+    {
+      "explanation": "The 3x3 submatrix spanning rows 1..3 and columns 1..3 ([[-3, 4, 2], [8, 10, 1], [-1, 1, 7]]) achieves the maximum sum of 29."
+    },
+    {
+      "explanation": "All values are negative, so the best non-empty rectangle is the single cell [-2]."
+    },
+    {
+      "explanation": "Taking the entire 2x3 grid yields 4 - 1 + 2 - 2 + 3 + 1 = 7, which is maximal."
+    }
+  ],
+  "timeComplexity": "O(m^2 * n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxSumRectangle",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "title": "K Radius Subarray Averages",
+  "difficulty": "Medium",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given a 0-indexed array `nums` of `n` non-negative integers, and an integer `k`. The k-radius average for a subarray of `nums` centered at some index `i` with radius `k` is the average of all elements in `nums` between indices `i - k` and `i + k` inclusive, using integer division (truncating toward zero). If there are fewer than `k` elements before or after index `i`, the k-radius average is `-1`. Return an array `avgs` of length `n` where `avgs[i]` is the k-radius average for index `i`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "0 <= nums[i], k <= 10^5"
+  ],
+  "hints": [
+    "Each valid center `i` corresponds to a fixed-size window of length `2 * k + 1` spanning `[i - k, i + k]`.",
+    "Use a 64-bit integer (`long` in Java) for the running window sum so summing up to `10^5` values of `10^5` never overflows 32-bit `int`."
+  ],
+  "examples": [
+    {
+      "explanation": "Indices 0..2 and 6..8 have fewer than 3 neighbors on one side (-1). Centers 3, 4, 5 have floor averages 37/7=5, 32/7=4, and 34/7=4."
+    },
+    {
+      "explanation": "With k = 0, every element's 0-radius average is itself, giving [100000]."
+    },
+    {
+      "explanation": "With k = 100000 and n = 1, the window size 2*k+1 exceeds n, so return [-1]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "getAverages",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

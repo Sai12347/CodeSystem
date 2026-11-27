@@ -1,0 +1,48 @@
+{
+  "title": "Make String a Subsequence Using Cyclic Increments",
+  "difficulty": "Medium",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Bloomberg"
+  ],
+  "description": "You are given two 0-indexed strings `str1` and `str2` consisting of lowercase English letters. In a single operation, you can choose any subset of indices in `str1` and cyclically increment each chosen character by `1` (`'a'` becomes `'b'`, `'b'` becomes `'c'`, ..., `'z'` becomes `'a'`). Return `true` if it is possible to make `str2` a subsequence of `str1` by performing this operation at most once, and `false` otherwise.",
+  "constraints": [
+    "1 <= str1.length, str2.length <= 10^5",
+    "str1 and str2 consist only of lowercase English letters."
+  ],
+  "hints": [
+    "Each index in `str1` can either stay unchanged or advance by 1 cyclically, so `str1[i]` can match `str2[j]` iff `str1[i] == str2[j]` or `(str1[i] - 'a' + 1) % 26 == str2[j] - 'a'`.",
+    "Greedily match `str2` from left to right using two trailing pointers `i` and `j`, and return whether `j == len(str2)`."
+  ],
+  "examples": [
+    {
+      "explanation": "Incrementing index 2 ('c' -> 'd') turns 'abc' into 'abd', which contains 'ad' as a subsequence."
+    },
+    {
+      "explanation": "Incrementing both characters ('z' -> 'a', 'c' -> 'd') turns 'zc' into 'ad'."
+    },
+    {
+      "explanation": "Neither 'a' nor 'b' can reach 'd' in a single cyclic increment, so return false."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "canMakeSubsequence",
+    "params": [
+      {
+        "name": "str1",
+        "type": "String"
+      },
+      {
+        "name": "str2",
+        "type": "String"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

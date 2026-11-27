@@ -1,0 +1,49 @@
+{
+  "title": "Maximum Sum of Distinct Subarrays With Length K",
+  "difficulty": "Medium",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "You are given an integer array `nums` of positive integers and an integer `k`. Find the maximum subarray sum of all contiguous subarrays of `nums` that have length `k` and consist of all distinct elements. If no subarray meets these conditions, return `0`.",
+  "constraints": [
+    "1 <= k <= nums.length <= 10^5",
+    "1 <= nums[i] <= 10^5"
+  ],
+  "hints": [
+    "Slide a fixed window of size `k` while maintaining both the running sum (as a 64-bit integer) and a frequency map of elements currently in the window.",
+    "A window of length `k` has all distinct elements if and only if the number of keys in the frequency map equals `k`."
+  ],
+  "examples": [
+    {
+      "explanation": "Valid distinct length-3 subarrays are [1, 5, 4] (10), [5, 4, 2] (11), and [4, 2, 9] (15); maximum is 15."
+    },
+    {
+      "explanation": "The only length-3 subarray [4, 4, 4] has duplicate elements, so return 0."
+    },
+    {
+      "explanation": "The entire array [1, 2, 3, 4] is distinct and has sum 10."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumSubarraySum",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

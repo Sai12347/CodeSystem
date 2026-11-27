@@ -1,0 +1,51 @@
+{
+  "title": "Longest Substring with At Least K Repeating Characters",
+  "difficulty": "Medium",
+  "subtopic": "At Most K Elements",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "Given a string `s` consisting of lowercase English letters and a positive integer `k`, return the length of the **longest** substring of `s` such that the frequency of every character appearing in this substring is greater than or equal to `k`.\n\nIf no such substring exists, return `0`.",
+  "constraints": [
+    "1 <= s.length <= 10^4",
+    "`s` consists only of lowercase English letters.",
+    "1 <= k <= 10^5"
+  ],
+  "hints": [
+    "A plain sliding window does not know when to shrink because adding more characters might eventually satisfy `>= k`.",
+    "Fix the exact number of distinct characters `target_unique` in the window (from `1` to `min(26, distinct(s))`): now shrink whenever `unique > target_unique`, and record valid windows where `unique == target_unique == at_least_k`."
+  ],
+  "examples": [
+    {
+      "explanation": "The longest valid substring is \"aaa\" of length 3, since 'a' repeats 3 times."
+    },
+    {
+      "explanation": "The substring \"ababb\" contains 2 'a's and 3 'b's, each at least 2 times, giving length 5."
+    },
+    {
+      "explanation": "Every character occurs only once, so no substring has all characters repeating at least twice."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "longestSubstring",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

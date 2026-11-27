@@ -1,0 +1,50 @@
+{
+  "title": "Count K Non-Attacking Bishops",
+  "difficulty": "Medium",
+  "subtopic": "Board Puzzles",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Goldman Sachs",
+    "Bloomberg"
+  ],
+  "description": "Given two integers `n` and `k`, return the number of distinct ways to place `k` identical bishops on an `n x n` chessboard such that no two bishops attack each other (no two bishops lie on the same main diagonal `r + c` or anti-diagonal `r - c`). Two placements are distinct if their sets of occupied squares differ. If `k == 0`, return `1`.",
+  "constraints": [
+    "1 <= n <= 7",
+    "0 <= k <= 2 * n"
+  ],
+  "hints": [
+    "Bishops on black squares `(r + c) % 2 == 0` and white squares `(r + c) % 2 == 1` never attack each other, so solve the two square colors independently and convolve the counts.",
+    "Within one color, sort its diagonals (`r + c = const`) by ascending length `L_1 <= L_2 <= ...`. Because every anti-diagonal intersecting a shorter diagonal also intersects every longer diagonal of the same color, placing `j` bishops on the first `i` diagonals obeys `dp[i][j] = dp[i - 1][j] + dp[i - 1][j - 1] * (L_i - (j - 1))`."
+  ],
+  "examples": [
+    {
+      "explanation": "There are 4 ways to place 2 non-attacking bishops on a 2x2 board (one on a black square and one on a white square)."
+    },
+    {
+      "explanation": "On a 3x3 board, there are 26 ways to place 3 non-attacking bishops."
+    },
+    {
+      "explanation": "There is always 1 way to place 0 bishops (the empty board)."
+    }
+  ],
+  "timeComplexity": "O(n * k)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countBishops",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

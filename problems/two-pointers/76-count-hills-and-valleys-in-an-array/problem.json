@@ -1,0 +1,44 @@
+{
+  "title": "Count Hills and Valleys in an Array",
+  "difficulty": "Easy",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "You are given a 0-indexed integer array `nums`. An index `i` is part of a hill if the closest non-equal neighbors of `i` are both strictly smaller than `nums[i]`. Similarly, `i` is part of a valley if the closest non-equal neighbors of `i` are both strictly greater than `nums[i]`. Adjacent indices with equal values belong to the same hill or valley and must be counted only once. Return the total number of hills and valleys in `nums`.",
+  "constraints": [
+    "3 <= nums.length <= 10^4",
+    "1 <= nums[i] <= 10^5"
+  ],
+  "hints": [
+    "Skip over plateaus of equal adjacent values so you only evaluate each distinct plateau once at its rightmost index.",
+    "Keep a pointer `left` to the last element strictly different from the current plateau, and compare the plateau value against `nums[left]` and `nums[i + 1]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Index 1 (value 4) is a hill, indices 2-3 (value 1) form one valley, and index 4 (value 6) is a hill, for a total of 3."
+    },
+    {
+      "explanation": "The array is monotonically non-increasing, so there are 0 hills and valleys."
+    },
+    {
+      "explanation": "Indices 1-2 (value 5) form a hill and index 3 (value 2) is a valley, giving 2."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countHillValley",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

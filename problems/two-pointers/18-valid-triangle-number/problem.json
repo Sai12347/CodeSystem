@@ -1,0 +1,45 @@
+{
+  "title": "Valid Triangle Number",
+  "difficulty": "Medium",
+  "subtopic": "Converging Pointers",
+  "companies": [
+    "Amazon",
+    "Google",
+    "LinkedIn",
+    "Meta"
+  ],
+  "description": "Given an integer array `nums`, return the number of triplets chosen from the array that can form the side lengths of a valid non-degenerate triangle. Three sides `a <= b <= c` form a valid triangle if and only if `a + b > c`.",
+  "constraints": [
+    "1 <= nums.length <= 1000",
+    "0 <= nums[i] <= 1000"
+  ],
+  "hints": [
+    "After sorting `nums`, if you fix the largest side `c = nums[k]`, you only need to check `nums[i] + nums[j] > nums[k]` for `0 <= i < j < k`.",
+    "For each fixed `k` from `n - 1` down to `2`, use converging pointers `left = 0` and `right = k - 1`: if `nums[left] + nums[right] > nums[k]`, all indices from `left` to `right - 1` paired with `right` are valid, so add `right - left` and decrement `right`."
+  ],
+  "examples": [
+    {
+      "explanation": "Valid triplets are (2, 3, 4) using the first 2, (2, 3, 4) using the second 2, and (2, 2, 3), giving 3 triangles."
+    },
+    {
+      "explanation": "Valid triplets are (2, 3, 4) twice, (2, 4, 4), and (3, 4, 4), giving 4 triangles."
+    },
+    {
+      "explanation": "Zero-length sides cannot form a non-degenerate triangle, so the answer is 0."
+    }
+  ],
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "triangleNumber",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

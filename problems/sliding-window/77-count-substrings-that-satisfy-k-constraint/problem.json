@@ -1,0 +1,49 @@
+{
+  "title": "Count Substrings That Satisfy K-Constraint",
+  "difficulty": "Easy",
+  "subtopic": "At Most K Elements",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Adobe"
+  ],
+  "description": "You are given a binary string `s` (consisting only of `'0'` and `'1'`) and a positive integer `k`. A non-empty substring satisfies the k-constraint if it contains at most `k` `'0'` characters OR at most `k` `'1'` characters (or both). Return the total number of non-empty contiguous substrings of `s` that satisfy the k-constraint.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "1 <= k <= s.length",
+    "s[i] is either '0' or '1'."
+  ],
+  "hints": [
+    "A window violates the k-constraint if and only if BOTH its count of `'0'`s AND its count of `'1'`s exceed `k`.",
+    "Advance `right` across `s` and shrink `left` while `zeros > k && ones > k`; then all `right - left + 1` substrings ending at `right` are valid."
+  ],
+  "examples": [
+    {
+      "explanation": "Out of 15 total substrings, only \"1010\", \"0101\", and \"10101\" have more than 1 zero and more than 1 one, leaving 12 valid substrings."
+    },
+    {
+      "explanation": "Out of 28 total substrings, only \"101010\", \"010101\", and \"1010101\" have at least 3 zeros and 3 ones, leaving 25 valid substrings."
+    },
+    {
+      "explanation": "Every one of the 15 substrings has 0 zeros <= 1, so all 15 satisfy the k-constraint."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countKConstraintSubstrings",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

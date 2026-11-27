@@ -1,0 +1,46 @@
+{
+  "title": "Find Minimum in Rotated Descending Array",
+  "difficulty": "Easy",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Bloomberg",
+    "Oracle"
+  ],
+  "description": "You are given an integer array `nums` of **distinct** values that was initially sorted in strictly **descending** order and then cyclically rotated by some unknown number of positions.\n\nReturn the **minimum** element in `nums` in `O(log n)` time and `O(1)` extra space.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "nums is a cyclic rotation of a strictly descending array."
+  ],
+  "hints": [
+    "Every element from index `0` up to the minimum element is `<= nums[0]`, whereas every element wrapped after the minimum is strictly greater than `nums[0]`.",
+    "Binary search for the last index `i` satisfying `nums[i] <= nums[0]` (using upper midpoint `(lo + hi + 1) // 2`); that index always holds the minimum, even when the array is unrotated."
+  ],
+  "examples": [
+    {
+      "explanation": "The descending segments are [5, 3, 1] and [9, 7]; the minimum element is 1 at index 2."
+    },
+    {
+      "explanation": "The array is unrotated descending, so the minimum element is the last element, 2."
+    },
+    {
+      "explanation": "The minimum element -4 sits at index 0 before the jump to 12."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findMinRotatedDescending",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

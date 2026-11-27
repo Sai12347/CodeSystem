@@ -1,0 +1,59 @@
+{
+  "title": "Batch Snapshot Array Queries",
+  "difficulty": "Medium",
+  "subtopic": "Standard Bisect",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Oracle",
+    "Bloomberg"
+  ],
+  "description": "An integer array of size `length` initially has every entry set to `0`. You are given `updates`, where `updates[i] = [snapId, index, val]` sets the entry at `index` to `val` at snapshot `snapId`. The `updates` array is ordered in non-decreasing order of `snapId`, and there is at most one update for any `(snapId, index)` pair. You are also given `queries`, where `queries[j] = [index, snapId]` asks for the value at `index` at snapshot `snapId` \u2014 namely, the value from the latest update to `index` with `updateSnapId <= snapId`, or `0` if no such update occurred. Return an integer array containing the result for each query in order.",
+  "constraints": [
+    "1 <= length <= 5 * 10^4",
+    "0 <= updates.length <= 2 * 10^4",
+    "1 <= queries.length <= 2 * 10^4",
+    "0 <= snapId <= 10^9",
+    "0 <= index < length",
+    "-10^9 <= val <= 10^9",
+    "updates is sorted in non-decreasing order of snapId, with unique (snapId, index) pairs."
+  ],
+  "hints": [
+    "Group updates by `index`, storing each index's timeline as parallel sorted lists of `(snapId, val)`. Since `updates` is already in non-decreasing `snapId` order with unique `(snapId, index)` pairs, each index's snapshot IDs are strictly increasing.",
+    "For each query `[index, snapId]`, use binary search (`upper_bound`) on that index's snapshot IDs to locate the last entry with `updateSnapId <= snapId` (returning `0` if none exists)."
+  ],
+  "examples": [
+    {
+      "explanation": "Index 0 has value 5 at snap 0 and 6 from snap 1 onward; index 1 is never updated (0); index 2 is 0 before snap 2 and 9 at snap 2."
+    },
+    {
+      "explanation": "With no updates at all, every index remains at its initial value 0 across all snapshots."
+    },
+    {
+      "explanation": "Index 3 is 0 at snap 0, -4 at snaps 1-2, and 7 at snap 3; index 1 becomes 2 at snap 5."
+    }
+  ],
+  "timeComplexity": "O(U + Q log U)",
+  "spaceComplexity": "O(U)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "snapshotQueries",
+    "params": [
+      {
+        "name": "length",
+        "type": "int"
+      },
+      {
+        "name": "updates",
+        "type": "int[][]"
+      },
+      {
+        "name": "queries",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

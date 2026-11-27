@@ -1,0 +1,55 @@
+{
+  "title": "Kth Smallest Sum in Grid Addition Table",
+  "difficulty": "Medium",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Goldman Sachs"
+  ],
+  "description": "You are given two non-decreasing integer arrays `rowVals` of length `m` and `colVals` of length `n`, which define a virtual `m x n` addition table `M` with `M[i][j] = rowVals[i] + colVals[j]`. Given a 1-indexed 64-bit integer `k`, return the `k`-th smallest value in `M` (counting duplicates with multiplicity) as a `long`.",
+  "constraints": [
+    "1 <= rowVals.length, colVals.length <= 5 * 10^4",
+    "-10^9 <= rowVals[i], colVals[j] <= 10^9",
+    "rowVals and colVals are sorted in non-decreasing order.",
+    "1 <= k <= rowVals.length * colVals.length"
+  ],
+  "hints": [
+    "The virtual grid `M` has non-decreasing rows and columns, with minimum `rowVals[0] + colVals[0]` and maximum `rowVals[m-1] + colVals[n-1]`.",
+    "Binary search the 64-bit sum `mid`, and count pairs with `rowVals[i] + colVals[j] <= mid` in `O(m + n)` using a two-pointer staircase sweep."
+  ],
+  "examples": [
+    {
+      "explanation": "The 9 pairwise sums sorted are [3, 5, 5, 7, 7, 7, 9, 9, 11], so the 4th smallest sum is 7."
+    },
+    {
+      "explanation": "The 6 pairwise sums sorted are [-8, -3, -1, -1, 4, 6], so the 3rd smallest sum is -1."
+    },
+    {
+      "explanation": "The sums are [11, 12, 13], so the 2nd smallest is 12."
+    }
+  ],
+  "timeComplexity": "O((m + n) log(maxSum - minSum))",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "kthSmallestAdditionTable",
+    "params": [
+      {
+        "name": "rowVals",
+        "type": "int[]"
+      },
+      {
+        "name": "colVals",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "long"
+      }
+    ],
+    "returns": "long"
+  }
+}

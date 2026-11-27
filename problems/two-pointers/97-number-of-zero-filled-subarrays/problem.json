@@ -1,0 +1,44 @@
+{
+  "title": "Number of Zero-Filled Subarrays",
+  "difficulty": "Medium",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "Given an integer array `nums`, return the total number of contiguous non-empty subarrays filled entirely with `0`. Because the answer may exceed a 32-bit signed integer, return it as a 64-bit integer.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "A maximal contiguous block of `k` zeros contributes `k * (k + 1) / 2` zero-filled subarrays.",
+    "Equivalently, track the current consecutive zero run length `run` as you scan; each zero adds `run` new subarrays ending at that index."
+  ],
+  "examples": [
+    {
+      "explanation": "There are two blocks of length 2, each contributing 2 * 3 / 2 = 3 subarrays, for a total of 6."
+    },
+    {
+      "explanation": "A block of 3 zeros contributes 6 subarrays and a block of 2 zeros contributes 3, totaling 9."
+    },
+    {
+      "explanation": "There are no zeros in the array, so the count is 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "zeroFilledSubarray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

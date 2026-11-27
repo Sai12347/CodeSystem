@@ -1,0 +1,49 @@
+{
+  "title": "Stepping Numbers",
+  "difficulty": "Easy",
+  "subtopic": "Constraint Pruning",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Adobe"
+  ],
+  "leetcode": 1215,
+  "description": "A stepping number is a non-negative integer whose adjacent digits have an absolute difference of exactly `1` (all single-digit integers `0` through `9` are stepping numbers). For example, `321` is a stepping number whereas `421` is not. Given two integers `low` and `high`, return a sorted ascending list of all stepping numbers in the inclusive range `[low, high]`.",
+  "constraints": [
+    "0 <= low <= high <= 10^9"
+  ],
+  "hints": [
+    "Instead of checking every integer in `[low, high]`, generate stepping numbers digit-by-digit starting from `1..9` (plus `0` if `low == 0`).",
+    "From a stepping number ending in digit `d`, branch only to `cur * 10 + (d - 1)` (if `d > 0`) and `cur * 10 + (d + 1)` (if `d < 9`), pruning any branch exceeding `high`. Using BFS produces results already sorted in ascending order."
+  ],
+  "examples": [
+    {
+      "explanation": "All single-digit numbers 0..9 plus 10, 12, and 21 are stepping numbers in [0, 21]."
+    },
+    {
+      "explanation": "Only 10 and 12 lie in [10, 15] with adjacent digit difference 1."
+    },
+    {
+      "explanation": "No integer between 13 and 20 has adjacent digits differing by 1, so return []."
+    }
+  ],
+  "timeComplexity": "O(2^D)",
+  "spaceComplexity": "O(2^D)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSteppingNumbers",
+    "params": [
+      {
+        "name": "low",
+        "type": "int"
+      },
+      {
+        "name": "high",
+        "type": "int"
+      }
+    ],
+    "returns": "List<Integer>"
+  }
+}

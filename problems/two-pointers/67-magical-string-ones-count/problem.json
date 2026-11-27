@@ -1,0 +1,43 @@
+{
+  "title": "Magical String",
+  "difficulty": "Medium",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Google",
+    "Meta",
+    "Oracle"
+  ],
+  "description": "A **magical string** `s` consists of only `'1'` and `'2'` and obeys the following rule: concatenating the lengths of contiguous runs of `'1'` and `'2'` in `s` generates the string `s` itself.\n\nThe first few elements of `s` are `\"1221121221221121122...\"`. Grouping consecutive identical characters gives `\"1 22 11 2 1 22 1 22 11 2 11 22 ...\"`, whose run lengths are `1, 2, 2, 1, 1, 2, 1, 2, 2, ...` \u2014 reproducing `s`.\n\nGiven an integer `n`, return the number of `'1'`s in the first `n` characters of the magical string `s`.",
+  "constraints": [
+    "1 <= n <= 10^5"
+  ],
+  "hints": [
+    "Seed the sequence with `[1, 2, 2]` and use two pointers: a read pointer `head = 2` specifying the next run length, and a write pointer `tail = 3` appending the next run.",
+    "Alternate the written digit between `1` and `2` (`num = 3 - num`) after each run, counting `'1'`s until `tail` reaches `n`."
+  ],
+  "examples": [
+    {
+      "explanation": "The first 6 characters are \"122112\", which contain three `'1'`s."
+    },
+    {
+      "explanation": "The first 1 character is \"1\", which contains one `'1'`."
+    },
+    {
+      "explanation": "The first 10 characters are \"1221121221\", which contain five `'1'`s."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "magicalString",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

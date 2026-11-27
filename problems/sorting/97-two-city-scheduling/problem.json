@@ -1,0 +1,47 @@
+{
+  "title": "Two City Scheduling",
+  "difficulty": "Medium",
+  "subtopic": "Custom Comparators",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Bloomberg",
+    "Uber"
+  ],
+  "description": "A company is planning to interview `2n` people. Given an array `costs` of length `2n` where `costs[i] = [aCost_i, bCost_i]` is the cost of flying the `i`-th person to city A and city B respectively, return the minimum total cost to fly every person to a city such that exactly `n` people arrive in city A and exactly `n` people arrive in city B.",
+  "constraints": [
+    "2 <= costs.length <= 2000",
+    "costs.length is even.",
+    "1 <= aCost_i, bCost_i <= 10^5"
+  ],
+  "hints": [
+    "Sending person `i` to city A instead of city B changes the total cost by `delta_i = aCost_i - bCost_i`.",
+    "Sort all `2n` people in ascending order of `aCost_i - bCost_i`: send the first `n` people (those who save the most in city A) to city A and the remaining `n` people to city B."
+  ],
+  "examples": [
+    {
+      "explanation": "Send people 0 and 1 to A (10 + 30) and people 2 and 3 to B (50 + 20) for total cost 110."
+    },
+    {
+      "explanation": "Optimal assignment yields total cost 1859."
+    },
+    {
+      "explanation": "Both people have equal costs across cities, so total cost is 100 + 100 = 200."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "twoCitySchedCost",
+    "params": [
+      {
+        "name": "costs",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Reverse Vowels of a String",
+  "difficulty": "Easy",
+  "subtopic": "Converging Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Apple",
+    "Bloomberg"
+  ],
+  "description": "Given a string `s`, reverse only all the vowels in the string and return the resulting string. The vowels are `'a'`, `'e'`, `'i'`, `'o'`, and `'u'`, and they can appear in both lowercase and uppercase more than once.",
+  "constraints": [
+    "1 <= s.length <= 3 * 10^5",
+    "s consists of printable ASCII characters."
+  ],
+  "hints": [
+    "Convert `s` into a mutable character array and place converging pointers `left = 0` and `right = n - 1`.",
+    "Advance `left` until it points to a vowel, decrement `right` until it points to a vowel, swap the two characters, and move both pointers inward."
+  ],
+  "examples": [
+    {
+      "explanation": "The vowels in 'IceCreAm' are I, e, e, A; reversing them produces 'AceCreIm'."
+    },
+    {
+      "explanation": "The vowels in 'leetcode' are e, e, o, e; reversing them produces 'leotcede'."
+    },
+    {
+      "explanation": "The vowels in 'hello' are e and o; swapping them yields 'holle'."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "reverseVowels",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "String"
+  }
+}

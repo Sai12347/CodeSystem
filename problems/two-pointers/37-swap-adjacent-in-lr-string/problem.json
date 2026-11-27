@@ -1,0 +1,49 @@
+{
+  "title": "Swap Adjacent in LR String",
+  "difficulty": "Medium",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "In a string composed of `'L'`, `'R'`, and `'X'` characters, a move consists of either replacing one occurrence of `\"XL\"` with `\"LX\"`, or replacing one occurrence of `\"RX\"` with `\"XR\"`. Given two strings `start` and `result` of equal length, return `true` if and only if there exists a sequence of moves to transform `start` into `result`.",
+  "constraints": [
+    "1 <= start.length <= 10^4",
+    "start.length == result.length",
+    "Both start and result consist only of 'L', 'R', and 'X'."
+  ],
+  "hints": [
+    "Notice that `'L'` can only move left through `'X'`s, `'R'` can only move right through `'X'`s, and `'L'` and `'R'` can never cross one another.",
+    "Advance two trailing pointers `i` and `j` skipping `'X'` in `start` and `result`: the corresponding non-`'X'` characters must match, with `i >= j` for `'L'` and `i <= j` for `'R'`."
+  ],
+  "examples": [
+    {
+      "explanation": "Each 'R' shifts right and each 'L' shifts left through 'X's without crossing, so 'RXXLRXRXL' transforms into 'XRLXXRRLX'."
+    },
+    {
+      "explanation": "'X' and 'L' have different counts of non-'X' characters, so transformation is impossible."
+    },
+    {
+      "explanation": "A single move replaces 'XL' with 'LX'."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "canTransform",
+    "params": [
+      {
+        "name": "start",
+        "type": "String"
+      },
+      {
+        "name": "result",
+        "type": "String"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "title": "Closest Element in Rotated Sorted Array",
+  "difficulty": "Medium",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given a strictly increasing integer array `nums` that has been cyclically rotated by some unknown number of positions, together with an integer `target`.\n\nReturn the element in `nums` whose absolute difference `|x - target|` is **minimum**. If two elements are equally close to `target`, return the **smaller** element.\n\nYour algorithm must run in `O(log n)` time.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "-10^9 <= target <= 10^9",
+    "nums is a cyclic rotation of a strictly increasing array."
+  ],
+  "hints": [
+    "First locate the pivot `p` (the index of the minimum element) in `O(log n)` time so you can map any sorted index `i` to `nums[(p + i) % n]`.",
+    "Binary search on the virtual sorted array for the first position `i` with `nums[(p + i) % n] >= target`, then compare at most two neighbors (`i - 1` and `i`), breaking ties in favor of the smaller value."
+  ],
+  "examples": [
+    {
+      "explanation": "Both 2 and 4 have distance 1 from target 3; breaking ties by returning the smaller value gives 2."
+    },
+    {
+      "explanation": "The elements bracketing 8 are 5 (distance 3) and 10 (distance 2), so 10 is closest."
+    },
+    {
+      "explanation": "Target 25 exceeds the maximum element 20, so 20 is the closest element."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "closestInRotated",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

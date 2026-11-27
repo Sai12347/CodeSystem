@@ -1,0 +1,45 @@
+{
+  "title": "Minimum Adjacent Swaps to Group Three Colors",
+  "difficulty": "Medium",
+  "subtopic": "Dutch Flag",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Uber"
+  ],
+  "description": "Given an integer array `nums` containing only `0`, `1`, and `2`, you may swap two adjacent elements in one move. Return the minimum number of adjacent swaps needed so that all `0`s form a single contiguous block, all `1`s form a single contiguous block, and all `2`s form a single contiguous block, in ANY order of the three color blocks.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "nums[i] is 0, 1, or 2."
+  ],
+  "hints": [
+    "Precompute the `3 x 3` pairwise inversion table `inv[a][b]`, the number of index pairs `i < j` with `nums[i] == a` and `nums[j] == b`, in a single `O(n)` pass.",
+    "For any target block ordering `(p0, p1, p2)` of the 6 permutations of `(0, 1, 2)`, the exact minimum adjacent swaps is `inv[p1][p0] + inv[p2][p0] + inv[p2][p1]`; return the minimum over all 6 permutations."
+  ],
+  "examples": [
+    {
+      "explanation": "Moving the trailing 0 left twice yields [0, 0, 2, 1] in 2 adjacent swaps, which is the minimum across all color orderings."
+    },
+    {
+      "explanation": "All three colors are already contiguous blocks (order 2, 0, 1), so 0 swaps are needed."
+    },
+    {
+      "explanation": "For [0, 1, 2, 0, 1, 2], any block order requires 3 swaps (e.g., [0, 0, 1, 1, 2, 2] takes 3 adjacent swaps)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minAdjacentSwapsThreeColors",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "long"
+  }
+}

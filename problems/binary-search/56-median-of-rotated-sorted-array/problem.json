@@ -1,0 +1,46 @@
+{
+  "title": "Median of Rotated Sorted Array",
+  "difficulty": "Easy",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Goldman Sachs",
+    "Bloomberg"
+  ],
+  "description": "You are given a strictly increasing integer array `nums` that has been cyclically rotated by some unknown number of positions.\n\nReturn the exact **median** of `nums` as a floating-point value (`double`) in `O(log n)` time and `O(1)` extra space. If `n` is odd, the median is the middle element of the sorted order; if `n` is even, it is the average of the two middle elements.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "nums is a cyclic rotation of a strictly increasing array."
+  ],
+  "hints": [
+    "Find the rotation pivot `p` (index of the minimum element) in `O(log n)` time.",
+    "Directly index the middle element(s) in the virtual sorted order: `(p + n // 2) % n` for odd `n`, or the average of `(p + n // 2 - 1) % n` and `(p + n // 2) % n` for even `n`."
+  ],
+  "examples": [
+    {
+      "explanation": "Sorted order is [1, 2, 3, 4, 5, 6]; the average of the two middle elements 3 and 4 is 3.5."
+    },
+    {
+      "explanation": "Sorted order is [1, 5, 10, 20, 30]; the middle element is 10.0."
+    },
+    {
+      "explanation": "Sorted order is [-2, 0, 3, 8]; the average of 0 and 3 is 1.5."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "float",
+  "signature": {
+    "kind": "function",
+    "method": "medianOfRotated",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "double"
+  }
+}

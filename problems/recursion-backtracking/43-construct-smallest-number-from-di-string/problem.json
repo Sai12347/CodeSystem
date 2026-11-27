@@ -1,0 +1,46 @@
+{
+  "title": "Construct Smallest Number From DI String",
+  "difficulty": "Medium",
+  "subtopic": "Permutations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "leetcode": 2375,
+  "description": "You are given a 0-indexed string `pattern` of length `n` consisting of the characters `'I'` (meaning increasing) and `'D'` (meaning decreasing). Construct a 0-indexed string `num` of length `n + 1` using digits `'1'` through `'9'`, where each digit is used at most once, such that for every `0 <= i < n`: if `pattern[i] == 'I'`, then `num[i] < num[i + 1]`; and if `pattern[i] == 'D'`, then `num[i] > num[i + 1]`. Return the lexicographically smallest possible string `num` that satisfies all conditions.",
+  "constraints": [
+    "1 <= pattern.length <= 8",
+    "pattern consists only of the characters 'I' and 'D'."
+  ],
+  "hints": [
+    "To minimize `num` lexicographically, we should use the smallest available digits `'1'..'n+1'` and reverse only the maximal decreasing (`'D'`) runs.",
+    "Push each digit `i + 1` (`0 <= i <= n`) onto a stack; whenever `i == n` or `pattern[i] == 'I'`, pop and append everything currently on the stack to the result."
+  ],
+  "examples": [
+    {
+      "explanation": "For \"IIIDIDDD\", reversing the decreasing runs yields \"123549876\"."
+    },
+    {
+      "explanation": "For \"DDD\", the 4 digits must strictly decrease, giving \"4321\"."
+    },
+    {
+      "explanation": "For \"I\", the smallest increasing pair of digits is \"12\"."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "smallestNumber",
+    "params": [
+      {
+        "name": "pattern",
+        "type": "String"
+      }
+    ],
+    "returns": "String"
+  }
+}

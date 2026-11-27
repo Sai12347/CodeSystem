@@ -1,0 +1,51 @@
+{
+  "title": "Batch 2D Submatrix Sum Queries",
+  "difficulty": "Easy",
+  "subtopic": "2D Submatrix Sum",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Uber"
+  ],
+  "description": "You are given an `m x n` integer matrix `grid` and a 2D array `queries` where each query is `[r1, c1, r2, c2]` (0-indexed, inclusive) specifying the top-left corner `(r1, c1)` and bottom-right corner `(r2, c2)` of a submatrix.\n\nReturn an array `ans` of 64-bit integers (`long[]`) where `ans[i]` is the sum of all elements in `grid` within the `i`-th query submatrix.",
+  "constraints": [
+    "1 <= m, n <= 300",
+    "-10^6 <= grid[i][j] <= 10^6",
+    "1 <= queries.length <= 10^5",
+    "0 <= r1 <= r2 < m and 0 <= c1 <= c2 < n"
+  ],
+  "hints": [
+    "Precompute a 2D prefix sum array `pref` of size `(m + 1) x (n + 1)` using 64-bit integers.",
+    "Answer each query `[r1, c1, r2, c2]` in `O(1)` time as `pref[r2 + 1][c2 + 1] - pref[r1][c2 + 1] - pref[r2 + 1][c1] + pref[r1][c1]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Query [0,0,1,1] sums 1+2+4+5 = 12; [1,1,2,2] sums 5+6+8+9 = 28; [0,0,2,2] sums all nine cells to 45."
+    },
+    {
+      "explanation": "Row 0 sums to -5+2-1 = -4, row 1 sums to 3-4+6 = 5, and column 1 sums to 2+(-4) = -2."
+    },
+    {
+      "explanation": "The single cell [0,0,0,0] has sum 10."
+    }
+  ],
+  "timeComplexity": "O(m * n + q)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "submatrixSumQueries",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      },
+      {
+        "name": "queries",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "long[]"
+  }
+}

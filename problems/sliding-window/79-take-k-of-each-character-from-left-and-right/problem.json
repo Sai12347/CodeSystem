@@ -1,0 +1,50 @@
+{
+  "title": "Take K of Each Character From Left and Right",
+  "difficulty": "Medium",
+  "subtopic": "At Most K Elements",
+  "companies": [
+    "Google",
+    "Meta",
+    "Microsoft",
+    "Amazon"
+  ],
+  "description": "You are given a string `s` consisting only of the characters `'a'`, `'b'`, and `'c'`, and a non-negative integer `k`. Each minute, you may take either the leftmost character or the rightmost character from `s`. Return the minimum number of minutes needed to collect at least `k` occurrences of each of `'a'`, `'b'`, and `'c'`, or return `-1` if it is not possible.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s consists only of the characters 'a', 'b', and 'c'.",
+    "0 <= k <= s.length"
+  ],
+  "hints": [
+    "Taking a prefix and a suffix of `s` is equivalent to leaving a single contiguous middle subarray untouched.",
+    "Minimize the taken length by finding the longest middle window containing at most `total[c] - k` copies of each character `c`."
+  ],
+  "examples": [
+    {
+      "explanation": "Take 3 characters from the left (\"aab\") and 5 from the right (\"caabc\") for 8 minutes total, collecting 4 'a', 2 'b', and 2 'c'."
+    },
+    {
+      "explanation": "The string \"a\" has zero 'b' and 'c' characters, so collecting 1 of each is impossible (-1)."
+    },
+    {
+      "explanation": "Since k = 0, no characters need to be taken and the answer is 0."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "takeCharacters",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

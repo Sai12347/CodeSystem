@@ -1,0 +1,50 @@
+{
+  "title": "The k-th Lexicographical String of All Happy Strings of Length n",
+  "difficulty": "Medium",
+  "subtopic": "Permutations",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "leetcode": 1415,
+  "description": "A happy string is a string that consists only of characters from `{'a', 'b', 'c'}` and satisfies `s[i] != s[i + 1]` for every `0 <= i < s.length - 1`. Given two integers `n` and `k`, consider all happy strings of length `n` sorted in lexicographical order. Return the `k`-th string (1-indexed) of this list, or return an empty string `\"\"` if there are fewer than `k` happy strings of length `n`.",
+  "constraints": [
+    "1 <= n <= 10",
+    "1 <= k <= 100"
+  ],
+  "hints": [
+    "There are `3 * 2^(n - 1)` happy strings of length `n`: `2^(n - 1)` starting with `'a'`, `2^(n - 1)` starting with `'b'`, and `2^(n - 1)` starting with `'c'`.",
+    "If `k > 3 * 2^(n - 1)`, return `\"\"`. Otherwise determine each character directly in `O(n)` time by dividing `k - 1` by the current subtree size `2^(remaining - 1)`."
+  ],
+  "examples": [
+    {
+      "explanation": "The happy strings of length 1 are [\"a\", \"b\", \"c\"]; the 3rd is \"c\"."
+    },
+    {
+      "explanation": "There are only 3 happy strings of length 1, so k = 4 returns \"\"."
+    },
+    {
+      "explanation": "The 9th happy string of length 3 in lexicographical order is \"cab\"."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "getHappyString",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "String"
+  }
+}

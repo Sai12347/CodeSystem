@@ -1,0 +1,51 @@
+{
+  "title": "Maximum Sum Obtained of Any Permutation",
+  "difficulty": "Medium",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Goldman Sachs"
+  ],
+  "description": "You are given an array of integers `nums` and a 2D array `requests` where `requests[i] = [start_i, end_i]`. Each request queries the sum `nums[start_i] + nums[start_i + 1] + ... + nums[end_i]`.\n\nYou may **permute** `nums` into any order before answering all requests. Return the **maximum** total sum across all requests over all possible permutations of `nums`, modulo `10^9 + 7`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "0 <= nums[i] <= 10^5",
+    "1 <= requests.length <= 10^5",
+    "0 <= start_i <= end_i < nums.length"
+  ],
+  "hints": [
+    "Use a difference array to compute `freq[i]`, the exact number of requests covering index `i`, in `O(n + q)` time.",
+    "By the rearrangement inequality, sorting both `nums` and `freq` and pairing largest values with highest frequencies maximizes the total sum."
+  ],
+  "examples": [
+    {
+      "explanation": "Request frequencies are [1, 2, 1, 1, 0]. Placing 5 at index 1 and 4, 3, 2 at indices 0, 2, 3 gives 2*5 + 1*4 + 1*3 + 1*2 = 19."
+    },
+    {
+      "explanation": "Only indices 0 and 1 are queried once each, so placing 5 and 6 there gives the maximum sum 11."
+    },
+    {
+      "explanation": "Sorted frequencies [0, 0, 1, 1, 2, 3] paired with sorted nums [1, 2, 3, 4, 5, 10] yield 1*3 + 1*4 + 2*5 + 3*10 = 47."
+    }
+  ],
+  "timeComplexity": "O(n log n + q)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxSumRangeQuery",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "requests",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

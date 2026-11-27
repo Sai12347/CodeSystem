@@ -1,0 +1,46 @@
+{
+  "title": "Count Submatrices With Equal Frequency of X and Y",
+  "difficulty": "Medium",
+  "subtopic": "2D Submatrix Sum",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "You are given a 2D character grid represented as an array of equal-length strings `grid`, where each character is `'X'`, `'Y'`, or `'.'`. Return the number of submatrices that contain the top-left cell `(0, 0)`, have an equal number of `'X'` and `'Y'` characters, and contain at least one `'X'`.",
+  "constraints": [
+    "1 <= grid.length, grid[i].length <= 1000",
+    "All strings in grid have the same length.",
+    "grid[i][j] is either 'X', 'Y', or '.'."
+  ],
+  "hints": [
+    "Maintain two 2D prefix sums (or rolling column sums): one counting `'X'` and one counting `'Y'` for every submatrix anchored at `(0, 0)`.",
+    "Increment the answer for each bottom-right corner `(i, j)` where `countX == countY` and `countX > 0`."
+  ],
+  "examples": [
+    {
+      "explanation": "Submatrices ending at (0, 1), (0, 2), and (1, 0) each contain one 'X' and one 'Y', giving 3."
+    },
+    {
+      "explanation": "Every submatrix anchored at (0, 0) has strictly more 'X' than 'Y', so the count is 0."
+    },
+    {
+      "explanation": "There are no 'X' characters anywhere in the grid, so 0 submatrices satisfy the requirement."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "numberOfSubmatrices",
+    "params": [
+      {
+        "name": "grid",
+        "type": "String[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

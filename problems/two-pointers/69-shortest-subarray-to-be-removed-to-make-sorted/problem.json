@@ -1,0 +1,44 @@
+{
+  "title": "Shortest Subarray to be Removed to Make Array Sorted",
+  "difficulty": "Medium",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta"
+  ],
+  "description": "Given an integer array `arr`, remove at most one contiguous subarray (which may be empty) from `arr` such that the remaining elements are **non-decreasing**.\n\nReturn the length of the **shortest** subarray you need to remove.",
+  "constraints": [
+    "1 <= arr.length <= 10^5",
+    "0 <= arr[i] <= 10^9"
+  ],
+  "hints": [
+    "Find the longest non-decreasing prefix `arr[0..left]` and longest non-decreasing suffix `arr[right..n-1]`; if `left == n - 1`, the array is already sorted.",
+    "Try merging a prefix ending at `i <= left` with a suffix starting at `j >= right` using two pointers: whenever `arr[i] <= arr[j]`, removing `arr[i+1..j-1]` leaves a sorted array of length `n - (j - i - 1)`."
+  ],
+  "examples": [
+    {
+      "explanation": "Removing the subarray [10, 4, 2] of length 3 leaves [1, 2, 3, 3, 5], which is non-decreasing."
+    },
+    {
+      "explanation": "The array is strictly decreasing, so we can keep only 1 element by removing 4 elements."
+    },
+    {
+      "explanation": "The array [1, 2, 3] is already non-decreasing, requiring 0 removals."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findLengthOfShortestSubarray",
+    "params": [
+      {
+        "name": "arr",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

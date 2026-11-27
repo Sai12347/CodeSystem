@@ -1,0 +1,49 @@
+{
+  "title": "Count Substrings Containing Every Vowel and K Consonants",
+  "difficulty": "Medium",
+  "subtopic": "At Most K Elements",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "You are given a string `word` consisting of lowercase English letters and a non-negative integer `k`.\n\nReturn the total number of substrings of `word` that contain **every vowel** (`'a'`, `'e'`, `'i'`, `'o'`, and `'u'`) **at least** once and **exactly** `k` consonants.",
+  "constraints": [
+    "5 <= word.length <= 2 * 10^5",
+    "`word` consists only of lowercase English letters.",
+    "0 <= k <= word.length - 5"
+  ],
+  "hints": [
+    "Write a helper `at_least(min_k)` that counts substrings containing all 5 vowels at least once and **at least** `min_k` consonants; the answer is `at_least(k) - at_least(k + 1)`.",
+    "In `at_least(min_k)`, whenever the window `[left..right]` has all 5 vowels and `consonants >= min_k`, every extension ending at `right..n-1` is valid, adding `n - right` before shrinking `left`."
+  ],
+  "examples": [
+    {
+      "explanation": "The vowel 'u' never appears in \"aeioqq\", so 0 substrings contain every vowel."
+    },
+    {
+      "explanation": "Only the entire string \"aeiou\" contains all five vowels and 0 consonants."
+    },
+    {
+      "explanation": "The 3 valid substrings with all five vowels and 1 consonant are word[0..5], word[6..11], and word[7..12]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countOfSubstrings",
+    "params": [
+      {
+        "name": "word",
+        "type": "String"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

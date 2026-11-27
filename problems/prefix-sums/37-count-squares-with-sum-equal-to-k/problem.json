@@ -1,0 +1,50 @@
+{
+  "title": "Count Square Submatrices With Sum Equal to K",
+  "difficulty": "Medium",
+  "subtopic": "2D Submatrix Sum",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Goldman Sachs"
+  ],
+  "description": "Given an `m x n` integer matrix `grid` and an integer `k`, return the total number of square submatrices (of any side length `s >= 1`) whose element sum is equal to `k`.",
+  "constraints": [
+    "1 <= grid.length, grid[0].length <= 40",
+    "-10^5 <= grid[i][j] <= 10^5",
+    "-10^9 <= k <= 10^9"
+  ],
+  "hints": [
+    "Precompute the 2D prefix sum matrix `pref` of size `(m + 1) x (n + 1)` so any square submatrix sum takes O(1) time.",
+    "Iterate over every top-left corner `(r, c)` and every valid side length `s` from `1` to `min(m - r, n - c)`, counting how many squares have sum equal to `k`."
+  ],
+  "examples": [
+    {
+      "explanation": "Each of the four 1x1 squares sums to 1, while the 2x2 square sums to 4, giving 4."
+    },
+    {
+      "explanation": "None of the 1x1 squares equals 0, while the full 2x2 square sums to 1 - 1 - 1 + 1 = 0, giving 1."
+    },
+    {
+      "explanation": "The two 2x2 squares each sum to 8, and no 1x1 square equals 8, so the count is 2."
+    }
+  ],
+  "timeComplexity": "O(m * n * min(m, n))",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSquaresWithSumK",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

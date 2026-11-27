@@ -1,0 +1,44 @@
+{
+  "title": "Count Complete Subarrays in an Array",
+  "difficulty": "Medium",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta"
+  ],
+  "description": "You are given an array `nums` consisting of positive integers.\n\nWe call a contiguous subarray of an array **complete** if the number of distinct elements in the subarray is equal to the number of distinct elements in the whole array.\n\nReturn the number of **complete** subarrays.",
+  "constraints": [
+    "1 <= nums.length <= 10^4",
+    "1 <= nums[i] <= 2000"
+  ],
+  "hints": [
+    "Compute `target = len(set(nums))`, the total number of distinct elements in `nums`.",
+    "Whenever a sliding window `[left..right]` contains all `target` distinct elements, every extension `[left..j]` for `j >= right` is also complete, adding `n - right` before shrinking `left`."
+  ],
+  "examples": [
+    {
+      "explanation": "There are 3 distinct elements {1, 2, 3}. The 4 complete subarrays are [1,3,1,2], [1,3,1,2,2], [3,1,2], and [3,1,2,2]."
+    },
+    {
+      "explanation": "There is only 1 distinct element, so all 4 * 5 / 2 = 10 non-empty subarrays are complete."
+    },
+    {
+      "explanation": "All 3 elements are distinct, so only the full array [1, 2, 3] is complete."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countCompleteSubarrays",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

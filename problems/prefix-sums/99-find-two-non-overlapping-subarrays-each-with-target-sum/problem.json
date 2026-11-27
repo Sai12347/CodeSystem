@@ -1,0 +1,50 @@
+{
+  "title": "Find Two Non-overlapping Sub-arrays Each With Target Sum",
+  "difficulty": "Medium",
+  "subtopic": "Hash + Prefix",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Bloomberg"
+  ],
+  "description": "You are given an array of positive integers `arr` and a positive integer `target`. Find two non-overlapping contiguous subarrays of `arr` each with sum equal to `target`. Return the minimum possible sum of the lengths of these two subarrays, or `-1` if no two such non-overlapping subarrays exist.",
+  "constraints": [
+    "2 <= arr.length <= 10^5",
+    "1 <= arr[i] <= 1000",
+    "1 <= target <= 10^8"
+  ],
+  "hints": [
+    "Use a prefix-sum hash map `seen` mapping each prefix sum to its index (since all elements are positive, prefix sums are strictly increasing).",
+    "Maintain `bestBefore[i]`, the shortest length of a valid subarray ending at or before index `i`. Whenever a subarray `(prev + 1..i)` sums to `target`, combine its length with `bestBefore[prev]`."
+  ],
+  "examples": [
+    {
+      "explanation": "The two length-1 subarrays [3] at indices 0 and 4 are non-overlapping, giving minimum sum of lengths 1 + 1 = 2."
+    },
+    {
+      "explanation": "The two [7] subarrays at indices 0 and 3 give minimum sum of lengths 1 + 1 = 2."
+    },
+    {
+      "explanation": "Only [6] sums to 6, so two non-overlapping subarrays do not exist (-1)."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minSumOfLengths",
+    "params": [
+      {
+        "name": "arr",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

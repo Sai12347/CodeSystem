@@ -1,0 +1,51 @@
+{
+  "title": "Range Count of Target in Rotated Sorted Array",
+  "difficulty": "Medium",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon",
+    "LinkedIn"
+  ],
+  "description": "You are given a non-decreasing integer array `nums` (which **may contain duplicates**) that has been cyclically rotated by some unknown number of positions, along with an integer `target`.\n\nReturn the total number of occurrences of `target` in `nums`. Aim for `O(log n)` time whenever boundary duplicates do not hide the rotation point.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "-10^9 <= target <= 10^9",
+    "nums is a cyclic rotation of a non-decreasing array (duplicates allowed)."
+  ],
+  "hints": [
+    "Duplicate values equal to `nums[0]` can wrap across the end of the array; trim any trailing elements equal to `nums[0]` (accounting for them if `target == nums[0]`).",
+    "On the remaining prefix `nums[0..r]`, either `nums[0] < nums[r]` (already sorted) or `nums[0] > nums[r]` (a unique drop `p` where `nums[mid] >= nums[0]` transitions from true to false), allowing standard `lower_bound` and `upper_bound` counts on at most two sorted segments."
+  ],
+  "examples": [
+    {
+      "explanation": "Target 2 appears 3 times at indices 5, 6, and 7."
+    },
+    {
+      "explanation": "Target 2 wraps around the rotation boundary at indices 0, 1, 2, and 5, for a total of 4 occurrences."
+    },
+    {
+      "explanation": "Target 4 does not appear in the array, so return 0."
+    }
+  ],
+  "timeComplexity": "O(log n) average, O(n) worst-case",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countTargetInRotated",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

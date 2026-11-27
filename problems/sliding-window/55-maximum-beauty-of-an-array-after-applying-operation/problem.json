@@ -1,0 +1,49 @@
+{
+  "title": "Maximum Beauty of an Array After Applying Operation",
+  "difficulty": "Medium",
+  "subtopic": "Dynamic Window",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft"
+  ],
+  "description": "You are given a 0-indexed integer array `nums` and a non-negative integer `k`.\n\nIn one operation, you may choose an index `i` (at most once per index) and replace `nums[i]` with any integer in the inclusive range `[nums[i] - k, nums[i] + k]`.\n\nThe **beauty** of the array is the maximum frequency of equal elements (equivalently, the length of the longest subsequence consisting of equal elements) after applying any number of operations. Return the **maximum** possible beauty.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "0 <= nums[i] <= 10^5",
+    "0 <= k <= 10^5"
+  ],
+  "hints": [
+    "Order does not matter for forming a subsequence of equal elements, so sort `nums` first.",
+    "A group of elements can all be shifted to a common integer if and only if `max_elem - min_elem <= 2 * k`; find the longest such window in the sorted array."
+  ],
+  "examples": [
+    {
+      "explanation": "After sorting [1, 2, 4, 6], elements [1, 2, 4] can all be changed to 3 (or [2, 4, 6] to 4), yielding maximum beauty 3."
+    },
+    {
+      "explanation": "All four elements are already equal, giving beauty 4."
+    },
+    {
+      "explanation": "The intervals [-2, 4], [7, 13], and [17, 23] are pairwise disjoint, so the maximum beauty is 1."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumBeauty",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Minimum Common Value",
+  "difficulty": "Easy",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "Given two integer arrays `nums1` and `nums2`, both sorted in **non-decreasing order**, return the minimum integer that appears in both arrays. If there is no common integer between `nums1` and `nums2`, return `-1`.",
+  "constraints": [
+    "1 <= nums1.length, nums2.length <= 10^5",
+    "1 <= nums1[i], nums2[j] <= 10^9",
+    "Both `nums1` and `nums2` are sorted in non-decreasing order."
+  ],
+  "hints": [
+    "Use two pointers starting at index 0 of `nums1` and `nums2`.",
+    "Advance the pointer pointing to the smaller element; the very first equality found is guaranteed to be the minimum common value."
+  ],
+  "examples": [
+    {
+      "explanation": "The smallest element present in both [1, 2, 3] and [2, 4] is 2."
+    },
+    {
+      "explanation": "Both 2 and 3 are common, and the smaller one is 2."
+    },
+    {
+      "explanation": "The two arrays share no elements, so return -1."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "getCommon",
+    "params": [
+      {
+        "name": "nums1",
+        "type": "int[]"
+      },
+      {
+        "name": "nums2",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

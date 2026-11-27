@@ -1,0 +1,49 @@
+{
+  "title": "Count Subarrays With At Most K Odd Numbers",
+  "difficulty": "Easy",
+  "subtopic": "At Most K Elements",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Adobe"
+  ],
+  "description": "Given an integer array `nums` and a non-negative integer `k`, return the number of non-empty contiguous subarrays containing **at most** `k` odd integers.\n\nNote that negative integers like `-3` and `-1` are also odd.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "0 <= k <= nums.length"
+  ],
+  "hints": [
+    "Use bitwise `(val & 1) != 0` to test oddness consistently for both positive and negative integers.",
+    "Slide a window `[left..right]` tracking the count of odd numbers; while `odds > k`, advance `left`, then add `right - left + 1` to the 64-bit total."
+  ],
+  "examples": [
+    {
+      "explanation": "Out of 10 total subarrays, only [1, 2, 3] and [1, 2, 3, 4] contain two odd numbers, leaving 8 valid subarrays."
+    },
+    {
+      "explanation": "All elements are even, so every one of the 6 non-empty subarrays contains 0 odd numbers."
+    },
+    {
+      "explanation": "Every element is odd, so no non-empty subarray has at most 0 odd numbers."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countSubarraysAtMostKOdds",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

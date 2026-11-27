@@ -1,0 +1,50 @@
+{
+  "title": "Remove Duplicates from Sorted Array II",
+  "difficulty": "Medium",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Meta",
+    "Amazon",
+    "Microsoft",
+    "Apple"
+  ],
+  "description": "Given an integer array `nums` sorted in **non-decreasing order**, remove some duplicates **in-place** such that each unique element appears **at most twice**. The relative order of the elements must be kept the same.\n\nPlace the result in the first `k` slots of `nums` and return `k`. Elements beyond the first `k` slots do not matter.\n\nThe judge verifies your solution by inspecting the first `k` elements of `nums`.",
+  "constraints": [
+    "1 <= nums.length <= 3 * 10^4",
+    "-10^4 <= nums[i] <= 10^4",
+    "`nums` is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "Maintain a write pointer `k` for the next valid position in `nums`.",
+    "Because the array is sorted, the current value `x` can be kept if and only if `k < 2` or `x != nums[k - 2]`."
+  ],
+  "examples": [
+    {
+      "explanation": "Keeping at most two of each value gives k = 5 with prefix [1, 1, 2, 2, 3]."
+    },
+    {
+      "explanation": "Keeping at most two of each value gives k = 7 with prefix [0, 0, 1, 1, 2, 3, 3]."
+    },
+    {
+      "explanation": "All elements are 5, so keeping at most two yields k = 2 with prefix [5, 5]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "removeDuplicates",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int",
+    "output": {
+      "mode": "prefix",
+      "param": "nums"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Maximum Distance Between a Pair of Values",
+  "difficulty": "Medium",
+  "subtopic": "Trailing Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta"
+  ],
+  "description": "You are given two **non-increasing** 0-indexed integer arrays `nums1` and `nums2`.\n\nA pair of indices `(i, j)` where `0 <= i < nums1.length` and `0 <= j < nums2.length` is **valid** if `i <= j` and `nums1[i] <= nums2[j]`. The **distance** of the pair is `j - i`.\n\nReturn the maximum distance of any valid pair `(i, j)`. If there are no valid pairs, return `0`.",
+  "constraints": [
+    "1 <= nums1.length, nums2.length <= 10^5",
+    "1 <= nums1[i], nums2[j] <= 10^5",
+    "Both `nums1` and `nums2` are non-increasing."
+  ],
+  "hints": [
+    "Because both arrays are non-increasing, if `nums1[i] <= nums2[j]`, try extending `j` further right to increase `j - i`.",
+    "If `nums1[i] > nums2[j]`, then `nums1[i]` is also greater than every element after `j` in `nums2`, so advance `i` (and keep `j >= i`)."
+  ],
+  "examples": [
+    {
+      "explanation": "The valid pair (i=2, j=4) has nums1[2]=5 <= nums2[4]=5 and maximum distance 4 - 2 = 2."
+    },
+    {
+      "explanation": "The valid pair (i=0, j=1) has nums1[0]=2 <= nums2[1]=2 and maximum distance 1 - 0 = 1."
+    },
+    {
+      "explanation": "The valid pair (i=2, j=4) has nums1[2]=19 <= nums2[4]=25 and maximum distance 4 - 2 = 2."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxDistance",
+    "params": [
+      {
+        "name": "nums1",
+        "type": "int[]"
+      },
+      {
+        "name": "nums2",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

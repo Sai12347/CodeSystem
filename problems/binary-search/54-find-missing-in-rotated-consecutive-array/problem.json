@@ -1,0 +1,46 @@
+{
+  "title": "Find Missing Number in Rotated Consecutive Array",
+  "difficulty": "Medium",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Uber"
+  ],
+  "description": "Consider a strictly increasing sequence of `n + 1` consecutive integers `start, start + 1, ..., start + n`. Exactly one **interior** element `missing` (`start < missing < start + n`) is removed, leaving `n` integers (`n >= 2`), which are then cyclically rotated by some unknown number of positions to form `nums`.\n\nReturn the missing integer in `O(log n)` time and `O(1)` extra space.",
+  "constraints": [
+    "2 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "nums is formed by removing one strictly interior integer from n + 1 consecutive integers and cyclically rotating the result."
+  ],
+  "hints": [
+    "Locate the rotation pivot `p` (index of the minimum element `start`) in `O(log n)` time.",
+    "In the virtual unrotated array `val(i) = nums[(p + i) % n]`, every index before the gap satisfies `val(i) == start + i`, while every index at or after the gap satisfies `val(i) == start + i + 1`. Binary search for the first mismatch `i` and return `start + i`."
+  ],
+  "examples": [
+    {
+      "explanation": "Unrotating [4, 5, 1, 2] gives [1, 2, 4, 5], which is missing 3 from 1..5."
+    },
+    {
+      "explanation": "Unrotating gives [10, 11, 12, 14, 15, 16], which is missing 13."
+    },
+    {
+      "explanation": "Unrotating gives [-5, -4, -2, -1, 0], which is missing -3."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findMissingInRotated",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

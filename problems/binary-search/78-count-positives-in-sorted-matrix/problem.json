@@ -1,0 +1,47 @@
+{
+  "title": "Count Strictly Positive Numbers in Sorted Matrix",
+  "difficulty": "Easy",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Adobe",
+    "LinkedIn"
+  ],
+  "description": "You are given an `m x n` integer matrix `grid` where every row is sorted in non-decreasing order from left to right and every column is sorted in non-decreasing order from top to bottom. Return the total number of elements in `grid` that are strictly greater than `0` in `O(m + n)` time.",
+  "constraints": [
+    "1 <= grid.length <= 500",
+    "1 <= grid[i].length <= 500",
+    "-10^9 <= grid[i][j] <= 10^9",
+    "Every row and every column of grid is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "Because rows and columns are both non-decreasing, if `grid[r][c] > 0`, then every cell below it in column `c` is also strictly positive.",
+    "Start from the top-right corner `(0, n - 1)`: if `grid[r][c] > 0`, add `m - r` to the count and move left; otherwise move down."
+  ],
+  "examples": [
+    {
+      "explanation": "The strictly positive entries are 2, 1, and 5 (zeros are not strictly positive), giving 3."
+    },
+    {
+      "explanation": "All entries are <= 0, so there are 0 strictly positive elements."
+    },
+    {
+      "explanation": "All 4 entries are strictly positive, giving 4."
+    }
+  ],
+  "timeComplexity": "O(m + n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countPositives",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

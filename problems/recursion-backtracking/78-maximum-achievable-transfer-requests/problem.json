@@ -1,0 +1,53 @@
+{
+  "title": "Maximum Number of Achievable Transfer Requests",
+  "difficulty": "Hard",
+  "subtopic": "Constraint Pruning",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Uber"
+  ],
+  "leetcode": 1601,
+  "description": "We have `n` buildings numbered `0` to `n - 1`. Each employee transfer request `requests[i] = [from_i, to_i]` asks to move one employee from building `from_i` to building `to_i`. A subset of requests is achievable if, after executing every request in the subset, the net change in the number of employees in every building is `0`. Return the maximum number of achievable requests.",
+  "constraints": [
+    "1 <= n <= 20",
+    "1 <= requests.length <= 16",
+    "requests[i].length == 2",
+    "0 <= from_i, to_i < n"
+  ],
+  "hints": [
+    "Self-transfers (`from_i == to_i`) cause zero net change in every building, so always include them immediately and backtrack only on the remaining requests.",
+    "Maintain per-building net balances `delta` and the total imbalance `absSum = sum(|delta[b]|)`. Prune whenever `chosen + remaining <= best` or `absSum > 2 * remaining` (since each remaining request can reduce `absSum` by at most 2)."
+  ],
+  "examples": [
+    {
+      "explanation": "Executing requests [0,1], [1,0], [0,1], [1,2], and [2,0] leaves every building with net change 0 (5 requests)."
+    },
+    {
+      "explanation": "Request [0,0] is a self-transfer and [1,2], [2,1] form a balanced 2-cycle, so all 3 requests are achievable."
+    },
+    {
+      "explanation": "All 4 requests form the directed cycle 0 -> 3 -> 1 -> 2 -> 0, so all 4 are achievable."
+    }
+  ],
+  "timeComplexity": "O(2^m)",
+  "spaceComplexity": "O(n + m)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumRequests",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "requests",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

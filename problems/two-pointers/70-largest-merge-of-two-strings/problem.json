@@ -1,0 +1,48 @@
+{
+  "title": "Largest Merge Of Two Strings",
+  "difficulty": "Medium",
+  "subtopic": "Partition Pointers",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Salesforce"
+  ],
+  "description": "You are given two strings `word1` and `word2`. Construct a string `merge` as follows: while either `word1` or `word2` is non-empty, repeatedly choose one of the two non-empty strings, append its first character to `merge`, and remove that character from the chosen string.\n\nReturn the **lexicographically largest** `merge` string you can construct.",
+  "constraints": [
+    "1 <= word1.length, word2.length <= 3000",
+    "`word1` and `word2` consist only of lowercase English letters."
+  ],
+  "hints": [
+    "When `word1[i]` and `word2[j]` differ, greedily take the larger character.",
+    "When `word1[i] == word2[j]`, break ties by comparing the entire remaining suffixes `word1[i:]` and `word2[j:]` so the larger upcoming character is unlocked sooner."
+  ],
+  "examples": [
+    {
+      "explanation": "Comparing remaining suffixes at each step greedily yields \"cbcabaaaaa\"."
+    },
+    {
+      "explanation": "Comparing suffixes breaks ties in favor of the string exposing a larger character sooner, yielding \"abdcabcabcaba\"."
+    },
+    {
+      "explanation": "Taking \"z\" before \"a\" produces \"za\"."
+    }
+  ],
+  "timeComplexity": "O((n + m)^2)",
+  "spaceComplexity": "O(n + m)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "largestMerge",
+    "params": [
+      {
+        "name": "word1",
+        "type": "String"
+      },
+      {
+        "name": "word2",
+        "type": "String"
+      }
+    ],
+    "returns": "String"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Kth Largest Element in a Sorted Matrix",
+  "difficulty": "Medium",
+  "subtopic": "Matrix Binary Search",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given an `m x n` integer matrix `matrix` where every row and every column is sorted in non-decreasing order, and a 1-indexed integer `k`. Return the `k`-th largest element in the matrix (counting duplicates according to their multiplicity, not distinct values).",
+  "constraints": [
+    "1 <= matrix.length <= 300",
+    "1 <= matrix[i].length <= 300",
+    "1 <= k <= matrix.length * matrix[0].length",
+    "-10^9 <= matrix[i][j] <= 10^9",
+    "Every row and every column of matrix is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "The `k`-th largest element among `m * n` values is identical to the `(m * n - k + 1)`-th smallest element.",
+    "Binary search the value space `[matrix[0][0], matrix[m-1][n-1]]` and count how many cells are `<= mid` in `O(m + n)` via a staircase sweep."
+  ],
+  "examples": [
+    {
+      "explanation": "The elements in descending order begin [15, 13, 13, 12, ...], so the 2nd largest element is 13."
+    },
+    {
+      "explanation": "The 4th largest of [-5, -2, -1, 3] is the smallest element, -5."
+    },
+    {
+      "explanation": "There is only one element 7, so the 1st largest is 7."
+    }
+  ],
+  "timeComplexity": "O((m + n) log(max - min))",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "kthLargest",
+    "params": [
+      {
+        "name": "matrix",
+        "type": "int[][]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

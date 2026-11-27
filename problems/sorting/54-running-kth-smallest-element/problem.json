@@ -1,0 +1,51 @@
+{
+  "title": "Running Kth Smallest Element",
+  "difficulty": "Medium",
+  "subtopic": "Heap Sort",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "Given an integer array `nums` and a positive integer `k`, return an integer array `res` of the same length where `res[i]` is the `k`-th smallest element (1-indexed, counting duplicates) among the prefix `nums[0..i]`. If `i + 1 < k`, set `res[i] = -1`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= k <= nums.length",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "To track the `k`-th smallest element as numbers arrive, you only need to keep the `k` smallest elements seen so far.",
+    "Store those `k` smallest elements in a max-heap: the top of the max-heap is always the `k`-th smallest element."
+  ],
+  "examples": [
+    {
+      "explanation": "For k = 2: prefixes have 2nd smallest elements [-1, 5, 3, 3, 2, 2]."
+    },
+    {
+      "explanation": "For k = 1: each entry is simply the running minimum [4, 2, 2, -1]."
+    },
+    {
+      "explanation": "For k = 3: duplicates count separately, so prefixes give [-1, -1, 5, 5, 5]."
+    }
+  ],
+  "timeComplexity": "O(n log k)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "runningKthSmallest",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

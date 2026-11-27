@@ -1,0 +1,45 @@
+{
+  "title": "Sort Vowels in a String",
+  "difficulty": "Medium",
+  "subtopic": "Dutch Flag",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "Given a string `s` consisting of uppercase and lowercase English letters, permute `s` to form a new string `t` of the same length such that every consonant remains at its original index, and all vowels (`'A'`, `'E'`, `'I'`, `'O'`, `'U'`, `'a'`, `'e'`, `'i'`, `'o'`, `'u'`) are sorted in non-decreasing order of their ASCII values. Return the resulting string `t`.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s consists only of uppercase and lowercase English letters."
+  ],
+  "hints": [
+    "There are only 10 possible vowels, whose sorted ASCII order is `'A', 'E', 'I', 'O', 'U', 'a', 'e', 'i', 'o', 'u'`.",
+    "Count the frequency of each of the 10 vowels in one pass, then scan `s` again replacing each vowel position with the next available vowel in ASCII order in `O(n)` total time."
+  ],
+  "examples": [
+    {
+      "explanation": "The vowels are 'e', 'E', 'e', 'o', 'e' -> sorted by ASCII: 'E', 'e', 'e', 'e', 'o', producing 'lEOtcede'."
+    },
+    {
+      "explanation": "There are no vowels in 'lYmpH', so the string is unchanged."
+    },
+    {
+      "explanation": "All characters are vowels; sorting by ASCII places uppercase before lowercase: 'AEIOUaeiou'."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "sortVowels",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "String"
+  }
+}

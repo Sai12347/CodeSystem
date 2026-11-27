@@ -1,0 +1,45 @@
+{
+  "title": "All Subset Sums Sorted",
+  "difficulty": "Easy",
+  "subtopic": "Subsets",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Adobe"
+  ],
+  "description": "Given an integer array `nums` of length `n` (elements may be positive, negative, zero, or duplicated), return an integer array containing the sums of all `2^n` index-subsets of `nums` (including the empty subset with sum `0`), sorted in non-decreasing order. Duplicate sums arising from distinct subsets must be preserved according to their multiplicity.",
+  "constraints": [
+    "1 <= nums.length <= 12",
+    "-10^4 <= nums[i] <= 10^4"
+  ],
+  "hints": [
+    "Each element in `nums` can either be excluded (leaving existing subset sums unchanged) or included (shifting every existing subset sum by `nums[i]`).",
+    "If the current list of subset sums is already sorted, adding `nums[i]` to every element produces a second sorted list; merging the two sorted lists takes linear time in their size, giving `O(2^n)` overall without an extra sorting factor."
+  ],
+  "examples": [
+    {
+      "explanation": "The 4 subsets of [2, 3] are [], [2], [3], and [2, 3], with sorted sums [0, 2, 3, 5]."
+    },
+    {
+      "explanation": "The 8 subsets of [1, -1, 2] have sums -1, 0, 0, 1, 1, 2, 2, 3 in non-decreasing order."
+    },
+    {
+      "explanation": "All 4 subsets of [0, 0] sum to 0, so return [0, 0, 0, 0]."
+    }
+  ],
+  "timeComplexity": "O(2^n)",
+  "spaceComplexity": "O(2^n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "subsetSumsSorted",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

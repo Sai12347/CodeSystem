@@ -1,0 +1,47 @@
+{
+  "title": "Maximum Length of a Concatenated String with Unique Characters",
+  "difficulty": "Medium",
+  "subtopic": "Subsets",
+  "companies": [
+    "Microsoft",
+    "Amazon",
+    "Google",
+    "Meta"
+  ],
+  "leetcode": 1239,
+  "description": "You are given an array of strings `arr`. A string `s` is formed by the concatenation of a subsequence of `arr` that has all unique lowercase English characters. Return the maximum possible length of `s`. A subsequence is an array that can be derived from another array by deleting some or no elements without changing the order of the remaining elements. If no non-empty string with all unique characters can be formed, return `0`.",
+  "constraints": [
+    "1 <= arr.length <= 16",
+    "1 <= arr[i].length <= 26",
+    "arr[i] contains only lowercase English letters."
+  ],
+  "hints": [
+    "Discard any string in `arr` that already contains duplicate characters, and represent each remaining string as a 26-bit integer bitmask.",
+    "Backtrack over the valid masks: you can combine two masks if `(curMask & nextMask) == 0`, and you can prune whenever `curLen + remainingSuffixLen <= best`."
+  ],
+  "examples": [
+    {
+      "explanation": "Valid unique-character concatenations include \"un\"+\"iq\" = \"uniq\" and \"iq\"+\"ue\" = \"ique\", both of length 4."
+    },
+    {
+      "explanation": "\"cha\"+\"ers\" = \"chaers\" and \"r\"+\"act\"+\"ers\" = \"racters\" each have length 6."
+    },
+    {
+      "explanation": "The single string already contains all 26 distinct lowercase letters, so the maximum length is 26."
+    }
+  ],
+  "timeComplexity": "O(2^n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxLength",
+    "params": [
+      {
+        "name": "arr",
+        "type": "List<String>"
+      }
+    ],
+    "returns": "int"
+  }
+}

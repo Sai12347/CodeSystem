@@ -1,0 +1,49 @@
+{
+  "title": "Maximum Average Subarray I",
+  "difficulty": "Easy",
+  "subtopic": "Fixed Window",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given an integer array `nums` consisting of `n` elements, and an integer `k`. Find a contiguous subarray whose length is equal to `k` that has the maximum average value and return this value. Any answer with a calculation error less than `10^-5` will be accepted.",
+  "constraints": [
+    "1 <= k <= nums.length <= 10^5",
+    "-10^4 <= nums[i] <= 10^4"
+  ],
+  "hints": [
+    "Maximizing the average of a fixed-length window of size `k` is equivalent to maximizing its sum.",
+    "Compute the sum of the first `k` elements, then slide the window one step at a time by adding `nums[i]` and subtracting `nums[i - k]`."
+  ],
+  "examples": [
+    {
+      "explanation": "The subarray [12, -5, -6, 50] has sum 51, giving the maximum average 51 / 4 = 12.75."
+    },
+    {
+      "explanation": "With only one element [5] and k = 1, the maximum average is 5.0."
+    },
+    {
+      "explanation": "All elements are negative; [-1, -2] has the largest sum -3, giving average -1.5."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "float",
+  "signature": {
+    "kind": "function",
+    "method": "findMaxAverage",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "double"
+  }
+}

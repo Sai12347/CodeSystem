@@ -1,0 +1,50 @@
+{
+  "title": "Minimum Window With Target Character Frequencies",
+  "difficulty": "Medium",
+  "subtopic": "Substring Frequency",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon",
+    "Uber"
+  ],
+  "description": "You are given two strings `s` and `t` consisting of lowercase English letters. Return the length of the shortest contiguous substring of `s` that contains every character of `t` with at least its multiplicity in `t`. If no such substring exists, return `0`.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "1 <= t.length <= 10^5",
+    "s and t consist of lowercase English letters."
+  ],
+  "hints": [
+    "Store the required character multiplicities in an array `need[26]` and track `missing = t.length`.",
+    "Expand `right` (decrementing `missing` whenever `need[c] > 0` before decrementing `need[c]`), and while `missing == 0`, update the minimum length and shrink `left`."
+  ],
+  "examples": [
+    {
+      "explanation": "The shortest substring containing 'a', 'b', and 'c' is \"banc\" of length 4."
+    },
+    {
+      "explanation": "The prefix \"aab\" contains two 'a's and one 'b' with minimum length 3."
+    },
+    {
+      "explanation": "\"a\" does not contain two 'a' characters, so no valid window exists and we return 0."
+    }
+  ],
+  "timeComplexity": "O(n + m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minWindowLength",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      },
+      {
+        "name": "t",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

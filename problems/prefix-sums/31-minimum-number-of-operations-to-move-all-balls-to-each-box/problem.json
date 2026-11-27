@@ -1,0 +1,45 @@
+{
+  "title": "Minimum Number of Operations to Move All Balls to Each Box",
+  "difficulty": "Medium",
+  "subtopic": "1D Prefix Sum",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You have `n` boxes represented by a binary string `boxes` of length `n`, where `boxes[i] == '0'` means box `i` is empty and `boxes[i] == '1'` means box `i` contains one ball. In one operation, you can move one ball to an adjacent box. Return an integer array `answer` of length `n` where `answer[i]` is the minimum number of operations needed to move all balls to box `i` (i.e., `sum |i - j|` over all `j` with `boxes[j] == '1'`). Solve this in `O(n)` time.",
+  "constraints": [
+    "1 <= boxes.length <= 10^4",
+    "boxes[i] is either '0' or '1'."
+  ],
+  "hints": [
+    "Split the total distance to box `i` into balls coming from the left and balls coming from the right.",
+    "In a left-to-right pass, track how many balls have been seen (`balls`) and the cumulative moves (`ops`) to bring them to the current index; advancing one step adds `balls` to `ops`. Repeat from right to left."
+  ],
+  "examples": [
+    {
+      "explanation": "For '110': moving to box 0 takes 1, to box 1 takes 1, and to box 2 takes 2 + 1 = 3."
+    },
+    {
+      "explanation": "Balls are at indices 2, 4, and 5; distances to each box are [11, 8, 5, 4, 3, 4]."
+    },
+    {
+      "explanation": "There are no balls in '0', so 0 operations are needed."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minOperations",
+    "params": [
+      {
+        "name": "boxes",
+        "type": "String"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

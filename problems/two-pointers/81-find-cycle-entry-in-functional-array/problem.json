@@ -1,0 +1,49 @@
+{
+  "title": "Cycle Entry in Functional Array",
+  "difficulty": "Medium",
+  "subtopic": "Fast & Slow",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon"
+  ],
+  "description": "You are given an integer array `nextIdx` of length `n` (`0 <= nextIdx[i] < n`) representing a directed edge `i -> nextIdx[i]` from every index, along with a starting index `start`. Follow `x = nextIdx[x]` starting from `start` and return the index of the first node on the cycle reached by this walk using O(1) extra space.",
+  "constraints": [
+    "1 <= nextIdx.length <= 10^5",
+    "0 <= nextIdx[i] < nextIdx.length",
+    "0 <= start < nextIdx.length"
+  ],
+  "hints": [
+    "Use Floyd's tortoise-and-hare phase 1 from `start` to find a meeting node inside the cycle.",
+    "Reset one pointer to `start` and keep the other at the meeting node; advancing both 1 step at a time causes them to collide at the exact cycle entry."
+  ],
+  "examples": [
+    {
+      "explanation": "From 0: 0 -> 1 -> 2 -> 3 -> 1, so index 1 is the first node on the cycle."
+    },
+    {
+      "explanation": "Starting at 2: 2 -> 0 -> 1 -> 2, so start itself (index 2) is already on the cycle."
+    },
+    {
+      "explanation": "From 0: 0 -> 1 -> 2 -> 3 -> 3, entering the self-loop at index 3."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findCycleEntry",
+    "params": [
+      {
+        "name": "nextIdx",
+        "type": "int[]"
+      },
+      {
+        "name": "start",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

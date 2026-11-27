@@ -1,0 +1,53 @@
+{
+  "title": "Check if All the Integers in a Range Are Covered",
+  "difficulty": "Easy",
+  "subtopic": "Difference Array",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Salesforce"
+  ],
+  "description": "You are given a 2D integer array `ranges` where `ranges[i] = [start_i, end_i]` represents an inclusive interval `[start_i, end_i]`, along with two integers `left` and `right`.\n\nReturn `true` if **every** integer `x` in the inclusive range `[left, right]` is covered by at least one interval in `ranges`, and `false` otherwise.",
+  "constraints": [
+    "1 <= ranges.length <= 100",
+    "1 <= start_i <= end_i <= 1000",
+    "1 <= left <= right <= 1000"
+  ],
+  "hints": [
+    "Maintain a difference array `diff` over coordinates `1..1001` with `diff[start] += 1` and `diff[end + 1] -= 1`.",
+    "Compute the running prefix sum from `1` to `right`; if at any integer `x >= left` the coverage drops to `0`, immediately return `false`."
+  ],
+  "examples": [
+    {
+      "explanation": "Every integer in [2, 5] is covered: 2 by [1, 2], 3 and 4 by [3, 4], and 5 by [5, 6]."
+    },
+    {
+      "explanation": "21 is not covered by either [1, 10] or [10, 20], so return false."
+    },
+    {
+      "explanation": "Integer 4 lies in [2, 6] but is missing between [1, 3] and [5, 7], so return false."
+    }
+  ],
+  "timeComplexity": "O(n + M)",
+  "spaceComplexity": "O(M)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "isCovered",
+    "params": [
+      {
+        "name": "ranges",
+        "type": "int[][]"
+      },
+      {
+        "name": "left",
+        "type": "int"
+      },
+      {
+        "name": "right",
+        "type": "int"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

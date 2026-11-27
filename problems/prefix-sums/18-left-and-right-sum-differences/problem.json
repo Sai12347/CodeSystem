@@ -1,0 +1,45 @@
+{
+  "title": "Left and Right Sum Differences",
+  "difficulty": "Easy",
+  "subtopic": "1D Prefix Sum",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Oracle",
+    "Adobe"
+  ],
+  "description": "Given a 0-indexed non-negative integer array `nums` of length `n`, return a 0-indexed integer array `answer` of length `n` where `answer[i] = |leftSum[i] - rightSum[i]|`. Here `leftSum[i]` is the sum of elements strictly to the left of index `i` (or `0` if none exist), and `rightSum[i]` is the sum of elements strictly to the right of index `i` (or `0` if none exist).",
+  "constraints": [
+    "1 <= nums.length <= 10^4",
+    "0 <= nums[i] <= 10^5"
+  ],
+  "hints": [
+    "Compute the total sum `rightSum` first, and maintain `leftSum` starting at `0`.",
+    "At each index `i`, subtract `nums[i]` from `rightSum`, record `|leftSum - rightSum|`, and then add `nums[i]` to `leftSum`."
+  ],
+  "examples": [
+    {
+      "explanation": "leftSum is [0, 10, 14, 22] and rightSum is [15, 11, 3, 0], producing absolute differences [15, 1, 11, 22]."
+    },
+    {
+      "explanation": "With a single element, both leftSum[0] and rightSum[0] are 0, so the result is [0]."
+    },
+    {
+      "explanation": "All elements are 0, so every leftSum and rightSum is 0, giving [0, 0, 0]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "leftRightDifference",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

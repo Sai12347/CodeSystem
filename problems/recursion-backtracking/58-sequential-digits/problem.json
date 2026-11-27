@@ -1,0 +1,49 @@
+{
+  "title": "Sequential Digits",
+  "difficulty": "Medium",
+  "subtopic": "Combinations",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft",
+    "Salesforce"
+  ],
+  "description": "An integer has sequential digits if and only if each digit in the number is exactly `1` more than the previous digit (for example, `123` and `4567`). Given two integers `low` and `high`, return a list of all integers in the inclusive range `[low, high]` that have sequential digits, sorted in strictly ascending order.",
+  "constraints": [
+    "10 <= low <= high <= 10^9"
+  ],
+  "hints": [
+    "Every sequential-digit number is a contiguous substring of `'123456789'`, so there are only 36 such numbers of length 2 to 9.",
+    "Iterate over lengths `2..9` in ascending order and starting digits `1..(10 - length)` to generate all candidates already in sorted order."
+  ],
+  "examples": [
+    {
+      "explanation": "In [100, 300], the sequential-digit integers are 123 and 234."
+    },
+    {
+      "explanation": "In [1000, 13000], the valid numbers are 1234, 2345, 3456, 4567, 5678, 6789, and 12345."
+    },
+    {
+      "explanation": "No sequential-digit integer lies in [900, 1000], so return []."
+    }
+  ],
+  "timeComplexity": "O(1)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "sequentialDigits",
+    "params": [
+      {
+        "name": "low",
+        "type": "int"
+      },
+      {
+        "name": "high",
+        "type": "int"
+      }
+    ],
+    "returns": "List<Integer>"
+  }
+}
