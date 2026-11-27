@@ -1,0 +1,42 @@
+{
+  "title": "Queue Reconstruction by Height",
+  "difficulty": "Medium",
+  "subtopic": "Queue via Stacks",
+  "companies": [
+    "Google",
+    "Amazon"
+  ],
+  "description": "You are given an array of people, `people`, which are the attributes of some people in a queue (not necessarily in order).\nEach `people[i] = [h_i, k_i]` represents the `i`-th person of height `h_i` with exactly `k_i` other people in front who have a height greater than or equal to `h_i`.\n\nReconstruct and return the queue that is represented by the input array `people`.",
+  "constraints": [
+    "1 <= people.length <= 2000",
+    "0 <= h_i <= 10^6",
+    "0 <= k_i < people.length",
+    "It is guaranteed that the queue can be reconstructed."
+  ],
+  "hints": [
+    "Sort people primarily by height descending and secondarily by k ascending.",
+    "Insert each person into a list at index k. Since already-placed people are taller or equal, earlier insertions don't violate k."
+  ],
+  "examples": [
+    {
+      "explanation": "For [[7,0],[4,4],[7,1],[5,0],[6,1],[5,2]], reconstructed queue is [[5,0],[7,0],[5,2],[6,1],[4,4],[7,1]]."
+    },
+    {
+      "explanation": "For [[6,0],[5,0],[4,0],[3,2],[2,2],[1,4]], reconstructed queue is [[4,0],[5,0],[2,2],[3,2],[1,4],[6,0]]."
+    }
+  ],
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "reconstructQueue",
+    "params": [
+      {
+        "name": "people",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int[][]"
+  }
+}

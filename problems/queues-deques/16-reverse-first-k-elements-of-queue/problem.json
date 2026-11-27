@@ -1,0 +1,45 @@
+{
+  "title": "Reverse First K Elements of Queue",
+  "difficulty": "Easy",
+  "subtopic": "Queue via Stacks",
+  "companies": [
+    "Amazon",
+    "Microsoft"
+  ],
+  "description": "Given an integer array `nums` representing a queue and an integer `k`, reverse the first `k` elements of the queue, leaving the remaining elements in the same relative order.\n\nReturn the resulting array.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= k <= nums.length",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Push the first k elements onto a stack, then dequeue and append them back.",
+    "Then dequeue the remaining n - k elements and enqueue them to the back."
+  ],
+  "examples": [
+    {
+      "explanation": "For [1, 2, 3, 4, 5] and k = 3, reversing first 3 elements gives [3, 2, 1, 4, 5]."
+    },
+    {
+      "explanation": "For [10, 20, 30] and k = 1, queue remains [10, 20, 30]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(k)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "reverseFirstK",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

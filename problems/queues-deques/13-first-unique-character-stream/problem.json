@@ -1,0 +1,41 @@
+{
+  "title": "First Unique Character in a Stream",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft"
+  ],
+  "description": "Given a stream of characters represented by string `s`, find the first non-repeating character after reading each character of the stream.\n\nIf at any point there is no non-repeating character, record `'#'` for that point.\n\nReturn a string of the same length as `s` representing the first non-repeating character after each arrival.",
+  "constraints": [
+    "1 <= s.length <= 10^5",
+    "s consists of lowercase English letters."
+  ],
+  "hints": [
+    "Use a queue to keep track of the arrival order of characters and an array of frequencies.",
+    "Pop from the queue while the front character's frequency > 1."
+  ],
+  "examples": [
+    {
+      "explanation": "For 'aabc', stream develops: 'a'->'a', 'aa'->'#' (both repeated), 'aab'->'b', 'aabc'->'b'. Result is 'a#bb'."
+    },
+    {
+      "explanation": "For 'zz', stream develops: 'z'->'z', 'zz'->'#'. Result is 'z#'."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "firstNonRepeating",
+    "params": [
+      {
+        "name": "s",
+        "type": "String"
+      }
+    ],
+    "returns": "String"
+  }
+}

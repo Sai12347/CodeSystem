@@ -1,0 +1,45 @@
+{
+  "title": "01 Matrix Distance to Nearest Zero",
+  "difficulty": "Medium",
+  "subtopic": "Queue via Stacks",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta"
+  ],
+  "description": "Given an `m x n` binary matrix `mat`, return the distance of the nearest `0` for each cell.\n\nThe distance between two adjacent cells is `1`.",
+  "constraints": [
+    "m == mat.length",
+    "n == mat[i].length",
+    "1 <= m, n <= 10^4",
+    "1 <= m * n <= 10^4",
+    "mat[i][j] is either 0 or 1.",
+    "There is at least one 0 in mat."
+  ],
+  "hints": [
+    "Use multi-source BFS starting simultaneously from all cells that contain 0.",
+    "Set distance of 0-cells to 0 and non-zero cells to infinity initially."
+  ],
+  "examples": [
+    {
+      "explanation": "For [[0,0,0],[0,1,0],[0,0,0]], the center 1 is adjacent to 0s, distance is 1. All 0s have distance 0."
+    },
+    {
+      "explanation": "For [[0,0,0],[0,1,0],[1,1,1]], distance to nearest zero for (2,1) is 2."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "updateMatrix",
+    "params": [
+      {
+        "name": "mat",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int[][]"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Walls and Gates Distance",
+  "difficulty": "Medium",
+  "subtopic": "Queue via Stacks",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon"
+  ],
+  "description": "You are given an `m x n` grid `rooms` initialized with these three possible values:\n- `-1` represents a wall or an obstacle.\n- `0` represents a gate.\n- `2147483647` (INF) represents an empty room.\n\nFill each empty room with the distance to its nearest gate. If it is impossible to reach a gate, it should remain `2147483647`.\n\nReturn the updated rooms matrix.",
+  "constraints": [
+    "m == rooms.length",
+    "n == rooms[i].length",
+    "1 <= m, n <= 250",
+    "rooms[i][j] is -1, 0, or 2147483647"
+  ],
+  "hints": [
+    "Start a multi-source BFS from all gates (cells with value 0) at the same time.",
+    "Distance increases level by level; update each empty room when first reached."
+  ],
+  "examples": [
+    {
+      "explanation": "For empty rooms near gates, multi-source BFS fills the minimum distance from nearest gate."
+    },
+    {
+      "explanation": "Rooms completely blocked by -1 walls remain 2147483647."
+    }
+  ],
+  "timeComplexity": "O(m * n)",
+  "spaceComplexity": "O(m * n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "wallsAndGates",
+    "params": [
+      {
+        "name": "rooms",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int[][]"
+  }
+}

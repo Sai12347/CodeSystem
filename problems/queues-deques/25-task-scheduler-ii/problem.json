@@ -1,0 +1,46 @@
+{
+  "title": "Task Scheduler II with Unique Task IDs",
+  "difficulty": "Medium",
+  "subtopic": "Task Scheduler",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta"
+  ],
+  "description": "You are given a 0-indexed array of positive integers `tasks`, representing tasks that need to be completed in order, one per day.\n\nYou are also given a positive integer `space`, which represents the minimum number of days that must pass after the completion of a task before another task of the same type can be performed.\n\nReturn the minimum number of days needed to complete all tasks.",
+  "constraints": [
+    "1 <= tasks.length <= 10^5",
+    "1 <= tasks[i] <= 10^9",
+    "1 <= space <= tasks.length"
+  ],
+  "hints": [
+    "Keep a hash map tracking the last day each task type was performed.",
+    "Each day is max(current_day + 1, last_done_day + space + 1)."
+  ],
+  "examples": [
+    {
+      "explanation": "For tasks = [1,2,1,2,3,1], space = 3: Day 1 (task 1), Day 2 (task 2), Day 3-4 (idle), Day 5 (task 1), Day 6 (task 2), Day 7 (task 3), Day 8 (idle), Day 9 (task 1). Total 9 days."
+    },
+    {
+      "explanation": "For tasks = [5,8,8,5], space = 2: Day 1 (5), Day 2 (8), Day 3-4 (idle), Day 5 (8), Day 6 (5). Total 6 days."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "taskSchedulerII",
+    "params": [
+      {
+        "name": "tasks",
+        "type": "int[]"
+      },
+      {
+        "name": "space",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

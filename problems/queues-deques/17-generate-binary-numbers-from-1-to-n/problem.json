@@ -1,0 +1,40 @@
+{
+  "title": "Generate Binary Numbers from 1 to N Using Queue",
+  "difficulty": "Easy",
+  "subtopic": "Queue via Stacks",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft"
+  ],
+  "description": "Given a positive integer `n`, generate all binary numbers from `1` to `n` represented as strings.\n\nUse a queue-based breadth-first generation approach.",
+  "constraints": [
+    "1 <= n <= 10^4"
+  ],
+  "hints": [
+    "Enqueue '1'. For each element dequeued, print it and enqueue element + '0' and element + '1'.",
+    "Repeat this process n times."
+  ],
+  "examples": [
+    {
+      "explanation": "For n = 2, output is ['1', '10']."
+    },
+    {
+      "explanation": "For n = 5, output is ['1', '10', '11', '100', '101']."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "generateBinaryNumbers",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "String[]"
+  }
+}

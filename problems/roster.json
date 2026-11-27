@@ -8493,6 +8493,146 @@
       "Easy",
       "Task Scheduler",
       359
+    ],
+    [
+      "11-task-scheduler",
+      "Task Scheduler with Cooldown",
+      "Medium",
+      "Task Scheduler",
+      null
+    ],
+    [
+      "12-design-front-middle-back-queue",
+      "Design Front Middle Back Queue",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "13-first-unique-character-stream",
+      "First Unique Character in a Stream",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "14-moving-average-from-data-stream",
+      "Moving Average from Data Stream",
+      "Easy",
+      "Circular Queue",
+      null
+    ],
+    [
+      "15-interleave-first-half-queue-with-second-half",
+      "Interleave First Half of Queue with Second Half",
+      "Easy",
+      "Queue via Stacks",
+      null
+    ],
+    [
+      "16-reverse-first-k-elements-of-queue",
+      "Reverse First K Elements of Queue",
+      "Easy",
+      "Queue via Stacks",
+      null
+    ],
+    [
+      "17-generate-binary-numbers-from-1-to-n",
+      "Generate Binary Numbers from 1 to N Using Queue",
+      "Easy",
+      "Queue via Stacks",
+      null
+    ],
+    [
+      "18-time-needed-to-buy-tickets",
+      "Time Needed to Buy Tickets",
+      "Easy",
+      "Queue via Stacks",
+      null
+    ],
+    [
+      "19-find-the-winner-of-the-circular-game",
+      "Find the Winner of the Circular Game",
+      "Medium",
+      "Circular Queue",
+      null
+    ],
+    [
+      "20-shortest-path-in-binary-matrix",
+      "Shortest Path in Binary Matrix",
+      "Medium",
+      "Queue via Stacks",
+      null
+    ],
+    [
+      "21-rotting-oranges",
+      "Rotting Oranges",
+      "Medium",
+      "Queue via Stacks",
+      null
+    ],
+    [
+      "22-walls-and-gates",
+      "Walls and Gates Distance",
+      "Medium",
+      "Queue via Stacks",
+      null
+    ],
+    [
+      "23-card-flipping-reveal",
+      "Deck Revealed in Increasing Order",
+      "Medium",
+      "Deque Operations",
+      null
+    ],
+    [
+      "24-queue-reconstruction-by-height",
+      "Queue Reconstruction by Height",
+      "Medium",
+      "Queue via Stacks",
+      null
+    ],
+    [
+      "25-task-scheduler-ii",
+      "Task Scheduler II with Unique Task IDs",
+      "Medium",
+      "Task Scheduler",
+      null
+    ],
+    [
+      "26-circular-queue-maximum",
+      "Sliding Window Maximum on Circular Array",
+      "Hard",
+      "Circular Queue",
+      null
+    ],
+    [
+      "27-dota2-senate-round-simulator",
+      "Dota2 Senate Rounds to Victory",
+      "Medium",
+      "Queue via Stacks",
+      null
+    ],
+    [
+      "28-minimum-knight-moves-bfs",
+      "Minimum Knight Moves BFS",
+      "Medium",
+      "Queue via Stacks",
+      null
+    ],
+    [
+      "29-as-far-from-land-as-possible",
+      "As Far from Land as Possible",
+      "Medium",
+      "Queue via Stacks",
+      null
+    ],
+    [
+      "30-matrix-01-distance-to-nearest-zero",
+      "01 Matrix Distance to Nearest Zero",
+      "Medium",
+      "Queue via Stacks",
+      null
     ]
   ],
   "hash-tables": [

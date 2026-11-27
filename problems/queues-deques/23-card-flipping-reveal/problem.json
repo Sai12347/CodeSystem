@@ -1,0 +1,41 @@
+{
+  "title": "Deck Revealed in Increasing Order",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Amazon",
+    "Google"
+  ],
+  "description": "You are given an integer array `deck`. There is a deck of cards where every card has a unique integer. The integer on the `i`-th card is `deck[i]`.\n\nYou can order the deck in any order you want. Initially, all the cards start face down in one pile.\n\nYou will do the following steps repeatedly until all cards are revealed:\n1. Take the top card of the deck, reveal it, and take it out of the deck.\n2. If there are still cards in the deck, take the next top card of the deck and move it to the bottom of the deck.\n3. If there are still unrevealed cards, go back to step 1. Otherwise, stop.\n\nReturn an ordering of the deck that would reveal the cards in increasing order.",
+  "constraints": [
+    "1 <= deck.length <= 1000",
+    "1 <= deck[i] <= 10^6",
+    "All the values of deck are unique."
+  ],
+  "hints": [
+    "Simulate the process in reverse using a deque.",
+    "Sort the cards in descending order. For each card: if deque is non-empty, pop back and push front; then push current card front."
+  ],
+  "examples": [
+    {
+      "explanation": "For [17,13,11,2,3,5,7], sorted ascending: [2,3,5,7,11,13,17]. Desired initial ordering is [2,13,3,11,5,17,7]."
+    },
+    {
+      "explanation": "For [1,1000], ordering is [1,1000]."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "deckRevealedIncreasing",
+    "params": [
+      {
+        "name": "deck",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

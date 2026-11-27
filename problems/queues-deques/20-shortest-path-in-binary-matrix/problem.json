@@ -1,0 +1,45 @@
+{
+  "title": "Shortest Path in Binary Matrix",
+  "difficulty": "Medium",
+  "subtopic": "Queue via Stacks",
+  "companies": [
+    "Meta",
+    "Amazon",
+    "Google"
+  ],
+  "description": "Given an `n x n` binary matrix `grid`, return the length of the shortest clear path in the matrix. If there is no clear path, return `-1`.\n\nA clear path in a binary matrix is a path from the top-left cell (i.e., `(0, 0)`) to the bottom-right cell (i.e., `(n - 1, n - 1)`) such that:\n- All visited cells of the path are `0`.\n- All adjacent cells of the path are 8-directionally connected (i.e., they are adjacent horizontally, vertically, or diagonally).\n\nThe length of a clear path is the number of visited cells of this path.",
+  "constraints": [
+    "n == grid.length == grid[i].length",
+    "1 <= n <= 100",
+    "grid[i][j] is 0 or 1"
+  ],
+  "hints": [
+    "Use Breadth-First Search (BFS) with a queue.",
+    "Queue stores (row, col, distance); mark cells as visited to avoid cycles."
+  ],
+  "examples": [
+    {
+      "explanation": "For [[0,1],[1,0]], clear path from (0,0) to (1,1) is length 2."
+    },
+    {
+      "explanation": "For [[0,0,0],[1,1,0],[1,1,0]], path (0,0)->(0,1)->(0,2)->(1,2)->(2,2) has length 4."
+    },
+    {
+      "explanation": "For [[1,0,0],[1,1,0],[1,1,0]], start is 1, so no path exists (-1)."
+    }
+  ],
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(n^2)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "shortestPathBinaryMatrix",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

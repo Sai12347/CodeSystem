@@ -1,0 +1,55 @@
+{
+  "title": "Moving Average from Data Stream",
+  "difficulty": "Easy",
+  "subtopic": "Circular Queue",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon"
+  ],
+  "description": "Given a stream of integers and a window size, calculate the moving average of all integers in the sliding window.\n\nImplement the `MovingAverage` class:\n- `MovingAverage(int size)` Initializes the object with the size of the window `size`.\n- `double next(int val)` Returns the moving average of the last `size` values of the stream.",
+  "constraints": [
+    "1 <= size <= 1000",
+    "-10^5 <= val <= 10^5",
+    "At most 10^4 calls will be made to next."
+  ],
+  "hints": [
+    "Use a queue or circular buffer of fixed capacity.",
+    "Keep a running sum: add the incoming value, and subtract the popped value when window exceeds size."
+  ],
+  "examples": [
+    {
+      "explanation": "MovingAverage(3): next(1) = 1/1 = 1.0; next(10) = (1+10)/2 = 5.5; next(3) = (1+10+3)/3 = 4.66667; next(5) = (10+3+5)/3 = 6.0."
+    },
+    {
+      "explanation": "Window of size 1 always returns the value itself."
+    }
+  ],
+  "timeComplexity": "O(1) per operation",
+  "spaceComplexity": "O(size)",
+  "compare": "float",
+  "signature": {
+    "kind": "design",
+    "className": "MovingAverage",
+    "constructor": {
+      "params": [
+        {
+          "name": "size",
+          "type": "int"
+        }
+      ]
+    },
+    "methods": [
+      {
+        "name": "next",
+        "params": [
+          {
+            "name": "val",
+            "type": "int"
+          }
+        ],
+        "returns": "double"
+      }
+    ]
+  }
+}

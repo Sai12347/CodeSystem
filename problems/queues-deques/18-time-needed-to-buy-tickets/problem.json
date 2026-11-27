@@ -1,0 +1,47 @@
+{
+  "title": "Time Needed to Buy Tickets",
+  "difficulty": "Easy",
+  "subtopic": "Queue via Stacks",
+  "companies": [
+    "Amazon",
+    "Google"
+  ],
+  "description": "There are `n` people in a line queueing to buy tickets, where the `0`-th person is at the front of the line and the `(n - 1)`-th person is at the back of the line.\n\nYou are given a 0-indexed integer array `tickets` of length `n` where the number of tickets that the `i`-th person would like to buy is `tickets[i]`.\n\nEach person takes exactly 1 second to buy a ticket. A person can only buy 1 ticket at a time and has to go back to the end of the line (which happens instantaneously) in order to buy more tickets. If a person finishes buying tickets, they leave the line.\n\nReturn the time taken for the person at position `k` to finish buying tickets.",
+  "constraints": [
+    "n == tickets.length",
+    "1 <= n <= 100",
+    "1 <= tickets[i] <= 100",
+    "0 <= k < n"
+  ],
+  "hints": [
+    "People before index k can buy at most tickets[k] tickets.",
+    "People after index k can buy at most tickets[k] - 1 tickets.",
+    "Sum min(tickets[i], tickets[k]) for i <= k and min(tickets[i], tickets[k] - 1) for i > k."
+  ],
+  "examples": [
+    {
+      "explanation": "For tickets = [2,3,2], k = 2: in round 1, persons 0, 1, 2 buy 1 ticket (3s). in round 2, persons 0, 1, 2 buy 1 ticket (3s). Person 2 has bought 2 tickets and finishes at time 6."
+    },
+    {
+      "explanation": "For tickets = [5,1,1,1], k = 0: person 0 buys 1 ticket, then persons 1,2,3 each buy 1 (total 4s). Then person 0 buys remaining 4 tickets (4s). Total 8s."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "timeRequiredToBuy",
+    "params": [
+      {
+        "name": "tickets",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

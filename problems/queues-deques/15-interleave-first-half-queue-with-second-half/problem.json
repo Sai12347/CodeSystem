@@ -1,0 +1,42 @@
+{
+  "title": "Interleave First Half of Queue with Second Half",
+  "difficulty": "Easy",
+  "subtopic": "Queue via Stacks",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft"
+  ],
+  "description": "Given a queue of integers of even length `2n`, interleave the first half of the queue with the second half.\n\nFor example, if the queue contains `[11, 12, 13, 14, 15, 16]`, after interleaving it should contain `[11, 14, 12, 15, 13, 16]`.\n\nReturn the interleaved array.",
+  "constraints": [
+    "2 <= nums.length <= 10^5",
+    "nums.length is even.",
+    "-10^9 <= nums[i] <= 10^9"
+  ],
+  "hints": [
+    "Divide the elements into two halves: the first half of size n and second half of size n.",
+    "Alternately take one element from the first half and one from the second half."
+  ],
+  "examples": [
+    {
+      "explanation": "For [11, 12, 13, 14, 15, 16], first half is [11, 12, 13] and second half is [14, 15, 16]. Interleaved: [11, 14, 12, 15, 13, 16]."
+    },
+    {
+      "explanation": "For [1, 2, 3, 4], first half [1, 2], second half [3, 4], interleaved is [1, 3, 2, 4]."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "interleaveQueue",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

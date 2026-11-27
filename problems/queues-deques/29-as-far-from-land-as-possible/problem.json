@@ -1,0 +1,42 @@
+{
+  "title": "As Far from Land as Possible",
+  "difficulty": "Medium",
+  "subtopic": "Queue via Stacks",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Bloomberg"
+  ],
+  "description": "Given an `n x n` `grid` containing only values `0` (water) and `1` (land), find a water cell such that its distance to the nearest land cell is maximized, and return the distance.\n\nIf no land or water exists in the grid, return `-1`.\n\nThe distance used here is Manhattan distance: `|x0 - x1| + |y0 - y1|`.",
+  "constraints": [
+    "n == grid.length == grid[i].length",
+    "1 <= n <= 100",
+    "grid[i][j] is 0 or 1"
+  ],
+  "hints": [
+    "Multi-source BFS: enqueue all land cells initially.",
+    "Expand outward level by level. The last visited water cell has the maximum distance."
+  ],
+  "examples": [
+    {
+      "explanation": "For [[1,0,1],[0,0,0],[1,0,1]], cell (1, 1) is at distance 2 from all land cells."
+    },
+    {
+      "explanation": "For [[1,0,0],[0,0,0],[0,0,0]], cell (2, 2) is at distance 4 from (0, 0)."
+    }
+  ],
+  "timeComplexity": "O(n^2)",
+  "spaceComplexity": "O(n^2)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxDistance",
+    "params": [
+      {
+        "name": "grid",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int"
+  }
+}

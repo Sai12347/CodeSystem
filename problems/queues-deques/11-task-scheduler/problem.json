@@ -1,0 +1,47 @@
+{
+  "title": "Task Scheduler with Cooldown",
+  "difficulty": "Medium",
+  "subtopic": "Task Scheduler",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon"
+  ],
+  "description": "You are given an array of CPU tasks represented by letters `tasks`, and a cooling interval `n`.\n\nEach CPU interval is either busy with a task or idle. Identical tasks must be separated by at least `n` intervals due to cooldown.\n\nReturn the minimum number of intervals the CPU will take to finish all the given tasks.",
+  "constraints": [
+    "1 <= tasks.length <= 10^4",
+    "tasks[i] is an uppercase English letter.",
+    "0 <= n <= 100"
+  ],
+  "hints": [
+    "Count the frequency of each task.",
+    "The task with maximum frequency determines the minimum frame size: (max_freq - 1) * (n + 1) + count_of_max_freq_tasks.",
+    "If total tasks exceed this frame, no idle intervals are required."
+  ],
+  "examples": [
+    {
+      "explanation": "For tasks = ['A','A','A','B','B','B'], n = 2: Sequence A -> B -> idle -> A -> B -> idle -> A -> B takes 8 intervals."
+    },
+    {
+      "explanation": "For tasks = ['A','C','A','B','D','B'], n = 1: Sequence A -> B -> C -> D -> A -> B takes 6 intervals."
+    }
+  ],
+  "timeComplexity": "O(m)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "leastInterval",
+    "params": [
+      {
+        "name": "tasks",
+        "type": "char[]"
+      },
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

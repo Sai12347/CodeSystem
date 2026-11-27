@@ -1,0 +1,83 @@
+{
+  "title": "Design Front Middle Back Queue",
+  "difficulty": "Medium",
+  "subtopic": "Deque Operations",
+  "companies": [
+    "Amazon",
+    "Google"
+  ],
+  "description": "Design a queue that supports `push` and `pop` operations in the front, middle, and back.\n\nImplement the `FrontMiddleBackQueue` class:\n- `FrontMiddleBackQueue()` Initializes the queue.\n- `void pushFront(int val)` Adds `val` to the front of the queue.\n- `void pushMiddle(int val)` Adds `val` to the middle of the queue. If there are two middle positions, add it to the front-middle.\n- `void pushBack(int val)` Adds `val` to the back of the queue.\n- `int popFront()` Removes the front element and returns it. If the queue is empty, returns `-1`.\n- `int popMiddle()` Removes the middle element and returns it. If there are two middle positions, remove the front-middle. If the queue is empty, returns `-1`.\n- `int popBack()` Removes the back element and returns it. If the queue is empty, returns `-1`.",
+  "constraints": [
+    "1 <= val <= 1000",
+    "At most 1000 calls will be made to pushFront, pushMiddle, pushBack, popFront, popMiddle, and popBack."
+  ],
+  "hints": [
+    "Use two double-ended queues (deques): left (for the first half) and right (for the second half).",
+    "Maintain the invariant: len(left) == len(right) or len(left) == len(right) - 1."
+  ],
+  "examples": [
+    {
+      "explanation": "Operations execute push and pop at front, middle, and back in O(1) amortized time maintaining balance."
+    },
+    {
+      "explanation": "Popping from an empty queue returns -1."
+    }
+  ],
+  "timeComplexity": "O(1) per operation",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "design",
+    "className": "FrontMiddleBackQueue",
+    "constructor": {
+      "params": []
+    },
+    "methods": [
+      {
+        "name": "pushFront",
+        "params": [
+          {
+            "name": "val",
+            "type": "int"
+          }
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "pushMiddle",
+        "params": [
+          {
+            "name": "val",
+            "type": "int"
+          }
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "pushBack",
+        "params": [
+          {
+            "name": "val",
+            "type": "int"
+          }
+        ],
+        "returns": "void"
+      },
+      {
+        "name": "popFront",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "popMiddle",
+        "params": [],
+        "returns": "int"
+      },
+      {
+        "name": "popBack",
+        "params": [],
+        "returns": "int"
+      }
+    ]
+  }
+}
