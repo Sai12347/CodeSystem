@@ -1,9 +1,35 @@
 import React from 'react';
 import { useUser } from '../../context/UserContext';
-import { Award, Flame, Target, BookOpen, Clock, Calendar, CheckCircle2 } from 'lucide-react';
+import { Award, Flame, Target } from 'lucide-react';
+import { GoogleLogo } from '../common/AuthModal';
 
 export const ProgressProfileView: React.FC = () => {
-  const { user, achievements } = useUser();
+  const { user, isLoggedIn, openAuthModal, achievements } = useUser();
+
+  if (!isLoggedIn || !user) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="p-10 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-apple-sm text-center flex flex-col items-center">
+          <div className="w-16 h-16 rounded-2xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center mb-5 shadow-sm">
+            <GoogleLogo className="w-8 h-8" />
+          </div>
+          <h1 className="text-2xl font-bold text-zinc-900 dark:text-white">
+            Sign in to view your profile
+          </h1>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-2 max-w-md">
+            Track your solved problems, submissions, XP, streaks, and milestone achievements by signing in with Google or your own account.
+          </p>
+          <button
+            type="button"
+            onClick={() => openAuthModal()}
+            className="mt-6 px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm flex items-center gap-2.5 shadow-sm transition-all active:scale-95"
+          >
+            <span>Sign In / Create Account</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">

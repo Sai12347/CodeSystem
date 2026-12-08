@@ -12,9 +12,10 @@ public class UserProfile {
     private String avatarUrl;
     private int level = 1;
     private int xp = 0;
-    private int streakDays = 0;
+    private int streakDays = 1;
     private int problemsSolved = 0;
     private int totalLearningMinutes = 0;
+    private int completionPercentage = 0;
 
     public UserProfile() {}
 
@@ -34,4 +35,6 @@ public class UserProfile {
     public void setProblemsSolved(int problemsSolved) { this.problemsSolved = problemsSolved; }
     public int getTotalLearningMinutes() { return totalLearningMinutes; }
     public void setTotalLearningMinutes(int totalLearningMinutes) { this.totalLearningMinutes = totalLearningMinutes; }
+    public int getCompletionPercentage() { return completionPercentage; }
+    public void setCompletionPercentage(int completionPercentage) { this.completionPercentage = completionPercentage; }
 }

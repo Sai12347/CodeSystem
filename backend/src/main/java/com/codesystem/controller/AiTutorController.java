@@ -16,6 +16,9 @@ public class AiTutorController {
     @Value("${gemini.api.key:}")
     private String geminiApiKey;
 
+    @Value("${gemini.api.model:gemini-2.5-flash}")
+    private String geminiModel;
+
     private final RestTemplate restTemplate = new RestTemplate();
 
     public record TutorRequest(String query, String topic, String userLevel) {}
@@ -54,7 +57,8 @@ public class AiTutorController {
         }
 
         try {
-            String geminiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + geminiApiKey;
+            String model = (geminiModel == null || geminiModel.isBlank()) ? "gemini-2.5-flash" : geminiModel.trim();
+            String geminiUrl = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + geminiApiKey.trim();
 
             Map<String, Object> body = Map.of(
                 "contents", List.of(

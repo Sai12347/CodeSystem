@@ -1,5 +1,9 @@
-﻿import React, { useState } from 'react';
-import { Bot, Send, Sparkles, Code2, HelpCircle, Lightbulb, User } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Bot, Send, Lock, User } from 'lucide-react';
+import { useUser } from '../../context/UserContext';
+import { codeDraftService } from '../../services/codeDraftService';
+
+const AI_TUTOR_DRAFT_KEY = 'algoplay_ai_tutor_draft';
 
 interface ChatMessage {
   id: string;
@@ -10,6 +14,7 @@ interface ChatMessage {
 }
 
 export const AiTutorChatView: React.FC = () => {
+  const { isLoggedIn, openAuthModal } = useUser();
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'msg_welcome',
@@ -19,8 +24,14 @@ export const AiTutorChatView: React.FC = () => {
     },
   ]);
 
-  const [inputQuery, setInputQuery] = useState('');
+  const [inputQuery, setInputQuery] = useState(() =>
+    codeDraftService.getStoredState<string>(AI_TUTOR_DRAFT_KEY, '')
+  );
   const [isThinking, setIsThinking] = useState(false);
+
+  useEffect(() => {
+    codeDraftService.setStoredState(AI_TUTOR_DRAFT_KEY, inputQuery);
+  }, [inputQuery]);
 
   const samplePrompts = [
     `Why do we use low + (high - low) / 2 instead of (low + high) / 2?`,
@@ -29,10 +40,7 @@ export const AiTutorChatView: React.FC = () => {
     `Can you walk me through a dry run of Bubble Sort on [5, 1, 4]?`,
   ];
 
-  const handleSendQuery = async (textToSend?: string) => {
-    const query = textToSend || inputQuery;
-    if (!query.trim() || isThinking) return;
-
+  const executeSendQuery = async (query: string) => {
     const userMsg: ChatMessage = {
       id: `usr_${Date.now()}`,
       sender: 'user',
@@ -79,6 +87,24 @@ export const AiTutorChatView: React.FC = () => {
       setIsThinking(false);
     }
   };
+
+  const handleSendQuery = async (textToSend?: string) => {
+    const query = (textToSend || inputQuery).trim();
+    if (!query || isThinking) return;
+
+    if (!isLoggedIn) {
+      setInputQuery(query);
+      openAuthModal({
+        reason: 'Sign in with Google or your account to use the AI Tutor. Your question is preserved.',
+        onSuccess: () => {
+          void executeSendQuery(query);
+        },
+      });
+      return;
+    }
+
+    await executeSendQuery(query);
+  };
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       {/* Header */}
@@ -88,7 +114,7 @@ export const AiTutorChatView: React.FC = () => {
             <Bot className="w-4 h-4" />
           </div>
           <span className="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">
-            AI Tutor â€¢ Backend-connected tutor
+            AI Tutor • Gemini-powered DSA Tutor
           </span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
@@ -98,6 +124,27 @@ export const AiTutorChatView: React.FC = () => {
           Get intuitive, beginner-friendly explanations, line-by-line dry runs, and Socratic hints without full spoilers.
         </p>
       </div>
+
+      {/* Guest Sign-In Notice Banner */}
+      {!isLoggedIn && (
+        <div className="p-4 rounded-2xl bg-purple-500/10 border border-purple-500/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 text-xs text-purple-800 dark:text-purple-200">
+            <Lock className="w-4 h-4 text-purple-600 dark:text-purple-400 flex-shrink-0" />
+            <span>Sign in with Google or your account to ask the AI Tutor questions.</span>
+          </div>
+          <button
+            type="button"
+            onClick={() =>
+              openAuthModal({
+                reason: 'Sign in with Google or your account to use the AI Tutor.',
+              })
+            }
+            className="px-4 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs whitespace-nowrap shadow-sm transition-colors"
+          >
+            Sign In to Chat
+          </button>
+        </div>
+      )}
 
       {/* Suggested Quick Prompts */}
       <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">

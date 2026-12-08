@@ -21,8 +21,18 @@ interface DashboardViewProps {
 }
 
 export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
-  const { user, achievements, dailyChallenge, completeDailyChallenge } = useUser();
+  const { user, isLoggedIn, openAuthModal, achievements, dailyChallenge, completeDailyChallenge } = useUser();
   const { selectAlgorithm } = useVisualizer();
+
+  const stats = {
+    level: user?.level ?? 1,
+    xp: user?.xp ?? 0,
+    xpToNextLevel: user?.xpToNextLevel ?? 500,
+    streakDays: user?.streakDays ?? 0,
+    problemsSolved: user?.problemsSolved ?? 0,
+    totalLearningMinutes: user?.totalLearningMinutes ?? 0,
+    completionPercentage: user?.completionPercentage ?? 0,
+  };
 
   const handleLaunchAlgo = (id: AlgorithmId) => {
     selectAlgorithm(id);
@@ -36,36 +46,52 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30">
-                Level {user.level} Thinker
-              </span>
-              <span className="text-xs text-zinc-400">
-                {user.xp} / {user.xpToNextLevel} XP to Level {user.level + 1}
-              </span>
+              {isLoggedIn && user ? (
+                <>
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30">
+                    Level {stats.level} Thinker
+                  </span>
+                  <span className="text-xs text-zinc-400">
+                    {stats.xp} / {stats.xpToNextLevel} XP to Level {stats.level + 1}
+                  </span>
+                </>
+              ) : (
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30">
+                  Interactive DSA Platform
+                </span>
+              )}
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Welcome back, {user.name}! 👋
+              {isLoggedIn && user ? `Welcome back, ${user.name}! 👋` : 'Welcome to CodeSystem! 👋'}
             </h1>
             <p className="mt-2 text-zinc-300 text-sm max-w-xl leading-relaxed">
-              You are on a <span className="text-amber-400 font-bold">{user.streakDays}-day streak</span>!
-              Today’s recommended challenge is ready. Dive into algorithms, predict step behaviors, and strengthen your problem-solving intuition.
+              {isLoggedIn && user ? (
+                <>
+                  You are on a <span className="text-amber-400 font-bold">{stats.streakDays}-day streak</span>!
+                  Today’s recommended challenge is ready. Dive into algorithms, predict step behaviors, and strengthen your problem-solving intuition.
+                </>
+              ) : (
+                <>
+                  Explore algorithms, dry-run step-by-step visualizations, and write code right away. Sign in with Google or your own account whenever you’re ready to submit solutions and track progress.
+                </>
+              )}
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
             <button
-              onClick={() => onNavigate('visualizer')}
-              className="px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-blue-600/30 transition-all active:scale-95"
-            >
-              <PlayCircle className="w-4 h-4 fill-current" />
-              <span>Resume Visualizer</span>
-            </button>
-            <button
               onClick={() => onNavigate('practice')}
-              className="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm flex items-center justify-center gap-2 backdrop-blur-sm border border-white/10 transition-all"
+              className="px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-blue-600/30 transition-all active:scale-95"
             >
               <Code2 className="w-4 h-4" />
               <span>Practice Arena</span>
+            </button>
+            <button
+              onClick={() => (isLoggedIn ? onNavigate('visualizer') : openAuthModal())}
+              className="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm flex items-center justify-center gap-2 backdrop-blur-sm border border-white/10 transition-all"
+            >
+              <PlayCircle className="w-4 h-4 fill-current" />
+              <span>{isLoggedIn ? 'Resume Visualizer' : 'Sign In'}</span>
             </button>
           </div>
         </div>
@@ -74,12 +100,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
         <div className="mt-8 pt-6 border-t border-white/10">
           <div className="flex justify-between text-xs text-zinc-400 mb-2">
             <span>Overall DSA Curriculum Completion</span>
-            <span className="font-semibold text-white">{user.completionPercentage}%</span>
+            <span className="font-semibold text-white">{stats.completionPercentage}%</span>
           </div>
           <div className="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
             <div
               className="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-cyan-400 rounded-full transition-all duration-500"
-              style={{ width: `${user.completionPercentage}%` }}
+              style={{ width: `${stats.completionPercentage}%` }}
             />
           </div>
         </div>
@@ -94,7 +120,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
           </div>
           <div>
             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Learning Streak</span>
-            <p className="text-2xl font-bold text-zinc-900 dark:text-white mt-0.5">{user.streakDays} Days</p>
+            <p className="text-2xl font-bold text-zinc-900 dark:text-white mt-0.5">{stats.streakDays} Days</p>
           </div>
         </div>
 
@@ -105,7 +131,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
           </div>
           <div>
             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Problems Solved</span>
-            <p className="text-2xl font-bold text-zinc-900 dark:text-white mt-0.5">{user.problemsSolved}</p>
+            <p className="text-2xl font-bold text-zinc-900 dark:text-white mt-0.5">{stats.problemsSolved}</p>
           </div>
         </div>
 
@@ -117,7 +143,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
           <div>
             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Learning Time</span>
             <p className="text-2xl font-bold text-zinc-900 dark:text-white mt-0.5">
-              {(user.totalLearningMinutes / 60).toFixed(1)} hrs
+              {(stats.totalLearningMinutes / 60).toFixed(1)} hrs
             </p>
           </div>
         </div>
@@ -129,7 +155,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ onNavigate }) => {
           </div>
           <div>
             <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">Total Earned XP</span>
-            <p className="text-2xl font-bold text-zinc-900 dark:text-white mt-0.5">{user.xp} XP</p>
+            <p className="text-2xl font-bold text-zinc-900 dark:text-white mt-0.5">{stats.xp} XP</p>
           </div>
         </div>
       </div>

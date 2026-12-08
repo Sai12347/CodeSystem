@@ -12,6 +12,8 @@ CREATE TABLE IF NOT EXISTS users (
     username VARCHAR(50) NOT NULL UNIQUE,
     email VARCHAR(100) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
+    auth_provider VARCHAR(20) NOT NULL DEFAULT 'local',
+    google_sub VARCHAR(64) NULL UNIQUE,
     role VARCHAR(20) NOT NULL DEFAULT 'ROLE_USER',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -26,9 +28,10 @@ CREATE TABLE IF NOT EXISTS user_profiles (
     avatar_url VARCHAR(512),
     level INT NOT NULL DEFAULT 1,
     xp INT NOT NULL DEFAULT 0,
-    streak_days INT NOT NULL DEFAULT 0,
+    streak_days INT NOT NULL DEFAULT 1,
     problems_solved INT NOT NULL DEFAULT 0,
     total_learning_minutes INT NOT NULL DEFAULT 0,
+    completion_percentage INT NOT NULL DEFAULT 0,
     last_active_date DATE,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     INDEX idx_profile_xp (xp DESC),
@@ -74,15 +77,38 @@ CREATE TABLE IF NOT EXISTS submissions (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     user_id BIGINT NOT NULL,
     problem_id VARCHAR(64) NOT NULL,
-    status ENUM('ACCEPTED', 'WRONG_ANSWER', 'TIME_LIMIT_EXCEEDED', 'RUNTIME_ERROR', 'COMPILATION_ERROR') NOT NULL,
+    problem_title VARCHAR(255),
+    status VARCHAR(32) NOT NULL,
     language VARCHAR(20) NOT NULL,
     execution_time_ms INT,
     memory_mb DOUBLE,
-    code_submitted TEXT NOT NULL,
+    code_submitted LONGTEXT NOT NULL,
     submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-    FOREIGN KEY (problem_id) REFERENCES practice_problems(id) ON DELETE CASCADE,
     INDEX idx_sub_user_problem (user_id, problem_id)
+) ENGINE=InnoDB;
+
+-- 5b. User Solved Problems Table
+CREATE TABLE IF NOT EXISTS user_solved_problems (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    problem_id VARCHAR(64) NOT NULL,
+    xp_earned INT NOT NULL DEFAULT 0,
+    solved_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    UNIQUE KEY uq_user_solved_problem (user_id, problem_id)
+) ENGINE=InnoDB;
+
+-- 5c. User Compiler Code Drafts Table
+CREATE TABLE IF NOT EXISTS user_code_drafts (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    problem_id VARCHAR(64) NOT NULL,
+    language VARCHAR(20) NOT NULL,
+    code LONGTEXT NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    UNIQUE KEY uq_user_code_draft (user_id, problem_id, language)
 ) ENGINE=InnoDB;
 
 -- 6. Achievements Catalog Table

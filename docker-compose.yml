@@ -35,6 +35,9 @@ services:
       SPRING_DATASOURCE_USERNAME: codesystem_user
       SPRING_DATASOURCE_PASSWORD: codesystem_password
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-${VITE_GOOGLE_CLIENT_ID:-}}
+      APP_COOKIE_SECURE: ${APP_COOKIE_SECURE:-false}
       JWT_SECRET: ${JWT_SECRET:-codesystem_secure_jwt_signing_key_32_bytes_super_secret_for_production}
     ports:
       - "8080:8080"

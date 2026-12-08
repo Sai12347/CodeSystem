@@ -20,10 +20,19 @@ spring:
 gemini:
   api:
     key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-2.5-flash}
 
 jwt:
   secret: ${JWT_SECRET:codesystem_secure_jwt_signing_key_32_bytes_super_secret_for_production}
   expiration: 86400000 # 24 hours
+
+google:
+  oauth:
+    client-id: ${GOOGLE_CLIENT_ID:${VITE_GOOGLE_CLIENT_ID:}}
+
+app:
+  cookie:
+    secure: ${APP_COOKIE_SECURE:false}
 
 judge:
   max-concurrent: ${JUDGE_MAX_CONCURRENT:4}

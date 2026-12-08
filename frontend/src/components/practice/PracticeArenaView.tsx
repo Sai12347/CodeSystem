@@ -28,17 +28,36 @@ import {
 } from '../../data/questionBank';
 import { COMPLETE_30_DSA_TOPICS } from '../../data/dsaTopicsCatalog';
 import { QuestionAnimationModal } from './QuestionAnimationModal';
-import { dbService } from '../../services/databaseService';
+import { dbService, DbUser } from '../../services/databaseService';
+import { codeDraftService } from '../../services/codeDraftService';
 import { JudgeResultsPanel } from './JudgeResultsPanel';
 import { JudgeHealth, JudgeResponse, judgeService } from '../../services/judgeService';
 
+const STORAGE_KEYS = {
+  TOPIC: 'algoplay_practice_selected_topic',
+  QUESTION: 'algoplay_practice_active_question',
+  LANGUAGE: 'algoplay_practice_language',
+};
+
+const EMPTY_PROGRESS = {
+  userId: '',
+  solvedProblemIds: [] as string[],
+  completedTopicIds: [] as string[],
+  bookmarkedProblemIds: [] as string[],
+  unlockedBadgeIds: [] as string[],
+  notes: {} as Record<string, string>,
+};
+
 export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initialTopicId = 'arrays' }) => {
-  const { user, recordProblemSolved } = useUser();
+  const { user, isLoggedIn, openAuthModal, recordProblemSolved } = useUser();
   const practiceTopicIds = getAvailableQuestionTopicIds();
   const practiceTopics = COMPLETE_30_DSA_TOPICS.filter((topic) => practiceTopicIds.includes(topic.id));
 
-  // Topic Selector State: default to 'arrays'
-  const [selectedTopicId, setSelectedTopicId] = useState<string>(initialTopicId);
+  // Topic Selector State: restore last selected topic on refresh
+  const [selectedTopicId, setSelectedTopicId] = useState<string>(() => {
+    const saved = codeDraftService.getStoredState<string>(STORAGE_KEYS.TOPIC, initialTopicId);
+    return practiceTopicIds.includes(saved) ? saved : initialTopicId;
+  });
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
@@ -47,8 +66,14 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
     return getQuestionsForTopic(selectedTopicId);
   }, [selectedTopicId]);
 
-  // Selected Question State
-  const [activeQuestionId, setActiveQuestionId] = useState<string>(topicQuestions[0]?.id || 'arrays_q_1');
+  // Selected Question State: restore last active question on refresh
+  const [activeQuestionId, setActiveQuestionId] = useState<string>(() => {
+    const saved = codeDraftService.getStoredState<string>(STORAGE_KEYS.QUESTION, '');
+    if (saved && topicQuestions.some((q) => q.id === saved)) {
+      return saved;
+    }
+    return topicQuestions[0]?.id || 'arrays_q_1';
+  });
 
   // Filter questions based on difficulty & search
   const filteredQuestions = useMemo(() => {
@@ -69,17 +94,20 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
     return filteredQuestions[0] || topicQuestions[0];
   }, [filteredQuestions, activeQuestionId, topicQuestions]);
 
-  useEffect(() => {
-    if (!activeQuestion) return;
-    setUserCode(language === 'java' ? activeQuestion.starterCode.java : activeQuestion.starterCode.python);
-    setResults(null);
-    setJudgeError(null);
-    setXpAwarded(null);
-  }, [activeQuestion?.id]);
+  // Editor states: restore language & saved typed code draft on refresh
+  const [language, setLanguage] = useState<'java' | 'python'>(() => {
+    const saved = codeDraftService.getStoredState<string>(STORAGE_KEYS.LANGUAGE, 'java');
+    return saved === 'python' ? 'python' : 'java';
+  });
 
-  // Editor states
-  const [language, setLanguage] = useState<'java' | 'python'>('java');
-  const [userCode, setUserCode] = useState<string>(activeQuestion?.starterCode?.java || '');
+  const getInitialCodeFor = (question: QuestionItem | undefined, lang: 'java' | 'python') => {
+    if (!question) return '';
+    const savedDraft = codeDraftService.getCodeDraft(question.id, lang);
+    if (savedDraft !== null) return savedDraft;
+    return lang === 'java' ? question.starterCode.java : question.starterCode.python;
+  };
+
+  const [userCode, setUserCode] = useState<string>(() => getInitialCodeFor(activeQuestion, language));
   const [executing, setExecuting] = useState<boolean>(false);
   const [results, setResults] = useState<JudgeResponse | null>(null);
   const [judgeError, setJudgeError] = useState<string | null>(null);
@@ -88,6 +116,43 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
 
   const [showHintIndex, setShowHintIndex] = useState<number | null>(null);
   const [isAnimationModalOpen, setIsAnimationModalOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    codeDraftService.setStoredState(STORAGE_KEYS.TOPIC, selectedTopicId);
+  }, [selectedTopicId]);
+
+  useEffect(() => {
+    if (activeQuestion?.id) {
+      codeDraftService.setStoredState(STORAGE_KEYS.QUESTION, activeQuestion.id);
+    }
+  }, [activeQuestion?.id]);
+
+  useEffect(() => {
+    codeDraftService.setStoredState(STORAGE_KEYS.LANGUAGE, language);
+  }, [language]);
+
+  useEffect(() => {
+    if (!activeQuestion) return;
+    setUserCode(getInitialCodeFor(activeQuestion, language));
+    setResults(null);
+    setJudgeError(null);
+    setXpAwarded(null);
+  }, [activeQuestion?.id, language]);
+
+  const handleCodeChange = (newCode: string) => {
+    setUserCode(newCode);
+    if (activeQuestion) {
+      codeDraftService.saveCodeDraft(activeQuestion.id, language, newCode);
+      dbService.syncCodeDraft(user?.id, activeQuestion.id, language, newCode);
+    }
+  };
+
+  const handleResetCode = () => {
+    if (!activeQuestion) return;
+    codeDraftService.clearCodeDraft(activeQuestion.id, language);
+    dbService.deleteCodeDraft(user?.id, activeQuestion.id, language);
+    setUserCode(language === 'java' ? activeQuestion.starterCode.java : activeQuestion.starterCode.python);
+  };
 
   useEffect(() => {
     let mounted = true;
@@ -103,12 +168,15 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
     };
   }, []);
 
-  // User progress from database
-  const userProgress = useMemo(() => dbService.getUserProgress(user.id), [user.id]);
+  // User progress from database (empty for guest users)
+  const userProgress = useMemo(
+    () => (user ? dbService.getUserProgress(user.id) : EMPTY_PROGRESS),
+    [user?.id, user?.problemsSolved]
+  );
 
   const handleSelectQuestion = (q: QuestionItem) => {
     setActiveQuestionId(q.id);
-    setUserCode(language === 'java' ? q.starterCode.java : q.starterCode.python);
+    setUserCode(getInitialCodeFor(q, language));
     setResults(null);
     setShowHintIndex(null);
   };
@@ -116,11 +184,11 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
   const handleSwitchLanguage = (lang: 'java' | 'python') => {
     setLanguage(lang);
     if (activeQuestion) {
-      setUserCode(lang === 'java' ? activeQuestion.starterCode.java : activeQuestion.starterCode.python);
+      setUserCode(getInitialCodeFor(activeQuestion, lang));
     }
   };
 
-  const handleRunTests = async (submit: boolean) => {
+  const executeRunOrSubmit = async (submit: boolean, activeUser: DbUser | null) => {
     if (!activeQuestion) return;
     setExecuting(true);
     setResults(null);
@@ -133,9 +201,10 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
         : await judgeService.runSampleTests(activeQuestion.slug, language, userCode);
       setResults(result);
 
-      if (submit) {
+      if (submit && activeUser) {
+        const currentProgress = dbService.getUserProgress(activeUser.id);
         dbService.saveSubmission({
-          userId: user.id,
+          userId: activeUser.id,
           problemId: activeQuestion.id,
           problemTitle: activeQuestion.title,
           language,
@@ -147,7 +216,7 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
 
         if (result.status === 'ACCEPTED') {
           const xpReward = activeQuestion.difficulty === 'Hard' ? 80 : 50;
-          const alreadySolved = userProgress.solvedProblemIds.includes(activeQuestion.id);
+          const alreadySolved = currentProgress.solvedProblemIds.includes(activeQuestion.id);
           recordProblemSolved(activeQuestion.id, xpReward);
           if (!alreadySolved) setXpAwarded(xpReward);
         }
@@ -157,6 +226,25 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
     } finally {
       setExecuting(false);
     }
+  };
+
+  const handleRunTests = async (submit: boolean) => {
+    if (!activeQuestion) return;
+
+    // Require Google login before submitting code
+    if (submit && !isLoggedIn) {
+      // Ensure latest typed code is saved before opening login
+      codeDraftService.saveCodeDraft(activeQuestion.id, language, userCode);
+      openAuthModal({
+        reason: 'Sign in with Google or your account to submit your solution and save your progress. Your typed code is safely preserved.',
+        onSuccess: (loggedInUser) => {
+          void executeRunOrSubmit(true, loggedInUser);
+        },
+      });
+      return;
+    }
+
+    await executeRunOrSubmit(submit, user);
   };
 
   const isSolved = activeQuestion ? userProgress.solvedProblemIds.includes(activeQuestion.id) : false;
@@ -507,22 +595,32 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
                 </button>
               </div>
 
-              {/* Direct Dry-Run Trigger Button */}
-              <button
-                onClick={() => setIsAnimationModalOpen(true)}
-                className="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs flex items-center gap-1.5 shadow-sm shadow-purple-500/20 active:scale-95 transition-all"
-                title="Watch interactive step-by-step animation for this problem"
-              >
-                <PlayCircle className="w-4 h-4 fill-current" />
-                <span>Dry-Run Animation</span>
-              </button>
+              {/* Reset + Direct Dry-Run Trigger Buttons */}
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleResetCode}
+                  title="Reset to starter code"
+                  className="p-1.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => setIsAnimationModalOpen(true)}
+                  className="px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs flex items-center gap-1.5 shadow-sm shadow-purple-500/20 active:scale-95 transition-all"
+                  title="Watch interactive step-by-step animation for this problem"
+                >
+                  <PlayCircle className="w-4 h-4 fill-current" />
+                  <span>Dry-Run Animation</span>
+                </button>
+              </div>
             </div>
 
             {/* Code Textarea Area */}
             <div className="mt-3 relative">
               <textarea
                 value={userCode}
-                onChange={(e) => setUserCode(e.target.value)}
+                onChange={(e) => handleCodeChange(e.target.value)}
                 rows={16}
                 spellCheck={false}
                 className="w-full p-4 rounded-2xl bg-zinc-950 text-zinc-100 font-mono text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-inner resize-y"

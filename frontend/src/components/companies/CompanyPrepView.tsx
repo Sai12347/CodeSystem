@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Building2,
   Search,
@@ -31,30 +31,58 @@ import {
 } from '../../data/companyCatalog';
 import { QuestionAnimationModal } from '../practice/QuestionAnimationModal';
 import { useUser } from '../../context/UserContext';
-import { dbService } from '../../services/databaseService';
+import { dbService, DbUser } from '../../services/databaseService';
+import { codeDraftService } from '../../services/codeDraftService';
 import { JudgeResponse, judgeService } from '../../services/judgeService';
 import { JudgeResultsPanel } from '../practice/JudgeResultsPanel';
 
-export const CompanyPrepView: React.FC = () => {
-  const { user, recordProblemSolved } = useUser();
+const COMPANY_STORAGE_KEYS = {
+  COMPANY: 'algoplay_company_selected',
+  VIEW_MODE: 'algoplay_company_view_mode',
+  QUESTION: 'algoplay_company_active_question',
+  LANGUAGE: 'algoplay_company_language',
+};
 
-  // Selected Company & Filters
-  const [selectedCompany, setSelectedCompany] = useState<CompanyName>('Google');
+const EMPTY_PROGRESS = {
+  userId: '',
+  solvedProblemIds: [] as string[],
+  completedTopicIds: [] as string[],
+  bookmarkedProblemIds: [] as string[],
+  unlockedBadgeIds: [] as string[],
+  notes: {} as Record<string, string>,
+};
+
+export const CompanyPrepView: React.FC = () => {
+  const { user, isLoggedIn, openAuthModal, recordProblemSolved } = useUser();
+
+  // Selected Company & Filters (persisted across refresh)
+  const [selectedCompany, setSelectedCompany] = useState<CompanyName>(() => {
+    const saved = codeDraftService.getStoredState<string>(COMPANY_STORAGE_KEYS.COMPANY, 'Google');
+    return TOP_MNCS.some((c) => c.name === saved) ? (saved as CompanyName) : 'Google';
+  });
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   // Active View Mode: 'CATALOG' or 'PRACTICE_IDE'
-  const [viewMode, setViewMode] = useState<'CATALOG' | 'PRACTICE_IDE'>('CATALOG');
+  const [viewMode, setViewMode] = useState<'CATALOG' | 'PRACTICE_IDE'>(() => {
+    const saved = codeDraftService.getStoredState<string>(COMPANY_STORAGE_KEYS.VIEW_MODE, 'CATALOG');
+    return saved === 'PRACTICE_IDE' ? 'PRACTICE_IDE' : 'CATALOG';
+  });
 
   // Active question being practiced
-  const [activeQuestionId, setActiveQuestionId] = useState<string>('google_pyq_1');
+  const [activeQuestionId, setActiveQuestionId] = useState<string>(() =>
+    codeDraftService.getStoredState<string>(COMPANY_STORAGE_KEYS.QUESTION, 'google_pyq_1')
+  );
 
   // Animation modal state
   const [activeAnimQuestion, setActiveAnimQuestion] = useState<any | null>(null);
   const [isAnimModalOpen, setIsAnimModalOpen] = useState<boolean>(false);
 
   // Coding Editor states
-  const [language, setLanguage] = useState<'java' | 'python'>('java');
+  const [language, setLanguage] = useState<'java' | 'python'>(() => {
+    const saved = codeDraftService.getStoredState<string>(COMPANY_STORAGE_KEYS.LANGUAGE, 'java');
+    return saved === 'python' ? 'python' : 'java';
+  });
   const [userCode, setUserCode] = useState<string>('');
   const [executing, setExecuting] = useState<boolean>(false);
   const [showHintIndex, setShowHintIndex] = useState<number | null>(null);
@@ -62,8 +90,11 @@ export const CompanyPrepView: React.FC = () => {
   const [judgeResult, setJudgeResult] = useState<JudgeResponse | null>(null);
   const [xpAwarded, setXpAwarded] = useState<number | null>(null);
 
-  // User database progress
-  const userProgress = useMemo(() => dbService.getUserProgress(user.id), [user.id]);
+  // User database progress (empty for guest users)
+  const userProgress = useMemo(
+    () => (user ? dbService.getUserProgress(user.id) : EMPTY_PROGRESS),
+    [user?.id, user?.problemsSolved]
+  );
 
   const companyMeta: CompanyMeta = useMemo(() => {
     return TOP_MNCS.find((c) => c.name === selectedCompany) || TOP_MNCS[0];
@@ -95,10 +126,55 @@ export const CompanyPrepView: React.FC = () => {
     return allCompanyQuestions.filter((q) => userProgress.solvedProblemIds.includes(q.id)).length;
   }, [allCompanyQuestions, userProgress]);
 
+  const getInitialCodeFor = (question: CompanyQuestionItem | undefined, lang: 'java' | 'python') => {
+    if (!question) return '';
+    const savedDraft = codeDraftService.getCodeDraft(question.id, lang);
+    if (savedDraft !== null) return savedDraft;
+    return lang === 'java' ? question.starterCode.java : question.starterCode.python;
+  };
+
+  useEffect(() => {
+    codeDraftService.setStoredState(COMPANY_STORAGE_KEYS.COMPANY, selectedCompany);
+  }, [selectedCompany]);
+
+  useEffect(() => {
+    codeDraftService.setStoredState(COMPANY_STORAGE_KEYS.VIEW_MODE, viewMode);
+  }, [viewMode]);
+
+  useEffect(() => {
+    if (activeQuestion?.id) {
+      codeDraftService.setStoredState(COMPANY_STORAGE_KEYS.QUESTION, activeQuestion.id);
+    }
+  }, [activeQuestion?.id]);
+
+  useEffect(() => {
+    codeDraftService.setStoredState(COMPANY_STORAGE_KEYS.LANGUAGE, language);
+  }, [language]);
+
+  useEffect(() => {
+    if (!activeQuestion) return;
+    setUserCode(getInitialCodeFor(activeQuestion, language));
+  }, [activeQuestion?.id, language]);
+
+  const handleCodeChange = (newCode: string) => {
+    setUserCode(newCode);
+    if (activeQuestion) {
+      codeDraftService.saveCodeDraft(activeQuestion.id, language, newCode);
+      dbService.syncCodeDraft(user?.id, activeQuestion.id, language, newCode);
+    }
+  };
+
+  const handleResetCode = () => {
+    if (!activeQuestion) return;
+    codeDraftService.clearCodeDraft(activeQuestion.id, language);
+    dbService.deleteCodeDraft(user?.id, activeQuestion.id, language);
+    setUserCode(language === 'java' ? activeQuestion.starterCode.java : activeQuestion.starterCode.python);
+  };
+
   // Open direct coding practice for any company question
   const handleOpenPracticeForQuestion = (q: CompanyQuestionItem) => {
     setActiveQuestionId(q.id);
-    setUserCode(language === 'java' ? q.starterCode.java : q.starterCode.python);
+    setUserCode(getInitialCodeFor(q, language));
     setExecutionNotice(null);
     setJudgeResult(null);
     setXpAwarded(null);
@@ -124,11 +200,11 @@ export const CompanyPrepView: React.FC = () => {
   const handleSwitchLanguage = (lang: 'java' | 'python') => {
     setLanguage(lang);
     if (activeQuestion) {
-      setUserCode(lang === 'java' ? activeQuestion.starterCode.java : activeQuestion.starterCode.python);
+      setUserCode(getInitialCodeFor(activeQuestion, lang));
     }
   };
 
-  const handleRunAndSubmit = async () => {
+  const executeSubmit = async (activeUser: DbUser) => {
     if (!activeQuestion) return;
     setExecuting(true);
     setExecutionNotice(null);
@@ -137,8 +213,9 @@ export const CompanyPrepView: React.FC = () => {
     try {
       const result = await judgeService.submitSolution(activeQuestion.slug, language, userCode);
       setJudgeResult(result);
+      const currentProgress = dbService.getUserProgress(activeUser.id);
       dbService.saveSubmission({
-        userId: user.id,
+        userId: activeUser.id,
         problemId: activeQuestion.id,
         problemTitle: activeQuestion.title,
         language,
@@ -148,7 +225,7 @@ export const CompanyPrepView: React.FC = () => {
         memoryMb: null,
       });
       if (result.status === 'ACCEPTED') {
-        const alreadySolved = userProgress.solvedProblemIds.includes(activeQuestion.id);
+        const alreadySolved = currentProgress.solvedProblemIds.includes(activeQuestion.id);
         const reward = activeQuestion.difficulty === 'Hard' ? 80 : 50;
         recordProblemSolved(activeQuestion.id, reward);
         if (!alreadySolved) setXpAwarded(reward);
@@ -158,6 +235,21 @@ export const CompanyPrepView: React.FC = () => {
     } finally {
       setExecuting(false);
     }
+  };
+
+  const handleRunAndSubmit = async () => {
+    if (!activeQuestion) return;
+    if (!isLoggedIn || !user) {
+      codeDraftService.saveCodeDraft(activeQuestion.id, language, userCode);
+      openAuthModal({
+        reason: 'Sign in with Google or your account to submit your solution and save your progress. Your typed code is safely preserved.',
+        onSuccess: (loggedInUser) => {
+          void executeSubmit(loggedInUser);
+        },
+      });
+      return;
+    }
+    await executeSubmit(user);
   };
 
   // Navigate to next or previous question
@@ -223,7 +315,7 @@ export const CompanyPrepView: React.FC = () => {
                   const firstQ = getQuestionsForCompany(c.name)[0];
                   if (firstQ) {
                     setActiveQuestionId(firstQ.id);
-                    setUserCode(language === 'java' ? firstQ.starterCode.java : firstQ.starterCode.python);
+                    setUserCode(getInitialCodeFor(firstQ, language));
                   }
                 }}
                 className={`p-3.5 rounded-2xl border text-left flex items-center gap-3 transition-all ${
@@ -424,13 +516,7 @@ export const CompanyPrepView: React.FC = () => {
                   </div>
 
                   <button
-                    onClick={() =>
-                      setUserCode(
-                        language === 'java'
-                          ? activeQuestion.starterCode.java
-                          : activeQuestion.starterCode.python
-                      )
-                    }
+                    onClick={handleResetCode}
                     title="Reset to company starter template"
                     className="p-1.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800"
                   >
@@ -442,7 +528,7 @@ export const CompanyPrepView: React.FC = () => {
                 <div className="mt-3 relative">
                   <textarea
                     value={userCode}
-                    onChange={(e) => setUserCode(e.target.value)}
+                    onChange={(e) => handleCodeChange(e.target.value)}
                     rows={16}
                     spellCheck={false}
                     className="w-full p-4 rounded-2xl bg-zinc-950 text-zinc-100 font-mono text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-inner resize-y"

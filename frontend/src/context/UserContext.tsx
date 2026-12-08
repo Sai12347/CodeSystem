@@ -1,21 +1,44 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { UserProfile, AchievementBadge, DailyChallenge } from '../types/user';
+import React, { createContext, useContext, useState, useRef, useCallback, useEffect } from 'react';
+import { AchievementBadge, DailyChallenge } from '../types/user';
 import { dbService, DbUser } from '../services/databaseService';
 
+export interface AuthModalOptions {
+  reason?: string;
+  onSuccess?: (user: DbUser) => void;
+}
+
 interface UserContextType {
-  user: DbUser;
+  user: DbUser | null;
   isLoggedIn: boolean;
   achievements: AchievementBadge[];
   dailyChallenge: DailyChallenge;
   allRegisteredUsers: DbUser[];
+  isAuthModalOpen: boolean;
+  authPromptReason: string | null;
+  openAuthModal: (options?: AuthModalOptions) => void;
+  closeAuthModal: () => void;
   awardXp: (amount: number, reason: string) => void;
   recordTopicCompletion: (topicId: string) => void;
   recordProblemSolved: (problemId: string, xpEarned: number) => void;
   completeDailyChallenge: () => void;
-  login: (usernameOrEmail: string, pass: string) => void;
-  register: (params: { username: string; email: string; password: string; name: string; avatarUrl?: string }) => void;
+  loginWithGoogleIdToken: (credential: string) => Promise<DbUser>;
+  loginWithGoogle: (params: {
+    email: string;
+    name: string;
+    username?: string;
+    avatarUrl?: string;
+    googleId?: string;
+  }) => Promise<DbUser>;
+  login: (usernameOrEmail: string, pass: string) => Promise<DbUser>;
+  register: (params: {
+    username: string;
+    email: string;
+    password: string;
+    name: string;
+    avatarUrl?: string;
+  }) => Promise<DbUser>;
   logout: () => void;
-  switchUser: (userId: string) => void;
+  switchUser: (userId: string) => Promise<void>;
 }
 
 const initialBadges: AchievementBadge[] = [
@@ -34,8 +57,8 @@ const initialBadges: AchievementBadge[] = [
     description: 'Maintained a 7-day learning streak',
     icon: 'Flame',
     category: 'STREAK',
-    unlockedAt: '2026-01-17',
-    progressPercent: 100,
+    unlockedAt: null,
+    progressPercent: 15,
   },
   {
     id: 'badge_binary_master',
@@ -43,8 +66,8 @@ const initialBadges: AchievementBadge[] = [
     description: 'Completed all Binary Search interactive challenges',
     icon: 'Target',
     category: 'MASTERY',
-    unlockedAt: '2026-01-18',
-    progressPercent: 100,
+    unlockedAt: null,
+    progressPercent: 0,
   },
   {
     id: 'badge_sorter',
@@ -53,7 +76,7 @@ const initialBadges: AchievementBadge[] = [
     icon: 'Layers',
     category: 'PRACTICE',
     unlockedAt: null,
-    progressPercent: 60,
+    progressPercent: 0,
   },
   {
     id: 'badge_predictor',
@@ -62,7 +85,7 @@ const initialBadges: AchievementBadge[] = [
     icon: 'HelpCircle',
     category: 'SPEED',
     unlockedAt: null,
-    progressPercent: 70,
+    progressPercent: 0,
   },
 ];
 
@@ -80,54 +103,120 @@ const initialDailyChallenge: DailyChallenge = {
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
 export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [currentUser, setCurrentUser] = useState<DbUser>(() => {
-    const existing = dbService.getCurrentUser();
-    if (existing) return existing;
-    return dbService.getAllUsers()[0];
-  });
-
+  const [currentUser, setCurrentUser] = useState<DbUser | null>(() => dbService.getCurrentUser());
   const [allRegisteredUsers, setAllRegisteredUsers] = useState<DbUser[]>(() => dbService.getAllUsers());
   const [achievements] = useState<AchievementBadge[]>(initialBadges);
   const [dailyChallenge, setDailyChallenge] = useState<DailyChallenge>(initialDailyChallenge);
 
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
+  const [authPromptReason, setAuthPromptReason] = useState<string | null>(null);
+  const onAuthSuccessRef = useRef<((user: DbUser) => void) | null>(null);
+
+  // Restore returning user session from HttpOnly cookie (/api/auth/me) or hydrate DB state on mount
+  useEffect(() => {
+    let mounted = true;
+    void dbService.restoreSessionFromServer().then((restored) => {
+      if (mounted && restored) {
+        setCurrentUser({ ...restored });
+        setAllRegisteredUsers(dbService.getAllUsers());
+      }
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  const openAuthModal = useCallback((options?: AuthModalOptions) => {
+    setAuthPromptReason(options?.reason ?? null);
+    onAuthSuccessRef.current = options?.onSuccess ?? null;
+    setIsAuthModalOpen(true);
+  }, []);
+
+  const closeAuthModal = useCallback(() => {
+    setIsAuthModalOpen(false);
+    setAuthPromptReason(null);
+    onAuthSuccessRef.current = null;
+  }, []);
+
+  const completeAuthFlow = useCallback((loggedInUser: DbUser) => {
+    const callback = onAuthSuccessRef.current;
+    onAuthSuccessRef.current = null;
+    setIsAuthModalOpen(false);
+    setAuthPromptReason(null);
+    if (callback) {
+      setTimeout(() => callback(loggedInUser), 0);
+    }
+  }, []);
+
   const syncUserFromDb = () => {
     const u = dbService.getCurrentUser();
-    if (u) {
-      setCurrentUser({ ...u });
-    }
+    setCurrentUser(u ? { ...u } : null);
     setAllRegisteredUsers(dbService.getAllUsers());
   };
 
-  const login = (usernameOrEmail: string, pass: string) => {
-    const loggedIn = dbService.login(usernameOrEmail, pass);
+  const loginWithGoogleIdToken = async (credential: string): Promise<DbUser> => {
+    const loggedIn = await dbService.loginWithGoogleIdTokenAsync(credential);
     setCurrentUser({ ...loggedIn });
     setAllRegisteredUsers(dbService.getAllUsers());
+    completeAuthFlow(loggedIn);
+    return loggedIn;
   };
 
-  const register = (params: { username: string; email: string; password: string; name: string; avatarUrl?: string }) => {
-    const registered = dbService.register(params);
+  const loginWithGoogle = async (params: {
+    email: string;
+    name: string;
+    username?: string;
+    avatarUrl?: string;
+    googleId?: string;
+  }): Promise<DbUser> => {
+    const loggedIn = await dbService.loginWithGoogleAsync(params);
+    setCurrentUser({ ...loggedIn });
+    setAllRegisteredUsers(dbService.getAllUsers());
+    completeAuthFlow(loggedIn);
+    return loggedIn;
+  };
+
+  const login = async (usernameOrEmail: string, pass: string): Promise<DbUser> => {
+    const loggedIn = await dbService.loginAsync(usernameOrEmail, pass);
+    setCurrentUser({ ...loggedIn });
+    setAllRegisteredUsers(dbService.getAllUsers());
+    completeAuthFlow(loggedIn);
+    return loggedIn;
+  };
+
+  const register = async (params: {
+    username: string;
+    email: string;
+    password: string;
+    name: string;
+    avatarUrl?: string;
+  }): Promise<DbUser> => {
+    const registered = await dbService.registerAsync(params);
     setCurrentUser({ ...registered });
     setAllRegisteredUsers(dbService.getAllUsers());
+    completeAuthFlow(registered);
+    return registered;
   };
 
   const logout = () => {
+    // Prevent GIS from immediately auto-re-selecting the previous Google account
+    (window as any).google?.accounts?.id?.disableAutoSelect?.();
     dbService.logout();
-    // Default to a guest user or first user
-    const users = dbService.getAllUsers();
-    if (users.length > 0) {
-      dbService.setCurrentUser(users[0].id);
-      setCurrentUser({ ...users[0] });
-    }
+    setCurrentUser(null);
     setAllRegisteredUsers(dbService.getAllUsers());
   };
 
-  const switchUser = (userId: string) => {
+  const switchUser = async (userId: string): Promise<void> => {
     const switched = dbService.setCurrentUser(userId);
-    setCurrentUser({ ...switched });
+    const hydrated = await dbService.hydrateFromDatabase(switched.id);
+    const active = hydrated || switched;
+    setCurrentUser({ ...active });
     setAllRegisteredUsers(dbService.getAllUsers());
+    completeAuthFlow(active);
   };
 
-  const awardXp = (amount: number, reason: string) => {
+  const awardXp = (amount: number, _reason: string) => {
+    if (!currentUser) return;
     const u = { ...currentUser };
     u.xp += amount;
     const nextLevel = Math.floor(u.xp / 500) + 1;
@@ -139,23 +228,33 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const recordTopicCompletion = (topicId: string) => {
-    awardXp(100, `Completed topic: ${topicId}`);
+    if (!currentUser) return;
     const u = { ...currentUser };
+    u.xp += 100;
+    const nextLevel = Math.floor(u.xp / 500) + 1;
+    u.level = nextLevel;
+    u.xpToNextLevel = nextLevel * 500;
     u.completionPercentage = Math.min(100, u.completionPercentage + 3);
     u.totalLearningMinutes += 25;
     dbService.updateUser(u);
     setCurrentUser(u);
+    setAllRegisteredUsers(dbService.getAllUsers());
+    void topicId;
   };
 
   const recordProblemSolved = (problemId: string, xpEarned: number) => {
-    dbService.recordProblemSolved(currentUser.id, problemId, xpEarned);
+    const active = dbService.getCurrentUser();
+    if (!active) return;
+    dbService.recordProblemSolved(active.id, problemId, xpEarned);
     syncUserFromDb();
   };
 
   const completeDailyChallenge = () => {
     if (!dailyChallenge.isCompleted) {
       setDailyChallenge((prev) => ({ ...prev, isCompleted: true }));
-      awardXp(dailyChallenge.rewardXp, 'Completed Daily Challenge');
+      if (currentUser) {
+        awardXp(dailyChallenge.rewardXp, 'Completed Daily Challenge');
+      }
     }
   };
 
@@ -167,10 +266,16 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
         achievements,
         dailyChallenge,
         allRegisteredUsers,
+        isAuthModalOpen,
+        authPromptReason,
+        openAuthModal,
+        closeAuthModal,
         awardXp,
         recordTopicCompletion,
         recordProblemSolved,
         completeDailyChallenge,
+        loginWithGoogleIdToken,
+        loginWithGoogle,
         login,
         register,
         logout,
