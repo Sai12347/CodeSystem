@@ -1,0 +1,238 @@
+import mongoose from 'mongoose';
+import { User } from '../models/User.js';
+import { Submission } from '../models/Submission.js';
+
+function isValidObjectId(id) {
+  return mongoose.Types.ObjectId.isValid(id);
+}
+
+export async function getUserBundle(req, res, next) {
+  try {
+    const { id } = req.params;
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ error: 'Invalid user ID format.' });
+    }
+
+    const user = await User.findById(id);
+    if (!user) {
+      return res.status(404).json({ error: 'User not found.' });
+    }
+
+    const submissions = await Submission.find({ userId: user._id })
+      .sort({ createdAt: -1 })
+      .limit(100);
+
+    const drafts = {};
+    if (user.codeDrafts) {
+      for (const [k, v] of user.codeDrafts.entries()) {
+        drafts[k] = v;
+      }
+    }
+
+    return res.json({
+      user: user.toClientDTO(),
+      solvedProblemIds: user.solvedProblemIds || [],
+      bookmarkedProblemIds: user.bookmarkedProblemIds || [],
+      submissions: submissions.map((s) => s.toClientDTO()),
+      drafts,
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function updateProfile(req, res, next) {
+  try {
+    const { id } = req.params;
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ error: 'Invalid user ID format.' });
+    }
+
+    const allowedFields = [
+      'name',
+      'avatarUrl',
+      'level',
+      'xp',
+      'streakDays',
+      'problemsSolved',
+      'totalLearningMinutes',
+      'completionPercentage',
+    ];
+    const updates = {};
+    for (const key of allowedFields) {
+      if (req.body[key] !== undefined) {
+        updates[key] = req.body[key];
+      }
+    }
+
+    if (typeof updates.xp === 'number') {
+      const nextLevel = Math.floor(updates.xp / 500) + 1;
+      updates.level = Math.max(updates.level || 1, nextLevel);
+      updates.xpToNextLevel = updates.level * 500;
+    }
+
+    const user = await User.findByIdAndUpdate(id, { $set: updates }, { new: true, runValidators: true });
+    if (!user) return res.status(404).json({ error: 'User not found.' });
+
+    return res.json({ user: user.toClientDTO() });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function recordSolved(req, res, next) {
+  try {
+    const { id } = req.params;
+    const problemId = String(req.body.problemId || '').trim();
+    const xpEarned = Math.max(0, Number(req.body.xpEarned) || 0);
+
+    if (!isValidObjectId(id) || !problemId) {
+      return res.status(400).json({ error: 'Valid userId and problemId are required.' });
+    }
+
+    const user = await User.findById(id);
+    if (!user) return res.status(404).json({ error: 'User not found.' });
+
+    if (!user.solvedProblemIds.includes(problemId)) {
+      user.solvedProblemIds.push(problemId);
+      user.problemsSolved += 1;
+      user.xp += xpEarned;
+      user.totalLearningMinutes += 15;
+      const nextLevel = Math.floor(user.xp / 500) + 1;
+      user.level = nextLevel;
+      user.xpToNextLevel = nextLevel * 500;
+      await user.save();
+    }
+
+    return res.json({
+      user: user.toClientDTO(),
+      solvedProblemIds: user.solvedProblemIds,
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function saveSubmission(req, res, next) {
+  try {
+    const { id } = req.params;
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ error: 'Invalid user ID format.' });
+    }
+
+    const { problemId, problemTitle, language, code, status, executionTimeMs, memoryMb } = req.body;
+    if (!problemId || !language || !code || !status) {
+      return res.status(400).json({ error: 'problemId, language, code, and status are required.' });
+    }
+
+    const submission = await Submission.create({
+      userId: id,
+      problemId: String(problemId),
+      problemTitle: String(problemTitle || ''),
+      language: language === 'python' ? 'python' : 'java',
+      code: String(code),
+      status,
+      executionTimeMs: Number(executionTimeMs) || 0,
+      memoryMb: memoryMb ?? null,
+    });
+
+    return res.status(201).json({ submission: submission.toClientDTO() });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function saveDraft(req, res, next) {
+  try {
+    const { id } = req.params;
+    const { problemId, language, code } = req.body;
+    if (!isValidObjectId(id) || !problemId || !language) {
+      return res.status(400).json({ error: 'Valid userId, problemId, and language are required.' });
+    }
+
+    const user = await User.findById(id);
+    if (!user) return res.status(404).json({ error: 'User not found.' });
+
+    const key = `${problemId}::${language}`;
+    user.codeDrafts.set(key, String(code || ''));
+    await user.save();
+
+    return res.json({ ok: true, key });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function deleteDraft(req, res, next) {
+  try {
+    const { id } = req.params;
+    const problemId = String(req.query.problemId || '');
+    const language = String(req.query.language || '');
+    if (!isValidObjectId(id) || !problemId || !language) {
+      return res.status(400).json({ error: 'Valid userId, problemId, and language are required.' });
+    }
+
+    const user = await User.findById(id);
+    if (!user) return res.status(404).json({ error: 'User not found.' });
+
+    const key = `${problemId}::${language}`;
+    user.codeDrafts.delete(key);
+    await user.save();
+
+    return res.json({ ok: true });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function getBookmarks(req, res, next) {
+  try {
+    const { id } = req.params;
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ error: 'Invalid user ID format.' });
+    }
+
+    const user = await User.findById(id);
+    if (!user) return res.status(404).json({ error: 'User not found.' });
+
+    const bookmarkedProblemIds = user.bookmarkedProblemIds || [];
+    return res.json({ bookmarkedProblemIds });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function toggleBookmark(req, res, next) {
+  try {
+    const { id } = req.params;
+    const { problemId } = req.body;
+
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ error: 'Invalid user ID format.' });
+    }
+    if (typeof problemId !== 'string' || !problemId.trim()) {
+      return res.status(400).json({ error: 'A non-empty problemId is required.' });
+    }
+
+    const user = await User.findById(id);
+    if (!user) return res.status(404).json({ error: 'User not found.' });
+
+    if (!user.bookmarkedProblemIds) user.bookmarkedProblemIds = [];
+    const normalizedProblemId = problemId.trim();
+    const existingIndex = user.bookmarkedProblemIds.indexOf(normalizedProblemId);
+    const bookmarked = existingIndex === -1;
+    if (bookmarked) {
+      user.bookmarkedProblemIds.push(normalizedProblemId);
+    } else {
+      user.bookmarkedProblemIds.splice(existingIndex, 1);
+    }
+    await user.save();
+
+    return res.json({
+      bookmarkedProblemIds: user.bookmarkedProblemIds,
+      bookmarked,
+    });
+  } catch (err) {
+    return next(err);
+  }
+}

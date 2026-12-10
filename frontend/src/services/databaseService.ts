@@ -1,7 +1,7 @@
 /**
  * CodeSystem Database Service
  * Persists all users, profiles, submissions, solved problems, and code drafts
- * to the Spring Boot + MySQL backend (/api/auth, /api/users), with an automatic
+ * to the Express.js + MongoDB backend (/api/auth, /api/users), with an automatic
  * localStorage cache/fallback when running frontend-only without the backend.
  */
 
@@ -47,6 +47,17 @@ export interface DbUserProgress {
   notes: Record<string, string>;
 }
 
+export interface DbLeaderboardUser {
+  id: string;
+  username: string;
+  name: string;
+  avatarUrl: string;
+  level: number;
+  xp: number;
+  problemsSolved: number;
+  streakDays: number;
+}
+
 const STORAGE_KEYS = {
   USERS: 'codesystem_db_users',
   CURRENT_USER_ID: 'codesystem_db_current_user_id',
@@ -57,8 +68,8 @@ const STORAGE_KEYS = {
 const LEGACY_DEFAULT_USER_ID = 'usr_alex_rivera';
 const USERNAME_REGEX = /^[a-zA-Z0-9._-]{3,50}$/;
 
-function isNumericDbId(id: string): boolean {
-  return /^\d+$/.test(id);
+function isRemoteDbId(id: string): boolean {
+  return /^\d+$/.test(id) || /^[a-f\d]{24}$/i.test(id);
 }
 
 class BackendHttpError extends Error {
@@ -252,9 +263,9 @@ class DatabaseService {
     };
   }
 
-  // Hydrate full user state (profile, solved problems, submissions, code drafts) from MySQL
+  // Hydrate full user state (profile, solved problems, submissions, code drafts) from MongoDB
   public async hydrateFromDatabase(userId: string): Promise<DbUser | null> {
-    if (!isNumericDbId(userId)) return this.users.get(userId) || null;
+    if (!isRemoteDbId(userId)) return this.users.get(userId) || null;
     try {
       const data = await fetchBackendJson(`/api/users/${encodeURIComponent(userId)}`);
       if (!data?.user) return this.users.get(userId) || null;
@@ -269,6 +280,13 @@ class DatabaseService {
         existingProg.solvedProblemIds = Array.from(
           new Set([...existingProg.solvedProblemIds, ...data.solvedProblemIds.map(String)])
         );
+        this.progress.set(hydratedUser.id, existingProg);
+        this.saveProgress();
+      }
+
+      // Hydrate bookmarked problem IDs (MongoDB is the source of truth)
+      if (Array.isArray(data.bookmarkedProblemIds)) {
+        existingProg.bookmarkedProblemIds = data.bookmarkedProblemIds.map(String);
         this.progress.set(hydratedUser.id, existingProg);
         this.saveProgress();
       }
@@ -484,7 +502,7 @@ class DatabaseService {
 
     if (!remote?.user) {
       throw new Error(
-        'Backend server is not reachable on /api/auth/google. Start the Spring Boot backend (or Docker stack) so the Google ID token can be verified securely on the server.'
+        'Backend server is not reachable on /api/auth/google. Start the Express + MongoDB backend (or Docker stack) so the Google ID token can be verified securely on the server.'
       );
     }
 
@@ -614,11 +632,39 @@ class DatabaseService {
     return Array.from(this.users.values());
   }
 
+  public async getLeaderboard(): Promise<DbLeaderboardUser[]> {
+    const data = await fetchBackendJson('/api/leaderboard');
+    if (!Array.isArray(data?.users)) {
+      throw new Error('Unable to load the leaderboard. Please try again.');
+    }
+    return data.users;
+  }
+
+  public async toggleBookmark(
+    userId: string,
+    problemId: string
+  ): Promise<{ bookmarkedProblemIds: string[]; bookmarked: boolean }> {
+    const data = await fetchBackendJson(`/api/users/${encodeURIComponent(userId)}/bookmarks`, {
+      method: 'POST',
+      body: JSON.stringify({ problemId }),
+    });
+    if (!Array.isArray(data?.bookmarkedProblemIds) || typeof data.bookmarked !== 'boolean') {
+      throw new Error('Unable to update the bookmark. Please try again.');
+    }
+    const prog = this.getUserProgress(userId);
+    prog.bookmarkedProblemIds = data.bookmarkedProblemIds.map(String);
+    this.saveProgress();
+    return {
+      bookmarkedProblemIds: data.bookmarkedProblemIds,
+      bookmarked: data.bookmarked,
+    };
+  }
+
   public updateUser(updatedUser: DbUser) {
     this.users.set(updatedUser.id, updatedUser);
     this.saveUsers();
 
-    if (isNumericDbId(updatedUser.id)) {
+    if (isRemoteDbId(updatedUser.id)) {
       void fetchBackendJson(`/api/users/${encodeURIComponent(updatedUser.id)}/profile`, {
         method: 'PUT',
         body: JSON.stringify({
@@ -670,7 +716,7 @@ class DatabaseService {
       }
     }
 
-    if (isNumericDbId(userId)) {
+    if (isRemoteDbId(userId)) {
       void fetchBackendJson(`/api/users/${encodeURIComponent(userId)}/solved`, {
         method: 'POST',
         body: JSON.stringify({ problemId, xpEarned }),
@@ -687,7 +733,7 @@ class DatabaseService {
     this.submissions.unshift(fullSub);
     this.saveSubmissions();
 
-    if (isNumericDbId(submission.userId)) {
+    if (isRemoteDbId(submission.userId)) {
       void fetchBackendJson(`/api/users/${encodeURIComponent(submission.userId)}/submissions`, {
         method: 'POST',
         body: JSON.stringify({
@@ -706,7 +752,7 @@ class DatabaseService {
   }
 
   public syncCodeDraft(userId: string | null | undefined, problemId: string, language: 'java' | 'python', code: string) {
-    if (!userId || !isNumericDbId(userId)) return;
+    if (!userId || !isRemoteDbId(userId)) return;
     const timerKey = `${userId}::${problemId}::${language}`;
     const existingTimer = this.draftSyncTimers.get(timerKey);
     if (existingTimer) clearTimeout(existingTimer);
@@ -722,7 +768,7 @@ class DatabaseService {
   }
 
   public deleteCodeDraft(userId: string | null | undefined, problemId: string, language: 'java' | 'python') {
-    if (!userId || !isNumericDbId(userId)) return;
+    if (!userId || !isRemoteDbId(userId)) return;
     void fetchBackendJson(
       `/api/users/${encodeURIComponent(userId)}/drafts?problemId=${encodeURIComponent(problemId)}&language=${encodeURIComponent(language)}`,
       { method: 'DELETE' }

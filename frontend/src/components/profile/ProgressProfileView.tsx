@@ -2,6 +2,7 @@ import React from 'react';
 import { useUser } from '../../context/UserContext';
 import { Award, Flame, Target } from 'lucide-react';
 import { GoogleLogo } from '../common/AuthModal';
+import { LeaderboardCard } from './LeaderboardCard';
 
 export const ProgressProfileView: React.FC = () => {
   const { user, isLoggedIn, openAuthModal, achievements } = useUser();
@@ -71,6 +72,8 @@ export const ProgressProfileView: React.FC = () => {
           </div>
         </div>
       </div>
+
+      <LeaderboardCard />
 
       {/* Weekly Activity Grid */}
       <div className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-apple-sm">

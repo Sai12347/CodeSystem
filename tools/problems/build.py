@@ -16,7 +16,7 @@ For every problem this script:
   3. runs the Java reference and brute.py and requires they agree with the expected outputs,
   4. compiles/runs the starter code in both languages (must run without harness errors),
 and then writes
-  backend/src/main/resources/problems/<topicId>.json   (all tests incl. hidden, for the judge)
+  judge-data/problems/<topicId>.json   (all tests incl. hidden, for the judge)
   frontend/src/data/problems/<topicId>.json            (public data: no hidden tests)
 
 Usage:
@@ -45,7 +45,7 @@ import judgekit as jk  # noqa: E402
 REPO = jk.REPO
 PROBLEMS_DIR = REPO / "problems"
 CACHE_DIR = REPO / "tools" / "problems" / ".cache"
-BACKEND_OUT = REPO / "backend" / "src" / "main" / "resources" / "problems"
+BACKEND_OUT = REPO / "judge-data" / "problems"
 FRONTEND_OUT = REPO / "frontend" / "src" / "data" / "problems"
 TOOL_VERSION = "1"
 

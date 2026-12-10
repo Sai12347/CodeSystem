@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 REPO = Path(__file__).resolve().parents[2]
-JUDGE_DIR = REPO / "backend" / "src" / "main" / "resources" / "judge"
+JUDGE_DIR = REPO / "judge-data" / "harness"
 HARNESS_CACHE_ROOT = REPO / "tools" / "problems" / ".cache"
 JAVA_IMPORT_LINE = "import java.util.*; import java.util.function.*; import java.util.stream.*; import java.math.*;"
 PY_PRELUDE_LINE = "from judge_prelude import *  # noqa: F401,F403"

@@ -1,78 +1,35 @@
 services:
-  # MySQL Database Service
-  mysql:
-    image: mysql:8.0
-    container_name: codesystem-mysql
-    restart: always
-    environment:
-      MYSQL_ROOT_PASSWORD: root_secure_password
-      MYSQL_DATABASE: codesystem
-      MYSQL_USER: codesystem_user
-      MYSQL_PASSWORD: codesystem_password
+  mongodb:
+    image: mongo:7
+    container_name: codesystem-mongodb
     ports:
-      - "3307:3306"
+      - "27017:27017"
     volumes:
-      - mysql_data:/var/lib/mysql
-      - ./backend/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/init.sql
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      - mongo_data:/data/db
 
-  # Spring Boot Backend API
   backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
+    build: ./backend
     container_name: codesystem-backend
-    restart: always
-    depends_on:
-      mysql:
-        condition: service_healthy
-    environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/codesystem?useSSL=false&allowPublicKeyRetrieval=true
-      SPRING_DATASOURCE_USERNAME: codesystem_user
-      SPRING_DATASOURCE_PASSWORD: codesystem_password
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
-      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-${VITE_GOOGLE_CLIENT_ID:-}}
-      APP_COOKIE_SECURE: ${APP_COOKIE_SECURE:-false}
-      JWT_SECRET: ${JWT_SECRET:-codesystem_secure_jwt_signing_key_32_bytes_super_secret_for_production}
     ports:
       - "8080:8080"
-
-  # React Frontend (Nginx SPA)
-  frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-    container_name: codesystem-frontend
-    restart: always
+    environment:
+      - PORT=8080
+      - MONGODB_URI=mongodb://mongodb:27017/codesystem
+      - JWT_SECRET=${JWT_SECRET:-codesystem-docker-secret}
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      - CORS_ORIGINS=http://localhost:3000
     depends_on:
-      - backend
+      - mongodb
+
+  frontend:
+    build: ./frontend
+    container_name: codesystem-frontend
     ports:
       - "3000:80"
-
-  # Prometheus Observability Metrics
-  prometheus:
-    image: prom/prometheus:latest
-    container_name: codesystem-prometheus
-    restart: always
-    volumes:
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml
-    ports:
-      - "9090:9090"
-
-  # Grafana Dashboards
-  grafana:
-    image: grafana/grafana:latest
-    container_name: codesystem-grafana
-    restart: always
-    ports:
-      - "3001:3000"
     depends_on:
-      - prometheus
+      - backend
 
 volumes:
-  mysql_data:
+  mongo_data:

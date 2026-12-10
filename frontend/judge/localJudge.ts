@@ -1,13 +1,9 @@
 /**
  * Local code judge for the Vite dev/preview server.
  *
- * The production judge lives in the Spring Boot backend (com.codesystem.judge), which needs Docker or
- * Maven plus MySQL. This plugin serves the same /api/judge/{health,run,submit} API straight from the
- * Vite server so "Run" and "Submit" work with just `npm run dev`, using the local `javac`/`java` and
- * `python` executables, the shared judge harness (backend/src/main/resources/judge) and the generated
- * problem bank (backend/src/main/resources/problems/*.json, incl. hidden tests).
- *
- * Set ALGOPLAY_JUDGE=backend to disable it and proxy /api/judge to the Spring Boot backend instead.
+ * Serves /api/judge/{health,run,submit} straight from the Vite server so "Run" and "Submit" work with
+ * `npm run dev`, using the local `javac`/`java` and `python` executables, the judge harness
+ * (judge-data/harness) and the generated problem bank (judge-data/problems/*.json, incl. hidden tests).
  */
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, copyFileSync, writeFileSync } from 'node:fs';
@@ -193,8 +189,8 @@ export class LocalJudge {
   private readonly sem = new Semaphore(MAX_CONCURRENT);
 
   constructor(opts: Options) {
-    this.problemsDir = path.join(opts.repoRoot, 'backend', 'src', 'main', 'resources', 'problems');
-    this.harnessDir = path.join(opts.repoRoot, 'backend', 'src', 'main', 'resources', 'judge');
+    this.problemsDir = path.join(opts.repoRoot, 'judge-data', 'problems');
+    this.harnessDir = path.join(opts.repoRoot, 'judge-data', 'harness');
     this.cacheDir = path.join(os.tmpdir(), 'algoplay-judge-cache');
   }
 

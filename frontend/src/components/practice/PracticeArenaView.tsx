@@ -248,6 +248,35 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
   };
 
   const isSolved = activeQuestion ? userProgress.solvedProblemIds.includes(activeQuestion.id) : false;
+
+  // Bookmarks (persisted in MongoDB via POST /api/users/:id/bookmarks)
+  const [bookmarkedIds, setBookmarkedIds] = useState<string[]>(userProgress.bookmarkedProblemIds);
+  const [bookmarkPending, setBookmarkPending] = useState(false);
+  const [bookmarkError, setBookmarkError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setBookmarkedIds(userProgress.bookmarkedProblemIds);
+  }, [userProgress]);
+
+  const isBookmarked = activeQuestion ? bookmarkedIds.includes(activeQuestion.id) : false;
+
+  const handleToggleBookmark = async () => {
+    if (!activeQuestion) return;
+    if (!isLoggedIn || !user) {
+      openAuthModal({ reason: 'Sign in to bookmark problems and sync them across devices.' });
+      return;
+    }
+    setBookmarkPending(true);
+    setBookmarkError(null);
+    try {
+      const result = await dbService.toggleBookmark(user.id, activeQuestion.id);
+      setBookmarkedIds(result.bookmarkedProblemIds);
+    } catch (err) {
+      setBookmarkError(err instanceof Error ? err.message : 'Unable to update the bookmark.');
+    } finally {
+      setBookmarkPending(false);
+    }
+  };
   const currentTopic = practiceTopics.find((t) => t.id === selectedTopicId) || practiceTopics[0];
   const currentTopicQuestionCount = getQuestionsForTopic(currentTopic.id).length;
   const totalAllQuestions = getTotalQuestionsCount();
@@ -455,12 +484,32 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
                   </span>
                 </div>
 
-                {isSolved && (
-                  <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5" /> Solved
-                  </span>
-                )}
+                <div className="flex items-center gap-2">
+                  {isSolved && (
+                    <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                      <CheckCircle2 className="w-3.5 h-3.5" /> Solved
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => void handleToggleBookmark()}
+                    disabled={bookmarkPending}
+                    aria-pressed={isBookmarked}
+                    aria-label={isBookmarked ? 'Remove bookmark' : 'Bookmark this problem'}
+                    title={isBookmarked ? 'Remove bookmark' : 'Bookmark this problem'}
+                    className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-50 transition-colors"
+                  >
+                    <Bookmark
+                      className={`w-4 h-4 ${isBookmarked ? 'fill-amber-400 text-amber-500' : 'text-zinc-400'}`}
+                    />
+                  </button>
+                </div>
               </div>
+              {bookmarkError && (
+                <p role="alert" className="text-[11px] text-rose-600 dark:text-rose-400">
+                  {bookmarkError}
+                </p>
+              )}
 
               <div>
                 <h2 className="text-lg font-bold text-zinc-900 dark:text-white">

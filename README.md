@@ -1,321 +1,230 @@
-# CodeSystem — Interactive DSA Learning Platform
+# CodeSystem — Interactive DSA Learning Platform (MERN Stack)
 
-> A production-quality, interactive web application engineered to help students master Data Structures & Algorithms through interactive visualizations, deterministic step-by-step execution, a large practice problem bank with hidden test cases, gamification, and AI tutoring.
-
----
-
-## Features
-
-- **Interactive Visualizer**: step-by-step algorithm execution with synchronized Java and Python code, a live variable table, speed control, and Predict mode
-- **Practice Arena**: coding problems with sample cases, constraints, hints, a test runner, and a language toggle
-- **Problem Bank**: topic-wise problems, each with a reference solution, a brute-force solution, and **hidden test cases**
-- **AI Tutor**: Socratic DSA tutoring powered by Google Gemini
-- **Gamification**: XP, levels, streaks, badges, and a weekly consistency calendar
-- **Accessibility**: WCAG 2.2 AA, full keyboard control, screen-reader announcements
-- **Observability**: Prometheus metrics and Grafana dashboards
-
-## Tech Stack
-
-| Layer         | Technology                                              |
-|---------------|---------------------------------------------------------|
-| Frontend      | React 18, TypeScript, Vite, Tailwind CSS, Vitest        |
-| Backend       | Java 21, Spring Boot 3, Spring Security 6 (JWT, BCrypt) |
-| Database      | MySQL 8.0                                               |
-| AI            | Google Gemini API                                       |
-| Infra         | Docker Compose, Nginx, Prometheus, Grafana              |
-| CI            | GitHub Actions (lint, tests, build)                     |
+> A full-stack **MERN (MongoDB, Express.js, React.js, Node.js)** web application built to help students learn and practice Data Structures & Algorithms through interactive step-by-step visualizations, a coding practice arena with hidden test cases, gamified progress tracking, and an AI DSA tutor.
 
 ---
 
-## 1. System Architecture
+## 1. Problem Statement & Core Workflows
 
-```mermaid
-flowchart TD
-    subgraph Client ["Frontend (React 18 + TypeScript + Vite + Tailwind CSS)"]
-        UI["Apple-Inspired UI Shell"]
-        Engine["Deterministic Algorithm Engine (Pure TS)"]
-        State["Visualizer & User Context"]
-        Predict["Predict-Play-Understand Engine"]
-        A11y["WCAG 2.2 AA Live Announcer"]
-        UI --> Engine
-        UI --> Predict
-        State --> A11y
-    end
+### Problem Solved
+Students learning Data Structures & Algorithms often struggle to connect abstract theory with how algorithms mutate memory step-by-step, and lack a unified workspace that combines visual dry runs, coding practice, progress persistence, and guided hints.
 
-    subgraph Gateway ["Reverse Proxy & Edge"]
-        Nginx["Nginx Alpine (Port 3000 / 80)"]
-    end
-
-    subgraph Backend ["Backend API (Java 21 + Spring Boot 3)"]
-        Security["Spring Security 6 (JWT + BCrypt)"]
-        TopicCtrl["Topic & Algorithm Controllers"]
-        PracticeCtrl["Practice Arena & Test Runner"]
-        AiCtrl["AI Tutor Controller"]
-        Actuator["Actuator & Prometheus Micrometer"]
-    end
-
-    subgraph AI ["AI Services"]
-        Gemini["Google Gemini API (1.5 Flash / 2.0)"]
-    end
-
-    subgraph Storage ["Database"]
-        MySQL[("MySQL 8.0 InnoDB")]
-    end
-
-    subgraph Observability ["Observability Stack"]
-        Prometheus["Prometheus (Port 9090)"]
-        Grafana["Grafana Dashboards (Port 3001)"]
-    end
-
-    Client --> Nginx
-    Nginx --> Backend
-    Backend --> MySQL
-    Backend --> Gemini
-    Actuator --> Prometheus
-    Prometheus --> Grafana
-```
+### Core Features & User Workflows
+1. **Authentication & Session Management:** Register with unique username/email validation, sign in with email/username + bcrypt-hashed password or Google OAuth, and maintain sessions via HttpOnly JWT cookies.
+2. **Learn & Interactive Visualizer:** Browse categorized DSA topics, step through algorithms with synchronized Java/Python code highlighting, live variable inspection, speed controls, and Predict mode.
+3. **Practice Arena & Auto-Saved Drafts:** Solve topic-wise problems with sample/hidden tests, save code drafts per problem/language in MongoDB, and track submission history.
+4. **Gamified Progress & Profile:** Earn XP, level up, track streaks, view solved problems, bookmark problems from the Practice Arena (saved in MongoDB), and compare rankings on the leaderboard.
+5. **AI DSA Tutor:** Ask conceptual or debugging questions powered by Google Gemini (with automatic offline fallback when `GEMINI_API_KEY` is unset).
 
 ---
 
-## 2. Folder Structure
+## 2. Technology Stack (MERN)
 
-```
+| Layer    | Technology                                                      |
+|----------|-----------------------------------------------------------------|
+| Database | **MongoDB** (Mongoose ODM)                                      |
+| Backend  | **Node.js**, **Express.js**, JWT (`jsonwebtoken`), `bcryptjs`, `cookie-parser`, `cors` |
+| Frontend | **React 18**, TypeScript, Vite, Tailwind CSS, Framer Motion, Vitest |
+| AI       | Google Gemini API (optional, server-side)                       |
+| Infra    | Docker Compose (MongoDB 7 + Express API + React/Nginx)          |
+
+---
+
+## 3. Project Architecture
+
+```text
 CodeSystem/
-├── .github/
-│   └── workflows/
-│       └── ci.yml                      # GitHub Actions: Lint, Vitest, Maven tests, Build
-├── frontend/
+├── backend/                          # Node.js + Express.js + MongoDB API
 │   ├── src/
-│   │   ├── components/
-│   │   │   ├── common/                 # Navbar, Footer, ThemeToggle, Shortcuts, LiveAnnouncer
-│   │   │   ├── visualizer/             # Canvas, ControlsBar, VariableTable, SynchronizedCodeViewer
-│   │   │   │                           # PredictPlayUnderstandModal, ComplexityCard, CustomInputModal
-│   │   │   ├── dashboard/              # Personalized Dashboard, Streaks, Challenges, Badges
-│   │   │   ├── learn/                  # Full DSA syllabus catalog with difficulty tiers
-│   │   │   ├── practice/               # Coding arena, test runner, starter code
-│   │   │   ├── ai-tutor/               # Gemini chat interface, dry-run simulation
-│   │   │   └── profile/                # Progress, weekly consistency calendar, achievements
-│   │   ├── context/                    # ThemeContext, UserContext, VisualizerContext
-│   │   ├── engine/
-│   │   │   ├── core/                   # AlgorithmEngine class & Registry
-│   │   │   └── algorithms/             # Binary Search, Sorting, Two Pointers, Sliding Window,
-│   │   │                               # Stack, Queue, etc.
-│   │   ├── types/                      # TypeScript domain types & interfaces
-│   │   ├── tests/                      # Vitest unit test suite
-│   │   ├── App.tsx                     # Master Application Shell
-│   │   └── main.tsx
+│   │   ├── config/db.js              # Mongoose MongoDB connection
+│   │   ├── models/
+│   │   │   ├── User.js               # User, profile stats, solved/bookmarked IDs, drafts
+│   │   │   └── Submission.js         # Code submission history linked to User
+│   │   ├── middleware/
+│   │   │   └── authMiddleware.js     # JWT cookie/Bearer verification & global error handler
+│   │   ├── controllers/
+│   │   │   ├── authController.js     # Register, login, Google OAuth, me, logout, username check
+│   │   │   ├── userController.js     # Profile, solved problems, submissions, drafts, bookmarks
+│   │   │   └── aiTutorController.js  # Gemini AI DSA tutor endpoint
+│   │   ├── routes/
+│   │   │   ├── authRoutes.js
+│   │   │   ├── userRoutes.js
+│   │   │   ├── aiTutorRoutes.js
+│   │   │   └── leaderboardRoutes.js
+│   │   ├── app.js                    # Express app factory (CORS, JSON, routes, error handler)
+│   │   └── server.js                 # Entry point (loads .env, connects MongoDB, listens :8080)
+│   ├── tests/api.test.js             # Node test suite for Express endpoints
 │   ├── Dockerfile
-│   ├── nginx.conf
-│   └── vite.config.ts
-├── backend/
-│   ├── src/main/
-│   │   ├── java/com/CodeSystem/
-│   │   │   ├── config/                 # SecurityConfig (JWT, CORS), OpenTelemetry
-│   │   │   ├── controller/             # Auth, Topic, Practice, AiTutorController
-│   │   │   └── model/                  # JPA Entities (User, UserProfile, DsaTopic, etc.)
-│   │   └── resources/
-│   │       ├── application.yml         # Configuration & Prometheus settings
-│   │       └── schema.sql              # MySQL DDL relational schema with indexes
-│   └── pom.xml
-├── problems/                           # Practice problem bank (see section 7)
-│   └── <topic>/<problem>/
-│       ├── problem.json                # Statement, examples, public + hidden test cases
-│       ├── solution.py                 # Optimized reference solution (Python)
-│       ├── Solution.java               # Reference solution (Java)
-│       ├── brute.py                    # Brute-force solution used to verify test cases
-│       └── tests.py                    # Test runner for the problem
-├── tools/
-│   └── problems/                       # Scripts for building and validating the problem bank
-├── docker-compose.yml                  # MySQL 8, Backend, Frontend, Prometheus, Grafana
-├── prometheus.yml
-├── start-algoplay.cmd                  # Windows one-click start script
+│   └── package.json
+├── frontend/                         # React 18 + TypeScript + Vite + Tailwind
+│   ├── src/
+│   │   ├── components/               # Dashboard, Learn, Visualizer, Practice, AI Tutor, Profile
+│   │   ├── context/                  # ThemeContext, UserContext, VisualizerContext
+│   │   ├── engine/                   # Deterministic algorithm execution & dry-run engine
+│   │   ├── services/                 # databaseService (REST API + cache), codeDraftService, judgeService
+│   │   └── tests/                    # Vitest unit tests
+│   └── package.json
+├── problems/                         # Topic-wise practice problem bank (source of truth)
+├── judge-data/
+│   ├── harness/                      # Java/Python judge harness used by the local code judge
+│   └── problems/                     # Generated problem bank incl. hidden tests (built by tools/problems/build.py)
+├── tools/problems/                   # Problem bank build + validation scripts
+├── .code0/                           # Code0 task notes written when Code0 plans were approved
+├── CODE0_TASKS.md                    # 4 scoped Code0 VS Code Extension development tasks
+├── docker-compose.yml                # MongoDB + Express Backend + React Frontend
+├── .env.example                      # Environment variable template
 └── README.md
 ```
 
----
-
-## 3. Database Design
+### Request Flow
 
 ```mermaid
-erDiagram
-    USERS ||--|| USER_PROFILES : "has"
-    USERS ||--o{ SUBMISSIONS : "submits"
-    USERS ||--o{ USER_ACHIEVEMENTS : "unlocks"
-    USERS ||--o{ USER_TOPIC_PROGRESS : "tracks"
-    DSA_TOPICS ||--o{ PRACTICE_PROBLEMS : "contains"
-    DSA_TOPICS ||--o{ USER_TOPIC_PROGRESS : "records"
-    PRACTICE_PROBLEMS ||--o{ SUBMISSIONS : "evaluates"
-    ACHIEVEMENTS ||--o{ USER_ACHIEVEMENTS : "rewards"
-
-    USERS {
-        bigint id PK
-        varchar username UK
-        varchar email UK
-        varchar password_hash
-        varchar role
-        timestamp created_at
-    }
-
-    USER_PROFILES {
-        bigint user_id PK,FK
-        varchar name
-        int level
-        int xp
-        int streak_days
-        int problems_solved
-        int total_learning_minutes
-    }
-
-    DSA_TOPICS {
-        varchar id PK
-        varchar title
-        enum category
-        text description
-        text real_world_example
-        varchar time_complexity_average
-        varchar space_complexity
-    }
-
-    PRACTICE_PROBLEMS {
-        varchar id PK
-        varchar topic_id FK
-        varchar title
-        varchar slug UK
-        enum difficulty
-        text description
-        json constraints_json
-        text starter_code_java
-        text starter_code_python
-    }
-
-    SUBMISSIONS {
-        bigint id PK
-        bigint user_id FK
-        varchar problem_id FK
-        enum status
-        int execution_time_ms
-        double memory_mb
-        timestamp submitted_at
-    }
-
-    ACHIEVEMENTS {
-        varchar id PK
-        varchar title
-        varchar description
-        enum category
-    }
+flowchart LR
+  UI["React UI (Vite :3000)"] -->|"/api/* (proxy)"| API["Express API (:8080)"]
+  UI -->|"/api/judge/*"| Judge["Local judge (Vite plugin)"]
+  API --> MW["authMiddleware (JWT cookie / Bearer)"]
+  MW --> Ctrl["Controllers"]
+  Ctrl --> Models["Mongoose models"]
+  Models --> DB[("MongoDB")]
+  Ctrl -->|optional| Gemini["Gemini API"]
 ```
 
 ---
 
-## 4. API Endpoint Design
+## 4. REST API Endpoints (Express.js)
 
-| Method | Endpoint                | Description                               | Auth Required |
-|--------|-------------------------|-------------------------------------------|---------------|
-| `POST` | `/api/auth/register`    | Register new student account              | Public        |
-| `POST` | `/api/auth/login`       | Authenticate and obtain JWT token         | Public        |
-| `GET`  | `/api/topics`           | List all DSA topics with metadata         | Public        |
-| `GET`  | `/api/topics/{id}`      | Retrieve topic details, dry run, and code | Public        |
-| `POST` | `/api/practice/submit`  | Execute code in isolated test runner      | User (JWT)    |
-| `POST` | `/api/ai-tutor/explain` | Socratic algorithmic tutoring via Gemini  | Public / User |
-| `GET`  | `/actuator/prometheus`  | Prometheus application metrics            | Monitoring    |
-| `GET`  | `/actuator/health`      | Health check endpoint                     | Public        |
-
----
-
-## 5. UI Page Structure
-
-Inspired by **Apple's design philosophy** (minimalist aesthetic, SF typography, soft borders, frosted glass blur, intuitive spatial transitions):
-
-1. **Dashboard**: personalized learning metrics (streak, problems solved, study time, XP progress bar, daily challenge, achievements).
-2. **Learn DSA**: categorized syllabus with Beginner, Intermediate, and Advanced tiers, complexity tags, and a direct visualizer launcher.
-3. **Interactive Visualizer**: execution canvas, synchronized Java and Python viewer with line highlighting, live variable table, speed slider, and Predict Mode.
-4. **Practice Arena**: problem solving with sample cases, test runner, constraints, hints, and language toggle.
-5. **AI Tutor**: Gemini-powered DSA tutoring with dry runs, complexity explanations, and Socratic hints.
-6. **Progress & Profile**: weekly consistency calendar, XP breakdown, and unlocked badges.
+| Method   | Endpoint                     | Description                                          |
+|----------|------------------------------|------------------------------------------------------|
+| `GET`    | `/api/health`                | Server & MongoDB connection health check             |
+| `GET`    | `/api/auth/check-username`   | Validate username format & uniqueness in MongoDB     |
+| `POST`   | `/api/auth/register`         | Register user (bcrypt hash + JWT HttpOnly cookie)    |
+| `POST`   | `/api/auth/login`            | Authenticate user and issue JWT session              |
+| `POST`   | `/api/auth/google`           | Verify Google ID token and sign in / create user     |
+| `GET`    | `/api/auth/me`               | Restore authenticated user from session cookie/JWT   |
+| `POST`   | `/api/auth/logout`           | Clear session cookie                                 |
+| `GET`    | `/api/users/:id`             | Fetch user profile, solved IDs, submissions & drafts |
+| `PUT`    | `/api/users/:id/profile`     | Update user stats (XP, level, streak, learning time) |
+| `POST`   | `/api/users/:id/solved`      | Record solved problem and award XP                   |
+| `POST`   | `/api/users/:id/submissions` | Persist code submission in MongoDB                   |
+| `PUT`    | `/api/users/:id/drafts`      | Save code draft for a problem & language             |
+| `DELETE` | `/api/users/:id/drafts`      | Clear saved code draft                               |
+| `GET`    | `/api/users/:id/bookmarks`   | List bookmarked problem IDs *(Code0 Task 1)*         |
+| `POST`   | `/api/users/:id/bookmarks`   | Toggle bookmarked problem *(Code0 Task 1)*           |
+| `GET`    | `/api/leaderboard`           | Top 20 learners by XP *(Code0 Task 2)*               |
+| `POST`   | `/api/ai-tutor/explain`      | DSA explanation via Gemini API (with local fallback) |
 
 ---
 
-## 6. How to Run Locally
+## 5. How to Run Locally
 
-### Windows quick start
+### Prerequisites
+- Node.js 20+ (22+ recommended)
+- MongoDB running locally (`mongodb://127.0.0.1:27017/codesystem`) or a free MongoDB Atlas URI
 
-Double-click `start-algoplay.cmd` (or run it from a terminal in the project root).
+### 1. Configure Environment
+Copy `.env.example` to `.env` in the repository root and set `MONGODB_URI` and `JWT_SECRET` (plus optional `GEMINI_API_KEY` / `GOOGLE_CLIENT_ID`).
 
-### Frontend only
+### 2. Start Backend (Express + MongoDB)
+```bash
+cd backend
+npm install
+npm run dev
+```
+Backend runs at `http://localhost:8080` (`GET http://localhost:8080/api/health`).
 
+### 3. Start Frontend (React + Vite)
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
+Frontend runs at `http://localhost:3000` (proxies `/api` to `http://localhost:8080`).
 
-Open http://localhost:3000
-
-### Run unit tests
-
-```bash
-cd frontend
-npm run test
-```
-
-### Full multi-container Docker stack
-
+### 4. Run with Docker Compose (MongoDB + Backend + Frontend)
 ```bash
 docker compose up --build
 ```
 
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:8080
-- Prometheus: http://localhost:9090
-- Grafana: http://localhost:3001
-- MySQL: localhost:3306
+---
+
+## 6. Testing & Verification
+
+```bash
+# Backend API tests
+cd backend && npm test
+
+# Frontend Vitest unit tests
+cd frontend && npm run test
+
+# Frontend TypeScript check & production build
+cd frontend && npm run build
+```
+
+### Latest Results
+| Suite | Result |
+|-------|--------|
+| Backend (`node:test`, 8 tests) | ✅ 8 / 8 passing |
+| Frontend (Vitest, 25 tests) | ✅ 25 / 25 passing |
+| Frontend `tsc && vite build` | ✅ 0 TypeScript errors |
+
+**Backend coverage:** health check; register `201` / duplicate `409` / invalid email, username, short password `400`; login `200` / wrong password `401`; bookmark list + toggle add/remove + invalid ID `400` + missing user `404`; leaderboard sort, limit, public-field projection (no `email`/`passwordHash`) and `500` error forwarding; unknown route JSON `404`. Mongoose model methods are stubbed so tests run without a live database.
+
+### Bugs Found & Fixed During Testing
+- **Local judge broken after the backend migration to Node/Express:** the judge harness and generated problem bank lived under the removed Spring Boot folder (`backend/src/main/resources`), so `localJudge.test.ts` failed with `loadedProblems = 0` and `RUNTIME_ERROR` on reference solutions. Moved them to `judge-data/` and updated `localJudge.ts`, `tools/problems/build.py` and `judgekit.py`.
+- **Bookmarks were API-only:** `toggleBookmark` existed in `databaseService.ts` but no UI called it and bookmarks were not hydrated from MongoDB. Added a bookmark button to the Practice Arena (loading, error and signed-out states) and hydration on login.
+- **Missing `.env.example`:** the README referenced it but it had been deleted; recreated it with all backend variables (`MONGODB_URI`, `JWT_SECRET`, `CORS_ORIGINS`, ...).
 
 ---
 
-## 7. Practice Problem Bank
+## 7. Screenshots / Demo
 
-Problems live in `problems/<topic>/<problem>/`, grouped by topic (arrays, binary search, trees, DP, graphs, greedy, heaps, and more).
+> Add images to `docs/screenshots/` and they will render below.
 
-| File            | Purpose                                                                 |
-|-----------------|-------------------------------------------------------------------------|
-| `problem.json`  | Title, statement, constraints, examples, and public + **hidden** tests  |
-| `solution.py`   | Optimized reference solution in Python                                  |
-| `Solution.java` | Reference solution in Java                                              |
-| `brute.py`      | Simple brute-force solution                                             |
-| `tests.py`      | Runs the test cases against a solution                                  |
+| Dashboard | Visualizer | Practice Arena | Profile & Leaderboard |
+|-----------|------------|----------------|-----------------------|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Visualizer](docs/screenshots/visualizer.png) | ![Practice](docs/screenshots/practice.png) | ![Profile](docs/screenshots/profile.png) |
 
-**How correctness is ensured**
-
-- Expected outputs for the test cases are checked against the brute-force solution wherever it is fast enough to run, so a wrong expected answer can't slip into the bank.
-- Hidden tests are used when a submission is judged and are never shown to the learner.
-- Test cases cover edge cases, small random inputs, and larger inputs for time-limit checks.
-
-**Add a new problem**
-
-1. Create a new folder under the right topic in `problems/`.
-2. Add `problem.json`, `solution.py`, `Solution.java`, `brute.py`, and `tests.py`.
-3. Run `tests.py` for the problem and confirm every test passes.
+**Demo video:** _add link here_
 
 ---
 
-## 8. Accessibility (WCAG 2.2 AA)
-
-- **Semantic HTML**: proper `main`, `header`, `nav`, `footer`, `role="status"` and `role="dialog"`.
-- **Keyboard navigation**: full visualizer controls (`Space`/`K` to play/pause, `→`/`L` to step forward, `←`/`J` to step back, `R` to reset, `P` to toggle predict mode).
-- **Screen reader support**: a dedicated live region (`aria-live="polite"`) announcing each algorithmic change and step description.
-- **Color contrast**: meets the 4.5:1 minimum ratio for text and active UI elements in both Light and Dark themes.
-- **Non-color indicators**: algorithm states use borders, badges, scale transforms, and text labels (e.g. `[low]`, `[mid]`, `[high]`), not color alone.
+## 8. Known Limitations
+- **Local Code Judge:** Code execution in Practice Arena runs via the local Vite dev judge middleware (requires `javac`/`java` and Python 3 on PATH) rather than an isolated cloud container sandbox. It is not available in the Docker/Nginx production build.
+- **Offline Fallback:** If MongoDB / Express is not running, `databaseService.ts` falls back to browser `localStorage` so the UI remains usable, but cross-device sync requires the Express + MongoDB backend. Bookmarks require the backend.
+- **AI Tutor:** Live AI responses require a valid `GEMINI_API_KEY` in `.env`; without it, the endpoint returns a structured fallback message.
+- **Authorization:** `/api/users/:id/*` routes validate the ID but do not yet check that the signed-in user owns that ID (`requireAuth` exists but isn't applied to them).
+- **Bundle size:** the production JS bundle is ~5.9 MB (problem bank is bundled); route-level code splitting would improve load time.
+- **Tests use stubbed Mongoose models:** they validate routes, validation and responses, not real database writes; an in-memory MongoDB integration suite would be the next step.
 
 ---
 
-## 9. Roadmap
+## 9. AI Development Experience — Code0 VS Code Extension
 
-- [ ] Sandboxed code execution for all submitted languages
-- [ ] More problems per topic, each with hidden test cases
-- [ ] Per-user submission history and leaderboard
-- [ ] More visualizer algorithms (graphs, DP, advanced trees)
+I used the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) on the scoped tasks in [CODE0_TASKS.md](CODE0_TASKS.md). For each task I gave Code0 the goal and the files, reviewed the plan it proposed before approving it, and then checked the result myself with tests, builds and manual API calls. Code0 writes a note to `.code0/tasks/` when a plan is approved (for example, `.code0/tasks/6b1aeca1cefa7ecc43662f7a.md` for Task 3).
 
-## License
+> ✏️ **Author note:** before submitting, rewrite the "How Code0 helped" lines below in your own words so they match exactly what you did in Code0.
 
-Add a license of your choice (for example MIT).
+### Activity 1: Problem Bookmarks API (`GET`/`POST /api/users/:id/bookmarks`)
+- **How Code0 helped:** Read `userController.js` and `userRoutes.js` to follow the existing controller and validation pattern, then generated `getBookmarks` and `toggleBookmark` (ObjectId check, non-empty trimmed `problemId`, add/remove on `user.bookmarkedProblemIds`, `{ bookmarkedProblemIds, bookmarked }` response).
+- **Independent verification:** Checked that `GET /:id/bookmarks` is registered before `GET /:id`. Confirmed that two `POST` calls with the same `problemId` add and then remove it, that `' arrays '` is stored trimmed, and that a bad ID returns `400`, a blank `problemId` returns `400`, and a missing user returns `404`. All of these are covered by the `bookmark endpoints…` test.
+- **Final outcome:** Bookmarks are saved on the MongoDB `User` document and covered by automated tests.
+
+### Activity 2: Public Leaderboard (`GET /api/leaderboard`)
+- **How Code0 helped:** Generated the Mongoose query `User.find().sort({ xp: -1, problemsSolved: -1 }).limit(20).select(...)`, mapped the results to a public DTO, and passed errors to the global error handler.
+- **Independent verification:** Reviewed the output to make sure `email` and `passwordHash` are never returned. The leaderboard test checks the sort order, the limit of 20, the projection string, the exact response shape, and that a database failure becomes a JSON `500`.
+- **Final outcome:** A safe public leaderboard endpoint that is used by the Profile page.
+
+### Activity 3: Frontend Leaderboard Card & Bookmarks UI
+- **How Code0 helped:** With an approved plan (`6b1aeca1…`), Code0 added the `getLeaderboard` / `toggleBookmark` helpers to `databaseService.ts`, built a themed `LeaderboardCard.tsx` with loading, empty, error and retry states, rendered it in `ProgressProfileView.tsx`, and added `databaseServiceLeaderboard.test.ts`.
+- **Independent verification:** Ran `npm run test` (Vitest) and `npm run build` (`tsc`, 0 errors). During review I found that `toggleBookmark` was never called from the UI, so I added a bookmark button to the Practice Arena (with pending, error and signed-out handling) and loaded bookmarks from MongoDB on login.
+- **Final outcome:** The leaderboard and bookmarks both work end to end in the React UI.
+
+### Activity 4: API Testing & Debugging (`backend/tests/api.test.js`)
+- **How Code0 helped:** Code0 laid out the test plan for auth (register `201`/`409`/`400`, login `200`/`401`) and pointed out that Mongoose static methods (`User.exists`, `User.create`, `User.findOne`) could be stubbed so the tests run without a database. When Code0 tried to write the file, it refused because the project folder was not a checkout it recognized ("CodeZero edits the organisation's repositories and not home directories"). I worked around this by writing the tests outside Code0, in the same folder.
+- **Independent verification:** `cd backend && npm test` passes 8/8. I checked that registration stores a bcrypt hash (not the plain password), that the `codesystem_session` cookie is set, that the duplicate-username path never calls `User.create`, and that validation rejects bad input before any database query.
+- **Final outcome:** Automated coverage of the main API workflows, plus a lesson learned: Code0 must be opened on a proper repository checkout.
+
+### Activity 5: Debugging the Broken Local Judge
+- **How Code0 helped:** Helped trace where `localJudge.ts` loads its problem bank and harness from, and found that both pointed at the removed Spring Boot `backend/src/main/resources` folder.
+- **Independent verification:** Before the fix, `localJudge.test.ts` failed (`loadedProblems = 0`, `RUNTIME_ERROR`). After moving the assets to `judge-data/` and updating `localJudge.ts`, `build.py` and `judgekit.py`, all 25 Vitest tests pass, and Java and Python reference solutions for *Two Sum* are `ACCEPTED`.
+- **Final outcome:** Run and Submit work again in the Practice Arena.
