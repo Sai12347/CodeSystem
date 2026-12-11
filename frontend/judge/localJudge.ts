@@ -88,7 +88,10 @@ function commandWorks(cmd: string, args: string[], mustContain?: RegExp): boolea
 
 class Semaphore {
   private queue: Array<() => void> = [];
-  constructor(private permits: number) {}
+  private permits: number;
+  constructor(permits: number) {
+    this.permits = permits;
+  }
   async acquire(): Promise<() => void> {
     if (this.permits > 0) {
       this.permits--;

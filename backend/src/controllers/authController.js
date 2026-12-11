@@ -143,37 +143,36 @@ export async function googleAuth(req, res, next) {
     const credential = String(req.body.credential || '').trim();
     const expectedClientId = process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID || '';
 
-    let email = '';
-    let googleId = '';
-    let displayName = '';
-    let avatarUrl = '';
-
-    if (credential) {
-      const verifyRes = await fetch(
-        `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`
-      );
-      const claims = await verifyRes.json();
-      if (!verifyRes.ok || !claims?.sub || !claims?.email) {
-        return res.status(401).json({
-          error: claims?.error_description || 'Invalid or expired Google ID token.',
-        });
-      }
-      if (expectedClientId && claims.aud !== expectedClientId) {
-        return res.status(401).json({
-          error: 'Google ID token audience mismatch. Check GOOGLE_CLIENT_ID.',
-        });
-      }
-      email = String(claims.email).toLowerCase();
-      googleId = String(claims.sub);
-      displayName = String(claims.name || email.split('@')[0]);
-      avatarUrl = String(claims.picture || '');
-    } else if (req.body.email) {
-      email = String(req.body.email).trim().toLowerCase();
-      displayName = String(req.body.name || email.split('@')[0]).trim();
-      avatarUrl = String(req.body.avatarUrl || '');
-    } else {
+    if (!credential) {
       return res.status(400).json({ error: 'Missing Google ID token credential.' });
     }
+
+    const verifyRes = await fetch(
+      `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`
+    );
+    const claims = await verifyRes.json();
+    if (!verifyRes.ok || !claims?.sub || !claims?.email) {
+      return res.status(401).json({
+        error: claims?.error_description || 'Invalid or expired Google ID token.',
+      });
+    }
+    const validIssuers = new Set(['accounts.google.com', 'https://accounts.google.com']);
+    if (claims.iss && !validIssuers.has(String(claims.iss))) {
+      return res.status(401).json({ error: 'Invalid Google ID token issuer.' });
+    }
+    if (claims.email_verified !== true && claims.email_verified !== 'true') {
+      return res.status(401).json({ error: 'Google account email is not verified.' });
+    }
+    if (expectedClientId && claims.aud !== expectedClientId) {
+      return res.status(401).json({
+        error: 'Google ID token audience mismatch. Check GOOGLE_CLIENT_ID.',
+      });
+    }
+
+    const email = String(claims.email).toLowerCase();
+    const googleId = String(claims.sub);
+    const displayName = String(claims.name || email.split('@')[0]);
+    const avatarUrl = String(claims.picture || '');
 
     let user = await User.findOne(
       googleId ? { $or: [{ googleId }, { email }] } : { email }

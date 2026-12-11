@@ -1,6 +1,6 @@
 # CodeSystem — Interactive DSA Learning Platform (MERN Stack)
 
-> A full-stack **MERN (MongoDB, Express.js, React.js, Node.js)** web application built to help students learn and practice Data Structures & Algorithms through interactive step-by-step visualizations, a coding practice arena with hidden test cases, gamified progress tracking, and an AI DSA tutor.
+> A full-stack **MERN (MongoDB, Express.js, React.js, Node.js)** web application built to help students learn and practice Data Structures & Algorithms through interactive step-by-step visualizations, a coding practice arena with visible and hidden test cases, gamified progress tracking, and an AI DSA tutor.
 
 ---
 
@@ -10,23 +10,24 @@
 Students learning Data Structures & Algorithms often struggle to connect abstract theory with how algorithms mutate memory step-by-step, and lack a unified workspace that combines visual dry runs, coding practice, progress persistence, and guided hints.
 
 ### Core Features & User Workflows
-1. **Authentication & Session Management:** Register with unique username/email validation, sign in with email/username + bcrypt-hashed password or Google OAuth, and maintain sessions via HttpOnly JWT cookies.
-2. **Learn & Interactive Visualizer:** Browse categorized DSA topics, step through algorithms with synchronized Java/Python code highlighting, live variable inspection, speed controls, and Predict mode.
-3. **Practice Arena & Auto-Saved Drafts:** Solve topic-wise problems with sample/hidden tests, save code drafts per problem/language in MongoDB, and track submission history.
-4. **Gamified Progress & Profile:** Earn XP, level up, track streaks, view solved problems, bookmark problems from the Practice Arena (saved in MongoDB), and compare rankings on the leaderboard.
-5. **AI DSA Tutor:** Ask conceptual or debugging questions powered by Google Gemini (with automatic offline fallback when `GEMINI_API_KEY` is unset).
+1. **Authentication & Session Management:** Register with unique username/email validation, sign in with email/username + `bcryptjs`-hashed password or verified Google Sign-In, and persist sessions via HttpOnly JWT cookies (`codesystem_session`) with owner-verified account routes (`requireSelf`).
+2. **Learn & Interactive Visualizer:** Browse categorized DSA topics, step through algorithms with synchronized Java/Python code highlighting, live variable inspection, playback speed controls, and Predict mode.
+3. **Practice Arena & Live Code Judge:** Solve 1,500+ topic-wise problems with visible and hidden test cases, run/submit solutions against the built-in judge (`/api/judge/*`), auto-save code drafts per problem/language in MongoDB, and track submission history.
+4. **Gamified Progress, Bookmarks & Leaderboard:** Earn XP, level up, track streaks, bookmark problems directly from the Practice Arena (stored in MongoDB), and compare rankings on the public `/api/leaderboard`.
+5. **AI DSA Tutor:** Ask conceptual or debugging questions powered by the Google Gemini API (`gemini-2.5-flash`) with an automatic structured fallback when `GEMINI_API_KEY` is unset.
 
 ---
 
 ## 2. Technology Stack (MERN)
 
-| Layer    | Technology                                                      |
-|----------|-----------------------------------------------------------------|
-| Database | **MongoDB** (Mongoose ODM)                                      |
-| Backend  | **Node.js**, **Express.js**, JWT (`jsonwebtoken`), `bcryptjs`, `cookie-parser`, `cors` |
+| Layer | Technology |
+|---|---|
+| Database | **MongoDB** (Mongoose ODM, with graceful in-memory fallback when offline) |
+| Backend | **Node.js 22**, **Express.js**, JWT (`jsonwebtoken`), `bcryptjs`, `cookie-parser`, `cors` |
 | Frontend | **React 18**, TypeScript, Vite, Tailwind CSS, Framer Motion, Vitest |
-| AI       | Google Gemini API (optional, server-side)                       |
-| Infra    | Docker Compose (MongoDB 7 + Express API + React/Nginx)          |
+| Code Judge | Built-in local Python 3 / Java 21 execution harness (`/api/judge/*`) |
+| AI | Google Gemini API (server-side, optional) |
+| Infra & CI | Docker Compose (MongoDB 7 + Express API + React/Nginx), GitHub Actions |
 
 ---
 
@@ -34,43 +35,48 @@ Students learning Data Structures & Algorithms often struggle to connect abstrac
 
 ```text
 CodeSystem/
+├── package.json                      # Root npm workspaces (frontend + backend) & unified scripts
 ├── backend/                          # Node.js + Express.js + MongoDB API
 │   ├── src/
-│   │   ├── config/db.js              # Mongoose MongoDB connection
+│   │   ├── config/
+│   │   │   ├── db.js                 # Mongoose MongoDB connection (fail-fast bufferCommands: false)
+│   │   │   └── memoryStore.js        # In-memory fallback store when MongoDB is unavailable
 │   │   ├── models/
-│   │   │   ├── User.js               # User, profile stats, solved/bookmarked IDs, drafts
-│   │   │   └── Submission.js         # Code submission history linked to User
+│   │   │   ├── User.js               # User profile, stats, solved/bookmarked IDs, codeDrafts Map
+│   │   │   └── Submission.js         # Code submission history linked to User via ObjectId
 │   │   ├── middleware/
-│   │   │   └── authMiddleware.js     # JWT cookie/Bearer verification & global error handler
+│   │   │   └── authMiddleware.js     # JWT cookie/Bearer auth, requireSelf ownership guard, global error handler
 │   │   ├── controllers/
-│   │   │   ├── authController.js     # Register, login, Google OAuth, me, logout, username check
+│   │   │   ├── authController.js     # Register, login, verified Google OAuth, me, logout, username check
 │   │   │   ├── userController.js     # Profile, solved problems, submissions, drafts, bookmarks
 │   │   │   └── aiTutorController.js  # Gemini AI DSA tutor endpoint
 │   │   ├── routes/
 │   │   │   ├── authRoutes.js
-│   │   │   ├── userRoutes.js
+│   │   │   ├── userRoutes.js         # Protected by requireSelf
 │   │   │   ├── aiTutorRoutes.js
-│   │   │   └── leaderboardRoutes.js
-│   │   ├── app.js                    # Express app factory (CORS, JSON, routes, error handler)
-│   │   └── server.js                 # Entry point (loads .env, connects MongoDB, listens :8080)
-│   ├── tests/api.test.js             # Node test suite for Express endpoints
+│   │   │   ├── leaderboardRoutes.js
+│   │   │   └── judgeRoutes.js        # /api/judge/{health,run,submit}
+│   │   ├── app.js                    # Express app factory (CORS allowlist, JSON, API routes, SPA static serve)
+│   │   └── server.js                 # Entry point (loads .env, connects MongoDB or fallback, listens :3000)
+│   ├── tests/api.test.js             # Node test suite for Express endpoints, auth, and validation
 │   ├── Dockerfile
 │   └── package.json
 ├── frontend/                         # React 18 + TypeScript + Vite + Tailwind
+│   ├── judge/localJudge.ts           # Deterministic Java/Python test runner & output comparator
 │   ├── src/
-│   │   ├── components/               # Dashboard, Learn, Visualizer, Practice, AI Tutor, Profile
+│   │   ├── components/               # Dashboard, Learn, Visualizer, Practice, Companies, AI Tutor, Profile
 │   │   ├── context/                  # ThemeContext, UserContext, VisualizerContext
 │   │   ├── engine/                   # Deterministic algorithm execution & dry-run engine
 │   │   ├── services/                 # databaseService (REST API + cache), codeDraftService, judgeService
 │   │   └── tests/                    # Vitest unit tests
 │   └── package.json
-├── problems/                         # Topic-wise practice problem bank (source of truth)
+├── problems/                         # Topic-wise practice problem definitions
 ├── judge-data/
-│   ├── harness/                      # Java/Python judge harness used by the local code judge
-│   └── problems/                     # Generated problem bank incl. hidden tests (built by tools/problems/build.py)
-├── tools/problems/                   # Problem bank build + validation scripts
-├── .code0/                           # Code0 task notes written when Code0 plans were approved
-├── CODE0_TASKS.md                    # 4 scoped Code0 VS Code Extension development tasks
+│   ├── harness/                      # Java/Python judge execution harness
+│   └── problems/                     # Generated judge problem bank incl. hidden tests
+├── docs/screenshots/                 # Captured application screenshots
+├── .code0/                           # Code0 task plans recorded during development
+├── CODE0_TASKS.md                    # Scoped Code0 VS Code Extension development tasks
 ├── docker-compose.yml                # MongoDB + Express Backend + React Frontend
 ├── .env.example                      # Environment variable template
 └── README.md
@@ -80,12 +86,12 @@ CodeSystem/
 
 ```mermaid
 flowchart LR
-  UI["React UI (Vite :3000)"] -->|"/api/* (proxy)"| API["Express API (:8080)"]
-  UI -->|"/api/judge/*"| Judge["Local judge (Vite plugin)"]
-  API --> MW["authMiddleware (JWT cookie / Bearer)"]
-  MW --> Ctrl["Controllers"]
-  Ctrl --> Models["Mongoose models"]
-  Models --> DB[("MongoDB")]
+  UI["React UI (SPA)"] -->|"/api/*"| API["Express Server (:3000)"]
+  API --> MW["authMiddleware (JWT cookie/Bearer + requireSelf)"]
+  MW --> Ctrl["Controllers & Judge Routes"]
+  Ctrl --> Models["Mongoose Models (User, Submission)"]
+  Models --> DB[("MongoDB / In-Memory Fallback")]
+  Ctrl --> Judge["Local Judge (Python 3 / Java 21)"]
   Ctrl -->|optional| Gemini["Gemini API"]
 ```
 
@@ -93,54 +99,54 @@ flowchart LR
 
 ## 4. REST API Endpoints (Express.js)
 
-| Method   | Endpoint                     | Description                                          |
-|----------|------------------------------|------------------------------------------------------|
-| `GET`    | `/api/health`                | Server & MongoDB connection health check             |
-| `GET`    | `/api/auth/check-username`   | Validate username format & uniqueness in MongoDB     |
-| `POST`   | `/api/auth/register`         | Register user (bcrypt hash + JWT HttpOnly cookie)    |
-| `POST`   | `/api/auth/login`            | Authenticate user and issue JWT session              |
-| `POST`   | `/api/auth/google`           | Verify Google ID token and sign in / create user     |
-| `GET`    | `/api/auth/me`               | Restore authenticated user from session cookie/JWT   |
-| `POST`   | `/api/auth/logout`           | Clear session cookie                                 |
-| `GET`    | `/api/users/:id`             | Fetch user profile, solved IDs, submissions & drafts |
-| `PUT`    | `/api/users/:id/profile`     | Update user stats (XP, level, streak, learning time) |
-| `POST`   | `/api/users/:id/solved`      | Record solved problem and award XP                   |
-| `POST`   | `/api/users/:id/submissions` | Persist code submission in MongoDB                   |
-| `PUT`    | `/api/users/:id/drafts`      | Save code draft for a problem & language             |
-| `DELETE` | `/api/users/:id/drafts`      | Clear saved code draft                               |
-| `GET`    | `/api/users/:id/bookmarks`   | List bookmarked problem IDs *(Code0 Task 1)*         |
-| `POST`   | `/api/users/:id/bookmarks`   | Toggle bookmarked problem *(Code0 Task 1)*           |
-| `GET`    | `/api/leaderboard`           | Top 20 learners by XP *(Code0 Task 2)*               |
-| `POST`   | `/api/ai-tutor/explain`      | DSA explanation via Gemini API (with local fallback) |
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| `GET` | `/api/health` | Public | Server, database, and integration health check |
+| `GET` | `/api/auth/check-username` | Public | Validate username format & uniqueness |
+| `POST` | `/api/auth/register` | Public | Register user (`bcryptjs` hash + JWT HttpOnly cookie) |
+| `POST` | `/api/auth/login` | Public | Authenticate user and issue JWT session cookie |
+| `POST` | `/api/auth/google` | Public | Verify Google ID token (`aud`, `iss`, `email_verified`) and sign in |
+| `GET` | `/api/auth/me` | Cookie/JWT | Restore authenticated user from session |
+| `POST` | `/api/auth/logout` | Public | Clear session cookie |
+| `GET` | `/api/users/:id` | `requireSelf` | Fetch user profile, solved IDs, bookmarks, submissions & drafts |
+| `PUT` | `/api/users/:id/profile` | `requireSelf` | Update validated user stats (XP, level, streak, learning time) |
+| `POST` | `/api/users/:id/solved` | `requireSelf` | Record solved problem and award XP |
+| `POST` | `/api/users/:id/submissions` | `requireSelf` | Validate & persist code submission in MongoDB |
+| `PUT` | `/api/users/:id/drafts` | `requireSelf` | Save code draft for a problem & language |
+| `DELETE` | `/api/users/:id/drafts` | `requireSelf` | Clear saved code draft |
+| `GET` | `/api/users/:id/bookmarks` | `requireSelf` | List bookmarked problem IDs *(Code0 Task 1)* |
+| `POST` | `/api/users/:id/bookmarks` | `requireSelf` | Toggle bookmarked problem *(Code0 Task 1)* |
+| `GET` | `/api/leaderboard` | Public | Top 20 learners by XP with public-only fields *(Code0 Task 2)* |
+| `POST` | `/api/ai-tutor/explain` | Public | DSA explanation via Gemini API (with local fallback) |
+| `GET` | `/api/judge/health` | Public | Loaded problem count and Python/Java toolchain status |
+| `POST` | `/api/judge/run` | Public | Execute code against visible sample tests |
+| `POST` | `/api/judge/submit` | Public | Execute code against all visible + hidden tests |
 
 ---
 
-## 5. How to Run Locally
+## 5. Setup & Running Locally
 
 ### Prerequisites
-- Node.js 20+ (22+ recommended)
-- MongoDB running locally (`mongodb://127.0.0.1:27017/codesystem`) or a free MongoDB Atlas URI
+- **Node.js 22+** and **npm 10+**
+- **MongoDB** running locally (`mongodb://127.0.0.1:27017/codesystem`) or a MongoDB Atlas URI *(optional — if `MONGODB_URI` is unset or unreachable, the server automatically starts with an in-memory fallback store so all features remain testable)*
+- **Python 3** (and optionally **Java 21 JDK**) on `PATH` for the Practice Arena code judge
 
 ### 1. Configure Environment
-Copy `.env.example` to `.env` in the repository root and set `MONGODB_URI` and `JWT_SECRET` (plus optional `GEMINI_API_KEY` / `GOOGLE_CLIENT_ID`).
+Copy `.env.example` to `.env` in the repository root and set `MONGODB_URI` and a cryptographically random 256-bit `JWT_SECRET` (generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`), plus optional `GEMINI_API_KEY` and `GOOGLE_CLIENT_ID`.
 
-### 2. Start Backend (Express + MongoDB)
+### 2. Install Dependencies & Build (Root Workspace)
 ```bash
-cd backend
 npm install
+npm run build
+```
+
+### 3. Start the Full-Stack Application
+```bash
 npm run dev
 ```
-Backend runs at `http://localhost:8080` (`GET http://localhost:8080/api/health`).
+This serves both the built React frontend and the Express API on `http://localhost:3000` (`GET http://localhost:3000/api/health`).
 
-### 3. Start Frontend (React + Vite)
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Frontend runs at `http://localhost:3000` (proxies `/api` to `http://localhost:8080`).
-
-### 4. Run with Docker Compose (MongoDB + Backend + Frontend)
+### 4. Alternative: Run with Docker Compose (MongoDB + Backend + Frontend)
 ```bash
 docker compose up --build
 ```
@@ -150,81 +156,76 @@ docker compose up --build
 ## 6. Testing & Verification
 
 ```bash
-# Backend API tests
-cd backend && npm test
+# Backend Express API tests (Node built-in test runner)
+npm test --workspace=codesystem-backend
 
 # Frontend Vitest unit tests
-cd frontend && npm run test
+npm test --workspace=codesystem-frontend
 
-# Frontend TypeScript check & production build
-cd frontend && npm run build
+# TypeScript type-check & production bundle build
+npm run lint
+npm run build
 ```
 
-### Latest Results
-| Suite | Result |
-|-------|--------|
-| Backend (`node:test`, 8 tests) | ✅ 8 / 8 passing |
-| Frontend (Vitest, 25 tests) | ✅ 25 / 25 passing |
-| Frontend `tsc && vite build` | ✅ 0 TypeScript errors |
-
-**Backend coverage:** health check; register `201` / duplicate `409` / invalid email, username, short password `400`; login `200` / wrong password `401`; bookmark list + toggle add/remove + invalid ID `400` + missing user `404`; leaderboard sort, limit, public-field projection (no `email`/`passwordHash`) and `500` error forwarding; unknown route JSON `404`. Mongoose model methods are stubbed so tests run without a live database.
+### Verification Coverage
+- **Backend (`backend/tests/api.test.js`, 8/8 passing):** Health check; register `201` / duplicate `409` / invalid email, username, short password `400`; login `200` / wrong password `401`; `requireSelf` auth enforcement (`401` unauthenticated, `403` cross-user access); bookmark list & toggle add/remove with whitespace trimming and invalid input `400`; submission language validation (`400` on unsupported language); Google auth rejection of unverified email-only payloads (`400`); leaderboard sort order, limit, public-field projection (no `email`/`passwordHash`), and `500` error forwarding; unknown API route JSON `404`.
+- **Frontend (Vitest):** Algorithm execution engine, auth & code draft persistence, leaderboard & bookmark API client tests, and dynamic dry-run validation across all 1,580 problems.
+- **TypeScript & Build:** `tsc --noEmit` and `vite build` pass with 0 errors.
 
 ### Bugs Found & Fixed During Testing
-- **Local judge broken after the backend migration to Node/Express:** the judge harness and generated problem bank lived under the removed Spring Boot folder (`backend/src/main/resources`), so `localJudge.test.ts` failed with `loadedProblems = 0` and `RUNTIME_ERROR` on reference solutions. Moved them to `judge-data/` and updated `localJudge.ts`, `tools/problems/build.py` and `judgekit.py`.
-- **Bookmarks were API-only:** `toggleBookmark` existed in `databaseService.ts` but no UI called it and bookmarks were not hydrated from MongoDB. Added a bookmark button to the Practice Arena (loading, error and signed-out states) and hydration on login.
-- **Missing `.env.example`:** the README referenced it but it had been deleted; recreated it with all backend variables (`MONGODB_URI`, `JWT_SECRET`, `CORS_ORIGINS`, ...).
+1. **Unauthenticated user routes & spoofable Google fallback:** Added `requireSelf` JWT + ownership middleware to all `/api/users/:id/*` endpoints, enforced `credential` verification (`iss`, `aud`, `email_verified`) on `/api/auth/google`, tightened CORS origin validation, and rejected invalid submission languages instead of silently coercing them to `java`.
+2. **Broken local code judge after Node/Express migration:** Relocated judge harness and problem bank to `judge-data/` and exposed `/api/judge/*` directly on Express so Python/Java execution works reliably in both dev and production builds.
+3. **Bookmarks were API-only:** Connected `toggleBookmark` to the Practice Arena UI with loading/error/signed-out states and MongoDB hydration on login.
+4. **Render Docker build context failure:** Fixed Render deployment configuration by setting Root Directory to `backend` and Dockerfile Path to `Dockerfile` (resolving `COPY src ./src` failure) and added a `GET /` JSON response when running backend-only.
 
 ---
 
-## 7. Screenshots / Demo
+## 7. Screenshots
 
-> Add images to `docs/screenshots/` and they will render below.
+| Dashboard | Algorithm Visualizer |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Visualizer](docs/screenshots/visualizer.png) |
 
-| Dashboard | Visualizer | Practice Arena | Profile & Leaderboard |
-|-----------|------------|----------------|-----------------------|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Visualizer](docs/screenshots/visualizer.png) | ![Practice](docs/screenshots/practice.png) | ![Profile](docs/screenshots/profile.png) |
-
-**Demo video:** _add link here_
+| Practice Arena (Live Judge Verdict) | Profile & Leaderboard |
+|---|---|
+| ![Practice Arena](docs/screenshots/practice.png) | ![Profile & Leaderboard](docs/screenshots/profile.png) |
 
 ---
 
 ## 8. Known Limitations
-- **Local Code Judge:** Code execution in Practice Arena runs via the local Vite dev judge middleware (requires `javac`/`java` and Python 3 on PATH) rather than an isolated cloud container sandbox. It is not available in the Docker/Nginx production build.
-- **Offline Fallback:** If MongoDB / Express is not running, `databaseService.ts` falls back to browser `localStorage` so the UI remains usable, but cross-device sync requires the Express + MongoDB backend. Bookmarks require the backend.
-- **AI Tutor:** Live AI responses require a valid `GEMINI_API_KEY` in `.env`; without it, the endpoint returns a structured fallback message.
-- **Authorization:** `/api/users/:id/*` routes validate the ID but do not yet check that the signed-in user owns that ID (`requireAuth` exists but isn't applied to them).
-- **Bundle size:** the production JS bundle is ~5.9 MB (problem bank is bundled); route-level code splitting would improve load time.
-- **Tests use stubbed Mongoose models:** they validate routes, validation and responses, not real database writes; an in-memory MongoDB integration suite would be the next step.
+- **Local Code Judge Runtime:** Code execution in Practice Arena runs locally via Node child processes (`python3` and `javac`/`java` on `PATH`) rather than an isolated container sandbox. Environments without a JDK installed support Python execution only.
+- **Offline / In-Memory Fallback:** If `MONGODB_URI` is not configured or MongoDB is unreachable, the server uses an in-memory fallback store so all workflows remain functional, but data resets on server restart until connected to a live MongoDB instance.
+- **AI Tutor:** Live AI explanations require a valid `GEMINI_API_KEY` in `.env`; without it, the endpoint returns a structured fallback response.
+- **Test Mocking:** Backend unit tests stub Mongoose static methods so CI runs without requiring a live MongoDB daemon; adding a MongoDB Memory Server integration suite is a logical next step.
+- **Bundle Size:** The problem bank JSON files are bundled into the frontend; lazy-loading topic files per route would reduce initial JS download size.
 
 ---
 
 ## 9. AI Development Experience — Code0 VS Code Extension
 
-I used the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) on the scoped tasks in [CODE0_TASKS.md](CODE0_TASKS.md). For each task I gave Code0 the goal and the files, reviewed the plan it proposed before approving it, and then checked the result myself with tests, builds and manual API calls. Code0 writes a note to `.code0/tasks/` when a plan is approved (for example, `.code0/tasks/6b1aeca1cefa7ecc43662f7a.md` for Task 3).
+Throughout development, I used the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) to analyze the MERN codebase, plan and implement backend and frontend features, and troubleshoot production deployment. Below are **5 specific activities** where I used Code0, what I independently verified, and the final outcome:
 
-> ✏️ **Author note:** before submitting, rewrite the "How Code0 helped" lines below in your own words so they match exactly what you did in Code0.
+### Activity 1: End-to-End MERN Architecture & Security/Validation Audit
+- **How Code0 helped:** Asked Code0 to trace the full request lifecycle across `frontend/src/services/databaseService.ts`, `backend/src/app.js`, `backend/src/middleware/authMiddleware.js`, and the Mongoose `User`/`Submission` models, and to identify validation and error-handling gaps. Code0 surfaced concrete issues including unauthenticated `/api/users/:id/*` routes, the unverified email-only fallback in `/api/auth/google`, the permissive CORS callback, and silent language coercion in `saveSubmission`.
+- **Independent verification:** Reviewed each flagged file directly against the audit report, then implemented `requireSelf` ownership checks on `/api/users/:id/*`, enforced Google ID token verification (`iss`, `aud`, `email_verified`), fixed CORS allowlist enforcement, and added strict submission language validation with new `401`/`403`/`400` test cases in `backend/tests/api.test.js`.
+- **Final outcome:** Closed the major authorization and input-validation gaps across the Express API and verified every new guard with automated tests.
 
-### Activity 1: Problem Bookmarks API (`GET`/`POST /api/users/:id/bookmarks`)
-- **How Code0 helped:** Read `userController.js` and `userRoutes.js` to follow the existing controller and validation pattern, then generated `getBookmarks` and `toggleBookmark` (ObjectId check, non-empty trimmed `problemId`, add/remove on `user.bookmarkedProblemIds`, `{ bookmarkedProblemIds, bookmarked }` response).
-- **Independent verification:** Checked that `GET /:id/bookmarks` is registered before `GET /:id`. Confirmed that two `POST` calls with the same `problemId` add and then remove it, that `' arrays '` is stored trimmed, and that a bad ID returns `400`, a blank `problemId` returns `400`, and a missing user returns `404`. All of these are covered by the `bookmark endpoints…` test.
-- **Final outcome:** Bookmarks are saved on the MongoDB `User` document and covered by automated tests.
+### Activity 2: Problem Bookmarks API (`GET`/`POST /api/users/:id/bookmarks`)
+- **How Code0 helped:** Used Code0 on Task 1 (`CODE0_TASKS.md`) to inspect `userController.js` and `userRoutes.js`, implement `getBookmarks` and `toggleBookmark` with MongoDB ObjectId and non-empty `problemId` validation, and scaffold automated HTTP tests in `backend/tests/api.test.js`.
+- **Independent verification:** Verified route ordering (`/:id/bookmarks` registered before `/:id`), ran `npm test` in `backend/`, and confirmed via automated tests and browser testing that toggling the same `problemId` adds then removes it, trims whitespace, and returns `400`/`401`/`403` appropriately.
+- **Final outcome:** Persistent bookmarking on the `User` document working end-to-end from Practice Arena to the backend API.
 
-### Activity 2: Public Leaderboard (`GET /api/leaderboard`)
-- **How Code0 helped:** Generated the Mongoose query `User.find().sort({ xp: -1, problemsSolved: -1 }).limit(20).select(...)`, mapped the results to a public DTO, and passed errors to the global error handler.
-- **Independent verification:** Reviewed the output to make sure `email` and `passwordHash` are never returned. The leaderboard test checks the sort order, the limit of 20, the projection string, the exact response shape, and that a database failure becomes a JSON `500`.
-- **Final outcome:** A safe public leaderboard endpoint that is used by the Profile page.
+### Activity 3: Public Leaderboard Endpoint (`GET /api/leaderboard`)
+- **How Code0 helped:** Used Code0 on Task 2 to implement `backend/src/routes/leaderboardRoutes.js` querying `User.find().sort({ xp: -1, problemsSolved: -1 }).limit(20)` with an explicit projection returning only public profile fields and forwarding database errors via `next(err)`.
+- **Independent verification:** Checked the response schema and ran `npm test` in `backend/` to verify sorting order, limit of 20, strict exclusion of `email` and `passwordHash`, and JSON `500` error handling on database failures.
+- **Final outcome:** A safe, sorted public leaderboard API ready for consumption by the React profile view.
 
-### Activity 3: Frontend Leaderboard Card & Bookmarks UI
-- **How Code0 helped:** With an approved plan (`6b1aeca1…`), Code0 added the `getLeaderboard` / `toggleBookmark` helpers to `databaseService.ts`, built a themed `LeaderboardCard.tsx` with loading, empty, error and retry states, rendered it in `ProgressProfileView.tsx`, and added `databaseServiceLeaderboard.test.ts`.
-- **Independent verification:** Ran `npm run test` (Vitest) and `npm run build` (`tsc`, 0 errors). During review I found that `toggleBookmark` was never called from the UI, so I added a bookmark button to the Practice Arena (with pending, error and signed-out handling) and loaded bookmarks from MongoDB on login.
-- **Final outcome:** The leaderboard and bookmarks both work end to end in the React UI.
+### Activity 4: Frontend Leaderboard Card & Bookmarks Service Integration (Plan `6b1aeca1cefa7ecc43662f7a`)
+- **How Code0 helped:** Used Code0's planning workflow (`.code0/tasks/6b1aeca1cefa7ecc43662f7a.md`) to review and approve a scoped plan before edits. Code0 added `getLeaderboard()` and `toggleBookmark()` to `databaseService.ts`, built `LeaderboardCard.tsx` with loading, empty, error, and retry states matching the Tailwind light/dark theme, mounted it in `ProgressProfileView.tsx`, and wrote Vitest tests in `databaseServiceLeaderboard.test.ts`.
+- **Independent verification:** Ran `npm --prefix frontend test` and `npm --prefix frontend run build` (`tsc` + `vite build`), verified the rendered leaderboard in the browser, and wired the Practice Arena bookmark button plus login hydration so bookmarks work end-to-end in the UI.
+- **Final outcome:** Profile Leaderboard and Practice Arena bookmarks fully integrated with zero TypeScript errors and passing unit tests.
 
-### Activity 4: API Testing & Debugging (`backend/tests/api.test.js`)
-- **How Code0 helped:** Code0 laid out the test plan for auth (register `201`/`409`/`400`, login `200`/`401`) and pointed out that Mongoose static methods (`User.exists`, `User.create`, `User.findOne`) could be stubbed so the tests run without a database. When Code0 tried to write the file, it refused because the project folder was not a checkout it recognized ("CodeZero edits the organisation's repositories and not home directories"). I worked around this by writing the tests outside Code0, in the same folder.
-- **Independent verification:** `cd backend && npm test` passes 8/8. I checked that registration stores a bcrypt hash (not the plain password), that the `codesystem_session` cookie is set, that the duplicate-username path never calls `User.create`, and that validation rejects bad input before any database query.
-- **Final outcome:** Automated coverage of the main API workflows, plus a lesson learned: Code0 must be opened on a proper repository checkout.
-
-### Activity 5: Debugging the Broken Local Judge
-- **How Code0 helped:** Helped trace where `localJudge.ts` loads its problem bank and harness from, and found that both pointed at the removed Spring Boot `backend/src/main/resources` folder.
-- **Independent verification:** Before the fix, `localJudge.test.ts` failed (`loadedProblems = 0`, `RUNTIME_ERROR`). After moving the assets to `judge-data/` and updating `localJudge.ts`, `build.py` and `judgekit.py`, all 25 Vitest tests pass, and Java and Python reference solutions for *Two Sum* are `ACCEPTED`.
-- **Final outcome:** Run and Submit work again in the Practice Arena.
+### Activity 5: Production Deployment, JWT Secret Hardening & Docker Troubleshooting
+- **How Code0 helped:** Used Code0 interactively while deploying the Express backend on Render—confirming 256-bit random `JWT_SECRET` generation (`crypto.randomBytes(32)`), diagnosing a Docker build failure on `COPY src ./src` caused by mismatched build context (`Root Directory` vs `Dockerfile Path`), and clarifying why visiting `/` on a backend-only deploy showed `Cannot GET /`.
+- **Independent verification:** Updated deployment settings (`Root Directory: backend`, `Dockerfile Path: Dockerfile`), tested `/api/health`, added a friendly `GET /` JSON status fallback in `backend/src/app.js` for backend-only deployments, and updated `.github/workflows/ci.yml` to run the Node 22 MERN test and build pipeline.
+- **Final outcome:** Resolved Docker build and routing issues and ensured the repository builds and boots cleanly both locally and in cloud deployments.

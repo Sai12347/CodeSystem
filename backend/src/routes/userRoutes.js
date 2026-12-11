@@ -9,16 +9,17 @@ import {
   toggleBookmark,
   updateProfile,
 } from '../controllers/userController.js';
+import { requireSelf } from '../middleware/authMiddleware.js';
 
 const router = Router();
 
-router.get('/:id/bookmarks', getBookmarks);
-router.post('/:id/bookmarks', toggleBookmark);
-router.get('/:id', getUserBundle);
-router.put('/:id/profile', updateProfile);
-router.post('/:id/solved', recordSolved);
-router.post('/:id/submissions', saveSubmission);
-router.put('/:id/drafts', saveDraft);
-router.delete('/:id/drafts', deleteDraft);
+router.get('/:id/bookmarks', requireSelf, getBookmarks);
+router.post('/:id/bookmarks', requireSelf, toggleBookmark);
+router.get('/:id', requireSelf, getUserBundle);
+router.put('/:id/profile', requireSelf, updateProfile);
+router.post('/:id/solved', requireSelf, recordSolved);
+router.post('/:id/submissions', requireSelf, saveSubmission);
+router.put('/:id/drafts', requireSelf, saveDraft);
+router.delete('/:id/drafts', requireSelf, deleteDraft);
 
 export default router;

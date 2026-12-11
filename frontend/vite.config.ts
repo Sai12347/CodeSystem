@@ -215,7 +215,8 @@ export default defineConfig({
   plugins: [react(), localJudgePlugin({ repoRoot }), localAiTutorPlugin(), localGoogleAuthPlugin()],
   server: {
     port: 3000,
-    host: true,
+    host: '0.0.0.0',
+    allowedHosts: true,
     proxy: {
       '/api': {
         target: 'http://localhost:8080',

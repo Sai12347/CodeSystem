@@ -58,10 +58,26 @@ export async function updateProfile(req, res, next) {
       'totalLearningMinutes',
       'completionPercentage',
     ];
+    const numericFields = new Set([
+      'level',
+      'xp',
+      'streakDays',
+      'problemsSolved',
+      'totalLearningMinutes',
+      'completionPercentage',
+    ]);
     const updates = {};
     for (const key of allowedFields) {
       if (req.body[key] !== undefined) {
-        updates[key] = req.body[key];
+        if (numericFields.has(key)) {
+          const val = Number(req.body[key]);
+          if (!Number.isFinite(val) || val < 0) {
+            return res.status(400).json({ error: `Invalid numeric value for ${key}.` });
+          }
+          updates[key] = key === 'completionPercentage' ? Math.min(100, val) : val;
+        } else {
+          updates[key] = String(req.body[key]).trim();
+        }
       }
     }
 
@@ -113,6 +129,15 @@ export async function recordSolved(req, res, next) {
   }
 }
 
+const VALID_LANGUAGES = new Set(['java', 'python']);
+const VALID_STATUSES = new Set([
+  'ACCEPTED',
+  'WRONG_ANSWER',
+  'TIME_LIMIT_EXCEEDED',
+  'RUNTIME_ERROR',
+  'COMPILATION_ERROR',
+]);
+
 export async function saveSubmission(req, res, next) {
   try {
     const { id } = req.params;
@@ -121,18 +146,33 @@ export async function saveSubmission(req, res, next) {
     }
 
     const { problemId, problemTitle, language, code, status, executionTimeMs, memoryMb } = req.body;
-    if (!problemId || !language || !code || !status) {
+    const trimmedProblemId = typeof problemId === 'string' ? problemId.trim() : '';
+    const trimmedCode = typeof code === 'string' ? code.trim() : '';
+    const normalizedLang = typeof language === 'string' ? language.trim().toLowerCase() : '';
+
+    if (!trimmedProblemId || !normalizedLang || !trimmedCode || !status) {
       return res.status(400).json({ error: 'problemId, language, code, and status are required.' });
+    }
+    if (!VALID_LANGUAGES.has(normalizedLang)) {
+      return res.status(400).json({ error: "Unsupported language. Must be 'java' or 'python'." });
+    }
+    if (!VALID_STATUSES.has(status)) {
+      return res.status(400).json({ error: 'Invalid submission status.' });
+    }
+
+    const execMs = executionTimeMs === undefined ? 0 : Number(executionTimeMs);
+    if (!Number.isFinite(execMs) || execMs < 0) {
+      return res.status(400).json({ error: 'executionTimeMs must be a non-negative number.' });
     }
 
     const submission = await Submission.create({
       userId: id,
-      problemId: String(problemId),
-      problemTitle: String(problemTitle || ''),
-      language: language === 'python' ? 'python' : 'java',
+      problemId: trimmedProblemId,
+      problemTitle: String(problemTitle || '').trim(),
+      language: normalizedLang,
       code: String(code),
       status,
-      executionTimeMs: Number(executionTimeMs) || 0,
+      executionTimeMs: execMs,
       memoryMb: memoryMb ?? null,
     });
 

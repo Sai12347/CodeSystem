@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import bcrypt from 'bcryptjs';
 import { createApp } from '../src/app.js';
 import { User } from '../src/models/User.js';
+import { signSessionToken } from '../src/middleware/authMiddleware.js';
 
 /**
  * Express API tests (Code0 Task 4). Mongoose model methods are stubbed so the suite
@@ -25,29 +26,45 @@ test('GET /api/health returns MERN stack metadata', async () => {
   }
 });
 
-test('bookmark endpoints read and toggle MongoDB user bookmarks', async () => {
+test('bookmark endpoints enforce auth/ownership and toggle MongoDB user bookmarks', async () => {
   const app = createApp();
   const server = app.listen(0);
   const { port } = server.address();
   const userId = '507f1f77bcf86cd799439011';
+  const otherUserId = '507f1f77bcf86cd799439022';
   const user = {
+    _id: userId,
+    username: 'bookmarker',
+    email: 'bookmarker@example.com',
     bookmarkedProblemIds: [],
     async save() {},
   };
+  const token = signSessionToken(user);
+  const authHeaders = { Authorization: `Bearer ${token}` };
   const originalFindById = User.findById;
 
-  User.findById = async () => user;
+  User.findById = async (id) => (String(id) === userId ? user : null);
 
   try {
     const url = `http://127.0.0.1:${port}/api/users/${userId}/bookmarks`;
 
+    // Unauthenticated requests are rejected with 401
     let res = await fetch(url);
+    assert.equal(res.status, 401);
+
+    // Accessing another user's bookmarks is rejected with 403
+    res = await fetch(`http://127.0.0.1:${port}/api/users/${otherUserId}/bookmarks`, {
+      headers: authHeaders,
+    });
+    assert.equal(res.status, 403);
+
+    res = await fetch(url, { headers: authHeaders });
     assert.equal(res.status, 200);
     assert.deepEqual(await res.json(), { bookmarkedProblemIds: [] });
 
     res = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { ...authHeaders, 'Content-Type': 'application/json' },
       body: JSON.stringify({ problemId: ' arrays ' }),
     });
     assert.equal(res.status, 200);
@@ -58,7 +75,7 @@ test('bookmark endpoints read and toggle MongoDB user bookmarks', async () => {
 
     res = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { ...authHeaders, 'Content-Type': 'application/json' },
       body: JSON.stringify({ problemId: 'arrays' }),
     });
     assert.equal(res.status, 200);
@@ -67,19 +84,42 @@ test('bookmark endpoints read and toggle MongoDB user bookmarks', async () => {
       bookmarked: false,
     });
 
-    res = await fetch(`http://127.0.0.1:${port}/api/users/not-an-object-id/bookmarks`);
-    assert.equal(res.status, 400);
+    res = await fetch(`http://127.0.0.1:${port}/api/users/not-an-object-id/bookmarks`, {
+      headers: authHeaders,
+    });
+    assert.equal(res.status, 403);
 
     res = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { ...authHeaders, 'Content-Type': 'application/json' },
       body: JSON.stringify({ problemId: '  ' }),
     });
     assert.equal(res.status, 400);
 
+    // Reject unsupported submission language instead of coercing silently
+    res = await fetch(`http://127.0.0.1:${port}/api/users/${userId}/submissions`, {
+      method: 'POST',
+      headers: { ...authHeaders, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        problemId: 'two-sum',
+        language: 'ruby',
+        code: 'puts 1',
+        status: 'ACCEPTED',
+      }),
+    });
+    assert.equal(res.status, 400);
+
+    // Reject unverified email-only payload on /api/auth/google
+    res = await fetch(`http://127.0.0.1:${port}/api/auth/google`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'spoof@example.com', name: 'Spoof' }),
+    });
+    assert.equal(res.status, 400);
+
     User.findById = async () => null;
-    res = await fetch(url);
-    assert.equal(res.status, 404);
+    res = await fetch(url, { headers: authHeaders });
+    assert.equal(res.status, 401);
   } finally {
     User.findById = originalFindById;
     await new Promise((resolve) => server.close(resolve));

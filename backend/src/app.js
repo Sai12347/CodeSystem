@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
@@ -6,10 +9,17 @@ import authRoutes from './routes/authRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 import aiTutorRoutes from './routes/aiTutorRoutes.js';
 import leaderboardRoutes from './routes/leaderboardRoutes.js';
+import judgeRoutes from './routes/judgeRoutes.js';
 import { errorHandler } from './middleware/authMiddleware.js';
+import { isInMemoryFallbackActive } from './config/memoryStore.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(__dirname, '..', '..');
+const frontendDistDir = path.join(repoRoot, 'frontend', 'dist');
 
 export function createApp() {
   const app = express();
+  app.set('trust proxy', 1);
 
   const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:3000,http://127.0.0.1:3000')
     .split(',')
@@ -22,7 +32,20 @@ export function createApp() {
         if (!origin || allowedOrigins.includes(origin)) {
           return callback(null, true);
         }
-        return callback(null, true);
+        try {
+          const { hostname } = new URL(origin);
+          if (
+            hostname === 'localhost' ||
+            hostname === '127.0.0.1' ||
+            hostname.endsWith('.run.app') ||
+            hostname.endsWith('.onrender.com')
+          ) {
+            return callback(null, true);
+          }
+        } catch {
+          // Invalid origin header
+        }
+        return callback(new Error(`Origin ${origin} not allowed by CORS`));
       },
       credentials: true,
     })
@@ -31,10 +54,16 @@ export function createApp() {
   app.use(cookieParser());
 
   app.get('/api/health', (_req, res) => {
+    const dbStatus =
+      mongoose.connection.readyState === 1
+        ? 'connected'
+        : isInMemoryFallbackActive()
+          ? 'in-memory'
+          : 'disconnected';
     res.json({
       ok: true,
       stack: 'MERN (MongoDB + Express.js + React.js + Node.js)',
-      database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
+      database: dbStatus,
       geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
       googleConfigured: Boolean(process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID),
     });
@@ -44,10 +73,26 @@ export function createApp() {
   app.use('/api/users', userRoutes);
   app.use('/api/ai-tutor', aiTutorRoutes);
   app.use('/api/leaderboard', leaderboardRoutes);
+  app.use('/api/judge', judgeRoutes);
 
   app.use('/api/*', (_req, res) => {
     res.status(404).json({ error: 'API route not found.' });
   });
+
+  if (fs.existsSync(path.join(frontendDistDir, 'index.html'))) {
+    app.use(express.static(frontendDistDir));
+    app.get('*', (_req, res) => {
+      res.sendFile(path.join(frontendDistDir, 'index.html'));
+    });
+  } else {
+    app.get('/', (_req, res) => {
+      res.json({
+        name: 'CodeSystem MERN API',
+        status: 'running',
+        health: '/api/health',
+      });
+    });
+  }
 
   app.use(errorHandler);
   return app;

@@ -16,10 +16,14 @@ export function signSessionToken(user) {
 }
 
 export function setSessionCookie(res, token) {
+  const isHttps =
+    res.req?.secure ||
+    res.req?.headers?.['x-forwarded-proto'] === 'https' ||
+    process.env.NODE_ENV === 'production';
   res.cookie(SESSION_COOKIE_NAME, token, {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    sameSite: isHttps ? 'none' : 'lax',
+    secure: Boolean(isHttps),
     maxAge: 30 * 24 * 60 * 60 * 1000,
     path: '/',
   });
@@ -52,14 +56,34 @@ export async function requireAuth(req, res, next) {
   });
 }
 
-export function errorHandler(err, _req, res, _next) {
+export async function requireSelf(req, res, next) {
+  await requireAuth(req, res, () => {
+    if (req.params?.id && String(req.user._id) !== String(req.params.id)) {
+      return res.status(403).json({ error: 'Forbidden: you can only access your own account data.' });
+    }
+    return next();
+  });
+}
+
+export function errorHandler(err, req, res, _next) {
   console.error('Express API Error:', err);
+  if (
+    err.name === 'MongooseError' ||
+    err.name === 'MongoNetworkError' ||
+    (typeof err.message === 'string' && err.message.includes('buffering timed out'))
+  ) {
+    console.warn('[CodeSystem] Database offline — returning fallback response');
+    if (req.method === 'GET') {
+      return res.json(req.path.endsWith('s') || req.path.endsWith('s/') ? [] : {});
+    }
+    return res.status(503).json({ error: 'Service temporarily unavailable (database offline)' });
+  }
   if (err.name === 'ValidationError') {
     const messages = Object.values(err.errors).map((e) => e.message);
     return res.status(400).json({ error: messages.join(', ') });
   }
   if (err.code === 11000) {
-    const field = Object.keys(err.keyPattern || {})[0] || 'field';
+    const field = Object.keys(err.keyPattern || err.keyValue || {})[0] || 'field';
     return res.status(409).json({ error: `Duplicate value for ${field}.` });
   }
   if (err.name === 'CastError') {

@@ -1,0 +1,18 @@
+{
+  "name": "codesystem",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "node backend/src/server.js",
+    "build": "npm run build:frontend",
+    "build:frontend": "npm run build --workspace=codesystem-frontend",
+    "start": "node backend/src/server.js",
+    "lint": "npm run lint --workspace=codesystem-frontend",
+    "test": "npm test --workspace=codesystem-backend && npm test --workspace=codesystem-frontend"
+  }
+}
