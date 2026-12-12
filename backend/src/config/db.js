@@ -11,7 +11,7 @@ export async function connectDatabase(mongoUri) {
   }
 
   try {
-    await mongoose.connect(uri, { serverSelectionTimeoutMS: 2000 });
+    await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
     console.log(`MongoDB connected: ${mongoose.connection.host}/${mongoose.connection.name}`);
     return mongoose.connection;
   } catch (err) {

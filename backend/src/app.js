@@ -27,27 +27,36 @@ export function createApp() {
     .filter(Boolean);
 
   app.use(
-    cors({
-      origin(origin, callback) {
-        if (!origin || allowedOrigins.includes(origin)) {
-          return callback(null, true);
+    cors((req, callback) => {
+      const origin = req.header('Origin');
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, { origin: true, credentials: true });
+      }
+      try {
+        const originUrl = new URL(origin);
+        const originHost = originUrl.host.toLowerCase();
+        const originHostname = originUrl.hostname.toLowerCase();
+        const forwardedHost = (req.header('x-forwarded-host') || '')
+          .split(',')[0]
+          .trim()
+          .toLowerCase();
+        const reqHost = (req.header('host') || '').trim().toLowerCase();
+
+        if (
+          (forwardedHost && originHost === forwardedHost) ||
+          (reqHost && originHost === reqHost) ||
+          originHostname === 'localhost' ||
+          originHostname === '127.0.0.1' ||
+          originHostname.endsWith('.ai.studio') ||
+          originHostname.endsWith('.run.app') ||
+          originHostname.endsWith('.onrender.com')
+        ) {
+          return callback(null, { origin: true, credentials: true });
         }
-        try {
-          const { hostname } = new URL(origin);
-          if (
-            hostname === 'localhost' ||
-            hostname === '127.0.0.1' ||
-            hostname.endsWith('.run.app') ||
-            hostname.endsWith('.onrender.com')
-          ) {
-            return callback(null, true);
-          }
-        } catch {
-          // Invalid origin header
-        }
-        return callback(new Error(`Origin ${origin} not allowed by CORS`));
-      },
-      credentials: true,
+      } catch {
+        // Invalid origin header
+      }
+      return callback(null, { origin: false });
     })
   );
   app.use(express.json({ limit: '2mb' }));

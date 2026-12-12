@@ -79,8 +79,8 @@ export const AiTutorChatView: React.FC = () => {
         id: `ai_error_${Date.now()}`,
         sender: 'ai',
         text: error instanceof Error
-          ? `${error.message} Make sure the backend is running on port 8080.`
-          : 'Tutor request failed. Make sure the backend is running on port 8080.',
+          ? error.message
+          : 'Tutor request failed. Please try again.',
         timestamp: 'Just now',
       }]);
     } finally {

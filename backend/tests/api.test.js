@@ -26,6 +26,37 @@ test('GET /api/health returns MERN stack metadata', async () => {
   }
 });
 
+test('CORS allows *.ai.studio and same-origin custom hosts without returning 500', async () => {
+  const app = createApp();
+  const server = app.listen(0);
+  const { port } = server.address();
+
+  try {
+    const aiStudioRes = await fetch(`http://127.0.0.1:${port}/api/health`, {
+      headers: { Origin: 'https://codesystem.ai.studio' },
+    });
+    assert.equal(aiStudioRes.status, 200);
+    assert.equal(aiStudioRes.headers.get('access-control-allow-origin'), 'https://codesystem.ai.studio');
+
+    const sameOriginRes = await fetch(`http://127.0.0.1:${port}/api/health`, {
+      headers: {
+        Origin: 'https://custom-app.example.com',
+        'X-Forwarded-Host': 'custom-app.example.com',
+      },
+    });
+    assert.equal(sameOriginRes.status, 200);
+    assert.equal(sameOriginRes.headers.get('access-control-allow-origin'), 'https://custom-app.example.com');
+
+    const disallowedRes = await fetch(`http://127.0.0.1:${port}/api/health`, {
+      headers: { Origin: 'https://evil.example.net' },
+    });
+    assert.equal(disallowedRes.status, 200);
+    assert.equal(disallowedRes.headers.get('access-control-allow-origin'), null);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
 test('bookmark endpoints enforce auth/ownership and toggle MongoDB user bookmarks', async () => {
   const app = createApp();
   const server = app.listen(0);
@@ -102,8 +133,8 @@ test('bookmark endpoints enforce auth/ownership and toggle MongoDB user bookmark
       headers: { ...authHeaders, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         problemId: 'two-sum',
-        language: 'ruby',
-        code: 'puts 1',
+        language: 'cobol',
+        code: 'DISPLAY 1.',
         status: 'ACCEPTED',
       }),
     });

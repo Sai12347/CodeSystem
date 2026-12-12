@@ -1,3 +1,5 @@
+import type { ProgrammingLanguage } from '../utils/languageSupport';
+
 export type JudgeStatus =
   | 'ACCEPTED'
   | 'WRONG_ANSWER'
@@ -20,7 +22,7 @@ export interface TestCaseVerdict {
 
 export interface JudgeResponse {
   problemId: string;
-  language: 'java' | 'python';
+  language: ProgrammingLanguage;
   mode: 'run' | 'submit';
   status: JudgeStatus;
   passedCount: number;
@@ -37,11 +39,25 @@ export interface JudgeResponse {
 
 export interface JudgeHealth {
   status: string;
+  engine?: string;
+  onlineCompilerConfigured?: boolean;
   loadedProblems: number;
   totalVisibleTests: number;
   totalHiddenTests: number;
   javaAvailable: boolean;
   pythonAvailable: boolean;
+  cppAvailable?: boolean;
+  cAvailable?: boolean;
+  javascriptAvailable?: boolean;
+  typescriptAvailable?: boolean;
+  goAvailable?: boolean;
+  rustAvailable?: boolean;
+  csharpAvailable?: boolean;
+  kotlinAvailable?: boolean;
+  swiftAvailable?: boolean;
+  rubyAvailable?: boolean;
+  phpAvailable?: boolean;
+  languages?: Partial<Record<ProgrammingLanguage, boolean>>;
 }
 
 const API_BASE = (import.meta as any).env?.VITE_API_BASE_URL || '';
@@ -49,7 +65,7 @@ const API_BASE = (import.meta as any).env?.VITE_API_BASE_URL || '';
 async function postJudge(
   endpoint: '/api/judge/run' | '/api/judge/submit',
   problemId: string,
-  language: 'java' | 'python',
+  language: ProgrammingLanguage,
   code: string
 ): Promise<JudgeResponse> {
   let response: Response;
@@ -61,7 +77,7 @@ async function postJudge(
     });
   } catch {
     throw new Error(
-      'Unable to reach the code judge (/api/judge). Start AlgoPlay with start-algoplay.cmd (or `npm run dev` in the frontend folder), which runs the built-in Java/Python compiler.'
+      'Unable to reach the code judge (/api/judge). Start the CodeSystem server to execute code.'
     );
   }
 
@@ -74,11 +90,11 @@ async function postJudge(
 }
 
 export const judgeService = {
-  runSampleTests(problemId: string, language: 'java' | 'python', code: string): Promise<JudgeResponse> {
+  runSampleTests(problemId: string, language: ProgrammingLanguage, code: string): Promise<JudgeResponse> {
     return postJudge('/api/judge/run', problemId, language, code);
   },
 
-  submitSolution(problemId: string, language: 'java' | 'python', code: string): Promise<JudgeResponse> {
+  submitSolution(problemId: string, language: ProgrammingLanguage, code: string): Promise<JudgeResponse> {
     return postJudge('/api/judge/submit', problemId, language, code);
   },
 

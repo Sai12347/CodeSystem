@@ -32,6 +32,13 @@ import { dbService, DbUser } from '../../services/databaseService';
 import { codeDraftService } from '../../services/codeDraftService';
 import { JudgeResultsPanel } from './JudgeResultsPanel';
 import { JudgeHealth, JudgeResponse, judgeService } from '../../services/judgeService';
+import {
+  PROGRAMMING_LANGUAGES,
+  ProgrammingLanguage,
+  getStarterCodeForLanguage,
+  isProgrammingLanguage,
+} from '../../utils/languageSupport';
+import { LanguageSelector } from '../common/LanguageSelector';
 
 const STORAGE_KEYS = {
   TOPIC: 'algoplay_practice_selected_topic',
@@ -95,16 +102,16 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
   }, [filteredQuestions, activeQuestionId, topicQuestions]);
 
   // Editor states: restore language & saved typed code draft on refresh
-  const [language, setLanguage] = useState<'java' | 'python'>(() => {
+  const [language, setLanguage] = useState<ProgrammingLanguage>(() => {
     const saved = codeDraftService.getStoredState<string>(STORAGE_KEYS.LANGUAGE, 'java');
-    return saved === 'python' ? 'python' : 'java';
+    return isProgrammingLanguage(saved) ? saved : 'java';
   });
 
-  const getInitialCodeFor = (question: QuestionItem | undefined, lang: 'java' | 'python') => {
+  const getInitialCodeFor = (question: QuestionItem | undefined, lang: ProgrammingLanguage) => {
     if (!question) return '';
     const savedDraft = codeDraftService.getCodeDraft(question.id, lang);
     if (savedDraft !== null) return savedDraft;
-    return lang === 'java' ? question.starterCode.java : question.starterCode.python;
+    return getStarterCodeForLanguage(question.starterCode, lang);
   };
 
   const [userCode, setUserCode] = useState<string>(() => getInitialCodeFor(activeQuestion, language));
@@ -151,7 +158,7 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
     if (!activeQuestion) return;
     codeDraftService.clearCodeDraft(activeQuestion.id, language);
     dbService.deleteCodeDraft(user?.id, activeQuestion.id, language);
-    setUserCode(language === 'java' ? activeQuestion.starterCode.java : activeQuestion.starterCode.python);
+    setUserCode(getStarterCodeForLanguage(activeQuestion.starterCode, language));
   };
 
   useEffect(() => {
@@ -181,7 +188,7 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
     setShowHintIndex(null);
   };
 
-  const handleSwitchLanguage = (lang: 'java' | 'python') => {
+  const handleSwitchLanguage = (lang: ProgrammingLanguage) => {
     setLanguage(lang);
     if (activeQuestion) {
       setUserCode(getInitialCodeFor(activeQuestion, lang));
@@ -621,28 +628,7 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
           <div className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-3xl p-5 shadow-apple-sm flex flex-col justify-between">
             {/* Editor Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-zinc-100 dark:border-zinc-800">
-              <div className="flex items-center gap-1.5 bg-zinc-100 dark:bg-zinc-800 p-1 rounded-xl">
-                <button
-                  onClick={() => handleSwitchLanguage('java')}
-                  className={`px-3 py-1 text-xs font-semibold rounded-lg transition-colors ${
-                    language === 'java'
-                      ? 'bg-white dark:bg-zinc-700 text-blue-600 dark:text-blue-400 shadow-sm'
-                      : 'text-zinc-600 dark:text-zinc-400'
-                  }`}
-                >
-                  Java 21
-                </button>
-                <button
-                  onClick={() => handleSwitchLanguage('python')}
-                  className={`px-3 py-1 text-xs font-semibold rounded-lg transition-colors ${
-                    language === 'python'
-                      ? 'bg-white dark:bg-zinc-700 text-blue-600 dark:text-blue-400 shadow-sm'
-                      : 'text-zinc-600 dark:text-zinc-400'
-                  }`}
-                >
-                  Python 3.10
-                </button>
-              </div>
+              <LanguageSelector value={language} onChange={handleSwitchLanguage} />
 
               {/* Reset + Direct Dry-Run Trigger Buttons */}
               <div className="flex items-center gap-2">
@@ -687,8 +673,25 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
                 <div className={`flex items-center gap-1.5 text-[11px] font-medium ${judgeHealth ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`} role="status" aria-live="polite">
                   <span className={`inline-block w-1.5 h-1.5 rounded-full ${judgeHealth ? 'bg-emerald-500' : 'bg-amber-500'}`} />
                   {judgeHealth
-                    ? `Compiler online | ${judgeHealth.javaAvailable ? 'Java' : ''}${judgeHealth.javaAvailable && judgeHealth.pythonAvailable ? ' + ' : ''}${judgeHealth.pythonAvailable ? 'Python' : ''} | ${judgeHealth.loadedProblems} problems`
-                    : 'Compiler offline: start AlgoPlay with start-algoplay.cmd (or npm run dev)'}
+                    ? (() => {
+                        const activeRuntimes = PROGRAMMING_LANGUAGES.filter((opt) =>
+                          judgeHealth.languages
+                            ? Boolean(judgeHealth.languages[opt.id])
+                            : (opt.id === 'java' && judgeHealth.javaAvailable) ||
+                              (opt.id === 'python' && judgeHealth.pythonAvailable) ||
+                              (opt.id === 'cpp' && judgeHealth.cppAvailable) ||
+                              (opt.id === 'c' && judgeHealth.cAvailable) ||
+                              (opt.id === 'javascript' && judgeHealth.javascriptAvailable) ||
+                              (opt.id === 'typescript' && judgeHealth.typescriptAvailable) ||
+                              (opt.id === 'go' && judgeHealth.goAvailable)
+                        ).map((opt) => opt.shortLabel);
+                        const runtimeSummary =
+                          activeRuntimes.length > 7
+                            ? `${activeRuntimes.length} languages ready`
+                            : activeRuntimes.join(' · ') || 'No runtimes';
+                        return `Compiler online | ${runtimeSummary} | ${judgeHealth.loadedProblems} problems`;
+                      })()
+                    : 'Compiler offline: start CodeSystem server (npm run dev)'}
                 </div>
               </div>
 

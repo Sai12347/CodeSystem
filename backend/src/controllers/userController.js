@@ -129,7 +129,10 @@ export async function recordSolved(req, res, next) {
   }
 }
 
-const VALID_LANGUAGES = new Set(['java', 'python']);
+const VALID_LANGUAGES = new Set([
+  'java', 'python', 'cpp', 'c', 'javascript', 'typescript', 'go',
+  'rust', 'csharp', 'kotlin', 'swift', 'ruby', 'php',
+]);
 const VALID_STATUSES = new Set([
   'ACCEPTED',
   'WRONG_ANSWER',
@@ -154,7 +157,9 @@ export async function saveSubmission(req, res, next) {
       return res.status(400).json({ error: 'problemId, language, code, and status are required.' });
     }
     if (!VALID_LANGUAGES.has(normalizedLang)) {
-      return res.status(400).json({ error: "Unsupported language. Must be 'java' or 'python'." });
+      return res.status(400).json({
+        error: `Unsupported language. Supported: ${Array.from(VALID_LANGUAGES).join(', ')}.`,
+      });
     }
     if (!VALID_STATUSES.has(status)) {
       return res.status(400).json({ error: 'Invalid submission status.' });

@@ -8,10 +8,18 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, copyFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import * as nodeModule from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Plugin } from 'vite';
+import { generateCppHarness, generateCHarness, generateGoHarness } from '../../judge-data/harness/multilang/generators.mjs';
+import { getOnlineCompilerConfig, runProblemOnOnlineCompiler } from '../../judge-data/harness/multilang/onlineCompilerClient.mjs';
+
+const SUPPORTED_LANGUAGES = new Set([
+  'java', 'python', 'cpp', 'c', 'javascript', 'typescript', 'go',
+  'rust', 'csharp', 'kotlin', 'swift', 'ruby', 'php',
+]);
 
 type Json = any;
 
@@ -187,6 +195,10 @@ export class LocalJudge {
   private hiddenTests = 0;
   private pythonCmd: string[] | null | undefined;
   private javaOk: boolean | undefined;
+  private cppOk: boolean | undefined;
+  private cOk: boolean | undefined;
+  private nodeOk: boolean | undefined;
+  private goOk: boolean | undefined;
   private harnessBuild: Promise<string> | null = null;
   private harnessKey = '';
   private readonly sem = new Semaphore(MAX_CONCURRENT);
@@ -248,16 +260,97 @@ export class LocalJudge {
     return this.pythonCmd;
   }
 
+  isCppAvailable(): boolean {
+    if (this.cppOk === undefined) this.cppOk = commandWorks('g++', ['--version']);
+    return this.cppOk;
+  }
+
+  isCAvailable(): boolean {
+    if (this.cOk === undefined) this.cOk = commandWorks('gcc', ['--version']);
+    return this.cOk;
+  }
+
+  isNodeAvailable(): boolean {
+    if (this.nodeOk === undefined) this.nodeOk = commandWorks('node', ['--version']);
+    return this.nodeOk;
+  }
+
+  isGoAvailable(): boolean {
+    if (this.goOk === undefined) this.goOk = commandWorks('go', ['version']);
+    return this.goOk;
+  }
+
+  isOnlineCompilerConfigured(): boolean {
+    return getOnlineCompilerConfig().configured;
+  }
+
+  private isLocalLanguageAvailable(language: string): boolean {
+    switch (language) {
+      case 'java': return this.isJavaAvailable();
+      case 'python': return this.resolvePython() !== null;
+      case 'cpp': return this.isCppAvailable();
+      case 'c': return this.isCAvailable();
+      case 'javascript':
+      case 'typescript': return this.isNodeAvailable();
+      case 'go': return this.isGoAvailable();
+      default: return false;
+    }
+  }
+
   health(): Json {
     this.loadBank();
+    const oc = getOnlineCompilerConfig();
+    const remoteEnabled = oc.configured && oc.mode !== 'local';
+    const javaAvailable = this.isJavaAvailable() || remoteEnabled;
+    const pythonAvailable = this.resolvePython() !== null || remoteEnabled;
+    const cppAvailable = this.isCppAvailable() || remoteEnabled;
+    const cAvailable = this.isCAvailable() || remoteEnabled;
+    const javascriptAvailable = this.isNodeAvailable() || remoteEnabled;
+    const typescriptAvailable = javascriptAvailable || remoteEnabled;
+    const goAvailable = this.isGoAvailable() || remoteEnabled;
+    const rustAvailable = remoteEnabled;
+    const csharpAvailable = remoteEnabled;
+    const kotlinAvailable = remoteEnabled;
+    const swiftAvailable = remoteEnabled;
+    const rubyAvailable = remoteEnabled;
+    const phpAvailable = remoteEnabled;
     return {
       status: 'UP',
-      engine: 'local-dev-judge',
+      engine: remoteEnabled
+        ? (oc.mode === 'onlinecompiler' ? 'onlinecompiler-cloud' : 'local+onlinecompiler')
+        : 'local-dev-judge',
+      onlineCompilerConfigured: oc.configured,
       loadedProblems: this.bank.size,
       totalVisibleTests: this.visibleTests,
       totalHiddenTests: this.hiddenTests,
-      javaAvailable: this.isJavaAvailable(),
-      pythonAvailable: this.resolvePython() !== null,
+      javaAvailable,
+      pythonAvailable,
+      cppAvailable,
+      cAvailable,
+      javascriptAvailable,
+      typescriptAvailable,
+      goAvailable,
+      rustAvailable,
+      csharpAvailable,
+      kotlinAvailable,
+      swiftAvailable,
+      rubyAvailable,
+      phpAvailable,
+      languages: {
+        java: javaAvailable,
+        python: pythonAvailable,
+        cpp: cppAvailable,
+        c: cAvailable,
+        javascript: javascriptAvailable,
+        typescript: typescriptAvailable,
+        go: goAvailable,
+        rust: rustAvailable,
+        csharp: csharpAvailable,
+        kotlin: kotlinAvailable,
+        swift: swiftAvailable,
+        ruby: rubyAvailable,
+        php: phpAvailable,
+      },
     };
   }
 
@@ -299,7 +392,12 @@ export class LocalJudge {
     const fail = (status: string, msg: string) => errorResponse(problemId, language, mode, status, msg);
 
     if (!problemId) return fail('RUNTIME_ERROR', 'Missing problemId.');
-    if (language !== 'java' && language !== 'python') return fail('RUNTIME_ERROR', `Unsupported language '${language}'. Use 'java' or 'python'.`);
+    if (!SUPPORTED_LANGUAGES.has(language)) {
+      return fail(
+        'RUNTIME_ERROR',
+        `Unsupported language '${language}'. Supported: ${Array.from(SUPPORTED_LANGUAGES).join(', ')}.`
+      );
+    }
     if (!code.trim()) return fail('COMPILATION_ERROR', 'Submission code is empty.');
     if (Buffer.byteLength(code, 'utf8') > MAX_CODE_BYTES) return fail('COMPILATION_ERROR', 'Submission exceeds 64 KB limit.');
 
@@ -309,14 +407,69 @@ export class LocalJudge {
     const tests: Json[] = (problem.tests || []).filter((t: Json) => !visibleOnly || !t.hidden);
     if (!tests.length) return fail('RUNTIME_ERROR', 'No test cases configured for problem.');
 
-    if (language === 'java' && !this.isJavaAvailable()) {
-      return fail('RUNTIME_ERROR', 'Java (JDK 17+ with javac) is not installed or not on PATH, so Java code cannot be compiled.');
-    }
-    if (language === 'python' && !this.resolvePython()) {
-      return fail('RUNTIME_ERROR', 'Python 3 is not installed or not on PATH, so Python code cannot be executed.');
+    const oc = getOnlineCompilerConfig();
+    const localAvailable = this.isLocalLanguageAvailable(language);
+    const useOnlineCompiler =
+      oc.configured && (oc.mode === 'onlinecompiler' || (oc.mode === 'auto' && !localAvailable));
+
+    if (!useOnlineCompiler && !localAvailable) {
+      return fail(
+        'RUNTIME_ERROR',
+        `Runtime for '${language}' is not installed locally. Set ONLINECOMPILER_API_KEY in server environment variables to run ${language} in the cloud.`
+      );
     }
 
     const release = await this.sem.acquire();
+
+    if (useOnlineCompiler) {
+      try {
+        const adapter: string | null = problem.adapter ? problem.adapter[language] ?? null : null;
+        let jsSourceForTs: string | undefined;
+        if (language === 'typescript') {
+          try {
+            const strip = (nodeModule as any).stripTypeScriptTypes;
+            if (typeof strip !== 'function') {
+              return fail('RUNTIME_ERROR', 'TypeScript type-stripping requires Node.js 22+.');
+            }
+            jsSourceForTs = strip(code, { mode: 'strip' });
+          } catch (tsErr) {
+            return {
+              problemId, language, mode, status: 'COMPILATION_ERROR',
+              passedCount: 0, totalCount: tests.length,
+              visiblePassed: 0, visibleTotal: tests.filter((t) => !t.hidden).length,
+              hiddenPassed: 0, hiddenTotal: tests.filter((t) => t.hidden).length,
+              executionTimeMs: 0,
+              compileError: truncate(tsErr instanceof Error ? tsErr.message : String(tsErr), 4000),
+              error: null, results: [],
+            };
+          }
+        }
+        const { rawResults, outcome } = await runProblemOnOnlineCompiler({
+          harnessDir: this.harnessDir,
+          language,
+          problem,
+          tests,
+          userCode: code,
+          adapterCode: adapter,
+          jsSourceForTs,
+        });
+        if (outcome.compileError !== null) {
+          return {
+            problemId, language, mode, status: 'COMPILATION_ERROR',
+            passedCount: 0, totalCount: tests.length,
+            visiblePassed: 0, visibleTotal: tests.filter((t) => !t.hidden).length,
+            hiddenPassed: 0, hiddenTotal: tests.filter((t) => t.hidden).length,
+            executionTimeMs: 0, compileError: outcome.compileError, error: null, results: [],
+          };
+        }
+        return buildVerdict(problem, problemId, language, mode, tests, rawResults, outcome);
+      } catch (e) {
+        return fail('RUNTIME_ERROR', `OnlineCompiler execution failed: ${e instanceof Error ? e.message : String(e)}`);
+      } finally {
+        release();
+      }
+    }
+
     const work = mkdtempSync(path.join(os.tmpdir(), 'algoplay-judge-'));
     try {
       const testsPath = path.join(work, 'tests.json');
@@ -350,7 +503,7 @@ export class LocalJudge {
           const r = await run('java', ['-Xss64m', '-Xmx256m', '-XX:+UseSerialGC', '-XX:TieredStopAtLevel=1', '-cp', cp, 'Judge', testsPath, resultsPath], work, RUN_TIMEOUT_MS);
           outcome = { timedOut: r.timedOut, compileError: null, stderr: truncate(sanitize(r.stderr, work), 4000) };
         }
-      } else {
+      } else if (language === 'python') {
         const py = this.resolvePython()!;
         for (const n of ['judge_lib.py', 'judge_prelude.py', 'judge_runner.py']) {
           copyFileSync(path.join(this.harnessDir, 'python', n), path.join(work, n));
@@ -363,6 +516,72 @@ export class LocalJudge {
         const stderr = truncate(sanitize(`${r.error ?? ''}${r.stderr}`, work), 4000);
         const syntax = !r.timedOut && r.code !== 0 && !existsSync(resultsPath) && /SyntaxError|IndentationError/.test(stderr);
         outcome = { timedOut: r.timedOut, compileError: syntax ? formatPythonSyntaxError(stderr) : null, stderr };
+      } else if (language === 'javascript' || language === 'typescript') {
+        let jsSource = code;
+        if (language === 'typescript') {
+          try {
+            const strip = (nodeModule as any).stripTypeScriptTypes;
+            if (typeof strip !== 'function') {
+              return fail('RUNTIME_ERROR', 'TypeScript type-stripping requires Node.js 22+.');
+            }
+            jsSource = strip(code, { mode: 'strip' });
+          } catch (tsErr) {
+            return {
+              problemId, language, mode, status: 'COMPILATION_ERROR',
+              passedCount: 0, totalCount: tests.length,
+              visiblePassed: 0, visibleTotal: tests.filter((t) => !t.hidden).length,
+              hiddenPassed: 0, hiddenTotal: tests.filter((t) => t.hidden).length,
+              executionTimeMs: 0,
+              compileError: truncate(tsErr instanceof Error ? tsErr.message : String(tsErr), 4000),
+              error: null, results: [],
+            };
+          }
+        }
+        copyFileSync(path.join(this.harnessDir, 'javascript', 'judge_runner.mjs'), path.join(work, 'judge_runner.mjs'));
+        writeFileSync(path.join(work, 'solution.js'), jsSource, 'utf8');
+        const r = await run('node', ['judge_runner.mjs', testsPath, resultsPath], work, RUN_TIMEOUT_MS);
+        const stderr = truncate(sanitize(`${r.error ?? ''}${r.stderr}`, work), 4000);
+        const syntax = !r.timedOut && r.code !== 0 && !existsSync(resultsPath) && /SyntaxError/.test(stderr);
+        outcome = { timedOut: r.timedOut, compileError: syntax ? stderr : null, stderr };
+      } else if (language === 'cpp') {
+        const cppSrc = generateCppHarness(problem.signature, tests, code, resultsPath);
+        writeFileSync(path.join(work, 'main.cpp'), cppSrc, 'utf8');
+        const binPath = path.join(work, process.platform === 'win32' ? 'main.exe' : 'main');
+        const c = await run('g++', ['-std=c++17', '-O2', '-o', binPath, 'main.cpp'], work, COMPILE_TIMEOUT_MS);
+        if (c.timedOut) {
+          outcome = { timedOut: false, compileError: `C++ compilation timed out after ${COMPILE_TIMEOUT_MS / 1000}s.`, stderr: '' };
+        } else if (c.code !== 0) {
+          outcome = { timedOut: false, compileError: truncate(sanitize(`${c.error ?? ''}${c.stdout}\n${c.stderr}`.trim(), work), 4000), stderr: '' };
+        } else {
+          const r = await run(binPath, [], work, RUN_TIMEOUT_MS);
+          outcome = { timedOut: r.timedOut, compileError: null, stderr: truncate(sanitize(r.stderr, work), 4000) };
+        }
+      } else if (language === 'c') {
+        const cSrc = generateCHarness(problem.signature, tests, code, resultsPath);
+        writeFileSync(path.join(work, 'main.c'), cSrc, 'utf8');
+        const binPath = path.join(work, process.platform === 'win32' ? 'main.exe' : 'main');
+        const c = await run('gcc', ['-std=c11', '-O2', '-o', binPath, 'main.c', '-lm'], work, COMPILE_TIMEOUT_MS);
+        if (c.timedOut) {
+          outcome = { timedOut: false, compileError: `C compilation timed out after ${COMPILE_TIMEOUT_MS / 1000}s.`, stderr: '' };
+        } else if (c.code !== 0) {
+          outcome = { timedOut: false, compileError: truncate(sanitize(`${c.error ?? ''}${c.stdout}\n${c.stderr}`.trim(), work), 4000), stderr: '' };
+        } else {
+          const r = await run(binPath, [], work, RUN_TIMEOUT_MS);
+          outcome = { timedOut: r.timedOut, compileError: null, stderr: truncate(sanitize(r.stderr, work), 4000) };
+        }
+      } else {
+        const goSrc = generateGoHarness(problem.signature, tests, code, resultsPath);
+        writeFileSync(path.join(work, 'main.go'), goSrc, 'utf8');
+        const binPath = path.join(work, process.platform === 'win32' ? 'main.exe' : 'main');
+        const c = await run('go', ['build', '-o', binPath, 'main.go'], work, COMPILE_TIMEOUT_MS);
+        if (c.timedOut) {
+          outcome = { timedOut: false, compileError: `Go compilation timed out after ${COMPILE_TIMEOUT_MS / 1000}s.`, stderr: '' };
+        } else if (c.code !== 0) {
+          outcome = { timedOut: false, compileError: truncate(sanitize(`${c.error ?? ''}${c.stdout}\n${c.stderr}`.trim(), work), 4000), stderr: '' };
+        } else {
+          const r = await run(binPath, [], work, RUN_TIMEOUT_MS);
+          outcome = { timedOut: r.timedOut, compileError: null, stderr: truncate(sanitize(r.stderr, work), 4000) };
+        }
       }
 
       if (outcome.compileError !== null) {

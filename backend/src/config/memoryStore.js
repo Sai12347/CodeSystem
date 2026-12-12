@@ -72,7 +72,12 @@ function makeSubmissionRecord(data) {
     userId: String(data.userId),
     problemId: String(data.problemId),
     problemTitle: String(data.problemTitle || ''),
-    language: data.language === 'python' ? 'python' : 'java',
+    language: [
+      'java', 'python', 'cpp', 'c', 'javascript', 'typescript', 'go',
+      'rust', 'csharp', 'kotlin', 'swift', 'ruby', 'php',
+    ].includes(data.language)
+      ? data.language
+      : 'java',
     code: String(data.code),
     status: data.status,
     executionTimeMs: Number(data.executionTimeMs ?? 0),

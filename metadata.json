@@ -1,5 +1,8 @@
 {
   "name": "CodeSystem",
   "description": "Master Data Structures & Algorithms with interactive visualizations, step-by-step code execution, variable tracking, and AI tutoring.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

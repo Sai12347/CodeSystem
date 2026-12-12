@@ -14,5 +14,8 @@
     "start": "node backend/src/server.js",
     "lint": "npm run lint --workspace=codesystem-frontend",
     "test": "npm test --workspace=codesystem-backend && npm test --workspace=codesystem-frontend"
+  },
+  "dependencies": {
+    "@google/genai": "^3.9.0"
   }
 }

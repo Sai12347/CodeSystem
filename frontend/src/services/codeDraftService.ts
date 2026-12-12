@@ -1,3 +1,5 @@
+import type { ProgrammingLanguage } from '../utils/languageSupport';
+
 /**
  * Persists user-typed compiler code and workspace selections across page refreshes
  * and authentication transitions using localStorage.
@@ -24,24 +26,24 @@ function writeDraftMap(map: Record<string, string>) {
   }
 }
 
-function draftKey(problemId: string, language: 'java' | 'python'): string {
+function draftKey(problemId: string, language: ProgrammingLanguage): string {
   return `${problemId}::${language}`;
 }
 
 export const codeDraftService = {
-  getCodeDraft(problemId: string, language: 'java' | 'python'): string | null {
+  getCodeDraft(problemId: string, language: ProgrammingLanguage): string | null {
     const map = readDraftMap();
     const key = draftKey(problemId, language);
     return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : null;
   },
 
-  saveCodeDraft(problemId: string, language: 'java' | 'python', code: string): void {
+  saveCodeDraft(problemId: string, language: ProgrammingLanguage, code: string): void {
     const map = readDraftMap();
     map[draftKey(problemId, language)] = code;
     writeDraftMap(map);
   },
 
-  clearCodeDraft(problemId: string, language: 'java' | 'python'): void {
+  clearCodeDraft(problemId: string, language: ProgrammingLanguage): void {
     const map = readDraftMap();
     const key = draftKey(problemId, language);
     if (Object.prototype.hasOwnProperty.call(map, key)) {

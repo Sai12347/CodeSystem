@@ -6,6 +6,7 @@
  */
 
 import { codeDraftService } from './codeDraftService';
+import { isProgrammingLanguage, type ProgrammingLanguage } from '../utils/languageSupport';
 
 export interface DbUser {
   id: string;
@@ -30,7 +31,7 @@ export interface DbSubmission {
   userId: string;
   problemId: string;
   problemTitle: string;
-  language: 'java' | 'python';
+  language: ProgrammingLanguage;
   code: string;
   status: 'ACCEPTED' | 'WRONG_ANSWER' | 'TIME_LIMIT_EXCEEDED' | 'RUNTIME_ERROR' | 'COMPILATION_ERROR';
   executionTimeMs: number;
@@ -299,7 +300,7 @@ class DatabaseService {
           userId: String(s.userId),
           problemId: String(s.problemId),
           problemTitle: String(s.problemTitle || ''),
-          language: s.language === 'python' ? 'python' : 'java',
+          language: isProgrammingLanguage(s.language) ? s.language : 'java',
           code: String(s.code || ''),
           status: s.status,
           executionTimeMs: Number(s.executionTimeMs ?? 0),
@@ -314,7 +315,7 @@ class DatabaseService {
       if (data.drafts && typeof data.drafts === 'object') {
         Object.entries(data.drafts as Record<string, string>).forEach(([key, code]) => {
           const [problemId, lang] = key.split('::');
-          if (problemId && (lang === 'java' || lang === 'python')) {
+          if (problemId && isProgrammingLanguage(lang)) {
             if (codeDraftService.getCodeDraft(problemId, lang) === null) {
               codeDraftService.saveCodeDraft(problemId, lang, code);
             }
@@ -751,7 +752,7 @@ class DatabaseService {
     return fullSub;
   }
 
-  public syncCodeDraft(userId: string | null | undefined, problemId: string, language: 'java' | 'python', code: string) {
+  public syncCodeDraft(userId: string | null | undefined, problemId: string, language: ProgrammingLanguage, code: string) {
     if (!userId || !isRemoteDbId(userId)) return;
     const timerKey = `${userId}::${problemId}::${language}`;
     const existingTimer = this.draftSyncTimers.get(timerKey);
@@ -767,7 +768,7 @@ class DatabaseService {
     this.draftSyncTimers.set(timerKey, timer);
   }
 
-  public deleteCodeDraft(userId: string | null | undefined, problemId: string, language: 'java' | 'python') {
+  public deleteCodeDraft(userId: string | null | undefined, problemId: string, language: ProgrammingLanguage) {
     if (!userId || !isRemoteDbId(userId)) return;
     void fetchBackendJson(
       `/api/users/${encodeURIComponent(userId)}/drafts?problemId=${encodeURIComponent(problemId)}&language=${encodeURIComponent(language)}`,

@@ -35,6 +35,12 @@ import { dbService, DbUser } from '../../services/databaseService';
 import { codeDraftService } from '../../services/codeDraftService';
 import { JudgeResponse, judgeService } from '../../services/judgeService';
 import { JudgeResultsPanel } from '../practice/JudgeResultsPanel';
+import {
+  ProgrammingLanguage,
+  getStarterCodeForLanguage,
+  isProgrammingLanguage,
+} from '../../utils/languageSupport';
+import { LanguageSelector } from '../common/LanguageSelector';
 
 const COMPANY_STORAGE_KEYS = {
   COMPANY: 'algoplay_company_selected',
@@ -79,9 +85,9 @@ export const CompanyPrepView: React.FC = () => {
   const [isAnimModalOpen, setIsAnimModalOpen] = useState<boolean>(false);
 
   // Coding Editor states
-  const [language, setLanguage] = useState<'java' | 'python'>(() => {
+  const [language, setLanguage] = useState<ProgrammingLanguage>(() => {
     const saved = codeDraftService.getStoredState<string>(COMPANY_STORAGE_KEYS.LANGUAGE, 'java');
-    return saved === 'python' ? 'python' : 'java';
+    return isProgrammingLanguage(saved) ? saved : 'java';
   });
   const [userCode, setUserCode] = useState<string>('');
   const [executing, setExecuting] = useState<boolean>(false);
@@ -126,11 +132,11 @@ export const CompanyPrepView: React.FC = () => {
     return allCompanyQuestions.filter((q) => userProgress.solvedProblemIds.includes(q.id)).length;
   }, [allCompanyQuestions, userProgress]);
 
-  const getInitialCodeFor = (question: CompanyQuestionItem | undefined, lang: 'java' | 'python') => {
+  const getInitialCodeFor = (question: CompanyQuestionItem | undefined, lang: ProgrammingLanguage) => {
     if (!question) return '';
     const savedDraft = codeDraftService.getCodeDraft(question.id, lang);
     if (savedDraft !== null) return savedDraft;
-    return lang === 'java' ? question.starterCode.java : question.starterCode.python;
+    return getStarterCodeForLanguage(question.starterCode, lang);
   };
 
   useEffect(() => {
@@ -168,7 +174,7 @@ export const CompanyPrepView: React.FC = () => {
     if (!activeQuestion) return;
     codeDraftService.clearCodeDraft(activeQuestion.id, language);
     dbService.deleteCodeDraft(user?.id, activeQuestion.id, language);
-    setUserCode(language === 'java' ? activeQuestion.starterCode.java : activeQuestion.starterCode.python);
+    setUserCode(getStarterCodeForLanguage(activeQuestion.starterCode, language));
   };
 
   // Open direct coding practice for any company question
@@ -197,7 +203,7 @@ export const CompanyPrepView: React.FC = () => {
     setIsAnimModalOpen(true);
   };
 
-  const handleSwitchLanguage = (lang: 'java' | 'python') => {
+  const handleSwitchLanguage = (lang: ProgrammingLanguage) => {
     setLanguage(lang);
     if (activeQuestion) {
       setUserCode(getInitialCodeFor(activeQuestion, lang));
@@ -491,31 +497,11 @@ export const CompanyPrepView: React.FC = () => {
               {/* Code Editor Container */}
               <div className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-3xl p-5 shadow-apple-sm flex flex-col justify-between">
                 {/* Editor Header Toolbar */}
-                <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800">
-                  <div className="flex items-center gap-1.5 bg-zinc-100 dark:bg-zinc-800 p-1 rounded-xl">
-                    <button
-                      onClick={() => handleSwitchLanguage('java')}
-                      className={`px-3 py-1 text-xs font-semibold rounded-lg transition-colors ${
-                        language === 'java'
-                          ? 'bg-white dark:bg-zinc-700 text-blue-600 dark:text-blue-400 shadow-sm'
-                          : 'text-zinc-600 dark:text-zinc-400'
-                      }`}
-                    >
-                      Java 21
-                    </button>
-                    <button
-                      onClick={() => handleSwitchLanguage('python')}
-                      className={`px-3 py-1 text-xs font-semibold rounded-lg transition-colors ${
-                        language === 'python'
-                          ? 'bg-white dark:bg-zinc-700 text-blue-600 dark:text-blue-400 shadow-sm'
-                          : 'text-zinc-600 dark:text-zinc-400'
-                      }`}
-                    >
-                      Python 3.10
-                    </button>
-                  </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-100 dark:border-zinc-800">
+                  <LanguageSelector value={language} onChange={handleSwitchLanguage} />
 
                   <button
+                    type="button"
                     onClick={handleResetCode}
                     title="Reset to company starter template"
                     className="p-1.5 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800"
