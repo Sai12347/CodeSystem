@@ -1,6 +1,8 @@
 # CodeSystem — Interactive DSA Learning & Multi-Language Coding Platform (MERN Stack)
 
 > A full-stack **MERN (MongoDB, Express.js, React.js, Node.js)** web application that helps students learn and practice Data Structures & Algorithms through interactive step-by-step visualizations, a 13-language coding practice arena with visible and hidden test cases, MongoDB-backed progress tracking, a public leaderboard, and a live Gemini AI DSA Tutor.
+>
+> **Live Demo:** [https://codesystem.onrender.com](https://codesystem.onrender.com)
 
 ---
 
@@ -201,11 +203,8 @@ docker compose up --build
 
 ### Running Automated Tests & Checks
 ```bash
-# Backend Express API, auth, validation & OnlineCompiler tests (Node built-in test runner)
-npm test --workspace=codesystem-backend
-
-# Frontend Vitest unit tests (language support, dry-run engine, auth/drafts, leaderboard)
-npm test --workspace=codesystem-frontend -- --exclude src/tests/localJudge.test.ts
+# Run all backend & frontend automated tests
+npm test
 
 # TypeScript type-check & production bundle build
 npm run lint
@@ -216,11 +215,11 @@ npm run build
 - **Backend (`backend/tests/api.test.js` & `backend/tests/onlineCompiler.test.js` — 13/13 passing):**
   - Health endpoint MERN metadata and CORS allowlist enforcement.
   - Registration (`201 Created`, duplicate `409 Conflict`, invalid email/username/password `400 Bad Request`) and login (`200 OK`, wrong password `401 Unauthorized`).
-  - `requireSelf` authorization (`401` unauthenticated, `403` cross-user access), bookmark list & toggle persistence, and strict 13-language submission allowlist (`400` on unsupported languages such as `cobol`).
+  - `requireSelf` authorization (`401` unauthenticated, `403` cross-user access), bookmark list & toggle persistence, safe `avatarUrl` validation, and strict 13-language submission & draft allowlist (`400` on unsupported languages such as `cobol`).
   - Public leaderboard sort order (`xp: -1, problemsSolved: -1`), limit of 20, zero sensitive fields (`email`/`passwordHash` excluded), and `500` error forwarding.
-  - OnlineCompiler HTTPS-only / SSRF host blocking, secret redaction on upstream errors, single-file harness bundling across languages, and 13-language judge health checks.
-- **Frontend (Vitest — 25/25 passing across 5 suites):**
-  - 13-language registry validation and idiomatic starter-code generation (`languageSupport.test.ts`).
+  - OnlineCompiler HTTPS-only host blocking, secret redaction on upstream errors, single-file harness bundling across languages, and 13-language judge health checks.
+- **Frontend (Vitest — 29/29 passing across 7 suites):**
+  - 13-language registry validation & starter generation (`languageSupport.test.ts`), balanced company tracks with 220–460 unique problems per company (`companyCatalog.test.ts`), and local judge execution (`localJudge.test.ts`).
   - Deterministic algorithm engine, auth & code draft persistence, leaderboard/bookmark API client tests, and dynamic dry-run validation across all 1,580 problems.
 - **TypeScript & Build:** `tsc --noEmit` and `vite build` pass with zero errors.
 
@@ -249,9 +248,10 @@ npm run build
 |---|---|
 | ![Practice Arena](docs/screenshots/practice.png) | ![Profile & Leaderboard](docs/screenshots/profile.png) |
 
-> **Demo & Repository Links:** Update with your public links before submitting:
+> **Live Deployment & Links:**
+> - **Live Demo URL:** [https://codesystem.onrender.com](https://codesystem.onrender.com)
+> - **Live API Health:** [https://codesystem.onrender.com/api/health](https://codesystem.onrender.com/api/health)
 > - **GitHub Repository:** `https://github.com/<your-username>/CodeSystem`
-> - **Live Demo URL:** `<your-deployed-url>`
 
 ---
 
