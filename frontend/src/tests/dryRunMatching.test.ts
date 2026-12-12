@@ -153,7 +153,7 @@ describe('Dynamic Dry-Run Question Matching', () => {
 
   it('generates valid, non-crashing, shape-accurate dry-runs across ALL 1,580 questions', () => {
     const dir = path.resolve(__dirname, '../data/problems');
-    const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json'));
+    const files = fs.readdirSync(dir).filter((f: string) => f.endsWith('.json'));
     let checked = 0;
 
     for (const file of files) {
