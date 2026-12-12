@@ -2,6 +2,7 @@ import bcrypt from 'bcryptjs';
 import { User } from '../models/User.js';
 import {
   SESSION_COOKIE_NAME,
+  getSessionCookieOptions,
   setSessionCookie,
   signSessionToken,
 } from '../middleware/authMiddleware.js';
@@ -225,7 +226,7 @@ export async function me(req, res) {
   });
 }
 
-export function logout(_req, res) {
-  res.clearCookie(SESSION_COOKIE_NAME, { path: '/' });
+export function logout(req, res) {
+  res.clearCookie(SESSION_COOKIE_NAME, getSessionCookieOptions(req));
   return res.json({ message: 'Logged out successfully' });
 }

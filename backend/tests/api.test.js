@@ -140,6 +140,22 @@ test('bookmark endpoints enforce auth/ownership and toggle MongoDB user bookmark
     });
     assert.equal(res.status, 400);
 
+    // Reject unsafe avatarUrl scheme in profile updates
+    res = await fetch(`http://127.0.0.1:${port}/api/users/${userId}/profile`, {
+      method: 'PUT',
+      headers: { ...authHeaders, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ avatarUrl: 'javascript:alert(1)' }),
+    });
+    assert.equal(res.status, 400);
+
+    // Reject unsupported language or unsafe problemId keys in code drafts
+    res = await fetch(`http://127.0.0.1:${port}/api/users/${userId}/drafts`, {
+      method: 'PUT',
+      headers: { ...authHeaders, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ problemId: 'two-sum', language: 'cobol', code: 'DISPLAY 1.' }),
+    });
+    assert.equal(res.status, 400);
+
     // Reject unverified email-only payload on /api/auth/google
     res = await fetch(`http://127.0.0.1:${port}/api/auth/google`, {
       method: 'POST',

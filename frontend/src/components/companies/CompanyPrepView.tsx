@@ -68,6 +68,11 @@ export const CompanyPrepView: React.FC = () => {
   });
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [visibleCount, setVisibleCount] = useState<number>(40);
+
+  useEffect(() => {
+    setVisibleCount(40);
+  }, [selectedCompany, selectedDifficulty, searchQuery]);
 
   // Active View Mode: 'CATALOG' or 'PRACTICE_IDE'
   const [viewMode, setViewMode] = useState<'CATALOG' | 'PRACTICE_IDE'>(() => {
@@ -622,7 +627,7 @@ export const CompanyPrepView: React.FC = () => {
             </div>
 
             <div className="divide-y divide-zinc-100 dark:divide-zinc-800/60 max-h-[620px] overflow-y-auto pr-1">
-              {filteredQuestions.map((q) => {
+              {filteredQuestions.slice(0, visibleCount).map((q) => {
                 const isItemSolved = userProgress.solvedProblemIds.includes(q.id);
 
                 return (
@@ -701,6 +706,17 @@ export const CompanyPrepView: React.FC = () => {
                   </div>
                 );
               })}
+              {visibleCount < filteredQuestions.length && (
+                <div className="pt-4 pb-2 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + 40)}
+                    className="px-5 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 text-xs font-semibold transition-colors"
+                  >
+                    Show more ({filteredQuestions.length - visibleCount} remaining)
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </>

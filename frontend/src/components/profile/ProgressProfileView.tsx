@@ -9,8 +9,8 @@ export const ProgressProfileView: React.FC = () => {
 
   if (!isLoggedIn || !user) {
     return (
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="p-10 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-apple-sm text-center flex flex-col items-center">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+        <div className="max-w-3xl mx-auto p-10 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 shadow-apple-sm text-center flex flex-col items-center">
           <div className="w-16 h-16 rounded-2xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center mb-5 shadow-sm">
             <GoogleLogo className="w-8 h-8" />
           </div>
@@ -28,6 +28,8 @@ export const ProgressProfileView: React.FC = () => {
             <span>Sign In / Create Account</span>
           </button>
         </div>
+
+        <LeaderboardCard />
       </div>
     );
   }

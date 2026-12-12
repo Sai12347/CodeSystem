@@ -75,6 +75,19 @@ export async function updateProfile(req, res, next) {
             return res.status(400).json({ error: `Invalid numeric value for ${key}.` });
           }
           updates[key] = key === 'completionPercentage' ? Math.min(100, val) : val;
+        } else if (key === 'avatarUrl') {
+          const urlStr = String(req.body[key]).trim();
+          if (urlStr && !urlStr.startsWith('/')) {
+            try {
+              const parsed = new URL(urlStr);
+              if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+                return res.status(400).json({ error: 'avatarUrl must use http(s) or a relative path.' });
+              }
+            } catch {
+              return res.status(400).json({ error: 'Invalid avatarUrl format.' });
+            }
+          }
+          updates[key] = urlStr;
         } else {
           updates[key] = String(req.body[key]).trim();
         }
@@ -190,14 +203,23 @@ export async function saveSubmission(req, res, next) {
 export async function saveDraft(req, res, next) {
   try {
     const { id } = req.params;
-    const { problemId, language, code } = req.body;
+    const problemId = typeof req.body.problemId === 'string' ? req.body.problemId.trim() : '';
+    const language = typeof req.body.language === 'string' ? req.body.language.trim().toLowerCase() : '';
+    const { code } = req.body;
     if (!isValidObjectId(id) || !problemId || !language) {
       return res.status(400).json({ error: 'Valid userId, problemId, and language are required.' });
+    }
+    if (!VALID_LANGUAGES.has(language)) {
+      return res.status(400).json({ error: `Unsupported draft language '${language}'.` });
+    }
+    if (/[.$]/.test(problemId)) {
+      return res.status(400).json({ error: 'Invalid problemId format.' });
     }
 
     const user = await User.findById(id);
     if (!user) return res.status(404).json({ error: 'User not found.' });
 
+    if (!user.codeDrafts) user.codeDrafts = new Map();
     const key = `${problemId}::${language}`;
     user.codeDrafts.set(key, String(code || ''));
     await user.save();
@@ -211,18 +233,23 @@ export async function saveDraft(req, res, next) {
 export async function deleteDraft(req, res, next) {
   try {
     const { id } = req.params;
-    const problemId = String(req.query.problemId || '');
-    const language = String(req.query.language || '');
+    const problemId = String(req.query.problemId || '').trim();
+    const language = String(req.query.language || '').trim().toLowerCase();
     if (!isValidObjectId(id) || !problemId || !language) {
       return res.status(400).json({ error: 'Valid userId, problemId, and language are required.' });
+    }
+    if (!VALID_LANGUAGES.has(language)) {
+      return res.status(400).json({ error: `Unsupported draft language '${language}'.` });
     }
 
     const user = await User.findById(id);
     if (!user) return res.status(404).json({ error: 'User not found.' });
 
     const key = `${problemId}::${language}`;
-    user.codeDrafts.delete(key);
-    await user.save();
+    if (user.codeDrafts) {
+      user.codeDrafts.delete(key);
+      await user.save();
+    }
 
     return res.json({ ok: true });
   } catch (err) {

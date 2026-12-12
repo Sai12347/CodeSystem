@@ -1,10 +1,13 @@
+import crypto from 'node:crypto';
 import jwt from 'jsonwebtoken';
 import { User } from '../models/User.js';
 
 export const SESSION_COOKIE_NAME = 'codesystem_session';
 
+const EPHEMERAL_JWT_SECRET = crypto.randomBytes(32).toString('hex');
+
 export function getJwtSecret() {
-  return process.env.JWT_SECRET || 'codesystem-mern-dev-secret-change-me';
+  return process.env.JWT_SECRET || EPHEMERAL_JWT_SECRET;
 }
 
 export function signSessionToken(user) {
@@ -15,17 +18,23 @@ export function signSessionToken(user) {
   );
 }
 
-export function setSessionCookie(res, token) {
+export function getSessionCookieOptions(req) {
   const isHttps =
-    res.req?.secure ||
-    res.req?.headers?.['x-forwarded-proto'] === 'https' ||
+    req?.secure ||
+    req?.headers?.['x-forwarded-proto'] === 'https' ||
     process.env.NODE_ENV === 'production';
-  res.cookie(SESSION_COOKIE_NAME, token, {
+  return {
     httpOnly: true,
     sameSite: isHttps ? 'none' : 'lax',
     secure: Boolean(isHttps),
-    maxAge: 30 * 24 * 60 * 60 * 1000,
     path: '/',
+  };
+}
+
+export function setSessionCookie(res, token) {
+  res.cookie(SESSION_COOKIE_NAME, token, {
+    ...getSessionCookieOptions(res.req),
+    maxAge: 30 * 24 * 60 * 60 * 1000,
   });
 }
 

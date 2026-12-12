@@ -15,10 +15,13 @@ services:
     environment:
       - PORT=8080
       - MONGODB_URI=mongodb://mongodb:27017/codesystem
-      - JWT_SECRET=${JWT_SECRET:-codesystem-docker-secret}
+      - JWT_SECRET=${JWT_SECRET:-}
       - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
-      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-4-hydrogen}
+      - ONLINECOMPILER_API_KEY=${ONLINECOMPILER_API_KEY:-}
+      - ONLINECOMPILER_API_URL=${ONLINECOMPILER_API_URL:-https://api.onlinecompiler.io/api/run-code-sync/}
+      - JUDGE_EXECUTION_MODE=${JUDGE_EXECUTION_MODE:-auto}
       - CORS_ORIGINS=http://localhost:3000
     depends_on:
       - mongodb
