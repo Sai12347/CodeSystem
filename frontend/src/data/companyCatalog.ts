@@ -1,4 +1,4 @@
-import { Difficulty, QuestionItem, getAllQuestions } from './questionBank';
+import { Difficulty, QuestionItem, loadAllQuestions } from './questionBank';
 
 export type CompanyName =
   | 'Google'
@@ -76,6 +76,14 @@ const COMPANY_TARGET_COUNTS: Record<CompanyName, number> = {
 
 const COMPANY_QUESTIONS_CACHE: Partial<Record<CompanyName, CompanyQuestionItem[]>> = {};
 
+export function getCompanyQuestionCount(company: CompanyName): number {
+  return COMPANY_TARGET_COUNTS[company];
+}
+
+export function getCachedQuestionsForCompany(company: CompanyName): CompanyQuestionItem[] | null {
+  return COMPANY_QUESTIONS_CACHE[company] ?? null;
+}
+
 function stableHash(input: string): number {
   let hash = 2166136261;
   for (let i = 0; i < input.length; i++) {
@@ -152,9 +160,9 @@ function mapCompanyProblem(company: CompanyName, problem: QuestionItem, number: 
   };
 }
 
-export function getQuestionsForCompany(company: CompanyName): CompanyQuestionItem[] {
+export async function loadQuestionsForCompany(company: CompanyName): Promise<CompanyQuestionItem[]> {
   if (!COMPANY_QUESTIONS_CACHE[company]) {
-    const allQuestions = getAllQuestions();
+    const allQuestions = await loadAllQuestions();
     const targetCount = COMPANY_TARGET_COUNTS[company];
     const usedSlugs = new Set<string>();
 

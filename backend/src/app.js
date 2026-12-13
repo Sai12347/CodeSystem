@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
+import helmet from 'helmet';
+import { rateLimit } from 'express-rate-limit';
 import mongoose from 'mongoose';
 import authRoutes from './routes/authRoutes.js';
 import userRoutes from './routes/userRoutes.js';
@@ -17,9 +19,33 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..', '..');
 const frontendDistDir = path.join(repoRoot, 'frontend', 'dist');
 
-export function createApp() {
+function createJsonRateLimiter({ windowMs, limit, message }) {
+  return rateLimit({
+    windowMs,
+    limit,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    handler: (_req, res) => {
+      res.status(429).json({
+        error: message,
+      });
+    },
+  });
+}
+
+export function createApp(options = {}) {
   const app = express();
   app.set('trust proxy', 1);
+
+  app.use(
+    helmet({
+      // Allow SPA inline module scripts, Google Sign-In popup, and preview iframe embedding
+      contentSecurityPolicy: false,
+      crossOriginEmbedderPolicy: false,
+      crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
+      frameguard: false,
+    })
+  );
 
   const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:3000,http://127.0.0.1:3000')
     .split(',')
@@ -59,30 +85,61 @@ export function createApp() {
       return callback(null, { origin: false });
     })
   );
-  app.use(express.json({ limit: '2mb' }));
+
+  app.use(express.json({ limit: '100kb' }));
   app.use(cookieParser());
 
+  const rateLimits = options.rateLimits || {};
+
+  const globalApiLimiter = createJsonRateLimiter({
+    windowMs: rateLimits.global?.windowMs ?? 15 * 60 * 1000,
+    limit: rateLimits.global?.limit ?? 100,
+    message: 'Too many requests from this IP. Please try again in 15 minutes.',
+  });
+
+  const authLimiter = createJsonRateLimiter({
+    windowMs: rateLimits.auth?.windowMs ?? 15 * 60 * 1000,
+    limit: rateLimits.auth?.limit ?? 10,
+    message: 'Too many authentication attempts. Please wait 15 minutes before trying again.',
+  });
+
+  const aiTutorLimiter = createJsonRateLimiter({
+    windowMs: rateLimits.aiTutor?.windowMs ?? 60 * 1000,
+    limit: rateLimits.aiTutor?.limit ?? 10,
+    message: 'AI Tutor rate limit exceeded (10 requests per minute). Please wait a moment.',
+  });
+
+  const judgeLimiter = createJsonRateLimiter({
+    windowMs: rateLimits.judge?.windowMs ?? 60 * 1000,
+    limit: rateLimits.judge?.limit ?? 20,
+    message: 'Code execution rate limit exceeded (20 requests per minute). Please wait a moment.',
+  });
+
   app.get('/api/health', (_req, res) => {
-    const dbStatus =
+    const mongoStatus =
       mongoose.connection.readyState === 1
         ? 'connected'
         : isInMemoryFallbackActive()
-          ? 'in-memory'
+          ? 'memory-fallback'
           : 'disconnected';
     res.json({
       ok: true,
       stack: 'MERN (MongoDB + Express.js + React.js + Node.js)',
-      database: dbStatus,
+      mongo: mongoStatus,
+      database: mongoStatus === 'memory-fallback' ? 'in-memory' : mongoStatus,
       geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
       googleConfigured: Boolean(process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID),
     });
   });
 
-  app.use('/api/auth', authRoutes);
+  app.use('/api', globalApiLimiter);
+
+  app.use('/api/auth', authLimiter, authRoutes);
   app.use('/api/users', userRoutes);
+  app.use('/api/ai-tutor/explain', aiTutorLimiter);
   app.use('/api/ai-tutor', aiTutorRoutes);
   app.use('/api/leaderboard', leaderboardRoutes);
-  app.use('/api/judge', judgeRoutes);
+  app.use('/api/judge', judgeLimiter, judgeRoutes);
 
   app.use('/api/*', (_req, res) => {
     res.status(404).json({ error: 'API route not found.' });

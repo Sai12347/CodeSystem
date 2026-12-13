@@ -2,7 +2,8 @@ export interface OnlineCompilerConfig {
   configured: boolean;
   apiKey: string;
   apiUrl: string;
-  mode: 'auto' | 'onlinecompiler' | 'local';
+  mode: 'auto' | 'onlinecompiler' | 'remote-only' | 'local';
+  localDisabled: boolean;
   compilers: Record<string, string>;
 }
 

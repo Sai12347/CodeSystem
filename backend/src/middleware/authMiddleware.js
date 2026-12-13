@@ -75,28 +75,45 @@ export async function requireSelf(req, res, next) {
 }
 
 export function errorHandler(err, req, res, _next) {
+  if (err?.type === 'entity.too.large' || err?.status === 413) {
+    return res.status(413).json({
+      error: 'Request payload is too large. Maximum allowed size is 100 KB.',
+    });
+  }
+  if (err?.type === 'entity.parse.failed' || (err instanceof SyntaxError && err.status === 400)) {
+    return res.status(400).json({
+      error: 'Invalid JSON request body.',
+      details: [{ field: 'body', message: 'Request body must be valid JSON.' }],
+    });
+  }
   console.error('Express API Error:', err);
   if (
     err.name === 'MongooseError' ||
     err.name === 'MongoNetworkError' ||
     (typeof err.message === 'string' && err.message.includes('buffering timed out'))
   ) {
-    console.warn('[CodeSystem] Database offline — returning fallback response');
-    if (req.method === 'GET') {
-      return res.json(req.path.endsWith('s') || req.path.endsWith('s/') ? [] : {});
-    }
-    return res.status(503).json({ error: 'Service temporarily unavailable (database offline)' });
+    console.warn('[CodeSystem] Database offline — returning 503 response');
+    return res.status(503).json({ error: 'Service temporarily unavailable (database offline).' });
   }
   if (err.name === 'ValidationError') {
-    const messages = Object.values(err.errors).map((e) => e.message);
-    return res.status(400).json({ error: messages.join(', ') });
+    const details = Object.entries(err.errors).map(([field, e]) => ({
+      field,
+      message: e.message,
+    }));
+    return res.status(400).json({
+      error: details.map((d) => d.message).join(', '),
+      details,
+    });
   }
   if (err.code === 11000) {
     const field = Object.keys(err.keyPattern || err.keyValue || {})[0] || 'field';
     return res.status(409).json({ error: `Duplicate value for ${field}.` });
   }
   if (err.name === 'CastError') {
-    return res.status(400).json({ error: 'Invalid resource ID format.' });
+    return res.status(400).json({
+      error: 'Invalid resource ID format.',
+      details: [{ field: err.path || 'id', message: 'Invalid resource ID format.' }],
+    });
   }
   const status = err.status || 500;
   return res.status(status).json({ error: err.message || 'Internal server error' });

@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { TOP_MNCS, getQuestionsForCompany } from '../data/companyCatalog';
+import { TOP_MNCS, loadQuestionsForCompany } from '../data/companyCatalog';
 
 describe('companyCatalog', () => {
-  it('gives every company strictly more than 200 and fewer than 500 unique questions', () => {
+  it('gives every company strictly more than 200 and fewer than 500 unique questions', async () => {
     for (const company of TOP_MNCS) {
-      const questions = getQuestionsForCompany(company.name);
+      const questions = await loadQuestionsForCompany(company.name);
       expect(questions.length, `${company.name} should have > 200 questions`).toBeGreaterThan(200);
       expect(questions.length, `${company.name} should have < 500 questions`).toBeLessThan(500);
 

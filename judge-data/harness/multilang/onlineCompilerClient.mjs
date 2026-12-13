@@ -74,8 +74,14 @@ export function validateOnlineCompilerUrl(rawUrl) {
 
 export function getOnlineCompilerConfig(env = process.env) {
   const apiKey = typeof env.ONLINECOMPILER_API_KEY === 'string' ? env.ONLINECOMPILER_API_KEY.trim() : '';
-  const modeRaw = typeof env.JUDGE_EXECUTION_MODE === 'string' ? env.JUDGE_EXECUTION_MODE.trim().toLowerCase() : 'auto';
-  const mode = modeRaw === 'onlinecompiler' || modeRaw === 'local' ? modeRaw : 'auto';
+  const rawEnvMode = typeof env.JUDGE_EXECUTION_MODE === 'string' ? env.JUDGE_EXECUTION_MODE.trim().toLowerCase() : '';
+  const isProd = typeof env.NODE_ENV === 'string' && env.NODE_ENV.trim().toLowerCase() === 'production';
+  let mode;
+  if (rawEnvMode === 'remote-only' || rawEnvMode === 'onlinecompiler' || rawEnvMode === 'local' || rawEnvMode === 'auto') {
+    mode = rawEnvMode;
+  } else {
+    mode = isProd ? 'remote-only' : 'auto';
+  }
   const apiUrl = env.ONLINECOMPILER_API_URL ? env.ONLINECOMPILER_API_URL.trim() : DEFAULT_API_URL;
   let overrides = {};
   if (env.ONLINECOMPILER_COMPILERS_JSON) {
@@ -91,6 +97,7 @@ export function getOnlineCompilerConfig(env = process.env) {
     apiKey,
     apiUrl,
     mode,
+    localDisabled: mode === 'remote-only' || mode === 'onlinecompiler',
     compilers: { ...DEFAULT_ONLINECOMPILER_IDS, ...overrides },
   };
 }

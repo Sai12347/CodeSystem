@@ -16,7 +16,7 @@ import { AlgorithmId } from '../../types/algorithm';
 import { useVisualizer } from '../../context/VisualizerContext';
 import { ActiveTab } from '../common/Navbar';
 import { COMPLETE_30_DSA_TOPICS, DsaTopicMeta } from '../../data/dsaTopicsCatalog';
-import { getAvailableQuestionTopicIds, getQuestionsForTopic, getTotalQuestionsCount } from '../../data/questionBank';
+import { getAvailableQuestionTopicIds, getQuestionCountForTopic, getTotalQuestionsCount } from '../../data/questionBank';
 
 interface LearnCatalogViewProps {
   onNavigate: (tab: ActiveTab) => void;
@@ -155,7 +155,7 @@ export const LearnCatalogView: React.FC<LearnCatalogViewProps> = ({ onNavigate, 
               {/* Card Footer: Question Count & Action Buttons */}
               <div className="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-                  {getQuestionsForTopic(topic.id).length} Questions
+                  {getQuestionCountForTopic(topic.id)} Questions
                 </span>
 
                 <div className="flex items-center gap-2">

@@ -233,8 +233,9 @@ export async function saveDraft(req, res, next) {
 export async function deleteDraft(req, res, next) {
   try {
     const { id } = req.params;
-    const problemId = String(req.query.problemId || '').trim();
-    const language = String(req.query.language || '').trim().toLowerCase();
+    const sourceQuery = req.validatedQuery || req.query || {};
+    const problemId = String(sourceQuery.problemId || '').trim();
+    const language = String(sourceQuery.language || '').trim().toLowerCase();
     if (!isValidObjectId(id) || !problemId || !language) {
       return res.status(400).json({ error: 'Valid userId, problemId, and language are required.' });
     }

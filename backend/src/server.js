@@ -16,10 +16,27 @@ dotenv.config({ path: path.join(__dirname, '..', '.env') });
 
 const PORT = Number(process.env.PORT || 3000);
 
-async function start() {
-  const conn = await connectDatabase(process.env.MONGODB_URI);
+export async function initializeDatabase(options = {}) {
+  const nodeEnv = (options.nodeEnv ?? process.env.NODE_ENV ?? 'development').trim().toLowerCase();
+  const conn = await connectDatabase(options.mongoUri ?? process.env.MONGODB_URI, {
+    nodeEnv,
+    serverSelectionTimeoutMS: options.serverSelectionTimeoutMS,
+  });
   if (!conn) {
+    if (nodeEnv === 'production') {
+      throw new Error('MongoDB connection is required in production.');
+    }
     enableInMemoryFallback();
+  }
+  return conn;
+}
+
+async function start() {
+  try {
+    await initializeDatabase();
+  } catch (err) {
+    console.error('[CodeSystem] Fatal startup error:', err instanceof Error ? err.message : err);
+    process.exit(1);
   }
 
   const app = createApp();
@@ -44,4 +61,9 @@ async function start() {
   });
 }
 
-start();
+const isEntryPoint =
+  process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isEntryPoint) {
+  start();
+}

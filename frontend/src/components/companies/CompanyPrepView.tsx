@@ -27,7 +27,9 @@ import {
   CompanyName,
   CompanyMeta,
   CompanyQuestionItem,
-  getQuestionsForCompany,
+  getCachedQuestionsForCompany,
+  getCompanyQuestionCount,
+  loadQuestionsForCompany,
 } from '../../data/companyCatalog';
 import { QuestionAnimationModal } from '../practice/QuestionAnimationModal';
 import { useUser } from '../../context/UserContext';
@@ -111,8 +113,34 @@ export const CompanyPrepView: React.FC = () => {
     return TOP_MNCS.find((c) => c.name === selectedCompany) || TOP_MNCS[0];
   }, [selectedCompany]);
 
-  const allCompanyQuestions = useMemo(() => {
-    return getQuestionsForCompany(selectedCompany);
+  const [allCompanyQuestions, setAllCompanyQuestions] = useState<CompanyQuestionItem[]>(
+    () => getCachedQuestionsForCompany(selectedCompany) ?? []
+  );
+  const [loadingCompany, setLoadingCompany] = useState<boolean>(
+    () => getCachedQuestionsForCompany(selectedCompany) === null
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    const cached = getCachedQuestionsForCompany(selectedCompany);
+    if (cached) {
+      setAllCompanyQuestions(cached);
+      setLoadingCompany(false);
+      return;
+    }
+    setLoadingCompany(true);
+    void loadQuestionsForCompany(selectedCompany).then((loaded) => {
+      if (cancelled) return;
+      setAllCompanyQuestions(loaded);
+      setLoadingCompany(false);
+      setActiveQuestionId((prev) => {
+        if (prev && loaded.some((q) => q.id === prev)) return prev;
+        return loaded[0]?.id || '';
+      });
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [selectedCompany]);
 
   // Filter questions
@@ -264,7 +292,9 @@ export const CompanyPrepView: React.FC = () => {
   };
 
   // Navigate to next or previous question
-  const currentIndex = filteredQuestions.findIndex((q) => q.id === activeQuestion.id);
+  const currentIndex = activeQuestion
+    ? filteredQuestions.findIndex((q) => q.id === activeQuestion.id)
+    : -1;
   const handlePrevQuestion = () => {
     if (currentIndex > 0) {
       handleOpenPracticeForQuestion(filteredQuestions[currentIndex - 1]);
@@ -323,10 +353,12 @@ export const CompanyPrepView: React.FC = () => {
                 onClick={() => {
                   setSelectedCompany(c.name);
                   setSelectedDifficulty('All');
-                  const firstQ = getQuestionsForCompany(c.name)[0];
-                  if (firstQ) {
-                    setActiveQuestionId(firstQ.id);
-                    setUserCode(getInitialCodeFor(firstQ, language));
+                  const cached = getCachedQuestionsForCompany(c.name);
+                  if (cached && cached[0]) {
+                    setActiveQuestionId(cached[0].id);
+                    setUserCode(getInitialCodeFor(cached[0], language));
+                  } else {
+                    setActiveQuestionId('');
                   }
                 }}
                 className={`p-3.5 rounded-2xl border text-left flex items-center gap-3 transition-all ${
@@ -344,7 +376,7 @@ export const CompanyPrepView: React.FC = () => {
                   </h3>
                   <div className="flex items-center gap-1.5 mt-0.5">
                     <span className="text-[10px] font-semibold text-blue-600 dark:text-blue-400">
-                      {getQuestionsForCompany(c.name).length} Qs
+                      {getCompanyQuestionCount(c.name)} Qs
                     </span>
                   </div>
                 </div>
@@ -605,6 +637,12 @@ export const CompanyPrepView: React.FC = () => {
 
           {/* Question List Table */}
           <div className="bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800/80 rounded-3xl p-5 shadow-apple-sm space-y-3">
+            {loadingCompany && allCompanyQuestions.length === 0 ? (
+              <div className="py-12 text-center text-xs text-zinc-500 dark:text-zinc-400 animate-pulse" role="status">
+                Loading {companyMeta.name} curated problems...
+              </div>
+            ) : (
+            <>
             <div className="flex items-center justify-between pb-3 border-b border-zinc-100 dark:border-zinc-800 text-xs font-bold text-zinc-500">
               <span>
                 {companyMeta.name} Questions ({filteredQuestions.length} Found) — Click Solve on Any Question
@@ -718,6 +756,8 @@ export const CompanyPrepView: React.FC = () => {
                 </div>
               )}
             </div>
+            </>
+            )}
           </div>
         </>
       )}

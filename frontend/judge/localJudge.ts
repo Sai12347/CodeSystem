@@ -24,6 +24,9 @@ const SUPPORTED_LANGUAGES = new Set([
 type Json = any;
 
 const MAX_CODE_BYTES = 65_536;
+const MAX_OUTPUT_BYTES = 64 * 1024;
+const MAX_KILL_OUTPUT_BYTES = 1024 * 1024;
+const MAX_RESULTS_FILE_BYTES = 2 * 1024 * 1024;
 const COMPILE_TIMEOUT_MS = 30_000;
 const RUN_TIMEOUT_MS = 12_000;
 const PER_TEST_LIMIT_MS = 2_500;
@@ -53,6 +56,10 @@ function run(cmd: string, args: string[], cwd: string, timeoutMs: number, env?: 
   return new Promise((resolve) => {
     let stdout = '';
     let stderr = '';
+    let stdoutBytes = 0;
+    let stderrBytes = 0;
+    let totalOutputBytes = 0;
+    let outputLimitExceeded = false;
     let settled = false;
     let child;
     try {
@@ -67,8 +74,38 @@ function run(cmd: string, args: string[], cwd: string, timeoutMs: number, env?: 
       child.kill('SIGKILL');
       resolve({ code: null, timedOut: true, stdout, stderr });
     }, timeoutMs);
-    child.stdout.on('data', (d: Buffer) => { if (stdout.length < 16_384) stdout += d.toString('utf8'); });
-    child.stderr.on('data', (d: Buffer) => { if (stderr.length < 16_384) stderr += d.toString('utf8'); });
+    const appendChunk = (chunk: Buffer, stream: 'stdout' | 'stderr') => {
+      totalOutputBytes += chunk.length;
+      if (totalOutputBytes > MAX_KILL_OUTPUT_BYTES && !settled) {
+        outputLimitExceeded = true;
+        settled = true;
+        clearTimeout(timer);
+        child.kill('SIGKILL');
+        resolve({
+          code: null,
+          timedOut: false,
+          stdout,
+          stderr: `${stderr}\nOutput limit exceeded (${MAX_OUTPUT_BYTES} bytes max).`.trim(),
+          error: 'Output limit exceeded.',
+        });
+        return;
+      }
+      if (stream === 'stdout') {
+        if (stdoutBytes < MAX_OUTPUT_BYTES) {
+          const remaining = MAX_OUTPUT_BYTES - stdoutBytes;
+          stdout += chunk.subarray(0, remaining).toString('utf8');
+          stdoutBytes += Math.min(chunk.length, remaining);
+        }
+      } else {
+        if (stderrBytes < MAX_OUTPUT_BYTES) {
+          const remaining = MAX_OUTPUT_BYTES - stderrBytes;
+          stderr += chunk.subarray(0, remaining).toString('utf8');
+          stderrBytes += Math.min(chunk.length, remaining);
+        }
+      }
+    };
+    child.stdout.on('data', (d: Buffer) => appendChunk(d, 'stdout'));
+    child.stderr.on('data', (d: Buffer) => appendChunk(d, 'stderr'));
     child.on('error', (e: Error) => {
       if (settled) return;
       settled = true;
@@ -76,7 +113,7 @@ function run(cmd: string, args: string[], cwd: string, timeoutMs: number, env?: 
       resolve({ code: null, timedOut: false, stdout, stderr, error: e.message });
     });
     child.on('close', (code: number | null) => {
-      if (settled) return;
+      if (settled || outputLimitExceeded) return;
       settled = true;
       clearTimeout(timer);
       resolve({ code, timedOut: false, stdout, stderr });
@@ -300,14 +337,15 @@ export class LocalJudge {
   health(): Json {
     this.loadBank();
     const oc = getOnlineCompilerConfig();
+    const localDisabled = Boolean(oc.localDisabled || oc.mode === 'remote-only' || oc.mode === 'onlinecompiler');
     const remoteEnabled = oc.configured && oc.mode !== 'local';
-    const javaAvailable = this.isJavaAvailable() || remoteEnabled;
-    const pythonAvailable = this.resolvePython() !== null || remoteEnabled;
-    const cppAvailable = this.isCppAvailable() || remoteEnabled;
-    const cAvailable = this.isCAvailable() || remoteEnabled;
-    const javascriptAvailable = this.isNodeAvailable() || remoteEnabled;
+    const javaAvailable = (!localDisabled && this.isJavaAvailable()) || remoteEnabled;
+    const pythonAvailable = (!localDisabled && this.resolvePython() !== null) || remoteEnabled;
+    const cppAvailable = (!localDisabled && this.isCppAvailable()) || remoteEnabled;
+    const cAvailable = (!localDisabled && this.isCAvailable()) || remoteEnabled;
+    const javascriptAvailable = (!localDisabled && this.isNodeAvailable()) || remoteEnabled;
     const typescriptAvailable = javascriptAvailable || remoteEnabled;
-    const goAvailable = this.isGoAvailable() || remoteEnabled;
+    const goAvailable = (!localDisabled && this.isGoAvailable()) || remoteEnabled;
     const rustAvailable = remoteEnabled;
     const csharpAvailable = remoteEnabled;
     const kotlinAvailable = remoteEnabled;
@@ -316,9 +354,13 @@ export class LocalJudge {
     const phpAvailable = remoteEnabled;
     return {
       status: 'UP',
-      engine: remoteEnabled
-        ? (oc.mode === 'onlinecompiler' ? 'onlinecompiler-cloud' : 'local+onlinecompiler')
-        : 'local-dev-judge',
+      executionMode: oc.mode,
+      localExecutionDisabled: localDisabled,
+      engine: localDisabled
+        ? (remoteEnabled ? 'onlinecompiler-cloud' : 'remote-only-unconfigured')
+        : remoteEnabled
+          ? 'local+onlinecompiler'
+          : 'local-dev-judge',
       onlineCompilerConfigured: oc.configured,
       loadedProblems: this.bank.size,
       totalVisibleTests: this.visibleTests,
@@ -408,9 +450,17 @@ export class LocalJudge {
     if (!tests.length) return fail('RUNTIME_ERROR', 'No test cases configured for problem.');
 
     const oc = getOnlineCompilerConfig();
-    const localAvailable = this.isLocalLanguageAvailable(language);
+    const localDisabled = Boolean(oc.localDisabled || oc.mode === 'remote-only' || oc.mode === 'onlinecompiler');
+    const localAvailable = !localDisabled && this.isLocalLanguageAvailable(language);
     const useOnlineCompiler =
-      oc.configured && (oc.mode === 'onlinecompiler' || (oc.mode === 'auto' && !localAvailable));
+      oc.configured && (localDisabled || (oc.mode === 'auto' && !localAvailable));
+
+    if (localDisabled && !oc.configured) {
+      return fail(
+        'RUNTIME_ERROR',
+        'Local code execution is disabled in remote-only mode. Configure ONLINECOMPILER_API_KEY on the server to run code remotely.'
+      );
+    }
 
     if (!useOnlineCompiler && !localAvailable) {
       return fail(
@@ -606,6 +656,10 @@ export class LocalJudge {
 function readResults(p: string): Map<string, Json> {
   const map = new Map<string, Json>();
   if (!existsSync(p)) return map;
+  const stats = statSync(p);
+  if (stats.size > MAX_RESULTS_FILE_BYTES) {
+    return map;
+  }
   for (const line of readFileSync(p, 'utf8').split(/\r?\n/)) {
     const s = line.trim();
     if (!s) continue;

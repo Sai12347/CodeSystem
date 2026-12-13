@@ -22,7 +22,9 @@ import {
 import { useUser } from '../../context/UserContext';
 import {
   QuestionItem,
-  getQuestionsForTopic,
+  getCachedQuestionsForTopic,
+  getQuestionCountForTopic,
+  loadQuestionsForTopic,
   getAvailableQuestionTopicIds,
   getTotalQuestionsCount,
 } from '../../data/questionBank';
@@ -68,19 +70,42 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Loaded questions for current selected topic
-  const topicQuestions = useMemo(() => {
-    return getQuestionsForTopic(selectedTopicId);
-  }, [selectedTopicId]);
+  // Loaded questions for current selected topic (lazy-loaded JSON per topic)
+  const [topicQuestions, setTopicQuestions] = useState<QuestionItem[]>(() =>
+    getCachedQuestionsForTopic(selectedTopicId)
+  );
+  const [loadingTopic, setLoadingTopic] = useState<boolean>(
+    () => getCachedQuestionsForTopic(selectedTopicId).length === 0
+  );
 
   // Selected Question State: restore last active question on refresh
   const [activeQuestionId, setActiveQuestionId] = useState<string>(() => {
     const saved = codeDraftService.getStoredState<string>(STORAGE_KEYS.QUESTION, '');
-    if (saved && topicQuestions.some((q) => q.id === saved)) {
-      return saved;
-    }
-    return topicQuestions[0]?.id || 'arrays_q_1';
+    return saved || '';
   });
+
+  useEffect(() => {
+    let cancelled = false;
+    const cached = getCachedQuestionsForTopic(selectedTopicId);
+    if (cached.length > 0) {
+      setTopicQuestions(cached);
+      setLoadingTopic(false);
+      return;
+    }
+    setLoadingTopic(true);
+    void loadQuestionsForTopic(selectedTopicId).then((loaded) => {
+      if (cancelled) return;
+      setTopicQuestions(loaded);
+      setLoadingTopic(false);
+      setActiveQuestionId((prev) => {
+        if (prev && loaded.some((q) => q.id === prev)) return prev;
+        return loaded[0]?.id || '';
+      });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedTopicId]);
 
   // Filter questions based on difficulty & search
   const filteredQuestions = useMemo(() => {
@@ -168,7 +193,7 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
       if (mounted) setJudgeHealth(health);
     };
     void refreshJudgeHealth();
-    const timer = window.setInterval(refreshJudgeHealth, 15000);
+    const timer = window.setInterval(refreshJudgeHealth, 60000);
     return () => {
       mounted = false;
       window.clearInterval(timer);
@@ -238,14 +263,15 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
   const handleRunTests = async (submit: boolean) => {
     if (!activeQuestion) return;
 
-    // Require Google login before submitting code
-    if (submit && !isLoggedIn) {
-      // Ensure latest typed code is saved before opening login
+    // Require authentication before executing code on /api/judge/run or /api/judge/submit
+    if (!isLoggedIn) {
       codeDraftService.saveCodeDraft(activeQuestion.id, language, userCode);
       openAuthModal({
-        reason: 'Sign in with Google or your account to submit your solution and save your progress. Your typed code is safely preserved.',
+        reason: submit
+          ? 'Sign in with Google or your account to submit your solution and save your progress. Your typed code is safely preserved.'
+          : 'Sign in with Google or your account to run your code on the judge. Your typed code is safely preserved.',
         onSuccess: (loggedInUser) => {
-          void executeRunOrSubmit(true, loggedInUser);
+          void executeRunOrSubmit(submit, loggedInUser);
         },
       });
       return;
@@ -285,7 +311,7 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
     }
   };
   const currentTopic = practiceTopics.find((t) => t.id === selectedTopicId) || practiceTopics[0];
-  const currentTopicQuestionCount = getQuestionsForTopic(currentTopic.id).length;
+  const currentTopicQuestionCount = getQuestionCountForTopic(currentTopic.id);
   const totalAllQuestions = getTotalQuestionsCount();
 
   return (
@@ -326,13 +352,13 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-2 pt-2 max-h-56 overflow-y-auto pr-1">
           {practiceTopics.map((topic) => {
             const isSelected = selectedTopicId === topic.id;
-            const topicQuestionCount = getQuestionsForTopic(topic.id).length;
+            const topicQuestionCount = getQuestionCountForTopic(topic.id);
             return (
               <button
                 key={topic.id}
                 onClick={() => {
                   setSelectedTopicId(topic.id);
-                  const firstQ = getQuestionsForTopic(topic.id)[0];
+                  const firstQ = getCachedQuestionsForTopic(topic.id)[0];
                   if (firstQ) handleSelectQuestion(firstQ);
                 }}
                 className={`p-2.5 rounded-2xl border text-left flex flex-col justify-between transition-all ${
@@ -422,7 +448,11 @@ export const PracticeArenaView: React.FC<{ initialTopicId?: string }> = ({ initi
             </div>
 
             <div className="max-h-56 overflow-y-auto space-y-1.5 pr-1">
-              {filteredQuestions.map((q) => {
+              {loadingTopic && filteredQuestions.length === 0 ? (
+                <div className="py-6 text-center text-xs text-zinc-500 dark:text-zinc-400 animate-pulse" role="status">
+                  Loading {currentTopic.name.replace(/^\d+\.\s*/, '')} problems...
+                </div>
+              ) : filteredQuestions.map((q) => {
                 const isSelected = q.id === activeQuestion?.id;
                 const isItemSolved = userProgress.solvedProblemIds.includes(q.id);
 

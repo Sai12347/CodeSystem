@@ -13,6 +13,7 @@ services:
     ports:
       - "8080:8080"
     environment:
+      - NODE_ENV=production
       - PORT=8080
       - MONGODB_URI=mongodb://mongodb:27017/codesystem
       - JWT_SECRET=${JWT_SECRET:-}
@@ -21,7 +22,7 @@ services:
       - GEMINI_MODEL=${GEMINI_MODEL:-gemini-4-hydrogen}
       - ONLINECOMPILER_API_KEY=${ONLINECOMPILER_API_KEY:-}
       - ONLINECOMPILER_API_URL=${ONLINECOMPILER_API_URL:-https://api.onlinecompiler.io/api/run-code-sync/}
-      - JUDGE_EXECUTION_MODE=${JUDGE_EXECUTION_MODE:-auto}
+      - JUDGE_EXECUTION_MODE=${JUDGE_EXECUTION_MODE:-remote-only}
       - CORS_ORIGINS=http://localhost:3000
     depends_on:
       - mongodb

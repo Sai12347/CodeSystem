@@ -72,7 +72,11 @@ async function postJudge(
   try {
     response = await fetch(`${API_BASE}${endpoint}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Requested-With': 'XMLHttpRequest',
+      },
       body: JSON.stringify({ problemId, language, code }),
     });
   } catch {
@@ -82,8 +86,16 @@ async function postJudge(
   }
 
   if (!response.ok) {
-    const text = await response.text().catch(() => '');
-    throw new Error(`Judge server error (${response.status}): ${text || response.statusText}`);
+    let errorMessage = '';
+    try {
+      const errJson = await response.json();
+      if (errJson && typeof errJson.error === 'string') {
+        errorMessage = errJson.error;
+      }
+    } catch {
+      errorMessage = await response.text().catch(() => '');
+    }
+    throw new Error(errorMessage || `Judge server error (${response.status}): ${response.statusText}`);
   }
 
   return (await response.json()) as JudgeResponse;
