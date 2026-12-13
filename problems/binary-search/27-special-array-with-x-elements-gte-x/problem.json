@@ -1,0 +1,45 @@
+{
+  "title": "Special Array With X Elements Greater Than or Equal X",
+  "difficulty": "Easy",
+  "subtopic": "Standard Bisect",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Adobe"
+  ],
+  "description": "You are given an array `nums` of non-negative integers. `nums` is considered special if there exists a number `x` such that there are exactly `x` numbers in `nums` that are greater than or equal to `x`. Notice that `x` does not have to be an element in `nums`. Return `x` if the array is special, otherwise return `-1`. It can be proven that if `nums` is special, the value for `x` is unique.",
+  "constraints": [
+    "1 <= nums.length <= 10^4",
+    "0 <= nums[i] <= 10^5"
+  ],
+  "hints": [
+    "Sort a copy of `nums`. For any candidate `x` in `[1, n]`, the count of elements `>= x` is `n - lower_bound(nums, x)`.",
+    "As `x` increases, `count(x)` is non-increasing while `x` strictly increases, so you can binary search `x` in `[1, n]` to check whether `count(x) == x`."
+  ],
+  "examples": [
+    {
+      "explanation": "There are 2 values (3 and 5) that are greater than or equal to 2, so x = 2."
+    },
+    {
+      "explanation": "For x = 0 there are 2 elements >= 0, and for x >= 1 there are 0 elements >= x, so no valid x exists."
+    },
+    {
+      "explanation": "There are exactly 3 values (4, 3, and 4) greater than or equal to 3, so x = 3."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "specialArray",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Index of Maximum in Rotated Sorted Array",
+  "difficulty": "Easy",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Adobe"
+  ],
+  "description": "A strictly increasing array of distinct integers `nums` of length `n` has been rotated between `0` and `n - 1` times. Given the rotated array `nums`, return the 0-based index of the maximum element in `nums`. Your solution must run in `O(log n)` time and `O(1)` extra space.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "All elements of nums are distinct.",
+    "nums is a strictly increasing array rotated some number of times."
+  ],
+  "hints": [
+    "In a rotated strictly increasing array, the maximum element is always directly to the left of the minimum element (wrapping to `n - 1` if the minimum is at index `0`).",
+    "Find the index `lo` of the minimum element in `O(log n)` time, then return `(lo - 1 + n) % n`."
+  ],
+  "examples": [
+    {
+      "explanation": "The maximum element 5 is at index 2."
+    },
+    {
+      "explanation": "The maximum element 7 is at index 3."
+    },
+    {
+      "explanation": "The array is unrotated, so the maximum element 5 is at the last index 4."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "indexOfMax",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

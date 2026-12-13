@@ -1,0 +1,47 @@
+{
+  "title": "Find Rotation Count in Rotated Sorted Array",
+  "difficulty": "Easy",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Google",
+    "Oracle"
+  ],
+  "description": "An array of distinct integers `nums` of length `n` originally sorted in strictly increasing order has been right-rotated `k` times (`0 <= k < n`), where each right rotation moves the last element to the front. Given the rotated array `nums`, return the rotation count `k` (equivalently, the 0-based index of the minimum element). Solve this in `O(log n)` time and `O(1)` extra space.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "All elements of nums are distinct.",
+    "nums is a strictly increasing array right-rotated k times (0 <= k < nums.length)."
+  ],
+  "hints": [
+    "Each right rotation shifts the minimum element one position to the right, so the rotation count `k` equals the index of the minimum element.",
+    "Binary search with `lo = 0, hi = n - 1`: if `nums[mid] > nums[hi]`, the minimum is strictly to the right (`lo = mid + 1`); otherwise `hi = mid`. Return `lo`."
+  ],
+  "examples": [
+    {
+      "explanation": "The minimum element 2 is at index 2, meaning the array was right-rotated 2 times."
+    },
+    {
+      "explanation": "The minimum element 5 is at index 4, so the array was right-rotated 4 times."
+    },
+    {
+      "explanation": "The array is already sorted with minimum 1 at index 0, so the rotation count is 0."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findRotationCount",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

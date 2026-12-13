@@ -1,0 +1,57 @@
+{
+  "title": "Kth Element of Two Sorted Arrays",
+  "difficulty": "Hard",
+  "subtopic": "Standard Bisect",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Microsoft",
+    "Goldman Sachs"
+  ],
+  "description": "Given two integer arrays `nums1` and `nums2` of sizes `m` and `n` sorted in non-decreasing order, and a 1-indexed integer `k` (`1 <= k <= m + n`), return the `k`-th smallest element in the combined sorted array of all elements from `nums1` and `nums2`. Your algorithm must run in `O(log(min(m, n)))` time and `O(1)` extra space.",
+  "constraints": [
+    "0 <= nums1.length, nums2.length <= 10^5",
+    "1 <= nums1.length + nums2.length <= 2 * 10^5",
+    "-10^9 <= nums1[i], nums2[j] <= 10^9",
+    "1 <= k <= nums1.length + nums2.length",
+    "Both nums1 and nums2 are sorted in non-decreasing order."
+  ],
+  "hints": [
+    "Ensure `nums1` is the shorter array. Choose a partition taking `i` elements from `nums1` and `j = k - i` elements from `nums2`, with `max(0, k - n) <= i <= min(k, m)`.",
+    "The partition is valid when `nums1[i - 1] <= nums2[j]` and `nums2[j - 1] <= nums1[i]` (using `-inf`/`+inf` at boundaries). Then the `k`-th smallest element is `max(nums1[i - 1], nums2[j - 1])`."
+  ],
+  "examples": [
+    {
+      "explanation": "The merged array is [1, 2, 3, 4, 6, 7, 8, 9, 10], whose 5th element (1-indexed) is 6."
+    },
+    {
+      "explanation": "The merged array begins [72, 86, 100, 112, 113, 119, 256, ...], so the 7th element is 256."
+    },
+    {
+      "explanation": "Since nums1 is empty, the 2nd smallest element is nums2[1] = 9."
+    }
+  ],
+  "timeComplexity": "O(log(min(m, n)))",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "kthElement",
+    "params": [
+      {
+        "name": "nums1",
+        "type": "int[]"
+      },
+      {
+        "name": "nums2",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

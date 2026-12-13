@@ -1,0 +1,50 @@
+{
+  "title": "Check If a Number Is Majority Element in a Sorted Array",
+  "difficulty": "Easy",
+  "subtopic": "Standard Bisect",
+  "companies": [
+    "Salesforce",
+    "Amazon",
+    "Google",
+    "Microsoft"
+  ],
+  "description": "Given an integer array `nums` sorted in non-decreasing order and an integer `target`, return `true` if `target` is a majority element of `nums`, or `false` otherwise. A majority element in an array `nums` of length `n` is an element that appears strictly more than `floor(n / 2)` times. Solve this in `O(log n)` time.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= nums[i], target <= 10^9",
+    "nums is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "Because `nums` is sorted, all occurrences of `target` form a contiguous block starting at `first = lower_bound(nums, target)`.",
+    "The block has length strictly greater than `n // 2` if and only if `first + n // 2 < n` and `nums[first + n // 2] == target`."
+  ],
+  "examples": [
+    {
+      "explanation": "The value 5 appears 5 times out of 9 elements, and 5 > 9 // 2 = 4, so return true."
+    },
+    {
+      "explanation": "The value 101 appears 2 times out of 4 elements, which is not strictly greater than 4 // 2 = 2, so return false."
+    },
+    {
+      "explanation": "The value 7 appears 1 time out of 1 element, and 1 > 1 // 2 = 0, so return true."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "isMajorityElement",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

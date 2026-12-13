@@ -1,0 +1,51 @@
+{
+  "title": "Pair Sum Existence in Rotated Sorted Array",
+  "difficulty": "Medium",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Microsoft",
+    "Bloomberg"
+  ],
+  "description": "You are given a strictly increasing integer array `nums` that has been cyclically rotated by some unknown number of positions, and an integer `target`.\n\nReturn `true` if there exist two **distinct** indices `i != j` such that `nums[i] + nums[j] == target`, and `false` otherwise.\n\nSolve this in `O(n)` time and `O(1)` extra space by locating the rotation pivot via binary search and sweeping with circular two pointers.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "-2 * 10^9 <= target <= 2 * 10^9",
+    "nums is a cyclic rotation of a strictly increasing array."
+  ],
+  "hints": [
+    "Find the index `p` of the minimum element in `O(log n)` using binary search; the maximum element sits right before it at `(p - 1 + n) % n`.",
+    "Initialize `left = p` and `right = (p - 1 + n) % n` and advance them circularly (`(left + 1) % n` or `(right - 1 + n) % n`) until they meet."
+  ],
+  "examples": [
+    {
+      "explanation": "Elements 6 and 10 sum to 16, so return true."
+    },
+    {
+      "explanation": "No two distinct elements in [11, 15, 26, 38, 9, 10] add up to 45, so return false."
+    },
+    {
+      "explanation": "Elements -5 and 7 sum to 2, so return true."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "hasPairWithSum",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

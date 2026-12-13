@@ -1,0 +1,46 @@
+{
+  "title": "H-Index II",
+  "difficulty": "Medium",
+  "subtopic": "Standard Bisect",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Bloomberg"
+  ],
+  "description": "Given an integer array `citations` sorted in non-decreasing order where `citations[i]` is the number of citations a researcher received for their `i`-th paper, return the researcher's h-index. A researcher has index `h` if at least `h` of their `n` papers have at least `h` citations each, and `h` is as large as possible. You must write an algorithm that runs in `O(log n)` time.",
+  "constraints": [
+    "1 <= citations.length <= 10^5",
+    "0 <= citations[i] <= 10^5",
+    "citations is sorted in non-decreasing order."
+  ],
+  "hints": [
+    "At index `i`, there are `n - i` papers with citations at least `citations[i]`.",
+    "Binary search for the smallest index `lo` in `[0, n]` where `citations[lo] >= n - lo`. The h-index is then `n - lo`."
+  ],
+  "examples": [
+    {
+      "explanation": "Papers with citations [3, 5, 6] give 3 papers with at least 3 citations each, so h-index is 3."
+    },
+    {
+      "explanation": "Papers with citations [2, 100] give 2 papers with at least 2 citations each, so h-index is 2."
+    },
+    {
+      "explanation": "All papers have 0 citations, so the h-index is 0."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "hIndex",
+    "params": [
+      {
+        "name": "citations",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

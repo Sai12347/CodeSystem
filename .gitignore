@@ -1,0 +1,26 @@
+# ===== Node / Frontend =====
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+*.log
+npm-debug.log*
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Docker =====
+mongo_data/
+
+# ===== IDE =====
+.vscode/
+*.code-workspace
+
+# problem tooling caches
+tools/problems/.cache/
+__pycache__/
+*.pyc
+

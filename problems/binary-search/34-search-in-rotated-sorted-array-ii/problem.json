@@ -1,0 +1,51 @@
+{
+  "title": "Search in Rotated Sorted Array II",
+  "difficulty": "Medium",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft",
+    "LinkedIn"
+  ],
+  "description": "There is an integer array `nums` sorted in non-decreasing order (not necessarily with distinct values) that has been rotated at an unknown pivot index `k` (`0 <= k < nums.length`), producing `[nums[k], ..., nums[n - 1], nums[0], ..., nums[k - 1]]`. Given the rotated array `nums` and an integer `target`, return `true` if `target` is in `nums`, or `false` if it is not in `nums`. Minimize total operations (`O(log n)` average time, `O(n)` worst-case when duplicates hide the pivot).",
+  "constraints": [
+    "1 <= nums.length <= 10^4",
+    "-10^4 <= nums[i], target <= 10^4",
+    "nums is guaranteed to be rotated at some pivot."
+  ],
+  "hints": [
+    "As in rotated binary search without duplicates, check whether the left half `[lo, mid]` or right half `[mid, hi]` is sorted and narrow the search range accordingly.",
+    "When `nums[lo] == nums[mid] == nums[hi]`, neither half can be guaranteed sorted, so shrink both boundaries (`lo += 1`, `hi -= 1`) and continue."
+  ],
+  "examples": [
+    {
+      "explanation": "0 is present at indices 3 and 4, so return true."
+    },
+    {
+      "explanation": "3 does not appear anywhere in [2, 5, 6, 0, 0, 1, 2], so return false."
+    },
+    {
+      "explanation": "Despite duplicate 1s surrounding the pivot, 0 exists at index 1, so return true."
+    }
+  ],
+  "timeComplexity": "O(log n) avg / O(n) worst",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "search",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

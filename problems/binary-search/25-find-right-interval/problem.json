@@ -1,0 +1,48 @@
+{
+  "title": "Find Right Interval",
+  "difficulty": "Medium",
+  "subtopic": "Standard Bisect",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Salesforce",
+    "Oracle"
+  ],
+  "description": "You are given an array of `intervals`, where `intervals[i] = [start_i, end_i]` and each `start_i` is unique. The right interval for an interval `i` is an interval `j` (note that `j` may equal `i`) such that `start_j >= end_i` and `start_j` is minimized. Return an array of right interval indices for each interval `i`. If no right interval exists for interval `i`, put `-1` at index `i`.",
+  "constraints": [
+    "1 <= intervals.length <= 2 * 10^4",
+    "intervals[i].length == 2",
+    "-10^6 <= start_i <= end_i <= 10^6",
+    "The start point of each interval is unique."
+  ],
+  "hints": [
+    "Record each interval's `(start_i, originalIndex)` and sort these pairs by `start_i`.",
+    "For every interval `i`, binary search the sorted start points for the smallest `start_j >= end_i` and output its original index (or `-1` if none exists)."
+  ],
+  "examples": [
+    {
+      "explanation": "Only one interval [1, 2] exists and its start 1 < 2, so its right interval is -1."
+    },
+    {
+      "explanation": "For [3, 4] there is none (-1); for [2, 3], [3, 4] at index 0 has start 3 >= 3; for [1, 2], [2, 3] at index 1 has start 2 >= 2."
+    },
+    {
+      "explanation": "Only [2, 3] has a right interval, namely [3, 4] at index 2; the others have no interval starting at or after 4."
+    }
+  ],
+  "timeComplexity": "O(n log n)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findRightInterval",
+    "params": [
+      {
+        "name": "intervals",
+        "type": "int[][]"
+      }
+    ],
+    "returns": "int[]"
+  }
+}

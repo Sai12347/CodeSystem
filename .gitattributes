@@ -1,0 +1,7 @@
+# Exclude generated problem-bank scripts, judge harnesses, and datasets from GitHub's language bar
+# so the repository's Languages stats accurately reflect the MERN application code (TypeScript & JavaScript).
+tools/** linguist-vendored
+judge-data/** linguist-vendored
+problems/** linguist-vendored
+frontend/src/data/problems/** linguist-vendored
+*.cmd linguist-vendored

@@ -1,0 +1,49 @@
+{
+  "title": "Maximum Tastiness of Candy Basket",
+  "difficulty": "Medium",
+  "subtopic": "Search on Answer Space",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Goldman Sachs"
+  ],
+  "description": "You are given an integer array `price` where `price[i]` denotes the price of the `i`-th candy (duplicate prices are allowed) and a positive integer `k`.\n\nYou want to form a basket of `k` **distinct** candies (distinct indices). The **tastiness** of a basket is the **minimum** absolute difference `|price[i] - price[j]|` between any two candies in the basket.\n\nReturn the **maximum** tastiness of a candy basket.",
+  "constraints": [
+    "2 <= k <= price.length <= 10^5",
+    "1 <= price[i] <= 10^9"
+  ],
+  "hints": [
+    "Sort `price` ascending. Unlike distinct-position spacing, duplicate prices mean the answer can be `0`, so start `lo = 0`.",
+    "Binary search tastiness `d` over `[0, (price[n - 1] - price[0]) // (k - 1)]`, greedily picking each next candy with `price[i] - last >= d`."
+  ],
+  "examples": [
+    {
+      "explanation": "Choosing candies priced 5, 13, and 21 achieves minimum pairwise difference 8."
+    },
+    {
+      "explanation": "Choosing candies priced 1 and 3 gives tastiness |3 - 1| = 2."
+    },
+    {
+      "explanation": "All candies share price 7, so any basket of 2 candies has tastiness 0."
+    }
+  ],
+  "timeComplexity": "O(n log n + n log D)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maximumTastiness",
+    "params": [
+      {
+        "name": "price",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

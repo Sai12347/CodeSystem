@@ -1,0 +1,51 @@
+{
+  "title": "Kth Largest Element in Rotated Sorted Array",
+  "difficulty": "Easy",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given a strictly increasing integer array `nums` that has been cyclically rotated by some unknown number of positions, and a 1-indexed integer `k` (`1 <= k <= nums.length`).\n\nReturn the `k`-th **largest** element in `nums` in `O(log n)` time and `O(1)` extra space.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "1 <= k <= nums.length",
+    "-10^9 <= nums[i] <= 10^9",
+    "nums is a cyclic rotation of a strictly increasing array."
+  ],
+  "hints": [
+    "Find the rotation pivot `p` (the index of the minimum element) in `O(log n)` time using binary search.",
+    "In sorted ascending order, the `k`-th largest element sits at index `n - k`, which maps to `nums[(p + n - k) % n]`."
+  ],
+  "examples": [
+    {
+      "explanation": "The elements in descending order are [6, 5, 4, 3, 2, 1], so the 2nd largest element is 5."
+    },
+    {
+      "explanation": "The 4th largest of 4 elements is the minimum element, 5."
+    },
+    {
+      "explanation": "The 1st largest (maximum) element in [7, 9, -3, 0, 2] is 9."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "kthLargestInRotated",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

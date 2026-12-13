@@ -1,0 +1,51 @@
+{
+  "title": "Search in Bitonic Array",
+  "difficulty": "Medium",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Salesforce"
+  ],
+  "description": "You are given a **bitonic** integer array `nums` and an integer `target`.\n\nAn array `nums` is bitonic if there exists an index `peak` (`0 <= peak < nums.length`) such that `nums[0] < nums[1] < ... < nums[peak]` and `nums[peak] > nums[peak + 1] > ... > nums[nums.length - 1]`.\n\nReturn the **smallest** index `i` such that `nums[i] == target`, or `-1` if `target` does not exist in `nums`. Your algorithm must run in `O(log n)` time.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "-10^9 <= target <= 10^9",
+    "nums is bitonic (strictly increasing up to a peak, then strictly decreasing)."
+  ],
+  "hints": [
+    "First find the peak index in `O(log n)` by comparing `nums[mid]` with `nums[mid + 1]`.",
+    "Binary search the strictly ascending prefix `[0, peak]` first so you automatically find the smallest index if `target` appears on both slopes; only search the strictly descending suffix `[peak + 1, n - 1]` if it was not found on the left."
+  ],
+  "examples": [
+    {
+      "explanation": "4 appears only on the descending slope at index 4."
+    },
+    {
+      "explanation": "4 appears at both index 1 and index 5; the smallest index is 1."
+    },
+    {
+      "explanation": "7 is not present on either slope, so return -1."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "searchBitonic",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

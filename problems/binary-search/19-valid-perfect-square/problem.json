@@ -1,0 +1,44 @@
+{
+  "title": "Valid Perfect Square",
+  "difficulty": "Easy",
+  "subtopic": "Standard Bisect",
+  "companies": [
+    "Amazon",
+    "Google",
+    "LinkedIn",
+    "Apple"
+  ],
+  "description": "Given a positive integer `num`, return `true` if `num` is a perfect square, and `false` otherwise. A perfect square is an integer that is the square of an integer (there exists an integer `x` such that `x * x == num`). You must solve this in `O(log num)` time without using any built-in square root library function.",
+  "constraints": [
+    "1 <= num <= 2^31 - 1"
+  ],
+  "hints": [
+    "The square function `f(x) = x * x` is strictly increasing for positive integers `x`, so you can binary search for `x` in `[1, num]`.",
+    "In fixed-width integer languages like Java, compute `mid * mid` using 64-bit `long` arithmetic to prevent 32-bit integer overflow."
+  ],
+  "examples": [
+    {
+      "explanation": "4 * 4 = 16, so 16 is a perfect square and we return true."
+    },
+    {
+      "explanation": "3^2 = 9 < 14 < 16 = 4^2, so no integer squares to 14."
+    },
+    {
+      "explanation": "1 * 1 = 1, so 1 is a perfect square."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "isPerfectSquare",
+    "params": [
+      {
+        "name": "num",
+        "type": "int"
+      }
+    ],
+    "returns": "boolean"
+  }
+}

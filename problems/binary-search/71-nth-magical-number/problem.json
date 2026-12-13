@@ -1,0 +1,53 @@
+{
+  "title": "Nth Magical Number",
+  "difficulty": "Hard",
+  "subtopic": "Search on Answer Space",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Goldman Sachs"
+  ],
+  "description": "A positive integer is called **magical** if it is divisible by either `a` or `b`.\n\nGiven three positive integers `n`, `a`, and `b`, return the `n`-th magical number. Since the answer may be very large, return it **modulo `10^9 + 7`**.",
+  "constraints": [
+    "1 <= n <= 10^9",
+    "2 <= a, b <= 4 * 10^4"
+  ],
+  "hints": [
+    "By inclusion-exclusion, the count of magical numbers `<= x` is `x // a + x // b - x // lcm(a, b)`.",
+    "Binary search `x` over `[min(a, b), n * min(a, b)]` using 64-bit integers to find the smallest `x` whose count is at least `n`, then return `x % (10^9 + 7)`."
+  ],
+  "examples": [
+    {
+      "explanation": "The smallest positive integer divisible by 2 or 3 is 2."
+    },
+    {
+      "explanation": "The first 4 magical numbers for (2, 3) are 2, 3, 4, and 6, so the 4th is 6."
+    },
+    {
+      "explanation": "Every multiple of 4 is already a multiple of 2, so the 5th magical number is 5 * 2 = 10."
+    }
+  ],
+  "timeComplexity": "O(log(n * min(a, b)))",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "nthMagicalNumber",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "a",
+        "type": "int"
+      },
+      {
+        "name": "b",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

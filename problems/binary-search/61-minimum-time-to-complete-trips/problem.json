@@ -1,0 +1,49 @@
+{
+  "title": "Minimum Time to Complete Trips",
+  "difficulty": "Medium",
+  "subtopic": "Search on Answer Space",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Uber",
+    "Microsoft"
+  ],
+  "description": "You are given an integer array `time` where `time[i]` denotes the time taken by the `i`-th bus to complete **one trip**, and an integer `totalTrips`.\n\nEach bus can make multiple trips successively and all buses operate independently in parallel. Return the **minimum time** required for all buses to complete **at least** `totalTrips` trips in total.",
+  "constraints": [
+    "1 <= time.length <= 10^5",
+    "1 <= time[i], totalTrips <= 10^7"
+  ],
+  "hints": [
+    "In `t` units of time, the buses complete `sum(t // time[i])` trips, which is monotonically non-decreasing in `t`.",
+    "Set the binary search upper bound tightly to `min(time) * totalTrips` (using 64-bit `long`) and exit the inner sum early once `trips >= totalTrips`."
+  ],
+  "examples": [
+    {
+      "explanation": "At t = 3, the three buses complete 3 + 1 + 1 = 5 trips; at t = 2 they only complete 2 + 1 + 0 = 3 trips."
+    },
+    {
+      "explanation": "A single bus with trip time 2 needs 2 units of time to finish 1 trip."
+    },
+    {
+      "explanation": "At t = 25, trips = 5 + 2 + 2 = 9, whereas t = 24 only yields 4 + 2 + 2 = 8."
+    }
+  ],
+  "timeComplexity": "O(n log(minTime * totalTrips))",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimumTime",
+    "params": [
+      {
+        "name": "time",
+        "type": "int[]"
+      },
+      {
+        "name": "totalTrips",
+        "type": "int"
+      }
+    ],
+    "returns": "long"
+  }
+}

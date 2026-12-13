@@ -1,0 +1,52 @@
+{
+  "title": "Search in Nearly Sorted Array",
+  "difficulty": "Medium",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Adobe",
+    "Oracle"
+  ],
+  "description": "You are given an integer array `nums` of **distinct** values that is **nearly sorted**: every element that belongs at index `i` in the strictly ascending sorted order is located at index `i - 1`, `i`, or `i + 1` in `nums`.\n\nGiven an integer `target`, return its index in `nums` if it is present, or `-1` otherwise. Your algorithm must run in `O(log n)` time and `O(1)` extra space.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "-10^9 <= target <= 10^9",
+    "All elements in nums are distinct.",
+    "Every element is displaced by at most 1 position from its strictly sorted position."
+  ],
+  "hints": [
+    "At each midpoint `mid`, check `nums[mid]` as well as its immediate in-bounds neighbors `nums[mid - 1]` and `nums[mid + 1]`.",
+    "Because each element is displaced by at most 1 and all values are distinct, every element at index `>= mid + 2` is strictly greater than `nums[mid]` and every element at index `<= mid - 2` is strictly smaller, so you can safely jump by `mid - 2` or `mid + 2`."
+  ],
+  "examples": [
+    {
+      "explanation": "40 is located at index 2."
+    },
+    {
+      "explanation": "90 does not appear anywhere in the array, so return -1."
+    },
+    {
+      "explanation": "5 is located at index 5."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "searchNearlySorted",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

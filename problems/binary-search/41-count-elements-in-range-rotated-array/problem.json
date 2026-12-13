@@ -1,0 +1,56 @@
+{
+  "title": "Count Elements in Range in Rotated Sorted Array",
+  "difficulty": "Medium",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Google",
+    "Meta",
+    "Amazon",
+    "Salesforce"
+  ],
+  "description": "Given a rotated strictly increasing array `nums` of distinct integers and two integers `low` and `high` (`low <= high`), return the number of elements `x` in `nums` that satisfy `low <= x <= high`. Solve this in `O(log n)` time and `O(1)` extra space.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "-10^9 <= low <= high <= 10^9",
+    "All elements of nums are distinct.",
+    "nums is a strictly increasing array rotated some number of times."
+  ],
+  "hints": [
+    "Locate the index `p` of the minimum element in `O(log n)` time so you can index the unrotated sorted order as `nums[(p + i) % n]`.",
+    "Compute `left = lower_bound(low)` (first element `>= low`) and `right = upper_bound(high)` (first element `> high`) in virtual sorted coordinates; the answer is `right - left`."
+  ],
+  "examples": [
+    {
+      "explanation": "The elements in [3, 9] are 3, 5, 7, and 9, giving a count of 4."
+    },
+    {
+      "explanation": "No element in [7, 9, 12, 1, 3, 5] falls in [13, 20], so return 0."
+    },
+    {
+      "explanation": "Every element lies between 1 and 12 inclusive, so all 6 elements match."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "countInRange",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "low",
+        "type": "int"
+      },
+      {
+        "name": "high",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

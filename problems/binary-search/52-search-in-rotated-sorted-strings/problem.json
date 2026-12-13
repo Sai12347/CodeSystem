@@ -1,0 +1,51 @@
+{
+  "title": "Search in Rotated Sorted Strings",
+  "difficulty": "Medium",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Apple"
+  ],
+  "description": "You are given an array `words` of **distinct** lowercase strings that was initially sorted in strictly ascending lexicographical order and then cyclically rotated by some unknown number of positions, along with a string `target`.\n\nReturn the index of `target` in `words`, or `-1` if `target` is not present. Your solution must run in `O(L log n)` time, where `L` is the maximum string length.",
+  "constraints": [
+    "1 <= words.length <= 10^4",
+    "1 <= words[i].length, target.length <= 50",
+    "All strings consist of lowercase English letters.",
+    "All strings in words are distinct and formed by cyclically rotating a lexicographically sorted array."
+  ],
+  "hints": [
+    "At each binary search step, at least one of the two halves `[lo..mid]` or `[mid..hi]` is sorted in standard lexicographical order.",
+    "Use lexicographical comparisons (`<=` in Python, `compareTo` in Java) to decide whether `target` lies inside the sorted half and discard the other half."
+  ],
+  "examples": [
+    {
+      "explanation": "\"apple\" is located at index 3 (the rotation pivot)."
+    },
+    {
+      "explanation": "\"fox\" is located at index 1 in the left sorted segment."
+    },
+    {
+      "explanation": "\"charlie\" is not in words, so return -1."
+    }
+  ],
+  "timeComplexity": "O(L log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "searchRotatedStrings",
+    "params": [
+      {
+        "name": "words",
+        "type": "String[]"
+      },
+      {
+        "name": "target",
+        "type": "String"
+      }
+    ],
+    "returns": "int"
+  }
+}

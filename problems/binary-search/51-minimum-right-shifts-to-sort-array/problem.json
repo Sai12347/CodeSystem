@@ -1,0 +1,46 @@
+{
+  "title": "Minimum Right Shifts to Sort Array",
+  "difficulty": "Easy",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Apple",
+    "Atlassian"
+  ],
+  "description": "You are given a 0-indexed integer array `nums` of length `n` containing **distinct** integers.\n\nReturn the **minimum number of right cyclic shifts** required to sort `nums` in strictly ascending order, or `-1` if it is impossible. One right cyclic shift moves the element at index `i` to `(i + 1) % n`.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "All elements in nums are distinct."
+  ],
+  "hints": [
+    "A cyclically rotated ascending array has at most one index `idx` where `nums[idx] > nums[idx + 1]`.",
+    "If there are 0 drops, the array is already sorted (`0` shifts). If there is exactly 1 drop at `idx`, it can be sorted iff `nums[n - 1] < nums[0]`, requiring `n - 1 - idx` right shifts."
+  ],
+  "examples": [
+    {
+      "explanation": "Shifting [3, 4, 5, 1, 2] right by 2 positions moves [1, 2] to the front, yielding [1, 2, 3, 4, 5]."
+    },
+    {
+      "explanation": "The array [1, 3, 5] is already sorted in ascending order, requiring 0 shifts."
+    },
+    {
+      "explanation": "Every cyclic shift of [2, 1, 4] is unsorted ([2, 1, 4], [4, 2, 1], [1, 4, 2]), so return -1."
+    }
+  ],
+  "timeComplexity": "O(n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimumRightShifts",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

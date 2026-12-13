@@ -1,0 +1,47 @@
+{
+  "title": "Find Maximum in Rotated Sorted Array",
+  "difficulty": "Easy",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "A strictly increasing array of distinct integers `nums` of length `n` has been rotated between `0` and `n - 1` times. Given the rotated array `nums`, return the maximum element in `nums`. Your solution must run in `O(log n)` time and `O(1)` extra space.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "All elements of nums are distinct.",
+    "nums is a strictly increasing array rotated some number of times."
+  ],
+  "hints": [
+    "In a rotated strictly increasing array, the maximum element sits immediately before the minimum element (wrapping around to `n - 1` when the minimum is at index `0`).",
+    "Find the index `pivot` of the minimum element in `O(log n)` time, and return `nums[(pivot - 1 + n) % n]`."
+  ],
+  "examples": [
+    {
+      "explanation": "The maximum element in [3, 4, 5, 1, 2] is 5."
+    },
+    {
+      "explanation": "The maximum element in [4, 5, 6, 7, 0, 1, 2] is 7."
+    },
+    {
+      "explanation": "The array is unrotated, so the last element 17 is the maximum."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "findMax",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

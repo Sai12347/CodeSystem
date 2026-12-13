@@ -1,0 +1,44 @@
+{
+  "title": "Arranging Coins",
+  "difficulty": "Easy",
+  "subtopic": "Standard Bisect",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Atlassian",
+    "Bloomberg"
+  ],
+  "description": "You have `n` coins and want to build a staircase consisting of `k` rows where the `i`-th row (1-indexed) contains exactly `i` coins. The last row of the staircase may be incomplete. Given the integer `n`, return the number of complete rows of the staircase you can build. Solve this in `O(log n)` time using binary search.",
+  "constraints": [
+    "1 <= n <= 2^31 - 1"
+  ],
+  "hints": [
+    "Building `k` complete rows requires `k * (k + 1) / 2` coins, which increases monotonically with `k`.",
+    "Binary search for the largest `k` in `[1, n]` such that `k * (k + 1) / 2 <= n`, using 64-bit `long` arithmetic in Java to avoid overflow."
+  ],
+  "examples": [
+    {
+      "explanation": "Row 1 uses 1 coin and row 2 uses 2 coins (total 3 <= 5); row 3 needs 3 more coins (total 6 > 5), so 2 complete rows are formed."
+    },
+    {
+      "explanation": "Rows 1, 2, and 3 use 1 + 2 + 3 = 6 <= 8 coins; row 4 would need 10 > 8 coins, so 3 complete rows are formed."
+    },
+    {
+      "explanation": "A single coin completes exactly 1 row."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "arrangeCoins",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

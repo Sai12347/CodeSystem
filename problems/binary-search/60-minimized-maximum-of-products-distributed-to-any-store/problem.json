@@ -1,0 +1,49 @@
+{
+  "title": "Minimized Maximum of Products Distributed to Any Store",
+  "difficulty": "Medium",
+  "subtopic": "Search on Answer Space",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Apple"
+  ],
+  "description": "You are given an integer `n` representing the number of specialty retail stores, and an integer array `quantities` where `quantities[i]` is the number of units of the `i`-th product type.\n\nYou must distribute **all** products to the `n` stores such that each store receives **at most one** product type (a store may receive `0` products). Let `x` be the maximum number of products given to any store.\n\nReturn the **minimum possible** value of `x`.",
+  "constraints": [
+    "1 <= quantities.length <= n <= 10^5",
+    "1 <= quantities[i] <= 10^5"
+  ],
+  "hints": [
+    "If every store can hold at most `x` units of a single product type, product `i` requires at least `ceil(quantities[i] / x)` stores.",
+    "Binary search `x` over `[1, max(quantities)]` for the smallest `x` whose required store count is `<= n`."
+  ],
+  "examples": [
+    {
+      "explanation": "With max 3 per store, type 0 needs ceil(11/3) = 4 stores and type 1 needs ceil(6/3) = 2 stores (total 6)."
+    },
+    {
+      "explanation": "With max 5 per store, the three product types need 3 + 2 + 2 = 7 stores."
+    },
+    {
+      "explanation": "Only 1 store is available, so it must receive all 100000 units."
+    }
+  ],
+  "timeComplexity": "O(m log Q)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "minimizedMaximum",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "quantities",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

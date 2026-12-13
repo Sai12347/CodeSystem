@@ -1,0 +1,52 @@
+{
+  "title": "Search in Rotated Descending Array",
+  "difficulty": "Medium",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Uber",
+    "Atlassian"
+  ],
+  "description": "An integer array `nums` of `n` distinct elements originally sorted in strictly decreasing order has been rotated at an unknown pivot index `k` (`0 <= k < n`). Given the rotated array `nums` and an integer `target`, return the 0-based index of `target` if it is in `nums`, or `-1` if it is not present. Your solution must run in `O(log n)` time and `O(1)` extra space.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i], target <= 10^9",
+    "All elements of nums are distinct.",
+    "nums was originally sorted in strictly decreasing order and rotated some number of times."
+  ],
+  "hints": [
+    "At every step of binary search, at least one of the two halves `[lo, mid]` or `[mid, hi]` is strictly decreasing.",
+    "If `nums[lo] >= nums[mid]`, the left half is strictly decreasing, so check if `nums[lo] >= target > nums[mid]` to move `hi = mid - 1` (else `lo = mid + 1`). Otherwise the right half is strictly decreasing, so check `nums[mid] > target >= nums[hi]`."
+  ],
+  "examples": [
+    {
+      "explanation": "The value 7 is located at index 3 in [3, 1, 9, 7, 5]."
+    },
+    {
+      "explanation": "4 does not exist in [3, 1, 9, 7, 5], so return -1."
+    },
+    {
+      "explanation": "10 is located at index 0 in the unrotated descending array."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "searchRotatedDesc",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "target",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

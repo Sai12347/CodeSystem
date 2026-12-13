@@ -1,0 +1,51 @@
+{
+  "title": "Missing Element in Sorted Array",
+  "difficulty": "Medium",
+  "subtopic": "Standard Bisect",
+  "companies": [
+    "Meta",
+    "Google",
+    "Amazon",
+    "Microsoft"
+  ],
+  "description": "Given an integer array `nums` sorted in strictly increasing order and a positive integer `k`, return the `k`-th missing integer starting from the leftmost number `nums[0]` of the array (that is, the `k`-th integer strictly greater than `nums[0]` that does not appear in `nums`). You must solve this in `O(log n)` time.",
+  "constraints": [
+    "1 <= nums.length <= 5 * 10^4",
+    "-10^7 <= nums[i] <= 10^7",
+    "nums is sorted in strictly increasing order.",
+    "1 <= k <= 10^8"
+  ],
+  "hints": [
+    "Define `missing(i) = nums[i] - nums[0] - i`, which gives the exact count of missing integers strictly between `nums[0]` and `nums[i]`.",
+    "Binary search for the smallest index `lo` in `[0, n]` such that `missing(lo) >= k` (treating `lo == n` as infinity). Since `lo` elements of `nums` precede the answer, return `nums[0] + lo - 1 + k`."
+  ],
+  "examples": [
+    {
+      "explanation": "Starting from 4, the missing numbers are 5, 6, 8, 11, ...; the 1st missing number is 5."
+    },
+    {
+      "explanation": "Starting from 4, the 3rd missing number in [5, 6, 8, 11, ...] is 8."
+    },
+    {
+      "explanation": "Starting from 1, the missing numbers are 3, 5, 6, ...; the 3rd missing number is 6."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "missingElement",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

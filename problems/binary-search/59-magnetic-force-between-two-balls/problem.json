@@ -1,0 +1,51 @@
+{
+  "title": "Magnetic Force Between Two Balls",
+  "difficulty": "Medium",
+  "subtopic": "Search on Answer Space",
+  "companies": [
+    "Amazon",
+    "Google",
+    "Meta",
+    "Microsoft"
+  ],
+  "description": "You are given `n` empty baskets placed at distinct integer positions given by `position`, and `m` balls to distribute into distinct baskets.\n\nThe magnetic force between two balls placed at positions `x` and `y` is `|x - y|`. Return the **maximum possible minimum magnetic force** between any two balls after placing all `m` balls.",
+  "constraints": [
+    "2 <= position.length <= 10^5",
+    "1 <= position[i] <= 10^9",
+    "All elements in position are distinct.",
+    "2 <= m <= position.length"
+  ],
+  "hints": [
+    "Sort `position` first. If a minimum spacing `d` is achievable, every smaller spacing is also achievable.",
+    "Binary search `d` over `[1, (pos[n - 1] - pos[0]) // (m - 1)]` and greedily place each next ball at the earliest basket at least `d` units beyond the previous ball."
+  ],
+  "examples": [
+    {
+      "explanation": "Placing the 3 balls at positions 1, 4, and 7 gives pairwise minimum distance 3."
+    },
+    {
+      "explanation": "Placing the 2 balls at the extreme positions 1 and 1000000000 achieves distance 999999999."
+    },
+    {
+      "explanation": "Placing 3 balls at 1, 6, and 15 gives distances 5 and 9, for a maximum possible minimum distance of 5."
+    }
+  ],
+  "timeComplexity": "O(n log n + n log D)",
+  "spaceComplexity": "O(n)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "maxDistance",
+    "params": [
+      {
+        "name": "position",
+        "type": "int[]"
+      },
+      {
+        "name": "m",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

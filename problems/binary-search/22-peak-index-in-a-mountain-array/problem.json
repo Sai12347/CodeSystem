@@ -1,0 +1,47 @@
+{
+  "title": "Peak Index in a Mountain Array",
+  "difficulty": "Medium",
+  "subtopic": "Standard Bisect",
+  "companies": [
+    "Google",
+    "Amazon",
+    "Meta",
+    "Uber",
+    "Bloomberg"
+  ],
+  "description": "You are given an integer mountain array `arr` of length `n >= 3` whose values strictly increase up to a peak element at index `i` (`0 < i < n - 1`) and then strictly decrease afterward (`arr[0] < arr[1] < ... < arr[i - 1] < arr[i] > arr[i + 1] > ... > arr[n - 1]`). Return the peak index `i`. Your solution must run in `O(log n)` time.",
+  "constraints": [
+    "3 <= arr.length <= 10^5",
+    "0 <= arr[i] <= 10^6",
+    "arr is guaranteed to be a mountain array."
+  ],
+  "hints": [
+    "Compare `arr[mid]` with `arr[mid + 1]` to determine whether `mid` is on the ascending slope or descending slope.",
+    "If `arr[mid] < arr[mid + 1]`, the peak must be strictly to the right (`lo = mid + 1`); otherwise the peak is at or to the left of `mid` (`hi = mid`)."
+  ],
+  "examples": [
+    {
+      "explanation": "The peak value 1 is at index 1."
+    },
+    {
+      "explanation": "The array rises from 0 to 2 at index 1 and then strictly decreases."
+    },
+    {
+      "explanation": "The values strictly increase up to 12 at index 3 and strictly decrease afterward."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "peakIndexInMountainArray",
+    "params": [
+      {
+        "name": "arr",
+        "type": "int[]"
+      }
+    ],
+    "returns": "int"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Kth Smallest Element in Rotated Sorted Array",
+  "difficulty": "Easy",
+  "subtopic": "Rotated Array",
+  "companies": [
+    "Amazon",
+    "Microsoft",
+    "Apple",
+    "Bloomberg"
+  ],
+  "description": "Given a rotated strictly increasing array `nums` of `n` distinct integers and a 1-indexed integer `k` (`1 <= k <= n`), return the `k`-th smallest element in `nums`. Your solution must run in `O(log n)` time and `O(1)` extra space.",
+  "constraints": [
+    "1 <= nums.length <= 10^5",
+    "-10^9 <= nums[i] <= 10^9",
+    "1 <= k <= nums.length",
+    "All elements of nums are distinct.",
+    "nums is a strictly increasing array rotated some number of times."
+  ],
+  "hints": [
+    "Find the index `pivot` of the minimum element in `O(log n)` time using binary search.",
+    "Once `pivot` is known, the sorted array starts at `pivot` and wraps modulo `n`, so the `k`-th smallest element is simply `nums[(pivot + k - 1) % n]`."
+  ],
+  "examples": [
+    {
+      "explanation": "The sorted order is [0, 1, 2, 4, 5, 6, 7], so the 3rd smallest element is 2."
+    },
+    {
+      "explanation": "The 1st smallest element is the minimum value 0."
+    },
+    {
+      "explanation": "The array is already sorted, so the 4th smallest element is 40."
+    }
+  ],
+  "timeComplexity": "O(log n)",
+  "spaceComplexity": "O(1)",
+  "compare": "exact",
+  "signature": {
+    "kind": "function",
+    "method": "kthSmallest",
+    "params": [
+      {
+        "name": "nums",
+        "type": "int[]"
+      },
+      {
+        "name": "k",
+        "type": "int"
+      }
+    ],
+    "returns": "int"
+  }
+}

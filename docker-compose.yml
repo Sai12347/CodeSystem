@@ -1,0 +1,38 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: codesystem-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build: ./backend
+    container_name: codesystem-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - MONGODB_URI=mongodb://mongodb:27017/codesystem
+      - JWT_SECRET=${JWT_SECRET:-}
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-4-hydrogen}
+      - ONLINECOMPILER_API_KEY=${ONLINECOMPILER_API_KEY:-}
+      - ONLINECOMPILER_API_URL=${ONLINECOMPILER_API_URL:-https://api.onlinecompiler.io/api/run-code-sync/}
+      - JUDGE_EXECUTION_MODE=${JUDGE_EXECUTION_MODE:-auto}
+      - CORS_ORIGINS=http://localhost:3000
+    depends_on:
+      - mongodb
+
+  frontend:
+    build: ./frontend
+    container_name: codesystem-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
