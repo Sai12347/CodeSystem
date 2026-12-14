@@ -114,7 +114,7 @@ export const AiTutorChatView: React.FC = () => {
             <Bot className="w-4 h-4" />
           </div>
           <span className="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">
-            AI Tutor • Gemini-powered DSA Tutor
+            AI Tutor • CodeSystem DSA Tutor
           </span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
@@ -216,7 +216,7 @@ export const AiTutorChatView: React.FC = () => {
               <div className="w-2 h-2 rounded-full bg-purple-500 animate-bounce" />
               <div className="w-2 h-2 rounded-full bg-purple-500 animate-bounce [animation-delay:0.2s]" />
               <div className="w-2 h-2 rounded-full bg-purple-500 animate-bounce [animation-delay:0.4s]" />
-              <span className="text-[11px] font-medium text-zinc-500">Gemini is analyzing...</span>
+              <span className="text-[11px] font-medium text-zinc-500">CodeSystem is typing...</span>
             </div>
           </div>
         )}
